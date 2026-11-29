@@ -117,6 +117,8 @@ asset fixture, để dùng cùng nguồn metadata và asset IDs với search.
 
 ## Kiểm thử
 
+Diagnostics retrieval #147: [lock, encoder, Qdrant và cách ghép log API](../docs/guides/retrieval-phase-timing-147.md).
+
 Request/error logging W6 (#137): [contract header/CORS và tra log](../docs/contracts/request-logging-w6.md),
 [tests và bằng chứng](../docs/evidence/issue137-request-logging.md).
 Server trả `X-Request-ID` UUID v4 trên mỗi request; không đổi response body.

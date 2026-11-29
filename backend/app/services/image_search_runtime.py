@@ -2,6 +2,8 @@
 
 import logging
 
+from app.search.retrieval_timing import timed_adapter_lock
+
 from app.services.text_search import SearchUnavailable
 from app.services.text_search_runtime import LockedSearchAdapter, load_encoder, open_client
 
@@ -12,7 +14,7 @@ class CLIPImageSearchAdapter(LockedSearchAdapter):
     def search_image(self, image_bytes, filters, *, candidate_limit=200):
         from app.search.image_search import SearchUnavailableError
 
-        with self.lock:
+        with timed_adapter_lock(self.lock):
             if self.closed:
                 raise SearchUnavailable("closed")
             try:
