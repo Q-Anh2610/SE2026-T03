@@ -89,6 +89,10 @@ def build_text_search_service(settings: Settings):
             raise ValueError("Index point count differs from manifest.")
         encoder = load_encoder()
         manifest.check_encoder(encoder)
+        # Loading weights alone does not initialize the first CPU inference.
+        # Finish that work before lifespan exposes the service to HTTP requests.
+        # This only encodes a fixed input; it writes no search event or index.
+        encoder.encode_text("warmup")
         return CLIPTextSearchAdapter(TextSearchService(encoder, store), client)
     except Exception as exc:
         if client is not None:
