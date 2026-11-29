@@ -8,6 +8,8 @@ import logging
 from time import perf_counter
 from uuid import uuid4
 
+from app.search.retrieval_timing import RetrievalTimings, current_retrieval_timings
+
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
@@ -90,6 +92,8 @@ class RequestLoggingMiddleware:
             return
         trace = RequestTrace(scope, str(uuid4()), perf_counter())
         token = current_trace.set(trace)
+        retrieval_timings = RetrievalTimings(scope)
+        retrieval_token = current_retrieval_timings.set(retrieval_timings)
         completed = False
         failed = False
 
@@ -132,10 +136,12 @@ class RequestLoggingMiddleware:
                 if trace.search_phases_ms:
                     payload['search_phases_ms'] = dict(trace.search_phases_ms)
                     payload['search_failed_phases'] = list(trace.search_failed_phases)
+                payload.update(retrieval_timings.log_fields())
                 payload["outcome"] = ("aborted" if not completed else
                                       "failed" if failed or (trace.status or 0) >= 500 else "completed")
                 _emit(self.logger, level, payload)
             finally:
+                current_retrieval_timings.reset(retrieval_token)
                 current_trace.reset(token)
 
 

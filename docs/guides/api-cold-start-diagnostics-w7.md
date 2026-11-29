@@ -6,6 +6,12 @@ encoder/Qdrant/CPU/memory trên checkout `fix/147-image-cold-start`.
 Đã ghép diagnostics #159 với bản sửa warm-up/lifecycle tại PR #160, commit
 `20f16f01007fa90fd93543ca59bd4175505fde16`. Không dùng lượt cache nóng đạt để đóng lỗi cold.
 
+Bổ sung timing retrieval của Chi từ `830189ec16559332dd9f2148eb6af7bf97a42e3d`
+đã được ghép local trên source #159 `0210600`. Cùng log request có thêm
+`retrieval_phases_ms`, `retrieval_phase_calls`, `retrieval_failed_phases`;
+xem [ranh giới từng phase](retrieval-phase-timing-147.md) và
+[bằng chứng tích hợp](../evidence/issue147-chi-integration.md).
+
 ## Phạm vi thay đổi của nhánh API
 
 Phần diagnostics bổ sung timing tại biên API/DB vào log request #137.
@@ -34,8 +40,8 @@ Các trường mới chỉ có trong JSON `event=request.completed` khi luồng 
 | response_build | Mapping/validation và thử serialize response trước persistence; không phải toàn bộ network serialization |
 | event_commit | add/flush ngầm/commit search event; không gồm rollback sau lỗi hoặc session close |
 
-Đây là spans tại API boundary, không thay phép tách encoding/Qdrant/DB chi tiết
-của Khuê. Không cộng chúng như latency toàn phần: parser, validation DTO, chờ
+Đây là spans tại API boundary; các spans retrieval chi tiết của Chi nằm bên
+trong `retrieval`, không cộng hai bộ với nhau như latency toàn phần. Parser, validation DTO, chờ
 thread scheduling, chuẩn bị event, rollback/cleanup và gửi response có thể ở
 ngoài spans. `duration_ms` tổng của logger #137 còn gồm cleanup/background theo
 contract cũ, khác timing UI và không đo bootstrap/startup.

@@ -4,6 +4,10 @@ Bổ sung W7 #147: service search có thể có `search_phases_ms` và
 `search_failed_phases` trong log tổng, không trong HTTP body/header.
 Ranh giới/allowlist/privacy và cách phối hợp đo tại
 [hướng dẫn API/DB cold-start](../guides/api-cold-start-diagnostics-w7.md).
+Timing retrieval chi tiết của Chi thêm `retrieval_phases_ms`,
+`retrieval_phase_calls`, `retrieval_failed_phases` vào cùng request.completed;
+[boundary, call count và spans lồng nhau](../guides/retrieval-phase-timing-147.md).
+Hai bộ fields chỉ ở log, không cộng với nhau thành tổng latency và không đổi HTTP contract.
 
 Contract triển khai local để bàn giao Duy/Khuê review. Response body, error
 envelope, search events và idempotency reindex giữ nguyên.

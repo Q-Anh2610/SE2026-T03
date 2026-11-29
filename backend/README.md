@@ -131,6 +131,7 @@ Chẩn đoán request đầu W7 (#147): [timing tại biên API/DB và phần ph
 Diagnostics đã ghép với warm-up/lifecycle từ PR #160 (`20f16f0`); không đổi timeout.
 Kiểm chứng API/DB local không thay cold E2E trên commit tích hợp; xem
 [bàn giao tích hợp](../docs/evidence/issue147-integrated-review.md).
+Diagnostics retrieval #147: [lock, encoder, Qdrant và cách ghép log API](../docs/guides/retrieval-phase-timing-147.md).
 
 Request/error logging W6 (#137): [contract header/CORS và tra log](../docs/contracts/request-logging-w6.md),
 [tests và bằng chứng](../docs/evidence/issue137-request-logging.md).

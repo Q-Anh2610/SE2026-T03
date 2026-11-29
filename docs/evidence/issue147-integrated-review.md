@@ -1,5 +1,9 @@
 # #147 — Review và tích hợp warm-up/lifecycle với diagnostics
 
+> Báo cáo lịch sử của lần ghép #160 vào diagnostics tại `0210600`.
+> Lần tiếp nhận timing chi tiết của Chi được ghi riêng tại
+> [issue147-chi-integration.md](issue147-chi-integration.md); không thay kết quả cũ.
+
 Ngày: 29/11/2026. Nhánh local `fix/147-api-cold-start`.
 
 ## Source và phạm vi
