@@ -106,6 +106,9 @@ def test_db_engine_error_does_not_report_metadata_or_commit(capture, monkeypatch
     app = create_app(Settings(_env_file=None, env='test', text_search_source='service'), text_search_service=service)
     def fail(_settings):
         raise SQLAlchemyError(PRIVATE)
+    # Engine có thể được tạo từ lifespan #160; mô phỏng lỗi ở cả startup
+    # và lần request thử lại, không phụ thuộc credentials của máy chạy test.
+    monkeypatch.setattr('app.db.session.create_db_engine', fail)
     monkeypatch.setattr('app.db.dependencies.create_db_engine', fail)
     with TestClient(app) as client:
         response = client.post('/api/v1/search/text', json={'query': PRIVATE})

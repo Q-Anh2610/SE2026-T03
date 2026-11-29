@@ -159,3 +159,47 @@ def test_commit_time_failure_rolls_back_and_next_request_recovers(database, kind
             assert 'event_commit' in recovered_summary['search_phases_ms']
         assert counts(database) == (before[0] + (kind != "feedback"), before[1] + (kind == "feedback"))
         assert database.engine.pool.checkedout() == 0
+
+
+@pytest.mark.parametrize('kind', ['text', 'image'])
+def test_startup_engine_and_request_diagnostics_work_together(database, kind, caplog, monkeypatch):
+    """#147: engine thực tạo tại startup, connection chỉ mở khi request cần DB."""
+    from app.db import session as db_session
+    import logging
+
+    original = db_session.create_db_engine
+    created, connections = [], []
+
+    def build(settings):
+        engine = original(settings)
+        event.listen(engine, 'connect', lambda *_args: connections.append(True))
+        created.append(engine)
+        return engine
+
+    monkeypatch.setattr(db_session, 'create_db_engine', build)
+    logger = logging.getLogger('app.request')
+    monkeypatch.setattr(logger, 'handlers', [*[h for h in logger.handlers if h is not caplog.handler], caplog.handler])
+    service = FixtureRetrieval()
+    app = create_app(Settings(_env_file=None, env='test', mock_api_enabled=False,
+        text_search_source='service', image_search_source='service',
+        database_url=database.url.render_as_string(hide_password=False)),
+        text_search_service=service, image_search_service=service)
+    before = counts(database)
+    with TestClient(app) as client:
+        assert created == [app.state.db_engine]
+        assert connections == []
+        assert client.get('/healthz').status_code == 200
+        assert connections == []
+        response = search(client, kind)
+        assert response.status_code == 200
+        assert connections == [True]
+        assert created == [app.state.db_engine]  # Request không tạo engine thứ hai.
+        assert app.state.db_engine.pool.checkedout() == 0
+        rows = [json.loads(r.getMessage()) for r in caplog.records if r.name == 'app.request']
+        row, = [r for r in rows if r['event'] == 'request.completed'
+                and r['request_id'] == response.headers['X-Request-ID']]
+        assert {'retrieval', 'db_engine', 'metadata', 'response_build', 'event_commit'} <= row['search_phases_ms'].keys()
+        assert row['search_failed_phases'] == []
+        assert all(value >= 0 for value in row['search_phases_ms'].values())
+        assert counts(database) == (before[0] + 1, before[1])
+        assert not any(r.get('search_phases_ms') for r in rows if r['route'] == '/healthz')

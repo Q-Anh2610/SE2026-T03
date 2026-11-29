@@ -48,6 +48,14 @@ def build_image_search_service(settings):
             raise ValueError("Image index count mismatch.")
         encoder = load_encoder()
         manifest.check_encoder(encoder)
+        # Complete the first vision inference during bootstrap, not in the first
+        # user's request. No retrieval, index write or search event is performed.
+        from PIL import Image
+        image = Image.new("RGB", (224, 224))
+        try:
+            encoder.encode_images([image], batch_size=1)
+        finally:
+            image.close()
         return CLIPImageSearchAdapter(ImageSearchService(encoder, store), client)
     except Exception as exc:
         if client is not None:

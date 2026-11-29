@@ -88,6 +88,16 @@ API text search #65: [bootstrap, cấu hình và kiểm chứng](../docs/guides/
 `APP_TEXT_SEARCH_SOURCE=service` chọn router dùng PostgreSQL và search service;
 startup nạp adapter #60 từ index manifest và model cache. Cấu hình/cache/index
 chưa sẵn sàng trả 503, không fallback mock. Mặc định `mock` giữ luồng phát triển cũ.
+Với text/image `service`, bootstrap chạy một lượt inference bằng đầu vào cố định
+trước khi công bố adapter: text `warmup`, ảnh RGB 224×224. Lượt này không tìm kiếm,
+không tạo event/feedback và không ghi index. Vì vậy startup có thể lâu hơn;
+đợi lifecycle/health của backend hoàn tất trước khi gửi tìm kiếm. Nếu warmup lỗi,
+client Qdrant được đóng và luồng search tương ứng trả 503 như lỗi bootstrap khác.
+Khi có search service dựng thành công, lifecycle cũng khởi tạo DB engine/driver
+trước request đầu (chưa mở kết nối, không query/seed/migrate). Chế độ mock và
+bootstrap search thất bại giữ engine lười như trước; lỗi cấu hình/driver vẫn giữ
+liveness và đường xử lý lỗi DB hiện có khi có request.
+Không cần đổi model/index, rebuild dữ liệu hoặc tăng timeout UI cho thay đổi này.
 Exporter OpenAPI hiện xuất cả `docs/openapi.json` (mock mặc định) và
 `docs/openapi-text-search.json` (service). Không đổi dependencies/migrations.
 
@@ -118,7 +128,9 @@ asset fixture, để dùng cùng nguồn metadata và asset IDs với search.
 ## Kiểm thử
 
 Chẩn đoán request đầu W7 (#147): [timing tại biên API/DB và phần phối hợp Khuê](../docs/guides/api-cold-start-diagnostics-w7.md).
-Chỉ thêm log an toàn, không tự đổi timeout/warm-up hoặc kết luận đã sửa cold-start.
+Diagnostics đã ghép với warm-up/lifecycle từ PR #160 (`20f16f0`); không đổi timeout.
+Kiểm chứng API/DB local không thay cold E2E trên commit tích hợp; xem
+[bàn giao tích hợp](../docs/evidence/issue147-integrated-review.md).
 
 Request/error logging W6 (#137): [contract header/CORS và tra log](../docs/contracts/request-logging-w6.md),
 [tests và bằng chứng](../docs/evidence/issue137-request-logging.md).

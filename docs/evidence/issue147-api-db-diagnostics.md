@@ -1,5 +1,9 @@
 # #147 — Bằng chứng chẩn đoán API/DB
 
+> Báo cáo lịch sử của phần diagnostics trước tích hợp. Bản hiện tại đã nhận
+> warm-up/lifecycle từ PR #160; xem [review tích hợp](issue147-integrated-review.md).
+> Kết quả 167 tests bên dưới giữ nguyên cho source lúc đo, không thay kết quả sau ghép.
+
 Ngày kiểm chứng: 29/11/2026 (UTC+7). Trạng thái: **local, chưa commit/push** trên
 `fix/147-api-cold-start`, base `8af9670ec0ae17ebe1a9fc217476d1c1c396334f`.
 

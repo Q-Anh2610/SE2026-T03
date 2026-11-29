@@ -3,15 +3,17 @@
 Phối hợp theo [comment bàn giao của Khuê](https://github.com/Q-Anh2610/SE2026-T03/issues/147#issuecomment-7254560432).
 Quỳnh Anh phụ trách lifespan/readiness và API/DB; Khuê đang đo cold/warm,
 encoder/Qdrant/CPU/memory trên checkout `fix/147-image-cold-start`.
-Chưa có kết luận root cause. Không dùng lượt cache nóng đạt để đóng lỗi cold.
+Đã ghép diagnostics #159 với bản sửa warm-up/lifecycle tại PR #160, commit
+`20f16f01007fa90fd93543ca59bd4175505fde16`. Không dùng lượt cache nóng đạt để đóng lỗi cold.
 
 ## Phạm vi thay đổi của nhánh API
 
-Chỉ bổ sung timing tại biên API/DB vào log request #137, cùng regression tests.
-Không sửa main/lifespan, bootstrap adapters, encoder/preprocessing/retrieval,
-Docker, UI timeout 15 giây, retry/assertions hoặc harness #149 của Khuê.
-Không tải weights/data, warm-up bằng query, tạo search event giả hoặc đổi
-model/index/frozen config. HTTP body, headers, status và OpenAPI không đổi.
+Phần diagnostics bổ sung timing tại biên API/DB vào log request #137.
+Bản tích hợp nhận main/lifespan và bootstrap text/image từ Khuê: inference cố định
+chuyển sang startup, engine/driver dựng khi có search service sẵn sàng.
+Không sửa encoder/preprocessing/retrieval, Docker, UI timeout 15 giây,
+retry/assertions hoặc harness #149. Không tải weights/data, tạo search event giả
+hoặc đổi model/index/frozen config. HTTP body, headers, status và OpenAPI không đổi.
 
 Các trường mới chỉ có trong JSON `event=request.completed` khi luồng service
 đã đi qua ít nhất một phase:
@@ -54,20 +56,25 @@ ngoài request và không đo toàn tiến trình bằng biến global.
   Bootstrap không diễn ra lại theo mỗi HTTP request.
 - Bootstrap kiểm manifest/hash/collection/count/encoder compatibility; lỗi giữ
   adapter=None và search trả 503, trong khi health vẫn liveness 200 theo contract.
-- Bootstrap chưa thực hiện forward text/image. Load weights thành công không
-  chứng minh first inference đã warm hoặc nằm trong UI timeout.
+- Bootstrap chạy forward text `warmup` và ảnh RGB 224×224 trước khi trả adapter;
+  ảnh được đóng trong finally. Lỗi inference đi qua cleanup/bootstrap lỗi cũ.
 - Text/image builders hiện mỗi bên gọi load_encoder riêng. Đây là quan sát code,
-  không phải chứng minh nó gây timeout 15/20 giây. Chia sẻ model hoặc thêm
-  warm-up cần phối hợp Chi/Khuê và kiểm chứng riêng; nhánh này không thực hiện.
-- DB Engine được tạo lười; kết nối thực mở khi truy vấn đầu cần connection.
-  Metadata/commit được thực hiện sau retrieval; health không kiểm DB hoặc model.
+  không phải chứng minh hai instance gây timeout. Không đổi cơ chế chia sẻ model.
+- DB Engine/driver được tạo tại startup khi có search service sẵn sàng. Engine
+  inject sẵn được giữ; mock hoặc search bootstrap thất bại vẫn tạo lười.
+  Constructor chưa mở connection; metadata query đầu vẫn có thể gồm connect.
+  Metadata/commit sau retrieval; health không kiểm DB hoặc model. Lỗi khởi tạo
+  engine không làm mất liveness và request còn đường xử lý lỗi DB hiện có.
+- `db_engine` chỉ đo lấy engine/lock hoặc retry tạo engine trong request,
+  không đo phần khởi tạo đã chuyển sang lifespan. Không so phase này trực tiếp
+  với thời gian startup hoặc diễn giải thiếu span là startup miễn phí.
 - Event vẫn phải commit trước 200, lỗi rollback và đóng session như #136/#138.
   Không bỏ persistence hoặc trả 200 sớm để giảm thời gian đo.
 
 ## Cách sử dụng cùng lượt đo Khuê
 
-1. Đối chiếu diff trước khi ghép: các file nhánh API nằm ở api/core/db/services
-   và tests; giữ nguyên các file encoder, bootstrap và scripts/harness Khuê đang làm.
+1. Dùng source đã tích hợp cả #159 và #160; review/lượt đo trước tích hợp chỉ áp
+   dụng cho source lịch sử. Scripts/harness vẫn do Khuê phụ trách.
 2. Dùng đúng commit/input/model/index/container/threads và timeout của repro,
    khởi động process mới. Không tự tăng timeout, retry hoặc đổi candidate window.
 3. Ghi X-Request-ID của request text/image đầu và các lượt sau; tìm cùng ID trong
@@ -87,3 +94,4 @@ local; tests dùng fixtures có nhãn rõ, không nhận bộ 354 cũ làm cùng
 Không lấy kết quả tests để khẳng định lỗi cold-start thật đã được sửa.
 
 Bằng chứng: [issue147-api-db-diagnostics.md](../evidence/issue147-api-db-diagnostics.md).
+Review và kiểm chứng sau ghép: [issue147-integrated-review.md](../evidence/issue147-integrated-review.md).
