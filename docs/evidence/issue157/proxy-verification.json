@@ -1,0 +1,283 @@
+{
+  "issue": 157,
+  "base_commit": "213472bdeff7b6eef9b9f7ac6c54c79099831589",
+  "branch": "fix/157-openapi-proxy",
+  "dirty": true,
+  "source_sha256": {
+    "frontend/nginx.conf": "6c74aa0281e44e777b6146276e91760b347a2125acd7f694a83d54cddc167968",
+    "scripts/verify_docker_stack.ps1": "31f6db343b886064a9c60efda0e814dd8d08153dce3b0ec47ee378e07101615b"
+  },
+  "recorded_at": "2026-11-28T17:26:07.923Z",
+  "baseline": {
+    "status": "failed",
+    "running_nginx_sha256": "dad77615f37588122e308319b02d51d08603ace87622e6b948f25ee4fe5b101f",
+    "note": "Verifier source already modified; baseline frontend image still contains original nginx config; failed on non-JSON OpenAPI."
+  },
+  "smoke": {
+    "status": "infrastructure_verified",
+    "checks": {
+      "postgres": "running_healthy",
+      "qdrant": "running_healthy",
+      "backend": "running_healthy",
+      "frontend": "running_healthy",
+      "migration_container": "exited_0",
+      "database_revision": "0004",
+      "ui_html": "http_200_react_root",
+      "backend_and_proxy_liveness": "http_200_status_ok",
+      "ui_proxy_runtime_openapi": "http_200_json_matches_backend",
+      "ui_spa_fallback": "http_200_react_root",
+      "ui_proxy_postgres_assets": "http_200_mock_false",
+      "qdrant_ready": "http_200",
+      "qdrant_collection_count": 1
+    }
+  },
+  "probes": {
+    "backend": {
+      "route": "/openapi.json",
+      "status": 200,
+      "content_type": "application/json",
+      "body_sha256": "2157a5aa23f824e77c82d787fd30d55aba547497f1c463b2c1e01b7fb006a627",
+      "react_root": false
+    },
+    "frontend": {
+      "route": "/openapi.json",
+      "status": 200,
+      "content_type": "application/json",
+      "body_sha256": "2157a5aa23f824e77c82d787fd30d55aba547497f1c463b2c1e01b7fb006a627",
+      "react_root": false
+    },
+    "query": {
+      "route": "/openapi.json?probe=157",
+      "status": 200,
+      "content_type": "application/json",
+      "body_sha256": "2157a5aa23f824e77c82d787fd30d55aba547497f1c463b2c1e01b7fb006a627",
+      "react_root": false
+    },
+    "prefix": {
+      "route": "/openapi.json/extra",
+      "status": 200,
+      "content_type": "text/html",
+      "body_sha256": "d5c74ccf64693a092636c2aa31efacac816dbb9d0103f12c7e49398ec03985f8",
+      "react_root": true
+    }
+  },
+  "e2e": {
+    "startTime": "2026-11-28T17:21:37.815Z",
+    "duration": 73591.541,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0,
+    "retries": 0,
+    "cases": [
+      {
+        "title": "nginx exposes the live feedback OpenAPI contract",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1325
+          }
+        ]
+      },
+      {
+        "title": "text retrieval, pagination, detail and back use real metadata",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 13797
+          }
+        ]
+      },
+      {
+        "title": "text AND filters and empty state",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2282
+          }
+        ]
+      },
+      {
+        "title": "image retrieval, pagination, detail and back retain the image",
+        "project": "stack-desktop",
+        "status": "unexpected",
+        "attempts": [
+          {
+            "status": "failed",
+            "duration_ms": 15926
+          }
+        ]
+      },
+      {
+        "title": "image AND filters and empty state",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 5844
+          }
+        ]
+      },
+      {
+        "title": "text UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 4129
+          }
+        ]
+      },
+      {
+        "title": "image UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1982
+          }
+        ]
+      },
+      {
+        "title": "direct API feedback and invalid input use real endpoints",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1085
+          }
+        ]
+      },
+      {
+        "title": "nginx exposes the live feedback OpenAPI contract",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1188
+          }
+        ]
+      },
+      {
+        "title": "text retrieval, pagination, detail and back use real metadata",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3528
+          }
+        ]
+      },
+      {
+        "title": "text AND filters and empty state",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3129
+          }
+        ]
+      },
+      {
+        "title": "image retrieval, pagination, detail and back retain the image",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3305
+          }
+        ]
+      },
+      {
+        "title": "image AND filters and empty state",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3366
+          }
+        ]
+      },
+      {
+        "title": "text UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1969
+          }
+        ]
+      },
+      {
+        "title": "image UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1530
+          }
+        ]
+      },
+      {
+        "title": "direct API feedback and invalid input use real endpoints",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 604
+          }
+        ]
+      }
+    ],
+    "report_sha256": "0b3f0d240d4c4ca91c86b62a317214476f8b9ad6f13aba70fe743cc452bcb90b",
+    "harness": {
+      "source_commit": "dd714aa739173740cd14eff780ae2582737356d5",
+      "original_spec_sha256": "6ad67f817668db56e237b283e398f14ad9407d1c4ca3c2f27577656a5fc496fe",
+      "adaptation": "Only absolute imports and test/report paths; assertions, retries and timeouts unchanged."
+    }
+  },
+  "persistence": {
+    "status": "persistence_verified",
+    "observed_search_events_verified": 20,
+    "feedback_receipts_verified": 6,
+    "ui_feedback_receipts": 4,
+    "direct_api_feedback_receipts": 2,
+    "database_counts": {
+      "assets": 200,
+      "search_events": 70,
+      "feedbacks": 10
+    },
+    "qdrant": {
+      "collection": "issue149_7419c6ca20524df5998c7f2d3e185935",
+      "point_count": 200,
+      "payload_versions_verified": true
+    }
+  },
+  "limitations": [
+    "First desktop image request still aborted; cold-start bug remains open.",
+    "Local uncommitted fix; not CI evidence or independent owner review."
+  ],
+  "source_git_blob_sha256": {
+    "frontend/nginx.conf": "1f0839193883ccd6f24a5445558533a05a05709dedf919e68eb03ce3efc326f9",
+    "scripts/verify_docker_stack.ps1": "867c77f271bf29a8706e33b069d1974e618d1768dffe7799a82b114b626ce84b"
+  },
+  "source_hash_note": "source_sha256 records measured working bytes. source_git_blob_sha256 records staged Git blobs after CRLF-to-LF normalization; content is otherwise unchanged."
+}
