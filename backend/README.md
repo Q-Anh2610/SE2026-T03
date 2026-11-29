@@ -117,6 +117,9 @@ asset fixture, để dùng cùng nguồn metadata và asset IDs với search.
 
 ## Kiểm thử
 
+Chẩn đoán request đầu W7 (#147): [timing tại biên API/DB và phần phối hợp Khuê](../docs/guides/api-cold-start-diagnostics-w7.md).
+Chỉ thêm log an toàn, không tự đổi timeout/warm-up hoặc kết luận đã sửa cold-start.
+
 Request/error logging W6 (#137): [contract header/CORS và tra log](../docs/contracts/request-logging-w6.md),
 [tests và bằng chứng](../docs/evidence/issue137-request-logging.md).
 Server trả `X-Request-ID` UUID v4 trên mỗi request; không đổi response body.

@@ -131,6 +131,12 @@ def test_commit_time_failure_rolls_back_and_next_request_recovers(database, kind
             summary, = [row for row in traced if row["event"] == "request.completed"]
             expected_stage = "feedback_persistence" if kind == "feedback" else "search_event_persistence"
             assert (summary["status"], summary["error_code"], summary["stage"]) == (500, "INTERNAL_ERROR", expected_stage)
+            if kind != 'feedback':
+                assert {'retrieval', 'db_engine', 'metadata', 'response_build', 'event_commit'} <= summary['search_phases_ms'].keys()
+                assert summary['search_failed_phases'] == ['event_commit']
+                assert all(value >= 0 for value in summary['search_phases_ms'].values())
+            else:
+                assert 'search_phases_ms' not in summary
             assert any(row["event"] != "request.completed" and row["stage"] == expected_stage for row in traced)
             assert database.engine.pool.checkedout() == 0
             assert counts(database) == before
@@ -149,5 +155,7 @@ def test_commit_time_failure_rolls_back_and_next_request_recovers(database, kind
         assert recovered_summary["error_code"] is None and recovered_summary["stage"] is None
         if kind != "feedback":
             assert recovered.json()["versions"] == VERSIONS
+            assert recovered_summary['search_failed_phases'] == []
+            assert 'event_commit' in recovered_summary['search_phases_ms']
         assert counts(database) == (before[0] + (kind != "feedback"), before[1] + (kind == "feedback"))
         assert database.engine.pool.checkedout() == 0

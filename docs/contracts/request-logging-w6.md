@@ -1,5 +1,10 @@
 # W6 — Request ID và logging API (#137)
 
+Bổ sung W7 #147: service search có thể có `search_phases_ms` và
+`search_failed_phases` trong log tổng, không trong HTTP body/header.
+Ranh giới/allowlist/privacy và cách phối hợp đo tại
+[hướng dẫn API/DB cold-start](../guides/api-cold-start-diagnostics-w7.md).
+
 Contract triển khai local để bàn giao Duy/Khuê review. Response body, error
 envelope, search events và idempotency reindex giữ nguyên.
 

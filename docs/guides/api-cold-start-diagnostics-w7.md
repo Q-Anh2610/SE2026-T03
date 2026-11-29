@@ -1,0 +1,89 @@
+# #147 — Phần API/DB trong chẩn đoán request đầu
+
+Phối hợp theo [comment bàn giao của Khuê](https://github.com/Q-Anh2610/SE2026-T03/issues/147#issuecomment-7254560432).
+Quỳnh Anh phụ trách lifespan/readiness và API/DB; Khuê đang đo cold/warm,
+encoder/Qdrant/CPU/memory trên checkout `fix/147-image-cold-start`.
+Chưa có kết luận root cause. Không dùng lượt cache nóng đạt để đóng lỗi cold.
+
+## Phạm vi thay đổi của nhánh API
+
+Chỉ bổ sung timing tại biên API/DB vào log request #137, cùng regression tests.
+Không sửa main/lifespan, bootstrap adapters, encoder/preprocessing/retrieval,
+Docker, UI timeout 15 giây, retry/assertions hoặc harness #149 của Khuê.
+Không tải weights/data, warm-up bằng query, tạo search event giả hoặc đổi
+model/index/frozen config. HTTP body, headers, status và OpenAPI không đổi.
+
+Các trường mới chỉ có trong JSON `event=request.completed` khi luồng service
+đã đi qua ít nhất một phase:
+
+- `search_phases_ms`: object phase → tổng wall milliseconds của phase trong
+  request, làm tròn 0,001 ms. Tên phase là allowlist hằng, không nhận từ input.
+- `search_failed_phases`: tên phase thoát bằng exception/cancellation; không
+  có exception text/SQL/query/ảnh, không tự kết luận lỗi bắt nguồn ở đâu.
+- Dùng X-Request-ID như cũ để nối log tổng, log lỗi và quan sát UI/nginx.
+  Không thêm phase vào response body hoặc trả timing nội bộ cho người dùng.
+
+| Phase | Ranh giới chính xác |
+|---|---|
+| image_validation | Đọc file và verify/decode JPEG/PNG sau parse filters; gồm chờ worker Pillow, không gồm multipart parser trước dependency |
+| retrieval | Dependency retrieval từ kiểm adapter đến validate candidate DTO; gồm lock/wait, encoder, Qdrant/audits theo adapter hiện có |
+| db_engine | Chờ lock và lấy/tạo SQLAlchemy Engine; **không phải** thời gian kết nối PostgreSQL |
+| metadata | Đọc ORM assets, đối chiếu IDs/filters; truy vấn đầu có thể gồm checkout/connect/pre-ping và deserialize ORM |
+| response_build | Mapping/validation và thử serialize response trước persistence; không phải toàn bộ network serialization |
+| event_commit | add/flush ngầm/commit search event; không gồm rollback sau lỗi hoặc session close |
+
+Đây là spans tại API boundary, không thay phép tách encoding/Qdrant/DB chi tiết
+của Khuê. Không cộng chúng như latency toàn phần: parser, validation DTO, chờ
+thread scheduling, chuẩn bị event, rollback/cleanup và gửi response có thể ở
+ngoài spans. `duration_ms` tổng của logger #137 còn gồm cleanup/background theo
+contract cũ, khác timing UI và không đo bootstrap/startup.
+
+Ví dụ **minh họa cấu trúc**, không phải kết quả đo:
+
+```json
+{"event":"request.completed","request_id":"00000000-0000-4000-8000-000000000147","status":500,"duration_ms":21.0,"search_phases_ms":{"retrieval":10.0,"db_engine":0.1,"metadata":3.0,"response_build":1.0,"event_commit":4.0},"search_failed_phases":["event_commit"]}
+```
+
+Route khác và mock không tự có các trường này. Context reset theo request;
+dependency sync ở AnyIO worker dùng cùng trace reference. Helper không tạo log
+ngoài request và không đo toàn tiến trình bằng biến global.
+
+## Kết quả rà lifespan/readiness hiện có
+
+- Lifespan await lần lượt build text và image service qua threadpool trước yield.
+  Bootstrap không diễn ra lại theo mỗi HTTP request.
+- Bootstrap kiểm manifest/hash/collection/count/encoder compatibility; lỗi giữ
+  adapter=None và search trả 503, trong khi health vẫn liveness 200 theo contract.
+- Bootstrap chưa thực hiện forward text/image. Load weights thành công không
+  chứng minh first inference đã warm hoặc nằm trong UI timeout.
+- Text/image builders hiện mỗi bên gọi load_encoder riêng. Đây là quan sát code,
+  không phải chứng minh nó gây timeout 15/20 giây. Chia sẻ model hoặc thêm
+  warm-up cần phối hợp Chi/Khuê và kiểm chứng riêng; nhánh này không thực hiện.
+- DB Engine được tạo lười; kết nối thực mở khi truy vấn đầu cần connection.
+  Metadata/commit được thực hiện sau retrieval; health không kiểm DB hoặc model.
+- Event vẫn phải commit trước 200, lỗi rollback và đóng session như #136/#138.
+  Không bỏ persistence hoặc trả 200 sớm để giảm thời gian đo.
+
+## Cách sử dụng cùng lượt đo Khuê
+
+1. Đối chiếu diff trước khi ghép: các file nhánh API nằm ở api/core/db/services
+   và tests; giữ nguyên các file encoder, bootstrap và scripts/harness Khuê đang làm.
+2. Dùng đúng commit/input/model/index/container/threads và timeout của repro,
+   khởi động process mới. Không tự tăng timeout, retry hoặc đổi candidate window.
+3. Ghi X-Request-ID của request text/image đầu và các lượt sau; tìm cùng ID trong
+   log `request.completed`, so phase API với `duration_ms` tổng và số đo encoder
+   của Khuê. Không đưa query text/ảnh/DB URL hoặc admin key vào report công khai.
+4. Retrieval lớn: phối hợp Chi/Khuê xem lock wait/first inference/store audit;
+   metadata lớn: kiểm connection/checkout/query; commit lớn: kiểm flush/commit.
+   Chênh giữa tổng và spans cần kiểm scheduling/parser/cleanup, không tự quy cho DB.
+5. Nếu UI hủy trước server xong, request có thể vẫn hoàn tất và lưu event;
+   log response 200 không chứng minh browser đã nhận kết quả. Giữ dấu vết
+   nginx 499/client aborted và thời điểm UTC/monotonic của từng lớp.
+6. Chỉ sửa nguyên nhân khi có repro và regression phù hợp. Khuê chạy lại cold
+   process + full #149 sau bản sửa được review; giữ #147/#149 mở trước bước đó.
+
+Nhánh này chưa có bộ candidate 200/cache đầu vào giống repro của Khuê trên máy
+local; tests dùng fixtures có nhãn rõ, không nhận bộ 354 cũ làm cùng benchmark.
+Không lấy kết quả tests để khẳng định lỗi cold-start thật đã được sửa.
+
+Bằng chứng: [issue147-api-db-diagnostics.md](../evidence/issue147-api-db-diagnostics.md).
