@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import api_error
 from app.core.request_logging import log_request_error
+from app.core.search_timing import search_phase
 from app.models import SearchEvent
 from app.schemas.text_search import LiveTextSearchRequest, SearchExecutionVersions
 from app.schemas.image_search import LiveImageSearchRequest
@@ -57,8 +58,9 @@ def _commit_event(session: Session, event: SearchEvent) -> UUID:
         raise ValueError("Search event persistence requires a session without pending writes.")
     identifier = event.search_event_id
     try:
-        session.add(event)
-        session.commit()
+        with search_phase('event_commit'):
+            session.add(event)
+            session.commit()
     except SQLAlchemyError:
         session.rollback()
         # Không log query, filters, exception text, SQL hoặc URL kết nối.

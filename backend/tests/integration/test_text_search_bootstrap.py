@@ -5,6 +5,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import logging
 import os
 from types import SimpleNamespace
 
@@ -15,18 +16,20 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
+from app.core.request_logging import current_trace
 from app.main import create_app
 from app.models import Asset, SearchEvent
 from app.search.index_manifest import IndexManifest, save_index_manifest
 from app.search.qdrant_store import IndexConfig, QdrantStore
 from app.search.retrieval_config import RetrievalConfig
+from app.search.retrieval_timing import current_retrieval_timings
 from app.services import text_search_runtime as runtime
 from scripts.asset_api_test_support import isolated_asset_database
 
 pytestmark = pytest.mark.integration
 
 
-def test_actual_bootstrap_retrieval_pagination_events_and_chi_error_mapping(tmp_path, monkeypatch):
+def test_actual_bootstrap_retrieval_pagination_events_and_chi_error_mapping(tmp_path, monkeypatch, caplog):
     value = os.environ.get("TEST_DATABASE_URL")
     if not value:
         pytest.skip("Set TEST_DATABASE_URL to isolated PostgreSQL test_* database.")
@@ -67,6 +70,8 @@ def test_actual_bootstrap_retrieval_pagination_events_and_chi_error_mapping(tmp_
         text_index_manifest=tmp_path / "index.json", text_index_root=tmp_path, text_qdrant_local_path=storage)
     with isolated_asset_database(value) as db:
         db.migrate()
+        logger = logging.getLogger('app.request')
+        monkeypatch.setattr(logger, 'handlers', [*[h for h in logger.handlers if h is not caplog.handler], caplog.handler])
         with Session(db.engine) as session, session.begin():
             session.add_all([Asset(**row) for row in metadata])
         app = create_app(settings)
@@ -78,15 +83,30 @@ def test_actual_bootstrap_retrieval_pagination_events_and_chi_error_mapping(tmp_
                 body = response.json()
                 assert body["results"][0]["asset"]["asset_id"] == metadata[page - 1]["asset_id"]
                 assert body["versions"] == manifest.execution_versions().model_dump()
+                rows = [json.loads(r.getMessage()) for r in caplog.records if r.name == 'app.request']
+                row, = [r for r in rows if r['event'] == 'request.completed'
+                        and r['request_id'] == response.headers['X-Request-ID']]
+                assert {'retrieval', 'db_engine', 'metadata', 'response_build', 'event_commit'} <= row['search_phases_ms'].keys()
+                assert {'adapter_lock_wait', 'adapter_locked', 'collection_validate', 'encoder_total',
+                        'qdrant_count', 'qdrant_query', 'payload_validate', 'rank_and_build'} <= row['retrieval_phases_ms'].keys()
+                assert row['search_failed_phases'] == row['retrieval_failed_phases'] == []
+                assert all(value == 1 for value in row['retrieval_phase_calls'].values())
             assert calls == ["load"]
             # Own fixture index only: missing collection must map Chi's error to 503.
             app.state.text_search_service.client.delete_collection("bootstrap")
             unavailable = client.post("/api/v1/search/text", json={"query": "chair"})
             assert unavailable.status_code == 503
             assert unavailable.json()["error"]["code"] == "SEARCH_UNAVAILABLE"
+            rows = [json.loads(r.getMessage()) for r in caplog.records if r.name == 'app.request']
+            failed, = [r for r in rows if r['event'] == 'request.completed'
+                       and r['request_id'] == unavailable.headers['X-Request-ID']]
+            assert failed['search_failed_phases'] == ['retrieval']
+            assert set(failed['retrieval_failed_phases']) == {'collection_validate', 'adapter_locked'}
+            assert 'event_commit' not in failed['search_phases_ms']
             with Session(db.engine) as session:
                 assert session.scalar(select(func.count()).select_from(SearchEvent)) == 2
             assert db.engine.pool.checkedout() == 0
         assert app.state.text_search_service.closed
+        assert current_trace.get() is None and current_retrieval_timings.get() is None
     with closing(QdrantClient(path=str(storage))) as client:
         assert not client.collection_exists("bootstrap")  # File lock released by lifespan.

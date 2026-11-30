@@ -1,5 +1,9 @@
 # Bằng chứng chuẩn bị tích hợp W7 — Issue #146
 
+> Cập nhật 01/12/2026: nhánh #154 đã nhận develop `0a61806` sau merge #159.
+> Nội dung lượt 28/11 bên dưới giữ nguyên như lịch sử; cập nhật mới, nguồn E2E
+> và phần còn chờ được ghi riêng cuối báo cáo. Không gán kết quả cũ cho SHA mới.
+
 Lượt chuẩn bị ngày 28/11/2026 (Asia/Bangkok), nhánh
 `chore/146-release-integration-readiness`; base develop
 `213472bdeff7b6eef9b9f7ac6c54c79099831589` (merge #153/#145).
@@ -148,3 +152,83 @@ chỉ ghi chưa có đủ bằng chứng tích hợp. Giữ các mục chờ ch�
 
 CI/review của nhánh #146 chưa thực hiện; không mượn checks/approval của #153
 để coi thay đổi này đã qua CI/review. Không mở release PR hoặc tạo tag.
+
+## Cập nhật sau merge runtime #159 — 01/12/2026
+
+### Source và bàn giao đã đối chiếu
+
+- Nhánh #154 `chore/146-release-integration-readiness`, HEAD trước ghép `d18b2a0`,
+  nhận origin/develop `0a61806cc2b2f6d8aacc8ad10f6cd91ac61d40b6` bằng merge
+  --no-commit. Auto-merge README thành công, không có conflict cần sửa tay.
+  Chưa commit/push lần cập nhật này; không sửa runtime từ develop.
+- [#145](https://github.com/Q-Anh2610/SE2026-T03/issues/145) và
+  [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147) đã đóng;
+  [#159](https://github.com/Q-Anh2610/SE2026-T03/pull/159) đã được Duy Approve,
+  CI đạt và merge tại `0a61806`. Proxy #158 và harness #156 đã có trong develop.
+- [Khuê bàn giao trên runtime `2cd0e5a`](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7257804476):
+  full 16/16, text-first 1/1, image-first 1/1, giữ timeout 15 giây/retries=0;
+  full audit READ ONLY 22 events + 6 receipts, mỗi ca riêng 2 events, index 200
+  points/fingerprint không đổi. Đây là số đo của Khuê, không phải lượt agent chạy
+  mới hoặc phép chạy trên commit merge develop.
+- [Duy xác nhận UI trên `2cd0e5a`](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7284116130)
+  và [Chi review timing/source/evidence](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7258268126).
+  [Quỳnh Anh chấp nhận bằng chứng API/DB trong phạm vi bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7275685643).
+- [#164](https://github.com/Q-Anh2610/SE2026-T03/pull/164), commit `2441a5a`:
+  Khuê mở rộng harness/auditor UI Không phù hợp, báo riêng 4/4 và full 20/20,
+  audit 4 UI receipts âm ở lượt riêng; full 26 UI events + 10 receipts.
+  Runtime vẫn pin `2cd0e5a`; hai lượt này không phải hai ca cold-start riêng.
+  PR còn Draft/chưa merge, #149 vẫn mở chờ review/nghiệm thu tổng thể.
+
+Giữ lỗi timeout lịch sử tại request `930a6852-49e2-4cec-b82c-a7ea219b418c` và
+các trace/proxy repro cũ. Không biến việc đóng #147 hoặc một lượt E2E đạt thành
+cam kết root cause/SLA hoặc toàn bộ M6 đã hoàn thành.
+
+### Kiểm chứng mới của #146
+
+Lượt dựng/smoke mới dùng checkout detached sạch LF từ chính develop `0a61806`,
+project Compose UUID, ports loopback và volumes mới. Không dùng .env, DB/index
+hoặc project Docker môn học khác; không tải model/dataset. Image/dependency cache
+có thể được dùng lại, không gọi đây là máy vật lý mới.
+
+Kết quả **partial_integration_verified**, từ `2026-11-30T17:37:20.480594+00:00`
+đến `2026-11-30T17:41:23.245619+00:00` (ngày 01/12 UTC+7):
+
+- Frozen Git inputs checker đạt, config `w6-clip-e5-rrf-k20-candidate200-v1`
+  khớp raw SHA-256 đã khóa. Không xác nhận local inputs/model/index hoặc benchmark.
+- Compose config/build/up đạt; bốn services healthy, migration exit 0,
+  revision 0004/head. Verifier PowerShell 7.6.9 đạt initial và repeat trên cùng
+  volumes; source hashes/image IDs khớp, checkout dirty=false trước/sau.
+- Proxy `/openapi.json` trả 200/application-json, bằng backend spec, không còn
+  SPA HTML ở route này; SPA fallback/UI HTML/liveness vẫn đạt.
+- Assets qua proxy đọc PostgreSQL thật, mock=false và rỗng đúng DB mới.
+  Search text/image trả 200/mock=true, feedback 201/storage=memory; validation
+  trả 400/INVALID_REQUEST. Qdrant ready, 0 collections. Chưa browser/semantic E2E.
+- Đã dọn đúng project `issue146-20261201-74471e858d`: không còn containers/volumes,
+  worktree tạm được remove thành công; images/build cache giữ lại, không prune chung.
+
+[JSON evidence nhỏ đã lọc](issue146/clean-integration-20261201.json), SHA-256:
+`20d316365298802c2a18acc874b5c30ebc8a16ca896bac2a5cd0e67ca9a18e6a`.
+Report giữ source hashes, image IDs, checks và hashes raw JSON. Env/password,
+logs và absolute worktree path không đưa vào Git. Raw reports/logs giữ local
+ngoài Git tại `data/processed/issue146/20261201-74471e858d/`.
+
+Không sửa verifier/runtime/Compose để làm smoke đạt. Lượt này kiểm lại chính
+hướng dẫn/product source từ develop sau #159, không dùng kết quả E2E của Khuê
+như phép chạy của #146 và không thay report lịch sử ngày 28/11.
+
+### Những phần vẫn cần bàn giao
+
+- **#150 — Khuê:** chưa có report/PR bàn giao benchmark tại lần đối chiếu này.
+  Cần commands, frozen config/snapshot/index/model versions, máy/môi trường,
+  số lượt, cold/warm, p50/p95 và giới hạn; API CLIP và frozen E5/RRF phải ghi
+  đúng phạm vi. Timings của E2E không thay kiểm khả năng tái lập benchmark.
+- **#151/#155 — Duy:** vẫn ghi chưa có user testing với người tham gia thật;
+  #155 còn Draft/chưa merge. Kết quả kỹ thuật/UI của #149 không thay user testing.
+- **#149/#164:** review coverage UI âm và tổng hợp nghiệm thu theo source thực tế;
+  chưa dùng merge harness hoặc runtime để tự đóng #149.
+- Sau các bàn giao/tích hợp còn lại, cập nhật snapshot và kiểm lại phần bị ảnh
+  hưởng; nhờ Khuê review readiness #154. Không bắt lặp nguyên bộ E2E đã đạt nếu
+  không có thay đổi hoặc điểm kiểm chứng mới.
+
+Giữ #146 và PR #154 mở/Draft. Các tiêu chí benchmark và readiness tổng thể
+chưa được tích; không mở release PR, merge develop → main hoặc tag release.

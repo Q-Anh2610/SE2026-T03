@@ -1,0 +1,199 @@
+{
+  "issue": 146,
+  "scope": "partial_integration_readiness",
+  "observed_at_utc": "2026-11-30T17:41:59.586069+00:00",
+  "base_commit": "0a61806cc2b2f6d8aacc8ad10f6cd91ac61d40b6",
+  "release_ready": false,
+  "benchmark_executed": false,
+  "real_retrieval_verified": false,
+  "browser_e2e_verified": false,
+  "pending_issues": [
+    149,
+    150,
+    151
+  ],
+  "resolved_issues": [
+    145,
+    147,
+    157
+  ],
+  "run": {
+    "status": "partial_integration_verified",
+    "started_at_utc": "2026-11-30T17:37:20.480594+00:00",
+    "finished_at_utc": "2026-11-30T17:41:23.245619+00:00",
+    "project": "issue146-20261201-74471e858d",
+    "checkout_dirty": false,
+    "checkout_dirty_after": false,
+    "checks": {
+      "frozen_config_exit_code": 0,
+      "compose_config": "passed",
+      "compose_up_exit_code": 0,
+      "new_postgres_assets_empty": true,
+      "proxy_openapi_json_matches_backend": true,
+      "proxy_mock_text_and_feedback_http": "200/201",
+      "proxy_mock_image_http": "200",
+      "proxy_validation": "400/INVALID_REQUEST",
+      "repeat_with_same_volumes": "passed"
+    },
+    "powershell_entrypoint": "pwsh",
+    "cleanup_compose_exit_code": 0,
+    "cleanup_worktree_exit_code": 0
+  },
+  "proxy_openapi": {
+    "status": 200,
+    "content_type": "application/json",
+    "is_spa_html": false,
+    "is_json": true
+  },
+  "infrastructure_reports": [
+    {
+      "status": "infrastructure_verified",
+      "commit": "0a61806cc2b2f6d8aacc8ad10f6cd91ac61d40b6",
+      "dirty": false,
+      "started_at": "2026-11-30T17:40:20.2385930Z",
+      "finished_at": "2026-11-30T17:40:39.3059466Z",
+      "os": "Microsoft Windows NT 10.0.26200.0",
+      "powershell": "7.6.9",
+      "compose_version": "5.6.0",
+      "docker_server_version": "29.8.2",
+      "image_ids": [
+        "078c38104907df5476ebaaa40a95c500bec6ad8a68425667875cbceac24f2504",
+        "48f5f634b66f3034a138664faa62cacc000698c06acb7a31887d583b2a2c8f4b",
+        "8f887b0865992dde50dc15bc8f042e8bc40f9874c11aaf7d83111cef4d6446b4",
+        "b994732fcf33f73776c65d3a5bf1f80c00120ba5007e8ab90307b1a743c1fc16",
+        "d122138f76868edba68d36cb0833139c1d1761f00f09e48e61f8314196e6a4c6"
+      ],
+      "source_sha256": {
+        "docker-compose.yml": "a0f6c8c7c8fa7507c56bcd4b8dbfd160c0bbbfe7455cfe23728c9fdbc09c573d",
+        "docker-compose.search.yml": "286b4f2571055b380963a0725cd92edfc312e6dde0149c10873d96662023d291",
+        "backend/Dockerfile": "e0338409e1325ce78c792b5ed832ecdc10420d1efd46a03de21330dd04e01910",
+        "backend/.dockerignore": "b03d917346c8c8c1ab04d058cfba7e1de028588d8e92c837f4eca335ea92f04d",
+        "backend/requirements.txt": "039e0797b405e7420ecf9e7b086f8e92078524731c65d95d7b16f4a16f02f637",
+        "frontend/Dockerfile": "fa8ccead2cc1e3cc3b52cdd1269362e906fd4ba9f1c0b6938760aab2e3c980d6",
+        "frontend/.dockerignore": "4e45b584330025a3e785033afc47513d5d9c72c2981614e5c57f8ca58a8cf904",
+        "frontend/nginx.conf": "1f0839193883ccd6f24a5445558533a05a05709dedf919e68eb03ce3efc326f9",
+        "frontend/package-lock.json": "3ac641a4ea0e338fbb4809bb4e7a97d59b7d5e6fc015c197ee0bb30a76ab2422",
+        "scripts/verify_docker_stack.ps1": "867c77f271bf29a8706e33b069d1974e618d1768dffe7799a82b114b626ce84b",
+        ".github/workflows/docker-stack.yml": "8f94e0353b4d91e08a79f95d4c57c53c77ce22cce2a5729fc0a2310a064ec412"
+      },
+      "checks": {
+        "postgres": "running_healthy",
+        "qdrant": "running_healthy",
+        "backend": "running_healthy",
+        "frontend": "running_healthy",
+        "migration_container": "exited_0",
+        "database_revision": "0004",
+        "ui_html": "http_200_react_root",
+        "backend_and_proxy_liveness": "http_200_status_ok",
+        "ui_proxy_runtime_openapi": "http_200_json_matches_backend",
+        "ui_spa_fallback": "http_200_react_root",
+        "ui_proxy_postgres_assets": "http_200_mock_false",
+        "qdrant_ready": "http_200",
+        "qdrant_collection_count": 0
+      },
+      "retrieval_verified": false,
+      "e2e_verified": false,
+      "benchmark_verified": false
+    },
+    {
+      "status": "infrastructure_verified",
+      "commit": "0a61806cc2b2f6d8aacc8ad10f6cd91ac61d40b6",
+      "dirty": false,
+      "started_at": "2026-11-30T17:41:01.3624137Z",
+      "finished_at": "2026-11-30T17:41:12.4090034Z",
+      "os": "Microsoft Windows NT 10.0.26200.0",
+      "powershell": "7.6.9",
+      "compose_version": "5.6.0",
+      "docker_server_version": "29.8.2",
+      "image_ids": [
+        "078c38104907df5476ebaaa40a95c500bec6ad8a68425667875cbceac24f2504",
+        "48f5f634b66f3034a138664faa62cacc000698c06acb7a31887d583b2a2c8f4b",
+        "8f887b0865992dde50dc15bc8f042e8bc40f9874c11aaf7d83111cef4d6446b4",
+        "b994732fcf33f73776c65d3a5bf1f80c00120ba5007e8ab90307b1a743c1fc16",
+        "d122138f76868edba68d36cb0833139c1d1761f00f09e48e61f8314196e6a4c6"
+      ],
+      "source_sha256": {
+        "docker-compose.yml": "a0f6c8c7c8fa7507c56bcd4b8dbfd160c0bbbfe7455cfe23728c9fdbc09c573d",
+        "docker-compose.search.yml": "286b4f2571055b380963a0725cd92edfc312e6dde0149c10873d96662023d291",
+        "backend/Dockerfile": "e0338409e1325ce78c792b5ed832ecdc10420d1efd46a03de21330dd04e01910",
+        "backend/.dockerignore": "b03d917346c8c8c1ab04d058cfba7e1de028588d8e92c837f4eca335ea92f04d",
+        "backend/requirements.txt": "039e0797b405e7420ecf9e7b086f8e92078524731c65d95d7b16f4a16f02f637",
+        "frontend/Dockerfile": "fa8ccead2cc1e3cc3b52cdd1269362e906fd4ba9f1c0b6938760aab2e3c980d6",
+        "frontend/.dockerignore": "4e45b584330025a3e785033afc47513d5d9c72c2981614e5c57f8ca58a8cf904",
+        "frontend/nginx.conf": "1f0839193883ccd6f24a5445558533a05a05709dedf919e68eb03ce3efc326f9",
+        "frontend/package-lock.json": "3ac641a4ea0e338fbb4809bb4e7a97d59b7d5e6fc015c197ee0bb30a76ab2422",
+        "scripts/verify_docker_stack.ps1": "867c77f271bf29a8706e33b069d1974e618d1768dffe7799a82b114b626ce84b",
+        ".github/workflows/docker-stack.yml": "8f94e0353b4d91e08a79f95d4c57c53c77ce22cce2a5729fc0a2310a064ec412"
+      },
+      "checks": {
+        "postgres": "running_healthy",
+        "qdrant": "running_healthy",
+        "backend": "running_healthy",
+        "frontend": "running_healthy",
+        "migration_container": "exited_0",
+        "database_revision": "0004",
+        "ui_html": "http_200_react_root",
+        "backend_and_proxy_liveness": "http_200_status_ok",
+        "ui_proxy_runtime_openapi": "http_200_json_matches_backend",
+        "ui_spa_fallback": "http_200_react_root",
+        "ui_proxy_postgres_assets": "http_200_mock_false",
+        "qdrant_ready": "http_200",
+        "qdrant_collection_count": 0
+      },
+      "retrieval_verified": false,
+      "e2e_verified": false,
+      "benchmark_verified": false
+    }
+  ],
+  "frozen_git_inputs": {
+    "status": "frozen_config_verified",
+    "config_version": "w6-clip-e5-rrf-k20-candidate200-v1",
+    "artifact_sha256": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5",
+    "mode": "clip_e5_rrf",
+    "rrf": {
+      "schema_version": "rrf-config-v1",
+      "rank_constant": 20,
+      "clip_candidate_limit": 200,
+      "e5_candidate_limit": 200,
+      "cutoff": 200,
+      "sources": [
+        "clip_text_to_preview",
+        "e5_text_to_metadata"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "rank_origin": 1,
+      "deduplication": "first_occurrence_then_contiguous_unique_rank",
+      "ordering": [
+        "rrf_score_desc",
+        "asset_id_asc"
+      ],
+      "missing_source_contribution": 0
+    },
+    "local_inputs_verified": false,
+    "models_loaded": false,
+    "live_qdrant_verified": false,
+    "benchmark_executed": false,
+    "test_authorized": false,
+    "next_gate": "reviewed commit/hash and Khue handoff; then existing service readiness"
+  },
+  "raw_report_sha256": {
+    "infrastructure-initial.json": "1935fa3b26b9cd4d6bc81628618748181ceabdd5053de01eaff29874a3823175",
+    "infrastructure-repeat.json": "d95d451fe8cca4b455b64f42f711d58c4280de0b1758944a39e138d9d0a6cc00",
+    "summary.json": "9b8852fd3418417e6bfdf2c8f1317ffa24310a8abdb9fe2582e5c5bf7bc4e0ef"
+  },
+  "cleanup": {
+    "owned_containers_remaining": 0,
+    "owned_volumes_remaining": 0,
+    "owned_worktree_removed": true,
+    "image_and_build_cache_retained": true
+  },
+  "limits": [
+    "Clean detached checkout and new named volumes; cached images/dependencies may be reused.",
+    "Search and feedback use mock/memory; assets read a new empty PostgreSQL database.",
+    "Qdrant has zero collections. No model, semantic E2E, benchmark or user testing performed.",
+    "Git pins verified; local model/index bindings not verified."
+  ]
+}
