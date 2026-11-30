@@ -2,6 +2,8 @@
 
 import logging
 
+from app.search.retrieval_timing import timed_adapter_lock
+
 from app.services.text_search import SearchUnavailable
 from app.services.text_search_runtime import LockedSearchAdapter, load_encoder, open_client
 
@@ -12,7 +14,7 @@ class CLIPImageSearchAdapter(LockedSearchAdapter):
     def search_image(self, image_bytes, filters, *, candidate_limit=200):
         from app.search.image_search import SearchUnavailableError
 
-        with self.lock:
+        with timed_adapter_lock(self.lock):
             if self.closed:
                 raise SearchUnavailable("closed")
             try:
@@ -48,6 +50,14 @@ def build_image_search_service(settings):
             raise ValueError("Image index count mismatch.")
         encoder = load_encoder()
         manifest.check_encoder(encoder)
+        # Complete the first vision inference during bootstrap, not in the first
+        # user's request. No retrieval, index write or search event is performed.
+        from PIL import Image
+        image = Image.new("RGB", (224, 224))
+        try:
+            encoder.encode_images([image], batch_size=1)
+        finally:
+            image.close()
         return CLIPImageSearchAdapter(ImageSearchService(encoder, store), client)
     except Exception as exc:
         if client is not None:

@@ -17,6 +17,7 @@ from app.schemas.text_search import (
 )
 from app.search.filters import build_qdrant_filter
 from app.search.qdrant_store import QdrantStore
+from app.search.retrieval_timing import retrieval_phase
 
 _INDEX_ERRORS = (
     UnexpectedResponse, ResponseHandlingException, RpcError,
@@ -59,94 +60,101 @@ def search_by_vector(encoder, store: QdrantStore, encode_query: Callable[[], lis
         raise SearchUnavailableError("invalid_index_versions") from None
 
     try:
-        store.validate_collection()
+        with retrieval_phase("collection_validate"):
+            store.validate_collection()
     except _INDEX_ERRORS:
         raise SearchUnavailableError("index_unavailable_or_incompatible") from None
 
     try:
-        vector = encode_query()
+        with retrieval_phase("encoder_total"):
+            vector = encode_query()
     except SearchUnavailableError:
         raise
     except (OSError, RuntimeError, ValueError):
         raise SearchUnavailableError("encoder_unavailable") from None
 
-    if (
-        not isinstance(vector, list)
-        or len(vector) != config.dimension
-        or any(
-            isinstance(value, bool)
-            or not isinstance(value, (float, int))
-            or not isfinite(value)
-            for value in vector
-        )
-        or not isclose(
-            sqrt(sum(value * value for value in vector)),
-            1.0, rel_tol=0.0, abs_tol=1e-5,
-        )
-    ):
-        raise SearchUnavailableError("invalid_query_vector")
+    with retrieval_phase("query_vector_validate"):
+        if (
+            not isinstance(vector, list)
+            or len(vector) != config.dimension
+            or any(
+                isinstance(value, bool)
+                or not isinstance(value, (float, int))
+                or not isfinite(value)
+                for value in vector
+            )
+            or not isclose(
+                sqrt(sum(value * value for value in vector)),
+                1.0, rel_tol=0.0, abs_tol=1e-5,
+            )
+        ):
+            raise SearchUnavailableError("invalid_query_vector")
 
     try:
-        point_count = store.client.count(
-            collection_name=store.collection_name,
-            count_filter=query_filter,
-            exact=True,
-        ).count
+        with retrieval_phase("qdrant_count"):
+            point_count = store.client.count(
+                collection_name=store.collection_name,
+                count_filter=query_filter,
+                exact=True,
+            ).count
         points = []
         if point_count:
-            points = store.client.query_points(
-                collection_name=store.collection_name,
-                query=vector,
-                using=store.vector_name,
-                query_filter=query_filter,
-                search_params=models.SearchParams(exact=retrieval.exact),
-                limit=point_count,
-                score_threshold=retrieval.score_threshold,
-                with_payload=True,
-                with_vectors=False,
-            ).points
+            with retrieval_phase("qdrant_query"):
+                points = store.client.query_points(
+                    collection_name=store.collection_name,
+                    query=vector,
+                    using=store.vector_name,
+                    query_filter=query_filter,
+                    search_params=models.SearchParams(exact=retrieval.exact),
+                    limit=point_count,
+                    score_threshold=retrieval.score_threshold,
+                    with_payload=True,
+                    with_vectors=False,
+                ).points
     except _INDEX_ERRORS:
         raise SearchUnavailableError("qdrant_unavailable") from None
 
-    if len(points) != point_count:
-        raise SearchUnavailableError("index_changed_or_incomplete")
+    with retrieval_phase("payload_validate"):
+        if len(points) != point_count:
+            raise SearchUnavailableError("index_changed_or_incomplete")
 
-    expected_payload_index = {**asdict(config), "distance": "Cosine"}
-    best: dict[str, TextSearchHit] = {}
-    for point in points:
-        payload = point.payload
-        if (
-            not isinstance(payload, dict)
-            or payload.get("_index") != expected_payload_index
-            or payload.get("model_version") != versions.model_version
-            or payload.get("index_version") != versions.index_version
-        ):
-            raise SearchUnavailableError("incompatible_point_payload")
+        expected_payload_index = {**asdict(config), "distance": "Cosine"}
+        best: dict[str, TextSearchHit] = {}
+        for point in points:
+            payload = point.payload
+            if (
+                not isinstance(payload, dict)
+                or payload.get("_index") != expected_payload_index
+                or payload.get("model_version") != versions.model_version
+                or payload.get("index_version") != versions.index_version
+            ):
+                raise SearchUnavailableError("incompatible_point_payload")
 
-        score = point.score
-        if (
-            isinstance(score, bool)
-            or not isinstance(score, (float, int))
-            or not isfinite(score)
-            or not (
-                -1 - retrieval.score_roundoff_tolerance
-                <= score <= 1 + retrieval.score_roundoff_tolerance
-            )
-        ):
-            raise SearchUnavailableError("invalid_cosine_score")
+            score = point.score
+            if (
+                isinstance(score, bool)
+                or not isinstance(score, (float, int))
+                or not isfinite(score)
+                or not (
+                    -1 - retrieval.score_roundoff_tolerance
+                    <= score <= 1 + retrieval.score_roundoff_tolerance
+                )
+            ):
+                raise SearchUnavailableError("invalid_cosine_score")
 
-        try:
-            # Chỉ chặn sai số float sát biên cosine, không hiệu chỉnh score.
-            hit = TextSearchHit(
-                asset_id=payload.get("asset_id"),
-                score=max(-1.0, min(1.0, score)),
-            )
-        except ValidationError:
-            raise SearchUnavailableError("invalid_asset_id") from None
+            try:
+                # Chỉ chặn sai số float sát biên cosine, không hiệu chỉnh score.
+                hit = TextSearchHit(
+                    asset_id=payload.get("asset_id"),
+                    score=max(-1.0, min(1.0, score)),
+                )
+            except ValidationError:
+                raise SearchUnavailableError("invalid_asset_id") from None
 
-        previous = best.get(hit.asset_id)
-        if previous is None or hit.score > previous.score:
-            best[hit.asset_id] = hit
+            previous = best.get(hit.asset_id)
+            if previous is None or hit.score > previous.score:
+                best[hit.asset_id] = hit
 
-    hits = sorted(best.values(), key=lambda hit: (-hit.score, hit.asset_id))
-    return TextSearchCandidates(hits=hits[:candidate_limit], versions=versions)
+    with retrieval_phase("rank_and_build"):
+        hits = sorted(best.values(), key=lambda hit: (-hit.score, hit.asset_id))
+        return TextSearchCandidates(hits=hits[:candidate_limit], versions=versions)
