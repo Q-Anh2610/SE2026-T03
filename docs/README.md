@@ -10,6 +10,7 @@
 - `evaluation/`: báo cáo thí nghiệm có kết quả thật.
 - [Benchmark W2/W3](evaluation/home-interior-text-v2-keyword-baseline.md): trạng thái bộ query/qrels đã khóa, phép đo keyword diagnostic và phần CLIP text retrieval còn chờ trên snapshot nội thất.
 - [Báo cáo so sánh ban đầu W5 — #105](evaluation/issue105-w5-initial-comparison.md): CLIP/E5/RRF trên validation đã bàn giao ở #91, giới hạn ảnh và checklist kiểm chứng; xem [các bước thực hiện](guides/issue105-w5-evaluation-report.md).
+- [Bàn giao retrieval W8 - #161](guides/issue161-w8-retrieval-handoff.md): source/model/index, [tổng kết và giới hạn](evaluation/issue161-retrieval-summary.md), [kịch bản demo](guides/issue161-search-demo.md) và [kiểm chứng/blockers](evidence/issue161-w8-status.md).
 - [ADR W6 — cấu hình CLIP/E5 RRF k=20](adr/0001-w6-retrieval-config.md): lựa chọn từ validation, latency tradeoff và pins; [kiểm tra/bàn giao trước test](guides/issue114-w6-freeze.md).
 - [Quy trình gán nhãn benchmark](evaluation/benchmark-labeling.md): tiêu chí relevance, split và cách khóa benchmark.
 - [Tiến độ theo tuần](weekly-progress.md): phần đã hoàn thành và việc chuyển tiếp giữa các tuần.
