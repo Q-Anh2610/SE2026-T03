@@ -2,13 +2,15 @@
 
 Owner: Lê Thị Linh Chi (@LLC536). Đối chiếu ngày 30/11/2026 (UTC+7).
 [Issue #161](https://github.com/Q-Anh2610/SE2026-T03/issues/161).
-Đây là inventory phần search và các việc còn chờ, chưa phải xác nhận bản release.
+Inventory gốc được lập trước commit #162; các source/pins lịch sử vẫn giữ
+phạm vi đó. Cập nhật sau merge #162 bên dưới chưa xác nhận bản release hoặc demo.
 
 ## Source và mức bằng chứng
 
 | Phạm vi | Source/SHA đã xác nhận | Cách sử dụng |
 |---|---|---|
-| Nền nhánh tài liệu W8 `docs/161-retrieval-handoff` | `fb9d0b22af794e795545ec7d3b94f0e440d564d3` từ `origin/develop` | Merge #156 chứa harness/evidence; không mang warmup/timing #159 vào runtime |
+| Nền code của tài liệu gốc #162 `docs/161-retrieval-handoff` | `fb9d0b22af794e795545ec7d3b94f0e440d564d3` từ `origin/develop` | Merge #156 chứa harness/evidence; không mang warmup/timing #159 vào runtime |
+| Bàn giao tài liệu W8 đã tích hợp | [#162](https://github.com/Q-Anh2610/SE2026-T03/pull/162), head `e45aad9ed837edb8721689f38cedbdd1dd5fb7b6`, merge `1751e6193bb1b6b5abbdb6391fb11bf640b1969e` | Quỳnh Anh Approve/merge; 6/6 check runs trên head thành công; không tích hợp runtime #159 |
 | Candidate runtime #159, nhánh `fix/147-api-cold-start` | `2cd0e5aa88330c2b5d3c4f0ceb4460556f075d9e` | Open/Draft, chưa merge; Quỳnh Anh chọn đường tích hợp này; kết quả runtime của Khuê áp dụng SHA này |
 | #160, nhánh `fix/147-image-cold-start` | `20f16f01007fa90fd93543ca59bd4175505fde16` | Warmup/lifecycle đã nằm trong #159; không tích hợp chồng hai PR |
 | Timing riêng của Chi | `830189ec16559332dd9f2148eb6af7bf97a42e3d` | Đã bàn giao và có trong #159; không mở PR timing trùng |
@@ -16,14 +18,24 @@ Owner: Lê Thị Linh Chi (@LLC536). Đối chiếu ngày 30/11/2026 (UTC+7).
 
 Người dùng tự chạy Git: working tree nhánh timing sạch trước fetch/switch; W8 được
 tạo bằng `git switch --no-track -c docs/161-retrieval-handoff origin/develop`.
-Các sửa tài liệu và kiểm tra W8 là local/uncommitted trên nền trên, không gán
-commit tương lai cho lượt chạy trước. Trước PR/demo phải ghi lại HEAD, dirty status
-và diff thực tế bằng output mới của người dùng.
+Lượt 301 fixture tests/verifier được chạy trước commit trên nền fb9d0b2;
+không gán commit tương lai cho lượt chạy trước. PR tài liệu đã merge vào develop
+tại 1751e61. Nhánh nối tiếp `docs/161-demo-evidence` được người dùng tạo từ commit
+đó, chưa có PR nối tiếp tại thời điểm cập nhật. Trước PR/demo phải ghi lại HEAD,
+dirty status và diff thực tế bằng output mới của người dùng.
 
 [Quỳnh Anh xác nhận source/API/DB và hướng tích hợp](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7275685643).
-[#159 còn yêu cầu Duy review UI trên SHA mới](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7275810131).
-Formal review UI đang thấy trên #159 là COMMENTED tại `0210600`, chưa áp dụng
-`2cd0e5a`. CI, local tests, formal approval và merge được theo dõi riêng.
+[Duy đã xác nhận UI trên SHA 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570):
+text-first/image-first sau restart riêng, kết quả/phân trang desktop/mobile và
+feedback Phù hợp đạt trong các lượt Duy bàn giao. UI Không phù hợp chưa có bằng
+chứng; Duy chưa gửi formal Approve vì #159 vẫn Draft, chờ Ready for review.
+Formal review COMMENTED tại `0210600` vẫn chỉ thuộc source cũ. Không tiếp tục ghi
+Duy chưa phản hồi UI source mới. CI, local tests, formal approval và merge riêng nhau.
+
+Phạm vi Chi chốt: **chỉ chạy demo sau khi source runtime được tích hợp vào develop**.
+Merge tài liệu #162 chưa mở gate này; hiện candidate #159 vẫn Open/Draft tại
+2cd0e5a. Bước kiểm [đầu vào local](../evidence/issue161-demo-input-preflight-20261130.json)
+không nạp weights, mở Qdrant, chạy retrieval hoặc thay binding W6.
 
 ## Retrieval thực sự được gọi
 

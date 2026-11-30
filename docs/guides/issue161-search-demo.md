@@ -6,8 +6,11 @@ Các lệnh dưới đây là hướng dẫn có điều kiện, không phải e
 
 ## Gate trước khi chạy
 
-1. Nhóm xác nhận source/SHA và phạm vi demo: #159 tại `2cd0e5a` là candidate đang
-   Draft, chưa phải develop/main. Chờ chốt tích hợp; ghi SHA thật nếu đổi source.
+1. Phạm vi Chi chốt: **chỉ chạy sau khi source runtime được tích hợp vào develop**.
+   #159 tại `2cd0e5a` hiện vẫn Draft/chưa merge. Merge tài liệu #162 tại 1751e61
+   chưa đưa runtime vào develop; chưa chạy model/smoke/demo trên candidate. Khi
+   runtime tích hợp, nhóm xác nhận source/SHA và phạm vi, ghi SHA merge/head thực
+   tế; đối chiếu diff để chọn kiểm tra bị ảnh hưởng, không gán evidence giữa SHA.
 2. Ghi checkout/dirty status từ output Git do người dùng chạy. Ghi OS/CPU/RAM,
    Python/packages, backend/frontend source, container image nếu dùng Docker,
    threads/offline mode, thời gian startup và thời điểm request đầu.
@@ -28,6 +31,26 @@ Tham khảo cấu hình/chạy theo [API W7](api-reproducibility-w7.md),
 [text API](text-search-api.md), [image API](image-search-api.md),
 [stack search](e2e-search-w7.md). Không dựng/dừng/xóa stack/volumes của người khác.
 Giữ timeout UI 15 giây, retries=0; nếu thất bại giữ log/repro và Issue gốc.
+
+## Đầu vào đã kiểm trước demo (không nạp model)
+
+[Preflight local 30/11/2026](../evidence/issue161-demo-input-preflight-20261130.json)
+ghi 200/200 preview đúng SHA-256, 200 IDs/hashes riêng biệt; source/ready manifests
+khớp pins W6. Sentinel category vắng trong metadata. CLIP cache đúng revision có
+config/processor/tokenizer và pytorch_model.bin; chỉ kiểm file presence, chưa đọc
+weights hoặc xác nhận encoder nạp thành công. Reference storage có meta.json,
+không mở Qdrant. Không chạy query hoặc benchmark và không thay binding W6.
+
+Docker Linux engine chưa kết nối được từ công cụ và path data/runtime/issue149
+không có trên máy Chi; chưa có runtime/demo stack đã xác nhận. Sau gate source,
+chốt stack/index demo riêng với owner bằng artifact/manifest thật; không suy từ
+việc có cache/reference storage rằng API/UI/DB đã ready. Không dùng script rebuild
+W7 hoặc prepare_w7_e2e để tự tạo lại evidence đã đạt.
+
+[Duy đã xác nhận UI trên 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570)
+cho text/image-first, desktop/mobile, phân trang và Phù hợp. Chỉ còn phạm vi UI
+Không phù hợp chưa kiểm và formal review chờ Ready. Đây là evidence Duy, không
+phải demo W8 của Chi; không yêu cầu lặp lại nguyên bộ đó để có cùng bằng chứng.
 
 ## Kịch bản trình bày khoảng 5 phút
 
@@ -89,7 +112,7 @@ qua kết nối mới READ ONLY do owner thực hiện là bước riêng.
 | Text thật trên source/index demo cuối | Chưa chạy |
 | Image thật, provenance/license/hash ảnh | Chưa chọn ảnh và chưa chạy |
 | Empty/giới hạn qua API hoặc UI, ghi đúng lớp | Chưa chạy |
-| UI desktop/mobile và phạm vi feedback trên SHA mới | Chờ Duy; Không phù hợp chưa có bằng chứng UI mới |
+| UI desktop/mobile và phạm vi feedback trên SHA mới | Duy đã xác nhận 2cd0e5a cho text/image, phân trang, Phù hợp; Không phù hợp chưa kiểm, formal review chờ Ready |
 | Persistence audit và index trước/sau của demo mới | Chưa chạy; không lấy audit lịch sử làm lượt mới |
 
 Không upload env/credentials, raw request ảnh, model/cache/index storage hoặc trace

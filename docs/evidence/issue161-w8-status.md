@@ -1,10 +1,45 @@
 # W8 #161: kiểm chứng, blockers và cập nhật theo bằng chứng
 
-Ngày 30/11/2026 (UTC+7), phần Chi. Nhánh local `docs/161-retrieval-handoff`,
-nền code `fb9d0b22af794e795545ec7d3b94f0e440d564d3`; tài liệu local chưa commit.
+Snapshot kiểm chứng ban đầu ngày 30/11/2026 (UTC+7), phần Chi: nhánh
+`docs/161-retrieval-handoff`, nền code `fb9d0b22af794e795545ec7d3b94f0e440d564d3`;
+301 fixture tests/verifier chạy khi tài liệu chưa commit.
 Source/branch/clean status trước khi tạo nhánh lấy từ output Git người dùng cung
 cấp, không phải agent tự chạy Git. [Inventory](issue161-artifact-inventory.json)
-ghi hashes source modules/pins; chưa có PR W8 được tạo trong lượt này.
+ghi hashes source modules/pins của snapshot ban đầu; không sửa inventory/raw
+reports để gán commit hoặc trạng thái approval/merge mới.
+
+## Cập nhật sau PR tài liệu #162 và gate demo
+
+- [#162](https://github.com/Q-Anh2610/SE2026-T03/pull/162) có head `e45aad9ed837edb8721689f38cedbdd1dd5fb7b6`,
+  [Quỳnh Anh Approve](https://github.com/Q-Anh2610/SE2026-T03/pull/162#pullrequestreview-6113903954)
+  và merge vào develop tại [1751e61](https://github.com/Q-Anh2610/SE2026-T03/commit/1751e6193bb1b6b5abbdb6391fb11bf640b1969e).
+  GitHub có 6/6 check runs success trên head: [CI](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414406869),
+  [contract/frontend](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414406995),
+  [Docker](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414407050),
+  [branch policy](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414407077).
+  Danh mục required checks chưa xác minh riêng qua API cấu hình; không suy từ merge.
+- Người dùng đã cập nhật checklist [#161](https://github.com/Q-Anh2610/SE2026-T03/issues/161)
+  và [comment sau merge #162](https://github.com/Q-Anh2610/SE2026-T03/pull/162#issuecomment-7281519728).
+  #161 còn mở, ô smoke/demo và required checks chưa tích.
+- [Duy đã xác nhận UI trên 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570)
+  ở phạm vi text/image-first, kết quả/phân trang desktop/mobile và Phù hợp.
+  Không phù hợp chưa kiểm; formal Approve #159 chờ Ready. Không ghi Duy chưa phản hồi.
+- #159 vẫn Open/Draft tại 2cd0e5a, chưa merge. Phạm vi Chi chốt: **chỉ chạy smoke/demo
+  sau khi source runtime được tích hợp vào develop**. Merge #162 là docs, không phải runtime.
+- Nhánh nối tiếp `docs/161-demo-evidence` được người dùng tạo từ origin/develop
+  1751e61; chưa có commit/PR mới cho phần cập nhật này tại thời điểm chuẩn bị.
+
+Kiểm đầu vào local mới: [preflight JSON](issue161-demo-input-preflight-20261130.json).
+200/200 preview khớp SHA-256, source/ready manifests khớp pins, 200 asset IDs và
+200 preview hashes duy nhất. Cache đúng CLIP revision có config/tokenizer/processor
+và pytorch_model.bin; chỉ kiểm sự hiện diện, không đọc weights/nạp model. Reference
+storage có meta.json nhưng không mở client/storage. Không chạy retrieval/benchmark.
+
+Công cụ chưa kết nối được Docker Linux engine (named pipe không có), và path
+data/runtime/issue149 không hiện diện trên máy Chi. Đây là quan sát local, không
+kết luận môi trường của Khuê/Duy hoặc các runtime paths khác không tồn tại. Chưa
+chứng minh readiness DB/index/API/UI hoặc demo đạt. Không tự khởi động/dọn stack,
+copy storage đang có writer, tải model hay rebuild để vượt gate.
 
 ## Kiểm tra frozen artifacts và byte preservation
 
@@ -75,7 +110,7 @@ CI, regression trên candidate #159, smoke model thật hoặc demo W8.
 | #148/#152 | Docker infrastructure đã kiểm/merge | Search/feedback mặc định mock; không phải semantic E2E |
 | Timing Chi `830189e` + #159 | Source timing đã tích hợp vào candidate `2cd0e5a` | Không cherry-pick/tạo PR timing trùng |
 | Khuê runtime trên `2cd0e5a` | Full 16/16; text-first 1/1; image-first 1/1; audit và fingerprint giữ nguyên | Không gán cho develop/main hoặc Chi tự chạy; chưa chứng minh SLA/độ ổn định cold-start |
-| Chi/Quỳnh Anh review #149 | Chi hoàn tất review encoder/search; Quỳnh Anh tiếp nhận và xác nhận API/DB trong phạm vi evidence | Còn chờ UI Duy và nghiệm thu/tích hợp; không nói Quỳnh Anh chưa phản hồi |
+| Chi/Quỳnh Anh review #149; Duy comment #159 | Chi hoàn tất review encoder/search; Quỳnh Anh xác nhận API/DB; Duy đã xác nhận UI source mới trong phạm vi bàn giao | Còn UI Không phù hợp, formal review khi Ready và nghiệm thu/tích hợp; không ghi các owner chưa phản hồi phần đã xác nhận |
 
 Nguồn chi tiết và links review ở [tổng kết](../evaluation/issue161-retrieval-summary.md)
 và [bàn giao source/index](../guides/issue161-w8-retrieval-handoff.md).
@@ -85,17 +120,18 @@ và [bàn giao source/index](../guides/issue161-w8-retrieval-handoff.md).
 | Việc còn chờ | Owner/phối hợp | Issue/PR gốc và bước tiếp theo |
 |---|---|---|
 | Chốt tích hợp runtime; candidate #159 vẫn Open/Draft | Quỳnh Anh, reviewer được giao | [#159](https://github.com/Q-Anh2610/SE2026-T03/pull/159), [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147); xử lý #160 sau #159, không merge chồng |
-| UI/feedback đúng SHA mới, nhất là Không phù hợp | Duy | [yêu cầu tại #159](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7275810131); review `0210600` không thay `2cd0e5a` |
-| Chốt source/index/môi trường và chạy demo mới | Chi + Quỳnh Anh/Khuê/Duy | [#161](https://github.com/Q-Anh2610/SE2026-T03/issues/161); theo [demo guide](../guides/issue161-search-demo.md), không tự chạy model/rebuild |
+| UI Không phù hợp và formal review #159 | Duy + Quỳnh Anh chốt phạm vi | [Duy đã xác nhận UI 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570); còn Không phù hợp chưa kiểm và formal review chờ Ready; không yêu cầu lặp các ca đã đạt |
+| Source runtime đã tích hợp, index/môi trường và demo mới | Chi + Quỳnh Anh/Khuê/Duy | [#161](https://github.com/Q-Anh2610/SE2026-T03/issues/161); chờ runtime vào develop theo phạm vi đã chốt, sau đó theo [demo guide](../guides/issue161-search-demo.md); đầu vào local đã preflight, Docker/runtime riêng chưa sẵn sàng |
 | Nghiệm thu E2E tổng thể/cold-start | Quỳnh Anh + Khuê, các owner | [#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149), #147; giữ lỗi lịch sử, chỉ bổ sung ca owner chỉ rõ, không lặp nguyên bộ đã đạt |
 | Báo cáo hiệu năng W7 | Khuê | [#150](https://github.com/Q-Anh2610/SE2026-T03/issues/150); timing chẩn đoán không hoàn tất benchmark này |
-| PR W8, CI/review/merge và cập nhật checklist | Chi tự thao tác Git/GitHub, reviewer khác tác giả | #161; hiện mới có tài liệu local, chưa có PR ID hoặc kết quả CI để ghi |
+| PR tài liệu #162 và phần nối tiếp demo | Chi tự thao tác Git/GitHub, reviewer khác tác giả | #162 đã Approve/merge, 6/6 check runs trên head thành công; #161 còn mở, required checks chờ xác nhận danh mục và smoke/demo còn thiếu |
 | Release/main/M7 | Quỳnh Anh + Khuê theo phân công | [#146/#154](https://github.com/Q-Anh2610/SE2026-T03/pull/154); ngoài phạm vi nghiệm thu W8 phần Chi |
 
 ## Cách cập nhật checklist #161/PR
 
-Không tự sửa GitHub. Sau người dùng đọc diff, commit/push và có liên kết thực,
-cập nhật từng ô theo các bằng chứng này; local không thay CI/review/merge.
+Không tự sửa GitHub. Bảng dưới giữ điều kiện bằng chứng cho từng tiêu chí;
+trạng thái đã cập nhật sau #162 được ghi ở phần đầu. Các mục đủ bằng chứng đã
+được người dùng tích; local không thay CI/review/merge. Smoke/demo còn thiếu.
 
 | Tiêu chí #161 | Bằng chứng hiện có | Phần cần giữ rõ khi cập nhật |
 |---|---|---|
@@ -106,8 +142,9 @@ cập nhật từng ô theo các bằng chứng này; local không thay CI/revie
 | Regression/smoke phù hợp | Nhóm fixture 301 + verifier local pins; smoke/evidence W7 kế thừa | Giữ chưa hoàn tất nếu yêu cầu smoke trên source bàn giao cuối chưa đáp ứng |
 | Hướng dẫn và bằng chứng demo | Kịch bản đã có | **Chưa tích**: chưa có lượt text/image/empty W8 mới |
 | Tồn đọng có owner/status/link | Bảng blockers trên | Cập nhật khi source/UI/CI thay đổi |
-| Bàn giao docs/contributions bằng link thật | Nội dung local đã chuẩn bị | **Chưa tích** đến khi có link commit/PR và bàn giao thực tế |
+| Bàn giao docs/contributions bằng link thật | #162 đã Approve/merge, có link commit/PR thật; người dùng đã cập nhật #161 | Đã bàn giao phần tài liệu; phần demo vẫn còn chờ |
 
-PR checklist: checks local ghi đúng 301 và phạm vi; required checks trên head,
-formal approve, xử lý blockers và merge để chưa tích cho đến khi quan sát được.
-Không đóng #161, #147/#149, milestone hoặc phát hành tag trong lượt chuẩn bị này.
+PR #162 đã có local checks, 6 check runs thành công, formal Approve và merge
+được quan sát riêng. Ô required checks chưa tích vì chưa xác minh danh mục; không
+đánh đồng với 6 check runs. Các PR runtime/nối tiếp có head/checks/review riêng.
+Không đóng #161, #147/#149, milestone hoặc phát hành tag khi smoke/demo còn thiếu.
