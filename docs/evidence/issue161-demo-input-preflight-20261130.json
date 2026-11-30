@@ -1,0 +1,54 @@
+{
+  "schema_version": "issue161-demo-input-preflight-v1",
+  "observed_at_utc": "2026-11-30T14:46:54.796989+00:00",
+  "chosen_demo_gate": "wait_for_runtime_source_integrated_into_develop",
+  "source_base_from_user": "1751e6193bb1b6b5abbdb6391fb11bf640b1969e",
+  "candidate_runtime_sha": "2cd0e5aa88330c2b5d3c4f0ceb4460556f075d9e",
+  "models_loaded": false,
+  "qdrant_storage_opened": false,
+  "retrieval_queries_executed": 0,
+  "benchmark_executed": false,
+  "preview_count": 200,
+  "unique_asset_ids": 200,
+  "preview_sha256_verified": 200,
+  "distinct_preview_hashes": 200,
+  "total_preview_bytes": 2949549,
+  "source_manifest_sha256_verified": true,
+  "ready_manifest_sha256_verified": true,
+  "empty_category_absent": true,
+  "reference_clip_storage_metadata_present": true,
+  "local_issue149_runtime_directory_present": false,
+  "docker_ps_probe": "linux_engine_named_pipe_not_found",
+  "input_manifest_paths": {
+    "index": "data/processed/issue89/clip-preflight-76d5d2c095b6/index-manifest.json",
+    "source": "data/processed/issue89/inputs-1d75f15977be/source.json",
+    "ready": "data/processed/issue89/inputs-1d75f15977be/ready.json"
+  },
+  "not_proven": [
+    "offline_model_readiness",
+    "live_index_compatibility",
+    "demo_http_ui_readiness",
+    "demo_success"
+  ],
+  "clip_cache_file_presence": {
+    "cache_provider": "huggingface_hub.constants.HF_HUB_CACHE",
+    "snapshot_directory_exists": true,
+    "snapshot_file_presence": {
+      "config.json": true,
+      "preprocessor_config.json": true,
+      "tokenizer_config.json": true,
+      "tokenizer.json": true,
+      "model.safetensors": false,
+      "pytorch_model.bin": true
+    },
+    "model_loaded": false,
+    "weights_read": false
+  },
+  "input_manifest_sha256": {
+    "index": "7ebba709c46fec69dc4485cd0b358e82ca48c60ce568b3a03111ac943b882528",
+    "source": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "ready": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3"
+  },
+  "demo_source_policy": "Only run smoke/demo after runtime source is integrated into develop",
+  "existing_w7_evidence_reused_without_rebuild": true
+}

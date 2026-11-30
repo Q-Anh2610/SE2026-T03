@@ -79,6 +79,31 @@ và chấp nhận phần API/DB trong phạm vi các lượt đó, chọn #159 l
 Giữ lỗi lịch sử `0210600` (UI abort/nginx 499), không áp timing mới ngược để kết
 luận root cause hoặc coi cold-start đã ổn định/đạt SLA. #147/#149 còn mở.
 
+## Bổ sung: xác nhận UI của Duy trên cùng candidate
+
+[Comment Duy tại #159](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570)
+ghi đúng SHA `2cd0e5aa88330c2b5d3c4f0ceb4460556f075d9e`, Fedora 45,
+Podman rootless 6.2.0 / Docker Compose CLI 5.6.1, Python backend 3.13.18,
+Chrome 157.0.8103.78; stack test riêng CLIP 200 assets, timeout UI 15s, retries=0.
+
+| Lượt Duy kiểm | Startup tới Application startup complete | Request UI desktop đầu | Backend duration |
+|---|---:|---:|---:|
+| Text-first sau restart riêng | 7.592 s | HTTP 200, 454 ms | 404.138 ms |
+| Image-first sau restart riêng | 5.905 s | HTTP 200, 468 ms | 416.119 ms |
+
+Desktop 1280px/mobile 390px: text/image hiển thị 12 kết quả, trang 2 HTTP 200;
+Phù hợp trả POST 201, storage=postgresql, mock=false, relevance=true (4 UI receipts).
+Duy không ghi page errors/failed search requests trong các lượt đạt. Lỗi proxy
+upstream IP cũ ở vòng trước không tái diễn sau làm mới frontend proxy trong lượt
+xác nhận; không biến quan sát này thành sửa lỗi cold-start chung.
+
+Đây là evidence UI của Duy, khác máy và lượt của Khuê; không cộng thành suite mới
+hoặc coi là Chi tự chạy. Backend duration, UI time và startup có boundary khác
+nhau; không so để tuyên bố model nhanh hơn hoặc SLA. Comment chỉ có bằng chứng
+UI Phù hợp; Không phù hợp chưa kiểm. Duy chờ #159 Ready để formal review/Approve.
+Phạm vi Chi chốt: chỉ chạy smoke/demo W8 sau khi source runtime tích hợp vào develop;
+PR tài liệu #162 đã merge không tự thỏa điều kiện đó.
+
 ## Tái lập W7 và những điều chưa chứng minh
 
 [Rebuild của Chi](../evidence/issue135-w7-rebuild-20261126.md): CLIP/E5 đều 200/200,
