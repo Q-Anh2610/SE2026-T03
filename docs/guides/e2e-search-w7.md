@@ -83,8 +83,17 @@ Config không tự dựng server, không fallback fixture, một worker và retr
 Thiếu URL/input hoặc checksum ảnh lệch thì fail trước chạy. Suite dùng HTTP
 thật qua nginx và đối chiếu response, UI, IDs/rank/dedup/versions, filters,
 phân trang và trạng thái sau detail/back. Có ca riêng kiểm `/openapi.json`
-và feedback UI text/ảnh; feedback API trực tiếp là ca riêng, không thay thế
+và feedback UI text/ảnh cho cả **Phù hợp** lẫn **Không phù hợp** trên desktop/mobile
+(20 ca toàn suite). Test kiểm payload gửi từ nút, receipt HTTP 201, event/asset ID,
+relevance và thông báo đã lưu. Feedback API trực tiếp là ca riêng, không thay thế
 feedback UI. Invalid text limit và bytes ảnh hỏng gọi endpoint thật.
+
+Chạy riêng bốn ca UI **Không phù hợp** với cùng URL/input, timeout UI 15 giây
+và retries=0:
+
+```powershell
+rtk proxy npm.cmd run test:stack -- --grep 'UI negative feedback'
+```
 
 ## Evidence và bàn giao lỗi
 
@@ -93,6 +102,8 @@ trace và error context trong `frontend/test-results/stack/`. Attachment
 `stack-http-observations` chỉ ghi path/method/status/content type và body công
 khai của search/detail/feedback; không ghi headers, cookies, multipart bytes
 hay credentials. Ca API đính kèm `direct-feedback-receipt` để đối chiếu DB.
+Các ca UI đính kèm `ui-feedback-receipt`, ghi loại search, relevance mong đợi
+và receipt nhận từ thao tác nút; phân biệt coverage UI với gọi API trực tiếp.
 
 Đối chiếu search events và feedback receipts với PostgreSQL từ connection mới;
 kiểm event/asset IDs, relevance, versions, result IDs và filters. HTTP 201 riêng
@@ -104,11 +115,17 @@ Từ repo root, giữ `TEST_DATABASE_URL` trỏ đúng DB test của lượt ch�
 và Qdrant IDs/count/payload versions. Output phải là file mới:
 
 ```powershell
-rtk proxy backend/.venv/Scripts/python.exe -B scripts/audit_w7_e2e.py --report frontend/test-results/stack-report.json --input <absolute-run-directory>/suite-input.json --qdrant-url http://127.0.0.1:6333 --output data/runtime/issue149/persistence-new.json
+rtk proxy backend/.venv/Scripts/python.exe -B scripts/audit_w7_e2e.py --report frontend/test-results/stack-report.json --input <absolute-run-directory>/suite-input.json --qdrant-url http://127.0.0.1:6333 --output data/runtime/issue149/persistence-new.json --require-ui-negative
 ```
 
 `persistence_verified` chỉ xác nhận dữ liệu đã quan sát được lưu đúng, kể cả
 khi có ca UI khác thất bại; không đổi verdict E2E sang passed.
+`--require-ui-negative` yêu cầu đủ bốn ca text/image × desktop/mobile đạt ngay
+lần chạy duy nhất, receipt âm từ UI có trong HTTP observations và khớp dữ liệu
+PostgreSQL qua search event đúng loại. Auditor xác nhận transaction READ ONLY;
+ghi riêng receipts UI âm, không lấy API `relevance=false` thay coverage nút.
+Bỏ cờ này chỉ khi audit report lịch sử chưa có attachment UI mới; giữ nguyên
+report/kết quả lịch sử đó.
 
 Giữ report/trace của lượt lỗi trước khi chạy lại (Playwright có thể thay output),
 kiểm log/trace không chứa bí mật trước chia sẻ. Raw output/previews/storage chỉ
