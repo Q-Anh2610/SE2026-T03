@@ -34,8 +34,11 @@ powershell -NoProfile -File scripts/verify_docker_stack.ps1 -ProjectName issue14
 ```
 
 Script không dựng/xóa dữ liệu. Nó kiểm bốn dịch vụ healthy, migration exit 0 và
-revision ở head, HTML UI, liveness trực tiếp/qua nginx, list assets đọc PostgreSQL
-qua nginx và Qdrant `/readyz`/collections. Report JSON mới nằm trong
+revision ở head, HTML UI và SPA fallback, liveness trực tiếp/qua nginx, OpenAPI
+JSON cùng origin khớp backend, list assets đọc PostgreSQL qua nginx và Qdrant
+`/readyz`/collections. Route exact `/openapi.json` được proxy tới backend để
+feedback UI xác minh đúng chế độ lưu runtime; không dùng bản schema tĩnh thay thế.
+Report JSON mới nằm trong
 `data/runtime/issue148/` (ngoài Git); lỗi trả exit khác 0 và report status failed.
 Không ghi credentials hoặc nội dung `.env` trong report. `config --quiet` tránh
 in cấu hình đã nội suy có chứa mật khẩu.

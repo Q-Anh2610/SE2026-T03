@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from contextlib import asynccontextmanager
+import logging
 from threading import Lock
 
 from fastapi import FastAPI
@@ -42,6 +43,20 @@ def create_app(settings: Settings | None = None, *, text_search_service: TextSea
                 from starlette.concurrency import run_in_threadpool
                 from app.services.image_search_runtime import build_image_search_service
                 application.state.image_search_service = await run_in_threadpool(build_image_search_service, settings)
+            search_ready = (
+                settings.text_search_source == "service" and application.state.text_search_service is not None
+                or settings.image_search_source == "service" and application.state.image_search_service is not None
+            )
+            if search_ready and application.state.db_engine is None:
+                from starlette.concurrency import run_in_threadpool
+                from app.db.session import create_db_engine
+                try:
+                    # Initialize the dialect/driver before the first search.
+                    # Engine construction does not open a database connection.
+                    application.state.db_engine = await run_in_threadpool(create_db_engine, settings)
+                except Exception as exc:
+                    # Preserve liveness and the existing per-request DB error path.
+                    logging.getLogger(__name__).error("Search database bootstrap unavailable: %s", type(exc).__name__)
             yield
         finally:
             if application.state.reindex_manager is not None:

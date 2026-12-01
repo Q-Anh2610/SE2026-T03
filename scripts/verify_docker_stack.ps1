@@ -112,6 +112,24 @@ try {
         if ($health.status -ne 'ok') { throw 'API liveness response is invalid.' }
     }
     $checks['backend_and_proxy_liveness'] = 'http_200_status_ok'
+    $backendSpec = Get-Response "$api/openapi.json"
+    $proxySpec = Get-Response "$ui/openapi.json"
+    foreach ($specResponse in @($backendSpec, $proxySpec)) {
+        if ($specResponse.Headers['Content-Type'] -notmatch '^application/json(?:;|$)') {
+            throw 'OpenAPI must be JSON on both the backend and frontend origins.'
+        }
+        $spec = $specResponse.Content | ConvertFrom-Json
+        if ($spec.openapi -notmatch '^3\.' -or $null -eq $spec.paths) {
+            throw 'OpenAPI response is invalid.'
+        }
+    }
+    if ($proxySpec.Content -cne $backendSpec.Content) {
+        throw 'Frontend proxy must expose the active backend OpenAPI contract.'
+    }
+    $checks['ui_proxy_runtime_openapi'] = 'http_200_json_matches_backend'
+    $spaPage = Get-Response "$ui/__spa_fallback_probe__"
+    if ($spaPage.Content -notmatch '<div id="root">') { throw 'SPA fallback is missing its React root.' }
+    $checks['ui_spa_fallback'] = 'http_200_react_root'
     $assets = (Get-Response "$ui/api/v1/assets?page=1&limit=1").Content | ConvertFrom-Json
     if ($assets.mock -ne $false -or $assets.pagination.page -ne 1 -or $assets.pagination.limit -ne 1) {
         throw 'Asset API must read PostgreSQL through the frontend proxy.'
