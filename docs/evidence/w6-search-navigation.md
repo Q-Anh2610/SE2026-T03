@@ -124,3 +124,18 @@ hướng dẫn cho chế độ duyệt. `npm run lint`, `npm run typecheck`, com
 (52/52, desktop/mobile) đạt. E2E dùng config tạm để tái sử dụng server 5193 mà
 Duy đang mở; file config tạm đã xóa sau khi chạy. Coverage: statements 99.24%,
 branches 98.50%, functions 99.22%, lines 99.88%.
+
+### Ảnh user test bổ sung
+
+Duy gửi thêm ba ảnh sau khi dùng đúng casing `Nội thất`:
+
+- Tìm `ghế` với `filter_category=Nội+thất`: 2/2 kết quả.
+- Chi tiết `Ghế gỗ đơn giản` (`mock-chair-01`) hiển thị cùng query/filter trong URL.
+- Danh sách tìm `glb`: 3/3 kết quả; URL vẫn giữ `filter_category=Nội+thất`.
+
+Các ảnh xác nhận tìm kiếm, danh mục exact-match và trang chi tiết; ảnh cuối cho
+thấy bộ lọc còn trên URL sau khi quay lại trạng thái danh sách, nhưng chưa rõ
+Duy đã dùng nút **Quay lại danh sách**, Back của trình duyệt hay gửi lại truy vấn.
+Chưa có ảnh/ghi nhận bản nháp chưa gửi qua **Khám phá asset**/Back/Forward hoặc
+tên và phiên bản trình duyệt. Không tích acceptance người dùng cho đến khi Duy
+xác nhận các thao tác và kết quả còn thiếu.
