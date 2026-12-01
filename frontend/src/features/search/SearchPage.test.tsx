@@ -37,6 +37,26 @@ describe('search page behavior', () => {
     expect(screen.getByLabelText('Danh mục', { exact: true })).toHaveValue('')
   })
 
+  it('explains exact category matching and gives browse-specific empty-state guidance', async () => {
+    const user = userEvent.setup()
+    listAssetsMock.mockResolvedValueOnce({
+      items: [],
+      pagination: { page: 1, limit: 12, total: 0, pages: 0, has_next: false },
+      mock: true,
+    })
+    render(<App />)
+    await user.click(screen.getByText('Bộ lọc', { exact: true }))
+    const category = screen.getByLabelText('Danh mục', { exact: true })
+    expect(category).toHaveAttribute('aria-describedby', 'filter-category-help')
+    expect(screen.getByText('Tên danh mục phải khớp chính xác với dữ liệu, kể cả chữ hoa/thường.')).toBeVisible()
+    await user.type(category, 'Nội Thất')
+    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    await screen.findByRole('heading', { name: 'Chưa có asset phù hợp' })
+    expect(screen.getByText('Kiểm tra cách viết bộ lọc hoặc đặt lại bộ lọc API để xem thư viện.')).toBeVisible()
+    expect(screen.queryByText('Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.')).not.toBeInTheDocument()
+    expect(listAssetsMock).toHaveBeenCalledWith({ page: 1, limit: 12, filters: { category: 'Nội Thất' } }, expect.any(AbortSignal))
+  })
+
   it('uses the submitted query, filters and limit when navigating pages', async () => {
     const user = userEvent.setup()
     searchMock.mockImplementation(async request => ({ ...makeResponse(request.query),
@@ -211,6 +231,67 @@ describe('search page behavior', () => {
     }
   })
 
+  it('keeps results and an unsent draft when navigating to a search anchor', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const query = screen.getByRole('searchbox')
+    await user.type(query, 'ghế gỗ{Enter}')
+    await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })
+    await user.clear(query)
+    await user.type(query, 'bản nháp chưa gửi')
+
+    await act(async () => {
+      window.history.pushState(null, '', '#search-panel')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(query).toHaveValue('bản nháp chưa gửi')
+    expect(searchMock).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+    expect(new URLSearchParams(window.location.search).get('q')).toBe('ghế gỗ')
+
+    await act(async () => {
+      window.history.pushState(null, '', '/')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(query).toHaveValue('')
+    expect(screen.getByRole('region', { name: 'Bạn đang tìm gì?' })).toBeVisible()
+    expect(searchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns from detail via a search anchor without rerunning the search', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    await user.click(await screen.findByRole('button', { name: 'Xem chi tiết Ghế gỗ kiểm thử' }))
+    expect(await screen.findByRole('region', { name: 'Chi tiết asset' })).toBeVisible()
+
+    await act(async () => {
+      window.history.pushState(null, '', '#asset-query')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(screen.getByRole('region', { name: 'Kết quả tìm kiếm' })).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Chi tiết asset' })).not.toBeInTheDocument()
+    expect(searchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('closes the filter disclosure when resetting an empty search', async () => {
+    searchMock.mockResolvedValueOnce({ ...makeResponse(), results: [] })
+    const user = userEvent.setup()
+    render(<App />)
+    const summary = screen.getByText('Bộ lọc', { exact: true })
+    await user.click(summary)
+    await user.type(screen.getByLabelText('Định dạng'), 'glb')
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    await user.click(await screen.findByRole('button', { name: 'Xóa tìm kiếm và bộ lọc' }))
+
+    expect(summary.closest('details')).not.toHaveAttribute('open')
+    expect(screen.getByLabelText('Định dạng')).toHaveValue('')
+    expect(screen.getByRole('searchbox')).toHaveFocus()
+    expect(new URLSearchParams(window.location.search).get('filters_open')).toBe('0')
+  })
+
   it('restores a catalog URL and applies its facet only to the received page', async () => {
     window.history.replaceState(null, '', '/?mode=browse&limit=7&page=2&facet=Chi%E1%BA%BFu%20s%C3%A1ng')
     render(<App />)
@@ -305,6 +386,8 @@ describe('search page behavior', () => {
     expect(browseButton).toHaveTextContent('Duyệt thư viện')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('status')).toHaveTextContent('Đang tải danh sách asset')
+    expect(screen.getByLabelText('Số kết quả')).toBeDisabled()
+    expect(screen.getByLabelText('Số kết quả')).toHaveValue('6')
 
     await act(async () => {
       pending.resolve({
