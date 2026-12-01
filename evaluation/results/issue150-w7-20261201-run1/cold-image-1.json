@@ -1,0 +1,35 @@
+{
+  "kind": "image",
+  "phase": "cold",
+  "pid": 30156,
+  "status": "partial",
+  "runtime_setup_ms": 20881.746,
+  "model_load_ms": 1760.8673,
+  "setup_to_first_result_ms": 21374.8423,
+  "first_service_call_ms": 491.3847,
+  "samples": [
+    {
+      "query_id": "imgq0001",
+      "phase": "cold",
+      "repetition": 1,
+      "status": "error",
+      "latency_ms": 491.3847,
+      "error_type": "KeyError"
+    }
+  ],
+  "warm_summary": null,
+  "reference_fingerprints_before_queries": {
+    "clip": "5db69a3156a6b1a428d1f0c1f7d2d891c9ec99266d55ebc7d93a7926fb2093e9"
+  },
+  "response_versions": {},
+  "torch_threads": 4,
+  "torch_interop_threads": 4,
+  "models": [
+    {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "resolved_config_commit": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "preprocessing_version": "clip-slow-processor-rgb-l2-v1"
+    }
+  ]
+}

@@ -46,3 +46,12 @@ scripts/audit_w7_e2e.py text eol=lf
 backend/tests/unit/test_w7_e2e_preparation.py text eol=lf
 frontend/playwright.stack.config.ts text eol=lf
 frontend/tests/stack/search.spec.ts text eol=lf
+
+# #150: preserve hashed protocol/source bytes and recorded benchmark evidence.
+docs/configs/issue150-performance-protocol-v1.json text eol=lf
+evaluation/performance.py text eol=lf
+scripts/run_issue150_performance.py text eol=lf
+evaluation/tests/test_performance.py text eol=lf
+docs/guides/performance-w7.md text eol=lf
+docs/evaluation/issue150-w7-performance.md text eol=lf
+evaluation/results/issue150-*/*.json -text
