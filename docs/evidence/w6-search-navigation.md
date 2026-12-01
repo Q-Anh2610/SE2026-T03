@@ -113,9 +113,9 @@ Codex tái hiện trên mock với Chrome 157: `Nội Thất` (hoa `T`) trả 0 
 `Nội thất` (thường `t`, đúng giá trị fixture) trả 3. Bộ lọc dùng exact match
 metadata. Đã sửa UI để mô tả category nêu rõ phân biệt hoa/thường, được liên kết
 bằng `aria-describedby`; empty state duyệt thư viện giờ hướng dẫn kiểm tra hoặc
-đặt lại bộ lọc. Screenshot của Duy chưa xác nhận các bước mở chi tiết/quay lại,
-bản nháp/Back-Forward hoặc trình duyệt/phiên bản; cần giữ acceptance user test
-chưa tích đến khi có đủ ghi nhận và người dùng thử lại sau sửa.
+đặt lại bộ lọc. Ảnh đầu tiên chưa xác nhận các bước mở chi tiết/quay lại,
+bản nháp/Back-Forward hoặc trình duyệt; các ảnh bổ sung và xác nhận Back sau đó
+được ghi ở cuối mục này.
 
 Sau sửa, kiểm tra trên app mock ở Chrome 157, 1440×900: route `Nội Thất` vẫn
 hiển thị `0 / 0`, helper nêu chính xác quy tắc khớp, và empty state đưa đúng
@@ -133,9 +133,11 @@ Duy gửi thêm ba ảnh sau khi dùng đúng casing `Nội thất`:
 - Chi tiết `Ghế gỗ đơn giản` (`mock-chair-01`) hiển thị cùng query/filter trong URL.
 - Danh sách tìm `glb`: 3/3 kết quả; URL vẫn giữ `filter_category=Nội+thất`.
 
-Các ảnh xác nhận tìm kiếm, danh mục exact-match và trang chi tiết; ảnh cuối cho
-thấy bộ lọc còn trên URL sau khi quay lại trạng thái danh sách, nhưng chưa rõ
-Duy đã dùng nút **Quay lại danh sách**, Back của trình duyệt hay gửi lại truy vấn.
-Chưa có ảnh/ghi nhận bản nháp chưa gửi qua **Khám phá asset**/Back/Forward hoặc
-tên và phiên bản trình duyệt. Không tích acceptance người dùng cho đến khi Duy
-xác nhận các thao tác và kết quả còn thiếu.
+Các ảnh cho thấy tìm kiếm, bộ lọc exact-case, trang chi tiết và danh sách sau
+đó. Duy xác nhận thêm: sau khi tìm `glb`, gửi truy vấn khác rồi bấm **Back** của
+trình duyệt thì kết quả `glb` được khôi phục. Đây là user test thật cho luồng
+tìm kiếm/bộ lọc/chi tiết và điều hướng quay lại. Giao diện trình duyệt được
+nhận diện là Vivaldi theo thanh tab/sidebar (nhận diện qua ảnh; version không
+hiển thị). Finding `Nội Thất`/`Nội thất` đã được xử lý bằng helper exact-match
+và hướng dẫn empty state. Bản nháp chưa gửi qua **Khám phá asset**/Back/Forward
+được xác minh bằng E2E của Codex, không phải user feedback.
