@@ -87,3 +87,18 @@ Playwright dùng fixture và HTTP giả lập. Đây là kiểm tra kỹ thuật
 không phải phiên user testing với người tham gia thật. Tiêu chí user testing
 trong Issue #151 vẫn chưa có bằng chứng và cần để chưa tích; PR #155 tiếp tục
 Draft cho đến khi có phản hồi người dùng và review/tích hợp theo quy trình.
+
+## Walkthrough bổ sung của Codex — 01/12/2026
+
+Chạy một lượt UI riêng trên app mock `http://127.0.0.1:5193/` bằng Chrome
+157.0.8103.78 ở 1280×900 và 390×844 CSS px:
+
+- Tìm `glb`: 6 kết quả; lọc danh mục **Nội thất**: còn 3.
+- Mở chi tiết asset đầu tiên rồi quay lại: giữ đúng 3 kết quả, thứ tự và bộ lọc.
+- Nhập bản nháp `bản nháp chưa gửi`, dùng liên kết **Khám phá asset** rồi Back/Forward:
+  bản nháp và cả 3 kết quả vẫn còn.
+- Không có lỗi JavaScript ở cả hai viewport.
+
+Đây là walkthrough tự chạy bằng Playwright của Codex trên dữ liệu mock. Nó xác
+nhận thêm hành vi kỹ thuật nhưng **không phải** phiên user testing với người
+tham gia thật và không thay thế tiêu chí đầu tiên của Issue #151.
