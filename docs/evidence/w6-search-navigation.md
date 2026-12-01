@@ -141,3 +141,24 @@ nhận diện là Vivaldi theo thanh tab/sidebar (nhận diện qua ảnh; versi
 hiển thị). Finding `Nội Thất`/`Nội thất` đã được xử lý bằng helper exact-match
 và hướng dẫn empty state. Bản nháp chưa gửi qua **Khám phá asset**/Back/Forward
 được xác minh bằng E2E của Codex, không phải user feedback.
+
+## Kiểm tra sau khi đồng bộ `develop` mới nhất — 01/12/2026
+
+Nhánh được merge `origin/develop` tại `5dd0918`; merge commit là `c97f539`.
+Sau đồng bộ, từ `frontend/`:
+
+- `npm run lint`: đạt.
+- `npm run typecheck`: đạt.
+- `npm run test:coverage`: **606/606 tests**, 26 files; statements 99.24%,
+  branches 98.50%, functions 99.22%, lines 99.88%.
+- `npm run build`: đạt.
+- `npx playwright test --config playwright.review.config.ts`: **52/52 tests**
+  đạt trong 38.4 giây, 2 workers, mock desktop/mobile và API desktop/mobile.
+  Config tạm chỉ bật `reuseExistingServer` cho Vite tại cổng 5193 đang chạy từ
+  chính worktree này; Playwright khởi chạy các server còn lại. Config đã xóa
+  sau khi chạy.
+- `git diff --check` và `git diff --cached --check`: đạt.
+
+Các E2E này dùng fixtures/HTTP giả lập; không thay cho user testing hoặc
+kiểm chứng semantic model/index thật. CI trên merge commit sẽ được theo dõi riêng
+trên PR #155.
