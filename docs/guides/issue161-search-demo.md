@@ -1,121 +1,111 @@
 # Demo retrieval W8: text, image và giới hạn - #161
 
-Owner Chi, phối hợp Duy (UI), Quỳnh Anh (source/API/DB), Khuê (stack/evidence).
-**Trạng thái: kịch bản đã chuẩn bị; chưa thực hiện demo W8 mới trên máy Chi.**
-Các lệnh dưới đây là hướng dẫn có điều kiện, không phải evidence đã chạy.
+Owner Chi, phối hợp Quỳnh Anh/Khuê/Duy. **Đã thực hiện HTTP demo ngày 01/12/2026**
+trên `281f50b56f556a1feb0e5340793878740644e493`, nhánh `test/161-search-demo`,
+working tree sạch theo output người dùng. [Evidence](../evidence/issue161-demo-20261201.json)
+ghi 3/3 ca đạt và audit; đây là demo backend HTTP, browser UI kế thừa #164 riêng.
 
-## Gate trước khi chạy
+## Source, môi trường và kết quả
 
-1. Phạm vi Chi chốt: **chỉ chạy sau khi source runtime được tích hợp vào develop**.
-   #159 tại `2cd0e5a` hiện vẫn Draft/chưa merge. Merge tài liệu #162 tại 1751e61
-   chưa đưa runtime vào develop; chưa chạy model/smoke/demo trên candidate. Khi
-   runtime tích hợp, nhóm xác nhận source/SHA và phạm vi, ghi SHA merge/head thực
-   tế; đối chiếu diff để chọn kiểm tra bị ảnh hưởng, không gán evidence giữa SHA.
-2. Ghi checkout/dirty status từ output Git do người dùng chạy. Ghi OS/CPU/RAM,
-   Python/packages, backend/frontend source, container image nếu dùng Docker,
-   threads/offline mode, thời gian startup và thời điểm request đầu.
-3. Có DB local riêng đã migrate và metadata đúng snapshot; index/model cache đã
-   sẵn sàng. Không chạy `prepare_w7_e2e.py`, seed, rebuild/reindex, mở storage
-   reference đang active hoặc đổi .env chỉ để chuẩn bị demo. Nếu thiếu, ghi blocker
-   và phối hợp owner; không tự thay dataset200 bằng354.
-4. Đối chiếu text/image manifests với model revision, dimension, preprocessing,
-   source/ready checksums, count, collection/vector/index versions. Inventory
-   #149 mô tả máy Khuê; không giả rằng collection đó có trên máy Chi. Ghi manifest
-   của lượt demo riêng và binding được chốt; không sửa frozen config W6.
-5. Text/image đều `service`, mock tắt cho lượt thật; feedback chọn nguồn riêng.
-   Đọc runtime `/openapi.json`, không dùng static mock spec để suy mode. `/healthz`
-   là liveness; phải đợi startup hoàn tất và xác nhận adapter/index sẵn sàng.
-   Startup warmup của candidate không được ghi thành request demo đã thành công.
+Gate “chỉ chạy sau khi runtime vào develop” đã đạt: [#159](https://github.com/Q-Anh2610/SE2026-T03/pull/159)
+merge `0a61806`, [#164](https://github.com/Q-Anh2610/SE2026-T03/pull/164) merge `281f50b`.
+[#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147) và
+[#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149) hiện đã đóng.
+Không gán lượt cũ của Khuê/Duy trên `2cd0e5a` thành lượt mới trên merge commit.
 
-Tham khảo cấu hình/chạy theo [API W7](api-reproducibility-w7.md),
-[text API](text-search-api.md), [image API](image-search-api.md),
-[stack search](e2e-search-w7.md). Không dựng/dừng/xóa stack/volumes của người khác.
-Giữ timeout UI 15 giây, retries=0; nếu thất bại giữ log/repro và Issue gốc.
+Windows/Python 3.13.7, CLIP CPU offline đúng revision đã khóa, Torch intraop=2,
+interop=1. PostgreSQL 17 container mới dùng tmpfs/localhost; local Qdrant gồm hai
+bản sao độc lập 200 points. Startup 12.509 s gồm warmup; hai adapter service ready,
+mock=false. Settings ghi rõ feedback=database nhưng lượt này không gọi feedback.
 
-## Đầu vào đã kiểm trước demo (không nạp model)
-
-[Preflight local 30/11/2026](../evidence/issue161-demo-input-preflight-20261130.json)
-ghi 200/200 preview đúng SHA-256, 200 IDs/hashes riêng biệt; source/ready manifests
-khớp pins W6. Sentinel category vắng trong metadata. CLIP cache đúng revision có
-config/processor/tokenizer và pytorch_model.bin; chỉ kiểm file presence, chưa đọc
-weights hoặc xác nhận encoder nạp thành công. Reference storage có meta.json,
-không mở Qdrant. Không chạy query hoặc benchmark và không thay binding W6.
-
-Docker Linux engine chưa kết nối được từ công cụ và path data/runtime/issue149
-không có trên máy Chi; chưa có runtime/demo stack đã xác nhận. Sau gate source,
-chốt stack/index demo riêng với owner bằng artifact/manifest thật; không suy từ
-việc có cache/reference storage rằng API/UI/DB đã ready. Không dùng script rebuild
-W7 hoặc prepare_w7_e2e để tự tạo lại evidence đã đạt.
-
-[Duy đã xác nhận UI trên 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570)
-cho text/image-first, desktop/mobile, phân trang và Phù hợp. Chỉ còn phạm vi UI
-Không phù hợp chưa kiểm và formal review chờ Ready. Đây là evidence Duy, không
-phải demo W8 của Chi; không yêu cầu lặp lại nguyên bộ đó để có cùng bằng chứng.
-
-## Kịch bản trình bày khoảng 5 phút
-
-| Bước | Thao tác | Kiểm tra và cách giải thích |
+| Ca thực hiện | Request/event ID | Kết quả và giải thích |
 |---|---|---|
-| Nhận diện bản chạy | Hiện SHA/phạm vi và bảng versions của lượt demo | Phân biệt CLIP API với CLIP+E5/RRF evaluation; giới thiệu snapshot/index thực tế |
-| Text | Tự viết prompt minh họa tiếng Anh, ví dụ `a blue chair with wooden legs for a reading corner`; không lấy từ held-out hoặc dò expected IDs | Kết quả thật `mock=false`, nguồn `clip_text_to_preview`, cosine; IDs duy nhất, thứ tự và versions hợp lệ; quan sát relevance, không cam kết asset đầu cố định |
-| Image | Chọn ảnh JPEG/PNG đã xác minh nguồn/license, thuộc gói demo được owner chốt; ghi SHA bytes trước upload | Nguồn `clip_image_to_preview`, query ref khớp SHA, versions đúng; mô tả màu/hình dáng preview, không gọi là hiểu mesh. Nếu dùng preview indexed thì ghi rõ same-input smoke |
-| Filters/detail | Dùng metadata thực tế để lọc, xem detail, quay lại và phân trang | Filters AND trước ranking; license/format/face_count là metadata, không do encoder đoán. Phối hợp Duy để trình diễn UI |
-| Giới hạn/empty | Với source200 đã kiểm, API filter category `__issue161_no_such_category__` không có match; trên UI dùng tổ hợp không có match nếu UI hỗ trợ | HTTP 200, `results=[]`, total=0, versions vẫn đúng. Ghi đây là empty do filter, không phải model tự nhận biết query ngoài miền; 503/timeout là lỗi riêng |
+| Text: `a blue chair with wooden legs for a reading corner` | request `edb5036f-115b-4769-85c9-c7e218afd2c7`; event `e3fe97e2-7102-4b07-adcd-cc9cc63aa51f` | HTTP 200, 6/200 results, clip_text_to_preview, cosine; prompt tự viết trước demo, không lấy held-out hay yêu cầu top ID cố định |
+| Image: preview của objaverse_0060af6f4da24224a4770eea54685ecf | request `0b4d5b0a-a858-4c13-b71e-21216f94b2f4`; event `92be7a3b-3847-438a-941c-5abf678a73af` | HTTP 200, 6/200 results, clip_image_to_preview; license by, author 3thAN03; ảnh đã indexed, chỉ là self-match diagnostic |
+| Empty: cùng prompt, category `__issue161_no_such_category__` | request `36c02220-1eef-483f-b75f-50230d176ed8`; event `2d72b048-cfa9-4920-8bc3-03743379d46e` | HTTP 200, results=[], total=0; category vắng trong source, không phải model nhận biết query ngoài miền |
 
-Prompt minh họa được viết cho demo, không dùng để tối ưu model/k/weights hoặc
-đặt tolerance/expected ranking. Không xem 42 text/12 image held-out để chọn ví dụ
-đẹp hoặc loại ví dụ xấu. Nếu kết quả chưa phù hợp, ghi giới hạn, không đổi config.
+SHA-256 ảnh query:
+`703ab241bbc1800eb70ee9a08898954be0090655383e3a9263b3da840ca37358`.
+Versions text/image lần lượt `clip-text-exact-all-filtered-v1-k200` và
+`image-exact-all-filtered-rgb-v1-k200`; cùng model/index/snapshot trong evidence.
+Ba event đều được audit qua kết nối PostgreSQL mới READ ONLY, khớp query/filter,
+versions và result IDs. Ba request ID nối log request.completed có API/retrieval
+phases. Không cộng spans lồng nhau thành latency hoặc suy SLA từ ba quan sát.
 
-## Lệnh quan sát API bằng Git Bash (chỉ sau gate)
+## Kịch bản giải thích khoảng 5 phút
 
-Các lệnh chỉ gửi search tới tiến trình **đã được xác nhận**; HTTP search có ghi
-search event vào DB demo. Đây không phải thao tác chỉ đọc DB và không được trỏ
-vào môi trường dùng chung khi chưa chốt phạm vi. Chúng không chạy trong lượt chuẩn
-bị tài liệu. Người dùng đặt ba biến bằng giá trị thật trước khi thực hiện:
+1. Giới thiệu SHA, snapshot200 và versions. Runtime này là CLIP baseline; W6
+   evaluation CLIP+E5/RRF k20 được giải thích riêng từ ADR/report đã khóa.
+2. Trình bày prompt và response text thật: query -> CLIP 512D L2 -> cosine Qdrant,
+   filter metadata trước ranking -> dedup -> top200 -> phân trang. Score là cosine.
+3. Trình bày ảnh query/hash/license và response image. Giải thích RGB/crop và
+   preview similarity; đây là ảnh trong index, không chứng minh ảnh chưa thấy hoặc hiểu mesh.
+4. Trình bày empty do category sentinel. Chỉ rõ không có score threshold/OOD
+   detection; query ngoài miền vẫn có thể trả các asset xếp hạng.
+5. Nối request ID -> phase log -> committed event; mở binding/manifest và hashes.
+   Nêu giới hạn tiếng Việt, dataset nội thất nhỏ, preview/metadata và phạm vi UI riêng.
 
-- `API`: origin backend/qua proxy đã kiểm (ví dụ `http://127.0.0.1:8000`).
-- `DEMO_IMAGE`: path ảnh hợp lệ đã có; giữ provenance/license và SHA.
-- `EVIDENCE`: thư mục mới ngoài repo chứa evidence local, không ghi đè lượt cũ.
+Không chọn/tune theo 42 text/12 image held-out, không đổi k/weights/model hoặc
+tolerance theo kết quả demo. Không mô tả ba ca API là desktop/mobile browser demo.
+[#164](https://github.com/Q-Anh2610/SE2026-T03/pull/164) cung cấp UI Phù hợp/Không phù hợp,
+Khuê full 20/20 và Duy độc lập 4/4 ca âm; giữ source/harness và audit của từng lượt.
+
+## Tái lập bằng helper hiện có
+
+[Runner](../../scripts/verify_issue161_demo.py) là bản byte-identical của file
+đã được người dùng chạy ngoài checkout; hash nằm trong evidence. Nó gọi
+`verify_text_search_api.verify` và `verify_image_search_api.check_image_http`, không
+gọi helper main có Git. Runner chặn subprocess Git và mặc định chỉ preflight;
+model chạy khi người dùng thêm `--run-model`. Không có dependency mới.
+
+Gói local dùng cho lượt thực tế nằm ngoài repo và gồm:
+
+- `connection.json`: host=127.0.0.1, port của DB test riêng, database bắt đầu test_,
+  user và env_file trỏ file credentials riêng. Không commit connection/env hoặc in URL mật khẩu.
+- [binding.json](../evidence/issue161-demo-20261201/binding.json): source/status do
+  người dùng cung cấp, module hashes, provenance reference và 207 protected hashes.
+- `package/inputs/source.json`, `ready.json`, `previews/`: bản sao byte-identical
+  của input #89, nguồn SHA 9dcc0afd…, ready SHA 050ebe41…, 200 preview đã kiểm checksum.
+- `package/inputs/text-ready.json`: mỗi ready row thêm `checksum` bằng
+  `preview_sha256`, giữ metadata/path/preview_sha256. Serialize JSON ensure_ascii=False,
+  indent=2, allow_nan=False và newline LF cuối file. SHA nằm trong binding.
+- `package/text-index-manifest.json`: [manifest text demo mới](../evidence/issue161-demo-20261201/text-index-manifest.json).
+  `package/image-index-manifest.json` là [manifest #89](../evidence/issue89-clip-image-index-manifest.json)
+  nguyên bytes. Manifest ảnh giữ policy smoke k10; request HTTP thực sự dùng k200.
+- `package/text-qdrant` và `package/image-qdrant`: hai bản sao của cùng reference
+  không có writer, không mang lock đang dùng. Không mở storage reference bằng client.
+
+Không dùng index #60/#76 snapshot354 hoặc giả định runtime path của Khuê có trên
+máy Chi. Không chạy prepare_w7_e2e/rebuild/reindex, đổi .env repo hay dọn stack.
+Binding demo mới chỉ áp dụng source và package đã ghi, còn chờ review của PR
+bàn giao này; không dùng làm binding benchmark hoặc thay reference frozen W6.
+Source mới cần record source/status và hashes mới, không tái dùng provenance cũ.
+
+Người dùng tự kiểm Git và đặt `W8_DEMO_RUN` là đường dẫn gói local đã chuẩn bị;
+script yêu cầu DB/index/cache sẵn sàng. Các lệnh dưới là hướng dẫn replay, không
+phải lượt mới đã chạy trên commit công bố runner:
 
 ```bash
-: "${API:?Đặt origin của stack demo đã xác nhận}"
-: "${DEMO_IMAGE:?Đặt đường dẫn ảnh demo đã có}"
-: "${EVIDENCE:?Đặt thư mục evidence mới ngoài repo}"
-mkdir "$EVIDENCE"
-sha256sum "$DEMO_IMAGE" > "$EVIDENCE/image.sha256"
-curl --fail-with-body --silent --show-error --max-time 15 -D "$EVIDENCE/text.headers" -o "$EVIDENCE/text.json" -H 'Content-Type: application/json' --data '{"query":"a blue chair with wooden legs for a reading corner","filters":{},"page":1,"limit":6}' "$API/api/v1/search/text"
-curl --fail-with-body --silent --show-error --max-time 15 -D "$EVIDENCE/image.headers" -o "$EVIDENCE/image.json" -F "image=@$DEMO_IMAGE" -F 'filters={}' -F 'page=1' -F 'limit=6' "$API/api/v1/search/image"
-curl --fail-with-body --silent --show-error --max-time 15 -D "$EVIDENCE/empty.headers" -o "$EVIDENCE/empty.json" -H 'Content-Type: application/json' --data '{"query":"a blue chair with wooden legs for a reading corner","filters":{"category":"__issue161_no_such_category__"},"page":1,"limit":6}' "$API/api/v1/search/text"
+backend/.venv/Scripts/python.exe -B -X utf8 scripts/verify_issue161_demo.py --repo . --run "${W8_DEMO_RUN:?Đặt đường dẫn gói demo test riêng}"
+backend/.venv/Scripts/python.exe -B -X utf8 scripts/verify_issue161_demo.py --repo . --run "${W8_DEMO_RUN:?Đặt đường dẫn gói demo test riêng}" --run-model
 ```
 
-Sentinel category đã được kiểm vắng trong source200 có SHA ghi ở inventory W8;
-phải kiểm lại nếu manifest demo đổi. Các request trên chạy tuần tự trong một
-process đã sẵn sàng, không phải các ca cold text-first/image-first sau restart
-riêng; không gán nhãn đó cho chúng. Curl không thay bằng chứng UI desktop/mobile.
-Nếu timeout/lỗi HTTP, giữ exit code và headers/body đã có; không retry âm thầm.
+Runner mở server HTTP localhost cổng tự chọn và schema UUID riêng, migrate 0004,
+seed metadata200 vào **schema test** rồi chạy regression và ba ca demo. Ba ca demo
+timeout15 s/retries0; helper regression dùng timeout riêng 60/90 s, không gán thành
+timeout UI. Invalid input 400, missing collection 503 và event failure 500 là ca
+kiểm chủ đích; helper phục hồi và kiểm response200 tiếp theo. Cuối lượt đóng server,
+client và xóa đúng schema UUID của helper; không dừng/xóa container hoặc volume.
 
-## Ghi bằng chứng sau thực hiện
+Mỗi lần model tạo thư mục `http-<UTC>-<UUID>` mới trong gói local; giữ response từng
+ca ngay cả khi HTTP bất ngờ, readiness, selected request log, audit và report cuối.
+Nếu thất bại, giữ report/repro; không retry âm thầm hoặc sửa hashes để ép đạt.
+Chưa chạy browser UI, separate-restart cold-first, full E2E hoặc benchmark trong runner.
 
-Lập một record mới cho từng lượt, gồm thời gian UTC+7, người chạy, SHA/dirty,
-mode/môi trường, manifest paths+hashes, versions và count/fingerprint trước/sau
-nếu có audit phù hợp; text hoặc image SHA, filters, HTTP status, curl exit code,
-UI desktop/mobile nếu thực hiện, X-Request-ID, search_event_id, result IDs và
-quan sát hạn chế. Không chỉ ghi `passed` mà thiếu checks và phạm vi.
+## Công bố và checklist
 
-Trên candidate có instrumentation, nối X-Request-ID -> request.completed -> event;
-đọc API/retrieval phases cùng request, không cộng spans lồng nhau. HTTP 200 chưa
-đủ chứng minh UI nhận thành công hoặc durable persistence; audit event/receipt
-qua kết nối mới READ ONLY do owner thực hiện là bước riêng.
-
-| Bằng chứng W8 mới | Trạng thái hiện tại |
-|---|---|
-| Text thật trên source/index demo cuối | Chưa chạy |
-| Image thật, provenance/license/hash ảnh | Chưa chọn ảnh và chưa chạy |
-| Empty/giới hạn qua API hoặc UI, ghi đúng lớp | Chưa chạy |
-| UI desktop/mobile và phạm vi feedback trên SHA mới | Duy đã xác nhận 2cd0e5a cho text/image, phân trang, Phù hợp; Không phù hợp chưa kiểm, formal review chờ Ready |
-| Persistence audit và index trước/sau của demo mới | Chưa chạy; không lấy audit lịch sử làm lượt mới |
-
-Không upload env/credentials, raw request ảnh, model/cache/index storage hoặc trace
-lớn. Chỉ bổ sung summary gọn và hash của evidence đã kiểm. Liên kết kết quả vào
-[trạng thái W8](../evidence/issue161-w8-status.md); chưa có đủ bằng chứng thì giữ
-acceptance criterion demo #161 chưa tích.
+Raw reports/JUnit/ảnh/cache/weights/index/credentials nằm ngoài repo; evidence
+gọn ghi SHA/size của raw artifacts, manifest/binding mới được công bố để review.
+Sau khi liên kết commit/PR, hai tiêu chí smoke/demo #161 có bằng chứng để tích;
+phần binding mới review chờ reviewer. CI, approval và merge của PR mới cập nhật
+riêng. Không đóng #161 hoặc ghi cả M7/release xong chỉ từ local pass.
