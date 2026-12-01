@@ -1,6 +1,6 @@
 # W8: quyết định thí nghiệm và giới hạn retrieval - #161
 
-Tổng hợp evidence có sẵn ngày 30/11/2026; không chạy benchmark hoặc chọn lại cấu hình.
+Tổng hợp kết quả W6/W7 và bổ sung smoke/demo ngày 01/12/2026; không chạy benchmark hoặc chọn lại cấu hình.
 [Inventory source/model/index](../guides/issue161-w8-retrieval-handoff.md).
 
 ## Quyết định từ validation
@@ -77,7 +77,7 @@ không cộng mọi phase thành tổng. Chưa thấy bằng chứng cần đổ
 [Quỳnh Anh đã tiếp nhận](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7275685643)
 và chấp nhận phần API/DB trong phạm vi các lượt đó, chọn #159 làm đường tích hợp.
 Giữ lỗi lịch sử `0210600` (UI abort/nginx 499), không áp timing mới ngược để kết
-luận root cause hoặc coi cold-start đã ổn định/đạt SLA. #147/#149 còn mở.
+luận root cause hoặc coi cold-start đã ổn định/đạt SLA. Tại snapshot 01/12, #147/#149 đã đóng và #159/#164 đã merge; việc nghiệm thu không xóa phạm vi/giới hạn của phép đo cũ.
 
 ## Bổ sung: xác nhận UI của Duy trên cùng candidate
 
@@ -100,9 +100,7 @@ xác nhận; không biến quan sát này thành sửa lỗi cold-start chung.
 Đây là evidence UI của Duy, khác máy và lượt của Khuê; không cộng thành suite mới
 hoặc coi là Chi tự chạy. Backend duration, UI time và startup có boundary khác
 nhau; không so để tuyên bố model nhanh hơn hoặc SLA. Comment chỉ có bằng chứng
-UI Phù hợp; Không phù hợp chưa kiểm. Duy chờ #159 Ready để formal review/Approve.
-Phạm vi Chi chốt: chỉ chạy smoke/demo W8 sau khi source runtime tích hợp vào develop;
-PR tài liệu #162 đã merge không tự thỏa điều kiện đó.
+UI Phù hợp tại thời điểm comment. [PR #164](https://github.com/Q-Anh2610/SE2026-T03/pull/164) sau đó bổ sung Không phù hợp: Khuê 4/4 ca âm và full 20/20, Duy độc lập 4/4; audit full 26 UI events + 10 receipts (4 UI true, 4 UI false, 2 API false). Runtime các lượt này pin 2cd0e5a, harness có provenance riêng; không gán thành Chi tự chạy hoặc phép đo trên merge commit. #159/#164 nay đã merge, gate source của Chi được đáp ứng.
 
 ## Tái lập W7 và những điều chưa chứng minh
 
@@ -128,4 +126,30 @@ Giới hạn cần trình bày trong demo:
   Demo ảnh trong index chỉ minh họa luồng, không chứng minh tìm được ảnh chưa thấy.
 - W7 vector/reopen audit không chứng minh relevance hoặc ranking tuyệt đối trên
   mọi máy. Review mapping không tự cho phép benchmark binding/runtime activation.
-- Chưa có demo W8 mới trên source/index bàn giao cuối; xem [trạng thái](../evidence/issue161-w8-status.md).
+- Demo HTTP W8 mới đã đạt trên `281f50b`, xem phần dưới và [trạng thái](../evidence/issue161-w8-status.md); browser UI và release được ghi nhận riêng.
+
+## Smoke/demo mới của Chi trên develop tích hợp
+
+Ngày 01/12/2026, source `281f50b56f556a1feb0e5340793878740644e493`, dirty=false
+theo output Git người dùng. [Evidence](../evidence/issue161-demo-20261201.json)
+phân biệt 390 regression (encoder fixture, PostgreSQL test thật, 0 failed/skipped)
+với lượt model CLIP CPU offline thật qua HTTP. Không cộng 390 với 301 cũ thành suite mới.
+
+| Ca demo HTTP | Kết quả | Backend wall ms | Client wall ms |
+|---|---|---:|---:|
+| Prompt tự viết `a blue chair with wooden legs for a reading corner` | 200, mock=false, 6/200 kết quả, nguồn clip_text_to_preview | 95.680 | 97.412 |
+| Preview indexed đã ghi license/hash | 200, mock=false, 6/200 kết quả, nguồn clip_image_to_preview | 312.031 | 313.079 |
+| Category sentinel vắng trong source | 200, results=[], total=0 | 55.220 | 55.776 |
+
+Startup tới hai adapter ready: 12.509 s, gồm fixed warmup; không gọi startup là
+latency request. Các số trên là ba quan sát tuần tự sau readiness, không phải
+benchmark/p50/p95, không so trực tiếp với các máy/protocol ở bảng latency cũ.
+Ảnh cùng input index chỉ kiểm luồng; empty do filter không chứng minh nhận biết
+query ngoài miền. Không dùng ranking quan sát làm expected IDs hoặc tune model.
+
+HTTP regression dùng helper hiện có: pagination/filters/detail/versions, invalid
+input, thiếu collection 503, lỗi ghi event 500 rồi recovery 200. Có 15 committed
+events trong schema test, trong đó ba ca demo được audit qua kết nối mới READ ONLY.
+Fingerprint hai index copy và 207 file reference giữ nguyên. Không có browser UI,
+full E2E, cold-first restart hoặc benchmark mới trong lượt này. Binding demo mới
+đã version hóa và còn chờ reviewer của phần bàn giao; #150/#165 của Khuê theo dõi riêng.

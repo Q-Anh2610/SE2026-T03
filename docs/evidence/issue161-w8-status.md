@@ -1,45 +1,74 @@
-# W8 #161: kiểm chứng, blockers và cập nhật theo bằng chứng
+# W8 #161: kiểm chứng, trạng thái và phần bàn giao còn lại
 
-Snapshot kiểm chứng ban đầu ngày 30/11/2026 (UTC+7), phần Chi: nhánh
-`docs/161-retrieval-handoff`, nền code `fb9d0b22af794e795545ec7d3b94f0e440d564d3`;
-301 fixture tests/verifier chạy khi tài liệu chưa commit.
-Source/branch/clean status trước khi tạo nhánh lấy từ output Git người dùng cung
-cấp, không phải agent tự chạy Git. [Inventory](issue161-artifact-inventory.json)
-ghi hashes source modules/pins của snapshot ban đầu; không sửa inventory/raw
-reports để gán commit hoặc trạng thái approval/merge mới.
+Cập nhật 01/12/2026 (UTC+7). Owner Chi. Runtime đã tích hợp trước khi chạy:
+[#159](https://github.com/Q-Anh2610/SE2026-T03/pull/159) merge `0a61806`,
+[#164](https://github.com/Q-Anh2610/SE2026-T03/pull/164) merge
+`281f50b56f556a1feb0e5340793878740644e493`. GitHub develop vẫn ở SHA này khi
+đối chiếu. [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147) và
+[#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149) đã đóng.
 
-## Cập nhật sau PR tài liệu #162 và gate demo
+## Lượt W8 mới đã thực hiện
 
-- [#162](https://github.com/Q-Anh2610/SE2026-T03/pull/162) có head `e45aad9ed837edb8721689f38cedbdd1dd5fb7b6`,
-  [Quỳnh Anh Approve](https://github.com/Q-Anh2610/SE2026-T03/pull/162#pullrequestreview-6113903954)
-  và merge vào develop tại [1751e61](https://github.com/Q-Anh2610/SE2026-T03/commit/1751e6193bb1b6b5abbdb6391fb11bf640b1969e).
-  GitHub có 6/6 check runs success trên head: [CI](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414406869),
-  [contract/frontend](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414406995),
-  [Docker](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414407050),
-  [branch policy](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46414407077).
-  Danh mục required checks chưa xác minh riêng qua API cấu hình; không suy từ merge.
-- Người dùng đã cập nhật checklist [#161](https://github.com/Q-Anh2610/SE2026-T03/issues/161)
-  và [comment sau merge #162](https://github.com/Q-Anh2610/SE2026-T03/pull/162#issuecomment-7281519728).
-  #161 còn mở, ô smoke/demo và required checks chưa tích.
-- [Duy đã xác nhận UI trên 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570)
-  ở phạm vi text/image-first, kết quả/phân trang desktop/mobile và Phù hợp.
-  Không phù hợp chưa kiểm; formal Approve #159 chờ Ready. Không ghi Duy chưa phản hồi.
-- #159 vẫn Open/Draft tại 2cd0e5a, chưa merge. Phạm vi Chi chốt: **chỉ chạy smoke/demo
-  sau khi source runtime được tích hợp vào develop**. Merge #162 là docs, không phải runtime.
-- Nhánh nối tiếp `docs/161-demo-evidence` được người dùng tạo từ origin/develop
-  1751e61; chưa có commit/PR mới cho phần cập nhật này tại thời điểm chuẩn bị.
+Người dùng tự tạo nhánh `test/161-search-demo` từ origin/develop, tự chạy lệnh
+model và xác nhận working tree sạch. Source measured là `281f50b`, dirty=false;
+runner ở ngoài checkout. File runner được công bố sau với cùng SHA-256, không
+gán phép đo cho commit tài liệu/tool tương lai. [Evidence mới](issue161-demo-20261201.json)
+ghi môi trường, versions, input, request/event IDs, selected phase logs và hashes raw artifacts.
 
-Kiểm đầu vào local mới: [preflight JSON](issue161-demo-input-preflight-20261130.json).
-200/200 preview khớp SHA-256, source/ready manifests khớp pins, 200 asset IDs và
-200 preview hashes duy nhất. Cache đúng CLIP revision có config/tokenizer/processor
-và pytorch_model.bin; chỉ kiểm sự hiện diện, không đọc weights/nạp model. Reference
-storage có meta.json nhưng không mở client/storage. Không chạy retrieval/benchmark.
+| Kiểm chứng | Kết quả | Phạm vi |
+|---|---|---|
+| Regression source tích hợp | **390 passed**, 0 errors/failures/skipped, pytest 114.48 s | 15 unit files + 5 integration files; encoder fixture, PostgreSQL test thật; không nạp weights hoặc chạy Git |
+| Startup CLIP CPU offline | Text/image adapters ready; **12.509 s**, gồm warmup | `service/service`, mock=false; không phải cold-first request test |
+| Demo text/image/empty | **3/3 HTTP 200**; 6/6/0 results | Ba requests tuần tự sau readiness, timeout 15 s, retries=0; không browser UI |
+| Persistence demo | **3/3** event/query/filter/versions/result IDs khớp | Kết nối PostgreSQL mới với transaction READ ONLY; không dùng response 200 thay audit |
+| Request trace | **3/3** X-Request-ID nối request.completed có phases | API/retrieval spans lồng nhau; không cộng thành tổng latency |
+| HTTP regression thật | Text 5 events; image 6 cases + recovery; tổng **15 events** kể cả 3 demo | Pagination/detail/filters/empty/versions; invalid input 400, missing collection 503, event failure 500, recovery 200 |
+| Index/reference | Hai bản sao **200 points**, fingerprint trước/sau bằng nhau; **207 files** hash giữ nguyên | Không mở reference bằng QdrantClient; không rebuild/index writer/reindex |
 
-Công cụ chưa kết nối được Docker Linux engine (named pipe không có), và path
-data/runtime/issue149 không hiện diện trên máy Chi. Đây là quan sát local, không
-kết luận môi trường của Khuê/Duy hoặc các runtime paths khác không tồn tại. Chưa
-chứng minh readiness DB/index/API/UI hoặc demo đạt. Không tự khởi động/dọn stack,
-copy storage đang có writer, tải model hay rebuild để vượt gate.
+Test files, hashes, raw-artifact hashes và số status request được ghi trong JSON.
+JUnit mới giữ ngoài repo, SHA có trong evidence. Không cộng 390 với các lượt cũ.
+Hai bản sao Qdrant độc lập tránh lock dùng chung. PostgreSQL 17 dùng container
+tmpfs mới, chỉ publish localhost; helper migrate 0004 và cuối lượt chỉ xóa schema
+UUID do chính nó tạo. Không dọn container/volume hoặc sửa .env của repo.
+
+Binding demo dùng CLIP reference W6, source200 và ready gốc giữ nguyên. Manifest
+text mới cùng alias checksum trong text-ready được công bố ở
+[binding](issue161-demo-20261201/binding.json) và
+[manifest](issue161-demo-20261201/text-index-manifest.json). Image manifest #89 giữ
+nguyên k10 lịch sử; HTTP image dùng policy k200. Không thay frozen/W7 raw artifacts,
+không tạo benchmark binding. **Review binding demo mới còn chờ reviewer PR này**;
+review mapping W7 không tự thay review mới.
+
+## Phần đã bàn giao và việc còn lại
+
+| Phạm vi | Trạng thái và bước tiếp theo |
+|---|---|
+| Docs #162/#163 | Đã Approve/merge; người dùng đã cập nhật 9/9 checklist từng PR; không sửa lại raw inventory 30/11 |
+| Runtime #159, nghiệm thu #147/#149 | #159/#164 merged; #147/#149 closed. Giữ lỗi/provenance lịch sử, không tuyên bố SLA hoặc ổn định cold-start từ lượt warm mới |
+| UI Phù hợp/Không phù hợp | Duy/Khuê đã bàn giao qua #159/#164, text/image desktop/mobile; có audit. Không còn blocker “chưa kiểm UI âm”; Chi không chạy lại browser UI |
+| W8 #161 của Chi | Regression và demo local đã đạt. Công bố evidence/tool/docs trên nhánh `test/161-search-demo`, rồi CI, reviewer khác tác giả (gồm binding), merge và cập nhật Issue theo bằng chứng |
+| #160 | Còn Open/Draft; Quỳnh Anh xử lý sau #159, không merge chồng. Không coi đây là blocker thiếu warmup trong source đã đo |
+| Hiệu năng #150/#165 | Khuê phụ trách, #165 còn Draft tại `9ed2283`; Chi đã [gửi review evidence](https://github.com/Q-Anh2610/SE2026-T03/pull/165#issuecomment-7309904339). Không dùng ba ca demo thay benchmark |
+| main/release/M7 | Quỳnh Anh/Khuê điều phối riêng; chưa xác minh release/tag trong lượt này |
+
+## Checklist #161 và PR mới
+
+- Hai tiêu chí regression/smoke và demo nay có bằng chứng local đủ để cập nhật
+  sau khi liên kết commit/PR công bố. Phân biệt fixture, model thật, HTTP và UI kế thừa.
+- Tiêu chí bảo toàn frozen/raw vẫn có hash proof; phần **binding mới được review**
+  phải chờ reviewer xác nhận. Nếu cập nhật Issue trước review, ghi rõ phần này còn
+  chờ và để tiêu chí ghép đó chưa tích; sau review mới tích lại.
+- Local tests/demo không thay CI. Các ô required checks, approval, trao đổi chặn và
+  merge của PR mới chỉ tích sau quan sát tương ứng; #162/#163 hoàn tất không thay chúng.
+- Không đóng #161 trước khi evidence được bàn giao/review/tích hợp theo quy trình.
+  Không thay checklist hoặc tự đóng Issue/PR của owner khác.
+
+## Bằng chứng lịch sử 30/11 giữ đúng source ban đầu
+
+[Inventory gốc](issue161-artifact-inventory.json), [preflight input trước model](issue161-demo-input-preflight-20261130.json)
+và nhóm 301 bên dưới thuộc nền `fb9d0b2`; không sửa hashes để gán thành source mới.
+Các backend modules được #159 thay đổi hợp lệ được đối chiếu bằng record mới, không
+đòi toàn bộ 46 hashes source cũ còn bằng nhau trên source đã tích hợp.
 
 ## Kiểm tra frozen artifacts và byte preservation
 
@@ -100,51 +129,3 @@ người dùng chạy trong terminal nếu cần; chưa có kết quả mới ch
 
 Kết quả 301 là một nhóm kiểm tra xác định trên nền develop, không phải full suite,
 CI, regression trên candidate #159, smoke model thật hoặc demo W8.
-
-## Evidence kế thừa, không chạy lại
-
-| Evidence | Trạng thái được kế thừa | Giới hạn |
-|---|---|---|
-| #114/#130, ADR/config W6 | Đã khóa lựa chọn/pins; #128/#133 báo cáo held-out sau khóa | Text fusion evaluation không phải API CLIP; không tune lại |
-| #135/#144 | Chi rebuild CLIP/E5 200/200 và 310 regression; Khuê tái lập độc lập và review mapping PASS | Không đổi raw pending/authorization; chưa có binding benchmark/activation mới |
-| #148/#152 | Docker infrastructure đã kiểm/merge | Search/feedback mặc định mock; không phải semantic E2E |
-| Timing Chi `830189e` + #159 | Source timing đã tích hợp vào candidate `2cd0e5a` | Không cherry-pick/tạo PR timing trùng |
-| Khuê runtime trên `2cd0e5a` | Full 16/16; text-first 1/1; image-first 1/1; audit và fingerprint giữ nguyên | Không gán cho develop/main hoặc Chi tự chạy; chưa chứng minh SLA/độ ổn định cold-start |
-| Chi/Quỳnh Anh review #149; Duy comment #159 | Chi hoàn tất review encoder/search; Quỳnh Anh xác nhận API/DB; Duy đã xác nhận UI source mới trong phạm vi bàn giao | Còn UI Không phù hợp, formal review khi Ready và nghiệm thu/tích hợp; không ghi các owner chưa phản hồi phần đã xác nhận |
-
-Nguồn chi tiết và links review ở [tổng kết](../evaluation/issue161-retrieval-summary.md)
-và [bàn giao source/index](../guides/issue161-w8-retrieval-handoff.md).
-
-## Blockers và người phối hợp
-
-| Việc còn chờ | Owner/phối hợp | Issue/PR gốc và bước tiếp theo |
-|---|---|---|
-| Chốt tích hợp runtime; candidate #159 vẫn Open/Draft | Quỳnh Anh, reviewer được giao | [#159](https://github.com/Q-Anh2610/SE2026-T03/pull/159), [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147); xử lý #160 sau #159, không merge chồng |
-| UI Không phù hợp và formal review #159 | Duy + Quỳnh Anh chốt phạm vi | [Duy đã xác nhận UI 2cd0e5a](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7278034570); còn Không phù hợp chưa kiểm và formal review chờ Ready; không yêu cầu lặp các ca đã đạt |
-| Source runtime đã tích hợp, index/môi trường và demo mới | Chi + Quỳnh Anh/Khuê/Duy | [#161](https://github.com/Q-Anh2610/SE2026-T03/issues/161); chờ runtime vào develop theo phạm vi đã chốt, sau đó theo [demo guide](../guides/issue161-search-demo.md); đầu vào local đã preflight, Docker/runtime riêng chưa sẵn sàng |
-| Nghiệm thu E2E tổng thể/cold-start | Quỳnh Anh + Khuê, các owner | [#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149), #147; giữ lỗi lịch sử, chỉ bổ sung ca owner chỉ rõ, không lặp nguyên bộ đã đạt |
-| Báo cáo hiệu năng W7 | Khuê | [#150](https://github.com/Q-Anh2610/SE2026-T03/issues/150); timing chẩn đoán không hoàn tất benchmark này |
-| PR tài liệu #162 và phần nối tiếp demo | Chi tự thao tác Git/GitHub, reviewer khác tác giả | #162 đã Approve/merge, 6/6 check runs trên head thành công; #161 còn mở, required checks chờ xác nhận danh mục và smoke/demo còn thiếu |
-| Release/main/M7 | Quỳnh Anh + Khuê theo phân công | [#146/#154](https://github.com/Q-Anh2610/SE2026-T03/pull/154); ngoài phạm vi nghiệm thu W8 phần Chi |
-
-## Cách cập nhật checklist #161/PR
-
-Không tự sửa GitHub. Bảng dưới giữ điều kiện bằng chứng cho từng tiêu chí;
-trạng thái đã cập nhật sau #162 được ghi ở phần đầu. Các mục đủ bằng chứng đã
-được người dùng tích; local không thay CI/review/merge. Smoke/demo còn thiếu.
-
-| Tiêu chí #161 | Bằng chứng hiện có | Phần cần giữ rõ khi cập nhật |
-|---|---|---|
-| Source/SHA/môi trường/phạm vi | Bàn giao source và môi trường regression trên fb9d0b2 | Source/index demo cuối còn chờ; không tuyên bố release |
-| Bảng versions/model/index | Inventory và bảng runtime/W6/W7 đầy đủ cho snapshot hiện tại | Gắn commit/PR thật; dòng index demo vẫn pending |
-| Bảo toàn frozen/raw, mapping nếu có | Verifier và byte inventory khớp; không tạo binding mới | Mapping W7 review kế thừa, authorization lịch sử giữ nguyên |
-| Tổng kết thí nghiệm/giới hạn | ADR + reports có nguồn, validation/test/boundaries tách rõ | Gắn tài liệu đã push, không ghi chạy benchmark mới |
-| Regression/smoke phù hợp | Nhóm fixture 301 + verifier local pins; smoke/evidence W7 kế thừa | Giữ chưa hoàn tất nếu yêu cầu smoke trên source bàn giao cuối chưa đáp ứng |
-| Hướng dẫn và bằng chứng demo | Kịch bản đã có | **Chưa tích**: chưa có lượt text/image/empty W8 mới |
-| Tồn đọng có owner/status/link | Bảng blockers trên | Cập nhật khi source/UI/CI thay đổi |
-| Bàn giao docs/contributions bằng link thật | #162 đã Approve/merge, có link commit/PR thật; người dùng đã cập nhật #161 | Đã bàn giao phần tài liệu; phần demo vẫn còn chờ |
-
-PR #162 đã có local checks, 6 check runs thành công, formal Approve và merge
-được quan sát riêng. Ô required checks chưa tích vì chưa xác minh danh mục; không
-đánh đồng với 6 check runs. Các PR runtime/nối tiếp có head/checks/review riêng.
-Không đóng #161, #147/#149, milestone hoặc phát hành tag khi smoke/demo còn thiếu.
