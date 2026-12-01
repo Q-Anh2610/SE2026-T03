@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.text_search import TextSearchCandidates, TextSearchFilters
 from app.search.qdrant_store import QdrantStore
+from app.search.retrieval_timing import retrieval_phase
 from app.search.vector_search import SearchUnavailableError, search_by_vector
 
 
@@ -98,7 +99,9 @@ class ImageSearchService:
         retrieval = ImageRetrievalConfig.for_limit(candidate_limit)
         filters = TextSearchFilters.model_validate(
             filters.model_dump() if isinstance(filters, TextSearchFilters) else filters)
-        with decode_query_image(image_bytes) as image:
+        with retrieval_phase("image_decode"):
+            image = decode_query_image(image_bytes)
+        with image:
             def encode_query():
                 vectors = self.encoder.encode_images([image], batch_size=1)
                 if not isinstance(vectors, list) or len(vectors) != 1:

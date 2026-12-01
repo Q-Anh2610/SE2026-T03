@@ -1,12 +1,14 @@
 """Request tracing ASGI: JSON allowlist, không đọc body/query/header đầu vào."""
 
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
 import logging
 from time import perf_counter
 from uuid import uuid4
+
+from app.search.retrieval_timing import RetrievalTimings, current_retrieval_timings
 
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
@@ -23,6 +25,8 @@ class RequestTrace:
     status: int | None = None
     error_code: str | None = None
     stage: str | None = None
+    search_phases_ms: dict[str, float] = field(default_factory=dict)
+    search_failed_phases: list[str] = field(default_factory=list)
 
 
 current_trace: ContextVar[RequestTrace | None] = ContextVar("request_trace", default=None)
@@ -88,6 +92,8 @@ class RequestLoggingMiddleware:
             return
         trace = RequestTrace(scope, str(uuid4()), perf_counter())
         token = current_trace.set(trace)
+        retrieval_timings = RetrievalTimings(scope)
+        retrieval_token = current_retrieval_timings.set(retrieval_timings)
         completed = False
         failed = False
 
@@ -127,10 +133,15 @@ class RequestLoggingMiddleware:
                 level = (logging.ERROR if failed or not completed or (trace.status or 0) >= 500 else
                          logging.WARNING if (trace.status or 0) >= 400 else logging.INFO)
                 payload = _payload(self.logger, "request.completed")
+                if trace.search_phases_ms:
+                    payload['search_phases_ms'] = dict(trace.search_phases_ms)
+                    payload['search_failed_phases'] = list(trace.search_failed_phases)
+                payload.update(retrieval_timings.log_fields())
                 payload["outcome"] = ("aborted" if not completed else
                                       "failed" if failed or (trace.status or 0) >= 500 else "completed")
                 _emit(self.logger, level, payload)
             finally:
+                current_retrieval_timings.reset(retrieval_token)
                 current_trace.reset(token)
 
 
