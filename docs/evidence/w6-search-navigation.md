@@ -67,3 +67,23 @@ Ngày 28/11/2026, từ `frontend/`:
 - `npm run test:e2e`: build đạt và 52/52 Playwright tests đạt.
 - Playwright dùng fixture/HTTP giả lập; đây không phải kiểm chứng tích hợp
   API/DB/index thật hoặc phiên thử với người dùng.
+
+## Kiểm tra sau khi đồng bộ `develop` — 01/12/2026
+
+Nhánh `fix/151-search-navigation` được đồng bộ với `origin/develop` tại
+`39e3f885bd428620f92104b79f9858b10d84d524`; commit đồng bộ là `78bf273`.
+Từ `frontend/` trên nội dung sau đồng bộ:
+
+- `npm run lint`: đạt.
+- `npm run typecheck`: đạt.
+- `npm run test:coverage`: **605/605 tests**, 26 files; statements 99.24%,
+  branches 98.49%, functions 99.22%, lines 99.88%.
+- `npm run test:e2e`: production build đạt và **52/52 Playwright tests** đạt
+  trong 35.3 giây, 2 workers, desktop/mobile.
+- `git diff --check` và `git diff --cached --check`: đạt khi giải quyết xung
+  đột đồng bộ; không còn unmerged paths.
+
+Playwright dùng fixture và HTTP giả lập. Đây là kiểm tra kỹ thuật do Duy chạy,
+không phải phiên user testing với người tham gia thật. Tiêu chí user testing
+trong Issue #151 vẫn chưa có bằng chứng và cần để chưa tích; PR #155 tiếp tục
+Draft cho đến khi có phản hồi người dùng và review/tích hợp theo quy trình.
