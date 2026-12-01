@@ -36,6 +36,9 @@ test-results/
 /data/benchmark/objaverse/previews_by_candidate_order/
 /data/benchmark/query_images/source_candidates/
 
+# #150: append-only live progress; complete raw samples are in worker JSON reports.
+/evaluation/results/issue150-*/*.samples.jsonl
+
 # Local editor and temporary files
 .idea/
 .vscode/

@@ -1,5 +1,9 @@
 # Evaluation CLI
 
+Đo hiệu năng W7 trên cấu hình đã khóa: [runbook #150](../docs/guides/performance-w7.md).
+Runner dùng service CLIP/E5/RRF và image hiện có, tách cold/warm, p50/p95 và
+throughput tuần tự; không thay adapter CLI hoặc default API.
+
 CLI điều phối benchmark và gọi Search API của sản phẩm qua `ProductSearch` seam;
 không có thuật toán retrieval riêng trong `evaluation/`. Adapter HTTP mặc định
 gọi `POST /api/v1/search/text`.
