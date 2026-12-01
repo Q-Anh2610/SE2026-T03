@@ -94,3 +94,30 @@ Các tests fixture của [module timing](../../evaluation/performance.py) chỉ 
 phương pháp percentile, phase/error accounting, version pins và guard output;
 không thay thế lượt model thật. Đọc [báo cáo #150](../evaluation/issue150-w7-performance.md)
 để biết kết quả/môi trường/giới hạn thực tế đã chạy.
+
+## Đối chiếu byte khi review trên checkout khác
+
+SHA-256 trong provenance là **hash raw bytes thực đọc lúc đo**, bao gồm line
+endings; đây không phải hash nội dung đã chuẩn hóa. Giữ nguyên provenance,
+input hashes, storage audit và raw của cả run1/run2, kể cả khi checkout Git hiện
+tại có line endings khác. Commit công bố hoặc sửa tài liệu sau đó không tạo ra
+lượt benchmark mới và không thay SHA/base của lượt đã chạy.
+
+Khi [Chi đối chiếu 33 source modules](https://github.com/Q-Anh2610/SE2026-T03/pull/165#issuecomment-7309904339)
+ở commit `9ed2283ef0edefe5e4ff32ad291bc6d70a6ba2fe`, **5 hash khớp raw trực tiếp**;
+**28 file còn lại khớp nội dung sau đối chiếu CRLF của Windows với LF trong
+snapshot/Git blob**. Không gọi 28 trường hợp này là raw-hash match hoặc code
+drift. Nếu cần so nội dung, chỉ chuyển CRLF sang LF trên bản đọc trong bộ nhớ
+hoặc dùng Git blob/checkout LF; ghi riêng kết quả raw và kết quả chuẩn hóa.
+Không ghi ngược dữ liệu chuẩn hóa vào artifacts lịch sử.
+
+Đầu vào khóa có byte policy riêng trong [`.gitattributes`](../../.gitattributes)
+(LF, CRLF hoặc giữ nguyên bytes theo từng đường dẫn). **Không normalize hàng
+loạt config, query/qrels, manifests hoặc JSON đã lưu để làm hash khớp**; checker
+đầu vào vẫn phải so raw bytes với pins. Nếu không khớp, dừng và khôi phục đúng
+file/handoff đã khóa trước khi chạy lượt mới, không sửa pin để vượt kiểm tra.
+
+Review của Chi kiểm độc lập 12 file có trong snapshot và 7 local bindings;
+12 query images không có trên máy reviewer nên chưa được kiểm độc lập. Việc
+đối chiếu storage hashes ở review dựa trên evidence đã công bố, không phải
+truy cập lại storages của người đo hoặc chạy lại benchmark model thật.

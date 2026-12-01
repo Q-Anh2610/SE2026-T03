@@ -10,8 +10,8 @@ local; không thay model/index/config/query/qrels hoặc bật runtime dùng chu
 **Kết quả đo được tạo trước commit công bố trên diff local.** HEAD/base khi đo:
 `281f50b56f556a1feb0e5340793878740644e493`, nhánh
 `test/150-w7-performance-benchmark`, `working_tree_dirty=true`. Không gán commit
-tạo sau cho lượt đo này. Review/tích hợp/nghiệm thu Issue là bước riêng, chưa
-xác nhận CI của phần bổ sung hoặc approval từ Chi/Quỳnh Anh. Code, protocol và
+tạo sau cho lượt đo này. Review/tích hợp/nghiệm thu Issue là bước riêng; xác nhận
+phạm vi của Chi/Quỳnh Anh được ghi bên dưới, chưa thay thế formal Approve. Code, protocol và
 raw JSON được bàn giao trên [nhánh nhiệm vụ](https://github.com/Q-Anh2610/SE2026-T03/tree/test/150-w7-performance-benchmark);
 SHA công bố và PR review được ghi trong bàn giao Issue #150. Việc công bố không
 biến kết quả local thành lượt chạy mới trên commit đó.
@@ -158,9 +158,31 @@ mẫu vào run2. Hash inputs/source/storage của run1 cũng giữ nguyên trong
   chưa đồng nhất phương pháp/điều kiện.
 - Qdrant local trên 200 candidates, đầy đủ audits của sản phẩm; không suy throughput
   khi chuyển sang server, nhiều người dùng hoặc dataset lớn.
-- Chưa có retest độc lập của Chi/Quỳnh Anh hoặc CI/PR cho diff #150. Khuê phụ trách
-  harness/report; **Lê Thị Linh Chi** phối hợp review model/index/freeze, **Vũ Nguyễn
+- Chưa có lượt benchmark model thật được Chi/Quỳnh Anh chạy lại độc lập. Khuê phụ
+  trách harness/report; **Lê Thị Linh Chi** review model/index/freeze, **Vũ Nguyễn
   Quỳnh Anh** review giới hạn khi liên hệ với API/DB/demo. Issue chưa tự đóng.
+
+## Phản hồi review trên PR #165
+
+- [Chi — model/index và phương pháp đo](https://github.com/Q-Anh2610/SE2026-T03/pull/165#issuecomment-7309904339),
+  tại `9ed2283ef0edefe5e4ff32ad291bc6d70a6ba2fe`: không có blocker trong bindings
+  và phương pháp từ source/evidence đã công bố; kiểm độc lập số worker/calls,
+  percentile/throughput và đối chiếu hashes. Chi chạy fixture suite riêng đạt
+  **141 passed, 29.69s, Python 3.13.7**; đây không phải lượt đo model thật hoặc
+  tests của Khuê. Trong 33 source modules, 5 khớp raw và 28 khớp nội dung khi đối
+  chiếu CRLF/LF; xem [byte policy trong runbook](../guides/performance-w7.md#đối-chiếu-byte-khi-review-trên-checkout-khác).
+  Reviewer kiểm được 12 snapshot files + 7 local bindings; thiếu 12 query images.
+  Đối chiếu storage là từ evidence, không kiểm trực tiếp lại storage của Khuê.
+- [Quỳnh Anh — provenance/API/DB/demo](https://github.com/Q-Anh2610/SE2026-T03/pull/165#issuecomment-7312441354),
+  tại `f857d33f43d21e8c3779f8fc4665e08b3155b69d`: chấp nhận report/runbook làm đầu
+  vào hiệu năng cho readiness #146 trong phạm vi **service CPU/Qdrant local**;
+  không yêu cầu đổi API/DB/contract. Đây là source/docs review, chưa chạy lại
+  benchmark hoặc kiểm độc lập toàn bộ raw/input/storage hashes. HTTP/UI/DB vẫn
+  dùng bằng chứng #149 riêng; không suy ra toàn M6/W7 hoặc #146 đã nghiệm thu.
+- Yêu cầu làm rõ LF/CRLF đã được bổ sung trong runbook; không sửa raw hashes,
+  protocol, code đo hoặc kết quả của cả hai lượt. Mô tả PR/checklist Issue theo
+  dõi CI trên HEAD mới nhất, formal Approve, tích hợp và nghiệm thu riêng; các
+  comment xác nhận phạm vi nêu trên không phải Approve.
 
 ## Checklist triển khai/kiểm chứng và review
 
@@ -173,5 +195,9 @@ mẫu vào run2. Hash inputs/source/storage của run1 cũng giữ nguyên trong
 - [x] 141 regression tests đạt; kiểm độc lập counts/arithmetic/hashes đạt.
 - [x] Chuẩn bị bộ code/protocol/report/raw JSON để bàn giao trên nhánh nhiệm vụ;
   giữ đúng provenance trước commit. Trạng thái push/PR xem bàn giao Issue #150.
-- [ ] Chi/Quỳnh Anh review, CI trên commit công bố và nghiệm thu/tích hợp theo
-  quy trình nhóm; không lấy local tests thay CI/approval.
+- [x] Chi xác nhận model/index và phương pháp đo trong phạm vi source/evidence;
+  Quỳnh Anh xác nhận provenance/giới hạn và nhận báo cáo làm đầu vào #146.
+- [x] Bổ sung byte policy LF/CRLF theo review, giữ nguyên bằng chứng run1/run2.
+- [ ] CI trên HEAD mới nhất, formal Approve và nghiệm thu/tích hợp theo quy trình
+  nhóm; xem trạng thái hiện tại trên [PR #165](https://github.com/Q-Anh2610/SE2026-T03/pull/165),
+  không lấy local tests hoặc comment xác nhận phạm vi thay CI/approval.
