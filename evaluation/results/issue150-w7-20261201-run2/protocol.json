@@ -1,0 +1,26 @@
+{
+  "schema_version": "issue150-performance-protocol-v1",
+  "config_sha256": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5",
+  "scope": "product_search_services_cpu_local_qdrant",
+  "seed": 0,
+  "torch_threads": 4,
+  "torch_interop_threads": 4,
+  "cold_processes_per_kind": 3,
+  "cold_query_policy": "first_test_query_in_pinned_csv",
+  "warmup_calls_per_kind": 5,
+  "warm_repetitions_per_query": 3,
+  "warm_order": "seeded_shuffle_each_pass",
+  "percentile": "nearest_rank",
+  "workers": 1,
+  "retries": 0,
+  "worker_timeout_seconds": 600,
+  "reference_fingerprints": {
+    "clip": "5db69a3156a6b1a428d1f0c1f7d2d891c9ec99266d55ebc7d93a7926fb2093e9",
+    "e5": "91a0cb9729333d90b38677fa740832a424be57e9d029f896a2c42eb0fdc1be1f"
+  },
+  "network_downloads_enabled": false,
+  "query_qrels_or_selection_changes": false,
+  "shared_runtime_activation": false,
+  "http_or_database_latency_measured": false,
+  "latency_budget_ms": null
+}

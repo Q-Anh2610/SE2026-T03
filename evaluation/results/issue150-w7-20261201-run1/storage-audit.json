@@ -1,0 +1,27 @@
+{
+  "before": {
+    "clip": {
+      "collection/issue89_image_previews/storage.sqlite": "a03e10dec77dd34e317a1843deba85933dd94041d11bc33f6d6e5dcd0bbed8ca",
+      "meta.json": "501a8a30698552f9cafcac899f08115d3c51051c35f51641fc5e6458bb8c7b6d"
+    },
+    "e5": {
+      "collection/issue91_e5_metadata/storage.sqlite": "3d84d988d1a8cf769419e805c2246c6cc283af3589aea3bd453a1d3308e67367",
+      "meta.json": "50ca5a8e1272644ab12a1cd771f4c8a8e98331b2044969ab0f70887667fb0234"
+    }
+  },
+  "after": {
+    "clip": {
+      "collection/issue89_image_previews/storage.sqlite": "a03e10dec77dd34e317a1843deba85933dd94041d11bc33f6d6e5dcd0bbed8ca",
+      "meta.json": "501a8a30698552f9cafcac899f08115d3c51051c35f51641fc5e6458bb8c7b6d"
+    },
+    "e5": {
+      "collection/issue91_e5_metadata/storage.sqlite": "3d84d988d1a8cf769419e805c2246c6cc283af3589aea3bd453a1d3308e67367",
+      "meta.json": "50ca5a8e1272644ab12a1cd771f4c8a8e98331b2044969ab0f70887667fb0234"
+    }
+  },
+  "preserved": {
+    "inputs": true,
+    "source_modules": true,
+    "original_storages": true
+  }
+}
