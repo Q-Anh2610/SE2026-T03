@@ -102,3 +102,25 @@ Chạy một lượt UI riêng trên app mock `http://127.0.0.1:5193/` bằng Ch
 Đây là walkthrough tự chạy bằng Playwright của Codex trên dữ liệu mock. Nó xác
 nhận thêm hành vi kỹ thuật nhưng **không phải** phiên user testing với người
 tham gia thật và không thay thế tiêu chí đầu tiên của Issue #151.
+
+## Phản hồi bộ lọc duyệt thư viện — 01/12/2026
+
+Duy gửi ảnh tại `?mode=browse&filters_open=1&filter_category=Nội+Thất`. Ảnh cho
+thấy danh mục `Nội Thất` đang điền vào form, danh sách `0 / 0`, và empty state
+đang gợi ý “Thử mô tả ngắn hơn” dù trang ở chế độ duyệt không có truy vấn.
+
+Codex tái hiện trên mock với Chrome 157: `Nội Thất` (hoa `T`) trả 0 asset;
+`Nội thất` (thường `t`, đúng giá trị fixture) trả 3. Bộ lọc dùng exact match
+metadata. Đã sửa UI để mô tả category nêu rõ phân biệt hoa/thường, được liên kết
+bằng `aria-describedby`; empty state duyệt thư viện giờ hướng dẫn kiểm tra hoặc
+đặt lại bộ lọc. Screenshot của Duy chưa xác nhận các bước mở chi tiết/quay lại,
+bản nháp/Back-Forward hoặc trình duyệt/phiên bản; cần giữ acceptance user test
+chưa tích đến khi có đủ ghi nhận và người dùng thử lại sau sửa.
+
+Sau sửa, kiểm tra trên app mock ở Chrome 157, 1440×900: route `Nội Thất` vẫn
+hiển thị `0 / 0`, helper nêu chính xác quy tắc khớp, và empty state đưa đúng
+hướng dẫn cho chế độ duyệt. `npm run lint`, `npm run typecheck`, component test
+`SearchPage.test.tsx` (36/36), coverage (606/606, 26 files) và Playwright E2E
+(52/52, desktop/mobile) đạt. E2E dùng config tạm để tái sử dụng server 5193 mà
+Duy đang mở; file config tạm đã xóa sau khi chạy. Coverage: statements 99.24%,
+branches 98.50%, functions 99.22%, lines 99.88%.

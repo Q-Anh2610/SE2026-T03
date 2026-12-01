@@ -492,7 +492,7 @@ export function SearchPage() {
                       <p className="filter-scope-note">Bộ lọc API (kết hợp AND, áp dụng trước phân trang)</p>
                       <div className="filter-fields">
                         {([['category', 'Danh mục'], ['format', 'Định dạng'], ['license', 'License'], ['face_count_min', 'Số mặt tối thiểu'], ['face_count_max', 'Số mặt tối đa']] as const).map(([key, label]) => (
-                          <label key={key} htmlFor={`filter-${key}`}>{label}<input id={`filter-${key}`} name={key} autoComplete="off" type={key.startsWith('face_count_') ? 'number' : 'text'} min={0} step={1} value={filters[key]} onChange={(event) => { setFilters({ ...filters, [key]: event.target.value }); setFormError('') }} /></label>
+                          <div className="filter-field" key={key}><label htmlFor={`filter-${key}`}>{label}</label><input id={`filter-${key}`} name={key} autoComplete="off" type={key.startsWith('face_count_') ? 'number' : 'text'} min={0} step={1} value={filters[key]} aria-describedby={key === 'category' ? 'filter-category-help' : undefined} onChange={(event) => { setFilters({ ...filters, [key]: event.target.value }); setFormError('') }} />{key === 'category' && <small className="filter-hint" id="filter-category-help">Tên danh mục phải khớp chính xác với dữ liệu, kể cả chữ hoa/thường.</small>}</div>
                         ))}
                       </div>
                       <div className="filter-actions">
@@ -542,7 +542,7 @@ export function SearchPage() {
             {category && <div className="active-filter"><span>Đang lọc: <strong>{category}</strong> · chỉ trong trang đã nhận</span><button type="button" onClick={clearFilter}>Xóa bộ lọc</button></div>}
             {isBusy && <><p className="loading-message" aria-hidden="true">{state.status === 'browsing-loading' ? 'Đang tải danh sách asset…' : 'Đang tìm asset…'}</p><div className="loading-grid" aria-hidden="true">{[1, 2, 3].map((value) => <div className="skeleton-card" key={value}><div /><span /><span /></div>)}</div></>}
             {state.status === 'error' && <div className="empty-state error-state" role="alert"><h3>Chưa thể lấy kết quả</h3><p>{state.message}</p><button className="primary-button" type="button" onClick={retry}>Thử lại</button></div>}
-            {(state.status === 'success' || state.status === 'browsing') && visibleCount === 0 && <div className="empty-state"><h3>Chưa có asset phù hợp</h3><p>Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
+            {(state.status === 'success' || state.status === 'browsing') && visibleCount === 0 && <div className="empty-state"><h3>Chưa có asset phù hợp</h3><p>{isCatalogView ? 'Kiểm tra cách viết bộ lọc hoặc đặt lại bộ lọc API để xem thư viện.' : 'Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.'}</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
             {state.status === 'success' && visibleResults.length > 0 && (
               <ul className={assetGridClass(visibleResults.length)} aria-label="Kết quả asset">
                 {visibleResults.map((result) => (

@@ -37,6 +37,26 @@ describe('search page behavior', () => {
     expect(screen.getByLabelText('Danh mục', { exact: true })).toHaveValue('')
   })
 
+  it('explains exact category matching and gives browse-specific empty-state guidance', async () => {
+    const user = userEvent.setup()
+    listAssetsMock.mockResolvedValueOnce({
+      items: [],
+      pagination: { page: 1, limit: 12, total: 0, pages: 0, has_next: false },
+      mock: true,
+    })
+    render(<App />)
+    await user.click(screen.getByText('Bộ lọc', { exact: true }))
+    const category = screen.getByLabelText('Danh mục', { exact: true })
+    expect(category).toHaveAttribute('aria-describedby', 'filter-category-help')
+    expect(screen.getByText('Tên danh mục phải khớp chính xác với dữ liệu, kể cả chữ hoa/thường.')).toBeVisible()
+    await user.type(category, 'Nội Thất')
+    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    await screen.findByRole('heading', { name: 'Chưa có asset phù hợp' })
+    expect(screen.getByText('Kiểm tra cách viết bộ lọc hoặc đặt lại bộ lọc API để xem thư viện.')).toBeVisible()
+    expect(screen.queryByText('Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.')).not.toBeInTheDocument()
+    expect(listAssetsMock).toHaveBeenCalledWith({ page: 1, limit: 12, filters: { category: 'Nội Thất' } }, expect.any(AbortSignal))
+  })
+
   it('uses the submitted query, filters and limit when navigating pages', async () => {
     const user = userEvent.setup()
     searchMock.mockImplementation(async request => ({ ...makeResponse(request.query),
