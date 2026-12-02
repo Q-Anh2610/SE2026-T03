@@ -84,6 +84,9 @@ khi cập nhật checklist/đóng #146; CI/approval của HEAD mới vẫn là b
 
 ## Checklist readiness W8 — xác nhận trong nhiệm vụ phát hành
 
+Đối chiếu trigger/check names, ruleset thực tế và cách xác minh đúng SHA theo
+[runbook CI release W8 — #168](../guides/release-ci-w8.md).
+
 - [ ] Chọn commit develop dự kiến phát hành, ghi các PR đã tích hợp.
 - [ ] Đối chiếu bàn giao W7 với đúng candidate, kiểm lại phần bị ảnh hưởng.
 - [ ] Thành viên khác tác giả dựng/smoke trên checkout/môi trường sạch, ghi cache/mức cô lập.

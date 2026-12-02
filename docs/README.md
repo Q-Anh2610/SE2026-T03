@@ -16,6 +16,8 @@
 - [Tiến độ theo tuần](weekly-progress.md): phần đã hoàn thành và việc chuyển tiếp giữa các tuần.
 - `contributions.md`: ghi đóng góp thực tế khi có; không tạo thành tích mẫu.
 - `BRANCHING.md`: quy trình Git.
+- [CI release W8 — #168](guides/release-ci-w8.md): bảng kiểm PR/release/main,
+  required checks quan sát trên GitHub và cách chạy lại, xác minh đúng SHA.
 - `STRUCTURE.md`: cấu trúc repository.
 
 Benchmark `home-interior-text-v2` đã khóa 70 query tiếng Anh và 14.000 qrels trên snapshot `home-interior-clear-200-v3`. Phép đo keyword trong báo cáo benchmark là diagnostic, không phải kết quả CLIP text retrieval. Phần retrieval thật và ranked results đủ 70 query vẫn đang chờ, được chuyển tiếp sang W3 và theo dõi tại Issue #46.
