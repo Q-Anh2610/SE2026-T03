@@ -6,11 +6,11 @@
 - `adr/`: quyết định kỹ thuật đã chốt, có lý do và tradeoff.
 - `guides/`: hướng dẫn dựng/chạy/vận hành dựa trên lệnh thực tế.
 - [E2E search W7 — #149](guides/e2e-search-w7.md): stack thật, manifests và desktop/mobile;
-  [kết quả local/lỗi còn mở](evidence/issue149-w7-search-e2e.md).
+  [kết quả local và lỗi lịch sử](evidence/issue149-w7-search-e2e.md).
 - `evaluation/`: báo cáo thí nghiệm có kết quả thật.
 - [Benchmark W2/W3](evaluation/home-interior-text-v2-keyword-baseline.md): trạng thái bộ query/qrels đã khóa, phép đo keyword diagnostic và phần CLIP text retrieval còn chờ trên snapshot nội thất.
 - [Báo cáo so sánh ban đầu W5 — #105](evaluation/issue105-w5-initial-comparison.md): CLIP/E5/RRF trên validation đã bàn giao ở #91, giới hạn ảnh và checklist kiểm chứng; xem [các bước thực hiện](guides/issue105-w5-evaluation-report.md).
-- [Bàn giao retrieval W8 - #161](guides/issue161-w8-retrieval-handoff.md): source/model/index, [tổng kết và giới hạn](evaluation/issue161-retrieval-summary.md), [kịch bản demo](guides/issue161-search-demo.md) và [kiểm chứng/blockers](evidence/issue161-w8-status.md).
+- [Bàn giao retrieval W8 - #161](guides/issue161-w8-retrieval-handoff.md): source/model/index, [tổng kết và giới hạn](evaluation/issue161-retrieval-summary.md), [demo HTTP đã chạy](guides/issue161-search-demo.md), [evidence 01/12](evidence/issue161-demo-20261201.json) và [kiểm chứng/trạng thái](evidence/issue161-w8-status.md).
 - [ADR W6 — cấu hình CLIP/E5 RRF k=20](adr/0001-w6-retrieval-config.md): lựa chọn từ validation, latency tradeoff và pins; [kiểm tra/bàn giao trước test](guides/issue114-w6-freeze.md).
 - [Quy trình gán nhãn benchmark](evaluation/benchmark-labeling.md): tiêu chí relevance, split và cách khóa benchmark.
 - [Tiến độ theo tuần](weekly-progress.md): phần đã hoàn thành và việc chuyển tiếp giữa các tuần.

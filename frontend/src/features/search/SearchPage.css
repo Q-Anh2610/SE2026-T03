@@ -410,8 +410,9 @@
 .search-page .search-filters summary { padding: 10px 0; }
 .search-page .filter-scope-note { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .search-page .filter-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
-.search-page .filter-fields label { font-size: 13px; margin: 0; }
+.search-page .filter-fields label { display: block; font-size: 13px; margin: 0; }
 .search-page .filter-fields input { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--input); }
+.search-page .filter-fields .filter-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.4; }
 .search-page .filter-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .search-page .search-filters button,
 .search-page .browse-catalog-button,

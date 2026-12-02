@@ -1,0 +1,44 @@
+{
+  "kind": "image",
+  "phase": "cold",
+  "pid": 18472,
+  "status": "complete",
+  "runtime_setup_ms": 20048.7493,
+  "model_load_ms": 1328.6732,
+  "setup_to_first_result_ms": 20526.1203,
+  "first_service_call_ms": 475.5197,
+  "samples": [
+    {
+      "query_id": "imgq0001",
+      "phase": "cold",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 475.5197,
+      "ranking_count": 200,
+      "ranking_sha256": "b6e6b42237ead072273ad6c9187e91b2ac3c9ed45094a8e7ba8ee5eeee9f5478",
+      "versions_sha256": "c1f6f6fd5dfa59e70a31eeb0f246357c0cfb43a13e18e0b23f921523445e994f"
+    }
+  ],
+  "warm_summary": null,
+  "reference_fingerprints_before_queries": {
+    "clip": "5db69a3156a6b1a428d1f0c1f7d2d891c9ec99266d55ebc7d93a7926fb2093e9"
+  },
+  "response_versions": {
+    "c1f6f6fd5dfa59e70a31eeb0f246357c0cfb43a13e18e0b23f921523445e994f": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue89-clip-preflight-76d5d2c095b6",
+      "config_version": "image-exact-all-filtered-rgb-v1-k200",
+      "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+    }
+  },
+  "torch_threads": 4,
+  "torch_interop_threads": 4,
+  "models": [
+    {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "resolved_config_commit": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "preprocessing_version": "clip-slow-processor-rgb-l2-v1"
+    }
+  ]
+}

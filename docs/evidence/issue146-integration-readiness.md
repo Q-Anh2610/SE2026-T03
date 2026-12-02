@@ -1,8 +1,8 @@
 # Bằng chứng chuẩn bị tích hợp W7 — Issue #146
 
-> Cập nhật 01/12/2026: nhánh #154 đã nhận develop `0a61806` sau merge #159.
-> Nội dung lượt 28/11 bên dưới giữ nguyên như lịch sử; cập nhật mới, nguồn E2E
-> và phần còn chờ được ghi riêng cuối báo cáo. Không gán kết quả cũ cho SHA mới.
+> Cập nhật 02/12/2026: nhánh #154 đã nhận develop `dafdafd`, gồm #164/#165/#155.
+> Các lượt 28/11 và 01/12 bên dưới giữ nguyên như lịch sử. Kết quả mới và
+> trạng thái bàn giao hiện tại ở mục cuối; không gán phép đo cũ cho SHA mới.
 
 Lượt chuẩn bị ngày 28/11/2026 (Asia/Bangkok), nhánh
 `chore/146-release-integration-readiness`; base develop
@@ -232,3 +232,114 @@ như phép chạy của #146 và không thay report lịch sử ngày 28/11.
 
 Giữ #146 và PR #154 mở/Draft. Các tiêu chí benchmark và readiness tổng thể
 chưa được tích; không mở release PR, merge develop → main hoặc tag release.
+
+## Cập nhật sau các bàn giao cuối W7 — 02/12/2026
+
+### Source và trạng thái hiện tại
+
+Nhánh PR #154 `chore/146-release-integration-readiness`, HEAD trước ghép
+`2f29253622e825247505e3fe145518da951f437b`, nhận origin/develop
+`dafdafdf6d1c42e7b7fffb96a28ceefdace38eff` bằng merge `--no-commit --no-ff`.
+Không có conflict. Chưa commit/push lần cập nhật này; code sản phẩm, tests và
+artifacts kế thừa nguyên develop. Phần chỉnh mới của #146 chỉ là README,
+readiness và báo cáo/evidence; không sửa runtime, protocol hoặc frozen inputs.
+
+- **#149 đã đóng**, [PR #164](https://github.com/Q-Anh2610/SE2026-T03/pull/164)
+  đã merge tại `281f50b56f556a1feb0e5340793878740644e493`.
+  [Report UI âm](issue149-negative-feedback-ui.md) ghi 4/4 ca riêng và full
+  20/20, audit READ ONLY lần lượt 4 events + 4 receipts âm và 26 UI events +
+  10 receipts (4 UI true, 4 UI false, 2 direct API false), index 200 không đổi.
+  Runtime vẫn là `2cd0e5a`; không gộp hai suite hoặc gọi là phép chạy trên SHA merge.
+- **#150 đã đóng**, [PR #165](https://github.com/Q-Anh2610/SE2026-T03/pull/165)
+  đã merge tại `5dd091819ddd8577c3030b0f63312524211360ac`, HEAD `46aecf9`.
+  [Report](../evaluation/issue150-w7-performance.md) và
+  [runbook](../guides/performance-w7.md) đã có raw/provenance/protocol cùng
+  lệnh tái lập. Khuê thực hiện 178/178 calls, 0 lỗi: 6 cold, 10 warm-up và
+  162 measured warm. Text dùng CLIP+E5/RRF service, image dùng CLIP, CPU/local
+  Qdrant; không phải phép đo HTTP API baseline/DB/UI. Base khi đo `281f50b`,
+  dirty=true trước commit công bố `9ed2283`; không đổi provenance sang `46aecf9`
+  hoặc SHA merge. Chi/Quỳnh Anh đã review theo phạm vi trên PR; không nhận là
+  họ đã tự chạy lại benchmark model thật.
+- **#151 đã đóng**, [PR #155](https://github.com/Q-Anh2610/SE2026-T03/pull/155)
+  đã merge tại `dafdafd`, HEAD `28c1077`. [Bằng chứng của Duy](w6-search-navigation.md)
+  có user testing thật: query `ghế`, category đúng case `Nội thất`, detail,
+  rồi query `glb` và Back khôi phục query. Phạm vi người dùng thử được ghi riêng;
+  draft chưa gửi khi điều hướng là kiểm kỹ thuật, không nhận là user testing.
+  606 component tests và 52 Playwright fixture tests là kết quả của Duy;
+  không biến chúng thành lượt semantic E2E mới của #146.
+
+### Kiểm chứng mới từ checkout sạch
+
+Lượt `20261202-59cdf0e490`, từ `2026-12-02T08:55:00.971936+00:00` đến
+`2026-12-02T09:02:00.427820+00:00` (**15:55–16:02 Asia/Bangkok**), dùng checkout
+detached sạch LF từ `dafdafd`. Project Compose, ports loopback và volumes mới;
+.env riêng từ mẫu với password ngẫu nhiên không đưa vào Git. Images/build cache
+có thể được dùng lại; không coi đây là máy vật lý mới.
+
+| Kiểm tra vừa chạy | Kết quả / giới hạn |
+|---|---|
+| Frozen Git inputs checker | Exit 0, raw config SHA-256 đúng freeze; chưa xác nhận local models/index |
+| Evaluation/frozen/RRF/auditor regression | **144 passed, 0 failed, 0 skipped**, pytest summary 144.80 s; dùng fixture, không inference model |
+| Tính độc lập raw benchmark #150 | 8 workers/PIDs, 178 calls thành công, 6 cold + 10 warm-up + 162 warm; counts/query sets từng pass, nearest-rank p50/p95, min/max và throughput khớp report |
+| Source/protocol review | Protocol raw SHA khớp; 33 source files: **5 raw matches + 28 khớp nội dung sau đối chiếu LF/CRLF trong bộ nhớ**; không ghi ngược hoặc gọi cả 33 là raw matches |
+| Compose config/build/up | Đạt; PostgreSQL/Qdrant/backend/frontend healthy, migration exit 0, revision 0004/head |
+| Verifier initial và repeat | Cả hai `infrastructure_verified`; cùng source hashes/image IDs, dùng lại đúng volumes của lượt chạy |
+| Proxy OpenAPI/SPA/health | `/openapi.json` trả 200 JSON bằng backend spec; SPA HTML/fallback và liveness vẫn đạt |
+| HTTP API smoke | Assets đọc PostgreSQL thật, mock=false và rỗng đúng DB mới; text/image 200/mock=true; feedback 201/storage=memory; invalid text 400/INVALID_REQUEST |
+| Dọn môi trường | 0 containers/volumes của project còn lại; worktree tạm đã remove, dirty=false trước/sau; không prune chung |
+
+Lệnh regression chạy từ repo root của checkout sạch, bằng venv backend hiện có
+của máy; không cài dependencies mới:
+
+```powershell
+rtk proxy <python-venv-backend> -X utf8 -B -m pytest -c backend/pytest.ini evaluation/tests backend/tests/unit/test_issue114_frozen_config.py backend/tests/unit/test_rrf.py backend/tests/unit/test_w7_e2e_audit.py -q -p no:cacheprovider
+```
+
+Dựng/smoke dùng nguyên Compose và `pwsh -NoProfile -File
+scripts/verify_docker_stack.ps1 -ProjectName <project-riêng>`, initial/repeat theo
+phần tái lập ở trên. Runtime: PowerShell 7.6.9, Docker Engine 29.8.2, Compose
+5.6.0. Không sửa script/verifier/Compose để vượt kiểm tra.
+
+Warm p50/p95 tính lại từ raw: text **1579.2682/1897.4766 ms** (126 samples),
+image **254.4324/320.7342 ms** (36 samples). Cold first-call p50/p95: text
+**1938.1063/2055.1407 ms**, image **494.4457/522.3577 ms** (3 samples/type).
+Đây là tái tính dữ liệu đã công bố, không phải latency đo lại trên máy này.
+Review không truy cập original storages/weights của Khuê và không thay thế
+audits tại thời điểm đo. Không gộp run1 partial vào run2 hoặc sửa artifact lịch sử.
+
+[JSON evidence mới](issue146/clean-integration-20261202.json), SHA-256:
+`03374a968327cb13be0c8131734042c1bf6148b18bf9442d1ec6388233f42f07`.
+Giữ checks, source/image hashes, raw report hashes, regression và raw review;
+không có .env/password, raw logs hoặc absolute worktree path. Raw JSON/logs/
+JUnit nằm ngoài Git tại `data/processed/issue146/20261202-59cdf0e490/`.
+Hai JSON lịch sử 28/11 và 01/12 không thay đổi.
+
+### Gate local inputs và nghiệm thu #146
+
+Checker `--local-inputs` trên checkout sạch dừng với:
+
+```json
+{"status":"blocked","reason":"missing_dependency:data/processed/issue89/clip-preflight-76d5d2c095b6/index-manifest.json","models_loaded":false,"benchmark_executed":false,"test_authorized":false}
+```
+
+Trên working copy chính, checker dừng sớm hơn ở raw-hash mismatch `queries.csv`
+do bytes xuống dòng đã ghi trong lịch sử. Không sửa queries, pins hoặc artifacts
+để vượt gate; checkout sạch LF giúp tách lỗi bytes khỏi thiếu local binding.
+Không tự tải dataset/model, thay index 200 bằng index 354, hoặc dùng rebuild #135
+thay binding W6. Nếu cần lượt model độc lập trên máy Quỳnh Anh, Khuê/Chi bàn giao
+đúng local manifest/corpus/query images/reference storages và cache offline, rồi
+chạy nguyên [runbook #150](../guides/performance-w7.md) với output mới.
+
+| Tiêu chí #146 | Bằng chứng hiện tại |
+|---|---|
+| Dựng/smoke checkout sạch | Đạt ở lượt mới `dafdafd`, initial/repeat và HTTP probes; chỉ phạm vi hạ tầng/mock đã ghi |
+| Benchmark tái lập, provenance/giới hạn | Đã nhận phép đo thật/runbook/raw đã nghiệm thu #150 và đối chiếu lại arithmetic/source. **Chưa chạy model độc lập tại máy này** vì thiếu local binding; giữ rõ khác biệt khi review tiêu chí, không tự tích chỉ từ fixture tests |
+| Blocker có repro/ưu tiên/issue | Proxy #158 và cold-start #147/#159 có lịch sử/bằng chứng; gate local reproduction là thiếu môi trường, không phải bug sản phẩm; owner/bước tiếp trong readiness |
+| Checklist W8 CI/review/demo | Đã lập tại [readiness](../release/w7-integration-readiness.md); các gate release giữ chưa tích |
+
+Phần tài liệu và kiểm tra tích hợp khả dụng của #146 đã cập nhật xong; không còn
+ghi #149/#150/#151 là đầu vào chưa bàn giao. Nhờ Khuê review #154, gồm cách chấp
+nhận bằng chứng tái lập #150 cho tiêu chí #146. Không tự đóng issue, chuyển Draft,
+hoặc coi checks/approval của các PR đầu vào là CI/review của HEAD mới #154.
+Nếu yêu cầu model rerun độc lập trên máy này, giữ gate đó mở đến khi đủ inputs.
+Chưa mở release PR, merge develop → main hoặc tạo tag.

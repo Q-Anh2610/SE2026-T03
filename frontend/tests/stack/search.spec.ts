@@ -196,19 +196,28 @@ test('image AND filters and empty state', async ({ page }) => {
 })
 
 for (const kind of ['text', 'image'] as const) {
-  test(`${kind} UI feedback is accepted by PostgreSQL mode`, async ({ page }) => {
-    const body = await (kind === 'text' ? textSearch(page) : imageSearch(page))
-    const first = cards(page, kind).first()
-    // Start listening before click; keep the failed contract/UI assertion visible.
-    let saved: Response | undefined
-    page.on('response', response => { if (new URL(response.url()).pathname === '/api/v1/feedback') saved = response })
-    await first.getByRole('button', { name: 'Phù hợp', exact: true }).click()
-    await expect(first.getByRole('status')).toHaveText('Đã lưu đánh giá.')
-    expect(saved).toBeDefined()
-    expect(saved!.status()).toBe(201)
-    expect(await saved!.json()).toMatchObject({ search_event_id: body.search_event_id,
-      asset_id: body.results[0].asset.asset_id, relevance: true, storage: 'postgresql', mock: false })
-  })
+  for (const relevance of [true, false]) {
+    test(`${kind} UI ${relevance ? '' : 'negative '}feedback is accepted by PostgreSQL mode`, async ({ page }, testInfo) => {
+      const body = await (kind === 'text' ? textSearch(page) : imageSearch(page))
+      const first = cards(page, kind).first()
+      // Start listening before click; keep the failed contract/UI assertion visible.
+      let saved: Response | undefined
+      page.on('response', response => { if (new URL(response.url()).pathname === '/api/v1/feedback') saved = response })
+      await first.getByRole('button', { name: relevance ? 'Phù hợp' : 'Không phù hợp', exact: true }).click()
+      await expect(first.getByRole('status')).toHaveText('Đã lưu đánh giá.')
+      expect(saved).toBeDefined()
+      expect(saved!.status()).toBe(201)
+      const expected = { search_event_id: body.search_event_id,
+        asset_id: body.results[0].asset.asset_id, relevance }
+      expect(saved!.request().postDataJSON()).toEqual(expected)
+      const receipt = await saved!.json()
+      expect(receipt).toMatchObject({ ...expected, storage: 'postgresql', mock: false })
+      await testInfo.attach('ui-feedback-receipt', {
+        body: JSON.stringify({ query_type: kind, expected_relevance: relevance, receipt }),
+        contentType: 'application/json',
+      })
+    })
+  }
 }
 
 test('direct API feedback and invalid input use real endpoints', async ({ request }, testInfo) => {

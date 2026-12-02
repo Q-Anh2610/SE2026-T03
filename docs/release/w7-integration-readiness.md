@@ -1,112 +1,101 @@
 # W7/M6 — Tích hợp và chuẩn bị phát hành W8 (#146)
 
-Trạng thái ngày 01/12/2026: **đã cập nhật runtime, còn chờ benchmark và user testing**.
-Snapshot develop: `0a61806cc2b2f6d8aacc8ad10f6cd91ac61d40b6`
-(merge PR #159/#147). Nhánh thực hiện: `chore/146-release-integration-readiness`.
-Lượt smoke 28/11 tại `213472b` được giữ như lịch sử; kiểm chứng mới ghi riêng
-tại [báo cáo #146](../evidence/issue146-integration-readiness.md).
-Không mở release PR, merge develop → main hoặc tạo tag trong #146.
+Cập nhật **02/12/2026**: đã tiếp nhận các bàn giao W7 và ghép develop
+`dafdafdf6d1c42e7b7fffb96a28ceefdace38eff` vào nhánh
+`chore/146-release-integration-readiness` của PR #154, không có conflict.
+Kết quả mới ở [báo cáo #146](../evidence/issue146-integration-readiness.md).
+Các lượt 28/11 và 01/12 giữ nguyên như lịch sử, không gán phép đo cũ cho SHA mới.
+PR này chuẩn bị tích hợp vào develop; release PR, main và tag thuộc W8.
 
-## Đầu vào và bằng chứng đã có
+## Đầu vào đã tiếp nhận
 
-| Phần | Đầu vào hiện có | Trạng thái sử dụng |
+| Phần / phụ trách | Issue / PR / tài liệu | Trạng thái và phạm vi |
 |---|---|---|
-| API docs — Quỳnh Anh | [#145](https://github.com/Q-Anh2610/SE2026-T03/issues/145), [PR #153](https://github.com/Q-Anh2610/SE2026-T03/pull/153), [guide](../guides/api-reproducibility-w7.md) | Đã merge; Duy review client, Khuê review setup/bằng chứng |
-| Dữ liệu — Huyền | [#142](https://github.com/Q-Anh2610/SE2026-T03/issues/142), [PR #143](https://github.com/Q-Anh2610/SE2026-T03/pull/143) | Đã đóng/merge; sample có provenance/attribution, không thay candidate 200 |
-| Index/search — Chi | [#135](https://github.com/Q-Anh2610/SE2026-T03/issues/135), [PR #144](https://github.com/Q-Anh2610/SE2026-T03/pull/144), [guide](../guides/issue135-w7-rebuild.md) | Đã đóng/merge; có tái lập độc lập của Khuê. Không tự dùng rebuild làm binding benchmark mới |
-| Docker — Khuê | [#148](https://github.com/Q-Anh2610/SE2026-T03/issues/148), [PR #152](https://github.com/Q-Anh2610/SE2026-T03/pull/152), [runbook](../guides/docker-clean-setup-w7.md) | Đã đóng/merge; bằng chứng hạ tầng tách khỏi semantic/E2E |
-| API/runtime — Quỳnh Anh, phối hợp Chi/Khuê/Duy | [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147), [PR #159](https://github.com/Q-Anh2610/SE2026-T03/pull/159) | #147 đã đóng; #159 đã Approve/merge tại `0a61806`, chứa warm-up/lifecycle #160 và timing retrieval của Chi |
-| E2E — Khuê | [#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149), [#156](https://github.com/Q-Anh2610/SE2026-T03/pull/156), [bàn giao runtime](https://github.com/Q-Anh2610/SE2026-T03/pull/159#issuecomment-7257804476) | Harness #156 đã merge. Runtime `2cd0e5a`: full 16/16, text-first 1/1, image-first 1/1 và audit READ ONLY đạt; chưa gán thành lượt chạy sau merge develop |
-| Feedback UI âm — Khuê, Duy review | [PR #164](https://github.com/Q-Anh2610/SE2026-T03/pull/164), [bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7285573487) | Khuê báo 4/4 UI âm, full 20/20 và audit đạt trên runtime `2cd0e5a`; #164 còn Draft, chờ review/merge và nghiệm thu #149 |
-| Hiệu năng — Khuê | [#150](https://github.com/Q-Anh2610/SE2026-T03/issues/150) | **Chờ** báo cáo cold/warm, p50/p95, cấu hình/máy và lệnh tái lập |
-| UI — Duy | [#151](https://github.com/Q-Anh2610/SE2026-T03/issues/151), [PR #155](https://github.com/Q-Anh2610/SE2026-T03/pull/155), [xác nhận runtime](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7284116130) | Đã xác nhận text/image-first, desktop/mobile và Phù hợp trên `2cd0e5a`; #155 còn Draft, **chờ user testing thật và tích hợp phần UI** |
+| API docs — Quỳnh Anh | [#145](https://github.com/Q-Anh2610/SE2026-T03/issues/145), [#153](https://github.com/Q-Anh2610/SE2026-T03/pull/153), [guide](../guides/api-reproducibility-w7.md) | Đã đóng/merge; Duy review client, Khuê review setup/bằng chứng |
+| Dữ liệu — Huyền | [#142](https://github.com/Q-Anh2610/SE2026-T03/issues/142), [#143](https://github.com/Q-Anh2610/SE2026-T03/pull/143) | Đã đóng/merge; sample có provenance/attribution, không thay candidate 200 |
+| Index/search — Chi | [#135](https://github.com/Q-Anh2610/SE2026-T03/issues/135), [#144](https://github.com/Q-Anh2610/SE2026-T03/pull/144), [guide](../guides/issue135-w7-rebuild.md) | Đã đóng/merge, Khuê tái lập độc lập. Rebuild này không thay binding W6 của benchmark #150 |
+| Docker — Khuê | [#148](https://github.com/Q-Anh2610/SE2026-T03/issues/148), [#152](https://github.com/Q-Anh2610/SE2026-T03/pull/152), [runbook](../guides/docker-clean-setup-w7.md) | Đã đóng/merge; kiểm hạ tầng tách khỏi semantic/E2E |
+| API/runtime — Quỳnh Anh, Chi/Khuê/Duy phối hợp | [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147), [#159](https://github.com/Q-Anh2610/SE2026-T03/pull/159) | Đã đóng/merge tại `0a61806`; chứa lifecycle/warm-up và timing retrieval. Không merge chồng bản sửa #160 |
+| E2E — Khuê, Duy/Chi/Quỳnh Anh review | [#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149), [#156](https://github.com/Q-Anh2610/SE2026-T03/pull/156), [#164](https://github.com/Q-Anh2610/SE2026-T03/pull/164), [report](../evidence/issue149-negative-feedback-ui.md) | #149 đã đóng; #164 merge tại `281f50b`. UI âm 4/4, full 20/20 và audit READ ONLY đạt trên runtime `2cd0e5a`; không gọi là lượt chạy mới trên develop |
+| Hiệu năng — Khuê, Chi/Quỳnh Anh review | [#150](https://github.com/Q-Anh2610/SE2026-T03/issues/150), [#165](https://github.com/Q-Anh2610/SE2026-T03/pull/165), [report](../evaluation/issue150-w7-performance.md) | Đã đóng/merge tại `5dd0918`; 178/178 service calls, có raw/provenance/protocol và giới hạn. Không phải benchmark HTTP/UI |
+| UI — Duy, Khuê/Chi review | [#151](https://github.com/Q-Anh2610/SE2026-T03/issues/151), [#155](https://github.com/Q-Anh2610/SE2026-T03/pull/155), [evidence](../evidence/w6-search-navigation.md) | Đã đóng/merge tại `dafdafd`; có user testing thật, sửa filter category đúng hoa/thường và navigation. 606 component tests + 52 Playwright fixture tests thuộc bàn giao của Duy |
 
-Đây là snapshot GitHub lúc rà soát; issue mở không có nghĩa chưa làm local.
-Không lấy kết quả fixtures hoặc báo cáo W6 để tự tích mục E2E/hiệu năng W7.
+E2E #149 kiểm UI/API/PostgreSQL/Qdrant thật trên runtime đã ghi; benchmark #150
+kiểm service CPU/local Qdrant; UI #151 có user testing và kiểm kỹ thuật riêng.
+Không cộng các suite hoặc dùng fixture thay bằng chứng model thật.
 
-Đầu vào evaluation phải giữ nguyên config
-`w6-clip-e5-rrf-k20-candidate200-v1`, raw SHA-256
-`1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5`,
-snapshot `home-interior-clear-200-v3`, source SHA-256
-`9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd`.
-Pins/index binding chi tiết theo [protocol rebuild](../guides/issue135-w7-rebuild.md)
-và [báo cáo benchmark W6](../evaluation/issue128-w6-test-benchmark.md).
-HTTP API hiện tại vẫn là baseline CLIP/cosine; không gắn nhãn RRF cho smoke API.
-Image Docker #148 dùng torch `2.8.0+cpu`; protocol #135 pin chuỗi `2.8.0`.
-Không tự coi image hạ tầng đã đạt gate môi trường benchmark/rebuild nghiêm ngặt.
+## Benchmark khóa và cách tái lập
 
-## Phần #146 làm trước và phần còn chờ
+- Config `w6-clip-e5-rrf-k20-candidate200-v1`, raw SHA-256
+  `1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5`.
+- Snapshot `home-interior-clear-200-v3`, **200 candidates**, source SHA-256
+  `9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd`.
+- Protocol v1 SHA-256
+  `6425907e03d67b5481df3f6477eef57b82ea15f48a5d7080e74395e3998e2e36`.
+- CLIP index `issue89-clip-preflight-76d5d2c095b6`; E5 index
+  `issue91-e5-metadata-1588f4dc33fbe62609d8`; revisions/preprocessing theo freeze.
+- Khuê đo run2 trên base `281f50b`, **dirty=true trước commit công bố**;
+  commit công bố `9ed2283`, HEAD #165 `46aecf9`. Không gán phép đo cho SHA merge.
+- 6 cold calls (6 fresh processes), 10 warm-up, 162 measured warm calls,
+  0 lỗi. Warm text CLIP+E5/RRF: p50/p95 **1579.2682/1897.4766 ms**;
+  image CLIP: **254.4324/320.7342 ms**. Đây là số đo của Khuê.
+- CPU/Qdrant local, concurrency=1; không gồm HTTP/nginx/DB events/UI.
+  HTTP API vẫn baseline CLIP, không gọi API là RRF hoặc suy SLA/tải concurrent.
 
-- [x] Đối chiếu đầu vào đã merge, owner và liên kết hướng dẫn/bằng chứng.
-- [x] Lập bảng bàn giao và checklist W8 theo ROADMAP/quy trình Git hiện có.
-- [x] Đã chạy và tổng hợp smoke hạ tầng/API mock trên checkout sạch ở
-  [báo cáo #146](../evidence/issue146-integration-readiness.md); không coi đó là E2E semantic.
-- [x] Nhận kết quả #149 và đối chiếu với đúng commit/cấu hình/data/index;
-  phân biệt source runtime `2cd0e5a`, merge #159 và phần harness #164 còn chờ.
-- [ ] Nhận kết quả #150 và kiểm khả năng tái lập theo config/snapshot đã khóa.
-- [ ] Nhận PR UI #151 đã merge và kết quả user testing thực tế.
-- [x] Nhận develop `0a61806` vào nhánh #154; lần merge local tự ghép được,
-  giữ nguyên runtime từ develop. Chưa commit/push lần cập nhật này.
-- [x] Smoke mới trên checkout sạch develop `0a61806`: config/build/up, verifier
-  initial/repeat, proxy OpenAPI JSON, assets DB và search/feedback mock đạt;
-  [evidence riêng](../evidence/issue146/clean-integration-20261201.json).
-- [ ] Kiểm lại phần bị ảnh hưởng sau bàn giao/tích hợp #150/#151;
-  không tự coi snapshot hiện tại là bản release cuối.
-- [ ] Chốt readiness với Khuê; cập nhật nghiệm thu #146 theo bằng chứng mới.
+Tái lập theo [runbook #150](../guides/performance-w7.md): cần cache model offline,
+local manifests/corpus/query images và hai reference storages **đúng bindings**.
+Không thay bằng index 354 hoặc rebuild #135 để vượt gate; không sửa frozen hashes.
 
-Smoke hạ tầng/mode mock có thể làm ngay; chưa xác nhận toàn stack semantic,
-feedback PostgreSQL qua UI hoặc benchmark chỉ từ việc containers healthy.
-Các mục nghiệm thu tổng của #146 giữ chưa hoàn thành đến khi có đủ bằng chứng.
+```powershell
+rtk proxy backend/.venv/Scripts/python.exe -B scripts/verify_issue114_frozen_config.py --repo . --expected-sha256 1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5 --local-inputs
+rtk proxy backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini evaluation/tests backend/tests/unit/test_issue114_frozen_config.py backend/tests/unit/test_rrf.py -q -p no:cacheprovider
+rtk proxy backend/.venv/Scripts/python.exe -B scripts/run_issue150_performance.py --output evaluation/results/issue150-w7-reproduction-new --work-root data/runtime/issue150/work --acknowledge-frozen-benchmark
+```
 
-## Các điểm cần theo dõi
+Dùng tên output mới mỗi lượt; dừng nếu checker không đạt. Byte policy theo
+`.gitattributes` và runbook. Raw bytes khác không được gọi là hash khớp chỉ vì
+nội dung khớp sau đối chiếu xuống dòng trong bộ nhớ. Không normalize artifact lịch sử.
+Tests fixture và tính lại raw report không thay thế chạy model thật.
 
-| Điểm | Bằng chứng/phạm vi | Owner và bước tiếp |
+## Phần chuẩn bị #146
+
+- [x] Đối chiếu owner, đầu vào #142/#135/#148/#145/#147 và PR đã merge.
+- [x] Tiếp nhận E2E #149, benchmark #150 và UI/user testing #151, ghi source/giới hạn.
+- [x] Ghép develop sau bàn giao vào đúng nhánh #154, giữ runtime của develop.
+- [x] Cung cấp lệnh tái lập/prerequisite và raw/provenance benchmark đã nghiệm thu.
+- [x] Giữ repro/bằng chứng lỗi cũ, phân biệt vấn đề đã sửa và rủi ro cần theo dõi.
+- [x] Lập checklist W8 với CI/review/demo và quyền phát hành riêng.
+
+Kiểm chứng local mới được ghi trong [báo cáo](../evidence/issue146-integration-readiness.md).
+Máy này thiếu manifest CLIP đúng binding; chưa chạy lại model benchmark.
+Việc tiếp nhận báo cáo #150 đã nghiệm thu không tự xác nhận một lượt model mới
+trên máy Quỳnh Anh. Khuê review readiness #154 và phạm vi tiêu chí tái lập trước
+khi cập nhật checklist/đóng #146; CI/approval của HEAD mới vẫn là bước riêng.
+
+## Blocker và giới hạn cần theo dõi
+
+| Điểm | Repro / bằng chứng và ưu tiên | Owner / bước tiếp |
 |---|---|---|
-| Proxy runtime OpenAPI — đã xử lý | Repro lỗi ở lượt #146 ngày 28/11 giữ nguyên; bản sửa [#158](https://github.com/Q-Anh2610/SE2026-T03/pull/158) đã vào develop. #149 có feedback UI thật và audit sau sửa | Không coi đây là blocker còn mở. Smoke mới kiểm lại JSON qua backend/nginx; kết quả riêng, không sửa report lịch sử |
-| Cold-start — đã tích hợp, giới hạn còn theo dõi | #159 đã merge, #147 đóng theo phạm vi các ca được kiểm chứng. Giữ lượt lỗi `0210600` và [review số đo của Chi](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7258268126) | Quỳnh Anh phối hợp Chi/Khuê nếu tái hiện; không tuyên bố instrumentation đã chứng minh root cause, ổn định mọi máy hoặc SLA |
-| UI âm / nghiệm thu E2E | Khuê có 4/4 + full 20/20/audit trên runtime #159; #164 và #149 chưa nghiệm thu tổng thể | Duy review coverage/evidence; Khuê tổng hợp, Quỳnh Anh chốt theo source thực tế. Không yêu cầu lặp nguyên bộ chỉ để lặp bằng chứng đã đạt |
-| Raw bytes inputs đã khóa | Checker trên checkout local dừng ở raw_hash_mismatch:queries.csv; bytes CRLF khác blob Git LF dù Git status sạch | Không sửa hash/frozen data. Dùng checkout sạch LF, kiểm raw pins trước benchmark; kết quả checker mới ghi riêng |
-| Semantic Docker binding | Docker mặc định search/feedback mock; API CLIP/cosine không tự chuyển sang frozen E5/RRF | Khuê/Chi đối chiếu server collection/manifest/model cache, binding và phạm vi thật khi #149/#150 bàn giao |
-| Benchmark tái lập W7 | Có harness/báo cáo W6, nhưng chưa nhận đầu ra #150 | Khuê bàn giao command/report/provenance; giữ nguyên frozen config và không tune từ test |
+| Proxy OpenAPI — đã sửa | Lượt 28/11 trả HTML cho `/openapi.json`; [#158](https://github.com/Q-Anh2610/SE2026-T03/pull/158) đã sửa. Smoke mới kiểm JSON bằng backend spec | Quỳnh Anh/Khuê; không ghi thành blocker còn mở |
+| Cold-start — đã tích hợp, còn giới hạn | #147/#159 đóng/merge; giữ lỗi `0210600` và [review timing của Chi](https://github.com/Q-Anh2610/SE2026-T03/issues/149#issuecomment-7258268126). Một lượt đạt không chứng minh root cause/SLA mọi máy | Quỳnh Anh/Chi/Khuê nếu tái hiện; giữ timeout/retry/provenance thực tế |
+| Local reproduction — gate môi trường | Checkout sạch thiếu `data/processed/issue89/clip-preflight-76d5d2c095b6/index-manifest.json`; checker dừng trước khi nạp model. Đây không phải lỗi sản phẩm | Quỳnh Anh/Khuê bàn giao đúng cache/manifests/storage nếu cần chạy model độc lập; không tải/rebuild tự động |
+| Phạm vi benchmark | #150 service-only, RRF text khác API baseline; n=3 cold/type, p95=max, OS cache/background load không kiểm soát | Khuê/Chi; đo HTTP hoặc máy khác cần protocol/report riêng |
+| Release candidate W8 | Chưa chọn commit release hoặc có CI/review/demo của candidate W8 | Quỳnh Anh/Khuê và cả nhóm chốt trong W8; không tự phát hành từ #146 |
 
-Không tự gán lỗi chưa tái hiện là lỗi sản phẩm đã xác nhận; không tự sửa nginx,
-client, frozen config hoặc active index trong phần chuẩn bị #146 này.
+## Checklist readiness W8 — xác nhận trong nhiệm vụ phát hành
 
-## Bàn giao cần bổ sung
-
-**Khuê — #149/#150:** #149 đã bàn giao runtime/E2E/audit; còn review/tích hợp #164
-và nghiệm thu tổng thể. #150 cần command/report/provenance, số mẫu, cold/warm,
-p50/p95, throughput nếu hỗ trợ và giới hạn. Ghi rõ API baseline hay frozen fusion
-service. Các timings first request trong E2E không thay báo cáo benchmark #150.
-
-**Duy — #151:** PR/merge commit, ghi nhận user testing, kết quả responsive/
-accessibility và các vấn đề còn lại. #149 cần chỉ rõ UI build nào đã được kiểm.
-
-**Chi/Huyền nếu có thay đổi đầu vào:** xác nhận pins/source/provenance và mapping
-artifact trước khi dùng; không cần dựng lại phần đã nghiệm thu chỉ để đủ checklist.
-
-**Quỳnh Anh:** cập nhật readiness sau #159, giữ bằng chứng proxy/cold-start cũ;
-kiểm lại smoke phần bị ảnh hưởng, chờ #150/#151, nhờ Khuê review #154. Không tự
-làm hoặc nghiệm thu thay user testing/benchmark của owner để hoàn tất checklist.
-
-## Checklist readiness W8 — chưa phải quyền phát hành
-
-- [ ] Chọn commit develop dự kiến phát hành; ghi rõ các PR đã tích hợp.
-- [ ] Đã nhận đủ #149/#150/#151 và kiểm lại các phần bị ảnh hưởng sau merge.
-- [ ] Dựng/smoke theo README trên checkout/môi trường sạch, có người khác tác giả
-  kiểm chứng; ghi rõ dùng cache và mức cô lập, không gọi là máy vật lý mới nếu không có.
+- [ ] Chọn commit develop dự kiến phát hành, ghi các PR đã tích hợp.
+- [ ] Đối chiếu bàn giao W7 với đúng candidate, kiểm lại phần bị ảnh hưởng.
+- [ ] Thành viên khác tác giả dựng/smoke trên checkout/môi trường sạch, ghi cache/mức cô lập.
 - [ ] UI text/image/filters/detail/feedback đạt trên stack thật ở cấu hình công bố.
-- [ ] Vấn đề proxy OpenAPI đã được xử lý/kiểm chứng hoặc có quyết định phạm vi
-  được nhóm chấp nhận; không bỏ qua lỗi chặn luồng demo chính.
-- [ ] Benchmark tái lập có hashes/config/index/model/dataset và giới hạn rõ;
-  không đổi model/params theo held-out test.
+- [ ] Proxy OpenAPI và lỗi chặn luồng demo chính được kiểm trên candidate.
+- [ ] Benchmark tái lập có hashes/config/index/model/dataset và giới hạn; không tune theo test.
 - [ ] Blocker ưu tiên cao đã xử lý; việc hoãn có owner/lý do/ảnh hưởng cụ thể.
-- [ ] CI/required checks đạt trên commit mới nhất; có review và xử lý trao đổi chặn.
-- [ ] Tài liệu API/setup, SRS/architecture và đóng góp W8 khớp phạm vi đã làm.
-- [ ] Cả 5 thành viên hiểu và demo phần mình; ghi giới hạn hệ thống thực tế.
-- [ ] Quỳnh Anh/Khuê điều phối release PR develop → main khi được giao riêng;
-  reviewer khác approve, merge commit theo [quy trình nhánh](../BRANCHING.md).
+- [ ] CI/required checks đạt trên HEAD mới, review khác tác giả, xử lý trao đổi chặn.
+- [ ] API/setup, SRS/architecture và đóng góp W8 khớp phạm vi đã làm.
+- [ ] Cả 5 thành viên hiểu và demo phần mình, nêu giới hạn thực tế.
+- [ ] Khi được giao riêng: Quỳnh Anh/Khuê điều phối PR develop → main, người khác review,
+  merge commit theo [quy trình nhánh](../BRANCHING.md).
 - [ ] Sau release được giao: kiểm thử main và tag `v1.0.0` theo ROADMAP W8.
 
-Nhánh nhiệm vụ của #146 chỉ mở PR vào develop. Tất cả mục W8 phía trên là việc
-còn phải xác nhận trong giai đoạn phát hành, không tự tick từ smoke local #146.
+Các ô W8 không tự tích từ việc nhận bàn giao W7 hoặc smoke mock của #146.
