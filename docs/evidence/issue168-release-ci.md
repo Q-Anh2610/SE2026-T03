@@ -2,8 +2,9 @@
 
 Ngày kiểm: **02/12/2026**. Nhánh `chore/168-release-ci`, base
 `182f22f09d8d15d2bd20b196a52a41e4a42a3da6` từ `origin/develop` sau fetch.
-Thay đổi hiện ở local, chưa commit/push/mở PR. Không gán kết quả kiểm cấu hình
-cho một Actions run hoặc release candidate chưa tồn tại.
+Đã công bố commit triển khai `ff670748e606896dec2c36db18f97ee2467ef052`
+và mở [PR #171](https://github.com/Q-Anh2610/SE2026-T03/pull/171) vào `develop`.
+Kiểm local và Actions được ghi tách biệt; chưa có release PR hoặc kiểm main.
 
 ## Thay đổi
 
@@ -53,14 +54,33 @@ Actions của thay đổi #168.
 3. `rtk proxy git diff --check`: exit 0.
 4. VS Code Problems cho ba workflow sửa: không có lỗi.
 
-Không chạy lại backend/frontend/Docker runtime chỉ để kiểm thay đổi trigger;
-các bước chạy thực tế cần bằng chứng Actions sau khi công bố nhánh/PR.
+Các bước runtime được kích hoạt bằng Actions khi mở PR, tách khỏi kiểm local.
+
+## Bằng chứng công bố và lượt Actions đầu
+
+PR head `ff670748e606896dec2c36db18f97ee2467ef052`, base develop
+`182f22f09d8d15d2bd20b196a52a41e4a42a3da6`.
+Tên run CI ghi merge candidate `485bf3259f788ac4c3f3f9273c8b83bac9e8b29a`,
+event `pull_request`, ref `171/merge`; đây không phải SHA main.
+
+| Workflow / attempt 1 | Check names | Trạng thái tại lúc ghi bản công bố |
+|---|---|---|
+| [CI 46902927455](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46902927455) | Backend tests and health smoke; Frontend checks | Đã kích hoạt, đang chạy; chưa kết luận CI đạt |
+| [Frontend and API contract 46902927209](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46902927209) | frontend; api-contract | Đã kích hoạt; chưa ghi nhận kết luận |
+| [Docker stack smoke 46902927325](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46902927325) | Clean Docker infrastructure and repeat startup | Đã kích hoạt; chưa ghi nhận kết luận |
+| [Branch policy 46902927251](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/46902927251) | branch-policy | Đã kích hoạt; chưa ghi nhận kết luận |
+
+Commit cập nhật tài liệu này tạo HEAD và lượt CI mới. Kết quả cuối cùng,
+run URLs và SHA của HEAD mới nhất được cập nhật trong mô tả
+[PR #171](https://github.com/Q-Anh2610/SE2026-T03/pull/171)
+và checklist [Issue #168](https://github.com/Q-Anh2610/SE2026-T03/issues/168).
+Không dùng lượt đầu hoặc test local để tự tích CI của HEAD mới.
 
 ## Những bằng chứng còn chờ
 
 | Bước | SHA / Actions URL / check names / kết quả |
 |---|---|
-| PR nhiệm vụ #168 | Chưa có commit/PR/Actions run cho diff local này. Sáu check dự kiến theo bảng runbook; chưa ghi nhận CI đạt |
+| PR nhiệm vụ #168 | PR #171 đã mở; đợi đủ sáu check trên HEAD mới nhất và ghi kết quả thực tế trên PR/Issue |
 | Release PR develop → main | Chưa thực hiện; kiểm trong bước phát hành, không cần mở release PR để kiểm phần triển khai #168 |
 | main sau merge | Chưa thực hiện; cần run push/dispatch của ba workflow, năm job kiểm thử trên cùng SHA main |
 | Review/tích hợp | Chưa có approval/merge cho thay đổi này; không tự tích checklist Issue |
