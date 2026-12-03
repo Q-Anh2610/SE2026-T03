@@ -1,7 +1,8 @@
 # Tài liệu dự án
 
-- `requirements/`: yêu cầu, use cases và acceptance criteria.
-- `architecture/`: kiến trúc và luồng dữ liệu.
+- [SRS bản đối chiếu W8](srs.md): phạm vi, yêu cầu, use cases và bằng chứng; `requirements/` dành cho tài liệu yêu cầu bổ sung.
+- [Kiến trúc hệ thống W8](architecture/system-overview.md): thành phần, luồng search/feedback/ingestion/reindex, persistence và giới hạn.
+- [Rà soát tài liệu #172](evidence/issue172-srs-architecture-review.md): source đối chiếu, kiểm tra và các bàn giao/review còn chờ.
 - `contracts/`: API/schema dùng chung giữa backend, frontend và evaluation.
 - `adr/`: quyết định kỹ thuật đã chốt, có lý do và tradeoff.
 - `guides/`: hướng dẫn dựng/chạy/vận hành dựa trên lệnh thực tế.
