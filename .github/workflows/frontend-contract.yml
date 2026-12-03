@@ -1,8 +1,11 @@
 name: Frontend and API contract
+run-name: "Frontend and API contract · ${{ github.event_name }} · ${{ github.ref_name }} · ${{ github.sha }}"
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
