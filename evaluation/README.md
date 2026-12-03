@@ -1,5 +1,10 @@
 # Evaluation CLI
 
+[Báo cáo tổng hợp W8 — #167](../docs/evaluation/issue167-w8-evaluation-report.md)
+và [runbook tái lập/demo](../docs/guides/evaluation-reproducibility-w8.md) phân
+biệt metric offline, benchmark service và kiểm chứng HTTP/UI; ghi rõ inputs
+còn thiếu thay vì coi clone repo là đã sẵn sàng chạy model.
+
 Đo hiệu năng W7 trên cấu hình đã khóa: [runbook #150](../docs/guides/performance-w7.md).
 Runner dùng service CLIP/E5/RRF và image hiện có, tách cold/warm, p50/p95 và
 throughput tuần tự; không thay adapter CLI hoặc default API.
@@ -70,6 +75,28 @@ cung cấp dữ liệu benchmark thật trước khi chạy.
 - `benchmark`: chạy queries qua adapter sản phẩm, ghi JSON vào `results/`.
 - `metrics`: tính Recall@5, Recall@10, nDCG@10 và Hit@5/10 từ kết quả benchmark. Có thể lặp lại `--k` để chạy các cutoff khác.
 - `write-results`: đọc và ghi lại object JSON kết quả.
+
+### Demo offline không cần API/model
+
+[Fixture số học](examples/metrics-fixture.json) có hai query/IDs tự tạo, không
+phải kết quả Objaverse hoặc quality benchmark. Từ repo root trên PowerShell:
+
+```powershell
+$env:PYTHONUTF8 = '1'
+rtk proxy backend/.venv/Scripts/python.exe -B -m evaluation metrics --input evaluation/examples/metrics-fixture.json --k 2
+```
+
+Kỳ vọng Recall@2=0.75, Hit@2=1, binary nDCG@2=0.622038473168458.
+Input `metrics` là object JSON có `records` ở top level. CLI tổng quát từ
+chối query không có positive. Runner W6 #128 có policy riêng: Recall text dùng
+38 positive queries, nDCG/Hit dùng đủ 42 (4 no-positive tính 0); raw chia
+`text.records`/`image.records`, không truyền thẳng vào CLI này. Đối chiếu raw
+W6/W7 bằng [archive auditor #167](../scripts/verify_issue167_evaluation_archives.py)
+theo [runbook](../docs/guides/evaluation-reproducibility-w8.md).
+
+Config `example.json` là template HTTP, tham chiếu dataset JSONL người chạy
+phải cung cấp; repo không có sẵn `data/benchmark/queries.jsonl`. Không đổi
+qrels/split đã khóa hoặc tạo nhãn giả để biến template thành benchmark W6.
 
 ### Metric ranking
 

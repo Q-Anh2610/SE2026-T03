@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "handcrafted-arithmetic-fixture",
+    "purpose": "Offline CLI demo for Issue #167; not a retrieval benchmark",
+    "model_executed": false,
+    "dataset": "synthetic fixture IDs, unrelated to Objaverse candidates"
+  },
+  "records": [
+    {
+      "query_id": "fixture-1",
+      "relevant_asset_ids": ["fixture-a", "fixture-b"],
+      "retrieved_asset_ids": ["fixture-b", "fixture-c", "fixture-a"]
+    },
+    {
+      "query_id": "fixture-2",
+      "relevant_asset_ids": ["fixture-d"],
+      "retrieved_asset_ids": ["fixture-c", "fixture-d"]
+    }
+  ]
+}
