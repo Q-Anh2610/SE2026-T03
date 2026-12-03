@@ -60,7 +60,13 @@ source SHA của #128, dirty/source hashes của #150 và byte policy trong
 - [x] Kiểm metric fixture, regression, tracked freeze và archive offline.
 - [ ] Rerun có model: chưa thực hiện; chỉ cần khi có mục đích riêng và đủ handoff.
 - [ ] Chi review metric/model/index; Quỳnh Anh review phạm vi #167.
-- [ ] Commit/push/PR, CI, approval và merge #167: chưa thực hiện.
+- [x] Commit triển khai `e2392e38fccab128bc63ffcacf47334a688975f6`, đã push
+  `docs/167-evaluation-handoff` và mở [PR #176](https://github.com/Q-Anh2610/SE2026-T03/pull/176)
+  vào develop ngày 03/12/2026; giữ danh tính Git hiện có.
+- [ ] CI trên HEAD mới nhất, approval và merge #167: theo dõi riêng trên PR.
+
+Các kết quả local ở trên được đo trước commit triển khai; phần công bố này
+không ghi ngược HEAD vào audit JSON hoặc nhận thành lượt benchmark mới.
 
 Đã phản hồi theo phạm vi Khuê tại [PR #175](https://github.com/Q-Anh2610/SE2026-T03/pull/175#issuecomment-7369949970):
 SRS/kiến trúc dùng đúng số #128/#150; sau công bố #167 cần thêm liên kết báo

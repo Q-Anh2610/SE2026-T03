@@ -4,6 +4,10 @@ Ngày tổng hợp: 03/12/2026. Đoàn Thị Minh Khuê, Codex hỗ trợ. Sourc
 develop `f0b9962e9288bb6762d96522fbfba8d9cb183d29`; nhánh
 `docs/167-evaluation-handoff`, local/unmerged tại lần kiểm chứng.
 
+Bản công bố: [PR #176 vào develop](https://github.com/Q-Anh2610/SE2026-T03/pull/176),
+commit triển khai `e2392e38fccab128bc63ffcacf47334a688975f6`. Mốc công bố
+không thay source/môi trường của các lượt đo và kiểm chứng bên dưới.
+
 Báo cáo tổng hợp các lượt đã có; #167 không chạy benchmark model mới, không
 chọn lại cấu hình từ held-out test. [Hướng dẫn tái lập và demo](../guides/evaluation-reproducibility-w8.md)
 ghi các bước offline chạy được, prerequisites cho model/service và HTTP/UI.
