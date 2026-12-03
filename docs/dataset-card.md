@@ -59,7 +59,7 @@ SHA-256 bytes của manifest:
 ### home-interior-setup-sample-v1-draft
 
 - Mục đích: sample 5 asset phục vụ setup/smoke, không thay thế candidate 200 hoặc snapshot 354.
-- Nguồn: `data/manifests/objaverse_200.json`, snapshot `home-interior-clear-200-v3`.f
+- Nguồn: `data/manifests/objaverse_200.json`, snapshot `home-interior-clear-200-v3`.
 - Quy tắc chọn: 5 asset đầu theo asset_id tăng dần.
 - Selection recipe: `asset-id-sorted-prefix-v1-draft`.
 - Trạng thái lựa chọn: `sample_selection_confirmed`.
