@@ -1,6 +1,8 @@
 """Bootstrap #65: manifest + encoder pin revision + service #60, không build index."""
 
 import logging
+
+from app.search.retrieval_timing import timed_adapter_lock
 from threading import RLock
 
 from app.core.config import Settings
@@ -29,7 +31,7 @@ class CLIPTextSearchAdapter(LockedSearchAdapter):
     def search_text(self, query, filters, *, candidate_limit=200):
         from app.search.text_search import SearchUnavailableError
 
-        with self.lock:
+        with timed_adapter_lock(self.lock):
             if self.closed:
                 raise SearchUnavailable("closed")
             try:

@@ -7,6 +7,7 @@ from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
 from app.embedding.image_encoding import encode_image_batches
+from app.search.retrieval_timing import retrieval_phase
 
 
 MODEL_ID = "openai/clip-vit-base-patch32"
@@ -59,31 +60,34 @@ class CLIPEncoder:
         if not 1 <= len(query) <= 500:
             raise ValueError("query sau trim phải có từ 1 đến 500 ký tự.")
 
-        inputs = self.processor(
-            text=[query],
-            padding=True,
-            truncation=True,
-            max_length=self.model.config.text_config.max_position_embeddings,
-            return_tensors="pt",
-        ).to(self.device)
+        with retrieval_phase("text_preprocess"):
+            inputs = self.processor(
+                text=[query],
+                padding=True,
+                truncation=True,
+                max_length=self.model.config.text_config.max_position_embeddings,
+                return_tensors="pt",
+            ).to(self.device)
 
-        features = self.model.get_text_features(**inputs).float()
+        with retrieval_phase("text_forward"):
+            features = self.model.get_text_features(**inputs).float()
 
-        if features.shape != (1, self.dimension):
-            raise RuntimeError("Kích thước text embedding không hợp lệ.")
+        with retrieval_phase("text_postprocess"):
+            if features.shape != (1, self.dimension):
+                raise RuntimeError("Kích thước text embedding không hợp lệ.")
 
-        norms = torch.linalg.vector_norm(
-            features,
-            dim=-1,
-            keepdim=True,
-        )
+            norms = torch.linalg.vector_norm(
+                features,
+                dim=-1,
+                keepdim=True,
+            )
 
-        if (
-            not torch.isfinite(features).all()
-            or not torch.isfinite(norms).all()
-            or torch.any(norms <= 0)
-        ):
-            raise RuntimeError("Text embedding chứa vector không hợp lệ.")
+            if (
+                not torch.isfinite(features).all()
+                or not torch.isfinite(norms).all()
+                or torch.any(norms <= 0)
+            ):
+                raise RuntimeError("Text embedding chứa vector không hợp lệ.")
 
-        normalized = features / norms
-        return normalized[0].cpu().tolist()
+            normalized = features / norms
+            return normalized[0].cpu().tolist()

@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.api.examples import ASSET_EXAMPLE, PAGINATION_EXAMPLE, response_example
 from app.core.errors import api_error
 from app.core.request_logging import log_request_error
+from app.core.search_timing import search_phase
 from app.db.dependencies import get_db_session
 from app.schemas.api import ErrorResponse
 from app.schemas.text_search import LiveTextSearchRequest, LiveTextSearchResponse, TEXT_CANDIDATE_LIMIT, TextSearchCandidates
@@ -44,6 +45,7 @@ def text_parameters(value: LiveTextSearchRequest) -> LiveTextSearchRequest:
     return value
 
 
+@search_phase('retrieval')
 def retrieve_candidates(request: Request, value: Annotated[LiveTextSearchRequest, Depends(text_parameters)]) -> TextSearchCandidates:
     service = request.app.state.text_search_service
     if service is None:

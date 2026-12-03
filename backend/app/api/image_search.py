@@ -15,6 +15,7 @@ from app.api.text_search import ERRORS, EXAMPLE
 from app.api.examples import response_example
 from app.core.errors import api_error
 from app.core.request_logging import log_request_error
+from app.core.search_timing import search_phase
 from app.db.dependencies import get_db_session
 from app.schemas.image_search import LiveImageSearchRequest, LiveImageSearchResponse
 from app.schemas.text_search import TextSearchCandidates, TextSearchFilters
@@ -50,7 +51,8 @@ async def image_parameters(
             parsed = TextSearchFilters.model_validate_json(filters)
         except ValidationError:
             raise api_error(400, "INVALID_FILTERS", "Bộ lọc JSON không hợp lệ.") from None
-        content = await read_validated_image(image)
+        with search_phase('image_validation'):
+            content = await read_validated_image(image)
         value = LiveImageSearchRequest(
             query_image_ref="sha256:" + sha256(content).hexdigest(),
             filters=parsed, page=page, limit=limit,
@@ -60,6 +62,7 @@ async def image_parameters(
         await image.close()
 
 
+@search_phase('retrieval')
 def image_candidates(
     request: Request, image: Annotated[ImageInput, Depends(image_parameters)],
 ) -> TextSearchCandidates:

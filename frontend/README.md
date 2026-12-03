@@ -10,6 +10,19 @@ responsive. URL có thể lưu truy vấn văn bản đã gửi, bộ lọc, tra
 mục đang xem. Nút giao diện sáng/tối giữ trạng thái tìm kiếm và lưu lựa chọn
 trong trình duyệt khi storage khả dụng. [Font và giấy phép](public/fonts/README.md)
 
+## Điều hướng bằng bàn phím và màn hình hẹp
+
+- Nhấn Tab để đến **Đến nội dung chính**, rồi nhấn Enter để chuyển focus vào
+  nội dung của trang đang mở. Trên trang tìm bằng ảnh, lần Tab tiếp theo
+  đưa focus đến ô chọn tệp và làm hiện viền quanh vùng chọn ảnh.
+- Khi có kết quả tìm văn bản, liên kết **Khám phá asset** giữ kết quả và
+  bản nháp chưa gửi. Nút Back/Forward khôi phục truy vấn, bộ lọc và trang
+  khi tham số tìm kiếm trong URL thay đổi.
+- Trên màn hình hẹp, kết quả xếp một cột và bộ lọc ảnh xếp dọc. Chrome đã
+  được kiểm tra ở 320 CSS px cho kết quả văn bản và bộ lọc ảnh.
+
+Xem [bằng chứng kiểm thử W6 và W7](../docs/evidence/w6-search-navigation.md).
+
 ## Giải thích kết quả W5
 
 Thẻ kết quả text và ảnh hiển thị lời giải thích và nguồn truy xuất từ API.
@@ -22,6 +35,11 @@ snapshot khi có. Feedback dùng đúng cặp event ID và asset ID của kết 
 đang xem. UI ghi rõ kết quả minh họa và phản hồi lưu tạm khi chạy mock.
 
 ## Chạy local
+
+E2E trên frontend production/nginx và backend/PostgreSQL/Qdrant thật dùng
+`npm run test:stack` sau khi đặt `E2E_STACK_URL`, `E2E_STACK_INPUT`. Bộ này
+không tự bật mock/server; xem [runbook #149](../docs/guides/e2e-search-w7.md)
+và [kết quả/lỗi local](../docs/evidence/issue149-w7-search-e2e.md).
 
 ### UI ảnh W4 — multipart và response service
 
@@ -112,7 +130,7 @@ Unit/component test kiểm tra validator, mock, HTTP client, loading/error/retry
 
 - [Contract backend](../docs/contracts/api-v1.md) và [Draft contract canonical](../docs/contracts/search-text.md), DTO tại `src/features/search/types.ts`. `src/types/search.ts` chỉ re-export để các import cũ dùng cùng một nguồn.
 - Query 1–500 Unicode code points sau trim; limit 1–50 (UI chọn 2/6/12/24). Không gửi query trống cho text search; nút “Danh sách asset” hoặc gửi bộ lọc khi chưa nhập query sẽ gọi `GET /api/v1/assets`.
-- Nhóm danh mục trên kết quả chỉ lọc trang đã nhận; mục Bộ lọc gửi filters HTTP (`category`, `format`, `license`, `face_count_min`, `face_count_max`) theo contract #9 và có nút “Đặt lại bộ lọc API”. Nhãn đang lọc và số hiển thị/tổng kết quả thể hiện phạm vi này.
+- Nhóm danh mục trên kết quả chỉ lọc trang đã nhận; mục Bộ lọc gửi filters HTTP (`category`, `format`, `license`, `face_count_min`, `face_count_max`) theo contract #9 và có nút “Đặt lại bộ lọc API”. Giá trị `category`, `format` và `license` phải khớp chính xác metadata, kể cả chữ hoa/thường. Nhãn đang lọc và số hiển thị/tổng kết quả thể hiện phạm vi này.
 - Xóa truy vấn giữ danh mục cục bộ và trả focus về ô nhập. Nút “Xóa bộ lọc” xóa danh mục cục bộ độc lập. Reset ở empty state xóa cả truy vấn lẫn bộ lọc.
 - Mở chi tiết asset từ thẻ trong danh sách hoặc kết quả tìm kiếm sẽ gọi `GET /api/v1/assets/{asset_id}`, hiển thị đầy đủ metadata thực tế, xử lý loading/404/lỗi mạng/retry/ảnh hỏng và quay lại giữ nguyên filters, `page` và `limit`.
 - Preview thật dùng `thumbnail_url`, lazy loading và fallback khi lỗi; hình ghế ở intro là minh họa giao diện tự tạo. Metadata thiếu để null, không bịa license/tác giả/số mặt. `description`/`category` null hiện “Chưa có thông tin”.

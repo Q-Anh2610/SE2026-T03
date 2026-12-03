@@ -80,9 +80,16 @@ Health/smoke này chỉ nghiệm thu hạ tầng, không chứng minh semantic r
 E2E #149, benchmark #150 hoặc W7 đã hoàn tất. Không tự seed/đổi index/dữ liệu đã khóa.
 
 Xem [runbook máy sạch, chế độ search thật và cách dừng/dọn an toàn](docs/guides/docker-clean-setup-w7.md).
+Kiểm thử UI/API trên stack thật: [E2E search W7 — #149](docs/guides/e2e-search-w7.md),
+kèm [kết quả local và lỗi còn chờ](docs/evidence/issue149-w7-search-e2e.md).
 Nếu Windows chặn verifier bằng Execution Policy, dùng [cách gọi PowerShell cho riêng tiến trình](docs/guides/docker-clean-setup-w7.md#script-powershell-bị-chặn-trên-windows).
 
 ## Quy trình Git
+
+Chuẩn bị tích hợp W7/W8: [bàn giao W7, cách tái lập và checklist phát hành](docs/release/w7-integration-readiness.md),
+[bằng chứng từng lượt kiểm chứng #146](docs/evidence/issue146-integration-readiness.md).
+Đây là trạng thái chuẩn bị; không coi smoke hạ tầng/mock là nghiệm thu E2E,
+benchmark hoặc quyết định phát hành.
 
 Quy trình nhóm 5 thành viên: `nhánh nhiệm vụ → develop → main`.
 
