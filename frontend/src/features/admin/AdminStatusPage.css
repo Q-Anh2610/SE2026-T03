@@ -13,7 +13,7 @@
 }
 
 .admin-status-page__intro p:last-child {
-  color: var(--muted-text, #667085);
+  color: var(--muted);
 }
 
 .admin-status-page__list {
@@ -24,9 +24,9 @@
 .admin-status-page__state {
   margin: 0;
   padding: 1.25rem;
-  border: 1px solid var(--border-color, #d0d5dd);
+  border: 1px solid var(--line);
   border-radius: 0.75rem;
-  color: var(--muted-text, #667085);
+  color: var(--muted);
   text-align: center;
 }
 
@@ -59,9 +59,9 @@
 
 .admin-job-card {
   padding: 1.25rem;
-  border: 1px solid var(--border-color, #d0d5dd);
+  border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: var(--surface-color, #fff);
+  background: var(--surface);
 }
 
 .admin-job-card__header {
@@ -73,7 +73,7 @@
 
 .admin-job-card__type {
   margin: 0 0 0.35rem;
-  color: var(--muted-text, #667085);
+  color: var(--muted);
   font-size: 0.85rem;
   text-transform: uppercase;
 }
@@ -124,7 +124,7 @@
 }
 
 .admin-job-card__details dt {
-  color: var(--muted-text, #667085);
+  color: var(--muted);
   font-size: 0.8rem;
 }
 
