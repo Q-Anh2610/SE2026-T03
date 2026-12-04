@@ -10,7 +10,7 @@
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--ink);
   font-size: 14px;
@@ -34,7 +34,7 @@
   place-items: center;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background: var(--preview);
 }
 
@@ -121,7 +121,7 @@
 
 .asset-detail-skeleton .skeleton-preview {
   aspect-ratio: 1;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background: var(--preview);
 }
 
