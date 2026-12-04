@@ -570,7 +570,7 @@ describe('search page behavior', () => {
     await waitFor(() => expect(listAssetsMock).toHaveBeenLastCalledWith({ page: 1, limit: 6, filters: { category: 'Nội thất' } }, expect.any(AbortSignal)))
 
     // Resetting API filters reloads catalog at page 1 with empty filters
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
     await waitFor(() => expect(listAssetsMock).toHaveBeenLastCalledWith({ page: 1, limit: 6, filters: {} }, expect.any(AbortSignal)))
 
     // Navigating back to page 1 from page 2 in catalog
@@ -590,7 +590,7 @@ describe('search page behavior', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Bộ lọc không hợp lệ')
     expect(listAssetsMock).not.toHaveBeenCalled()
 
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
     listAssetsMock.mockRejectedValueOnce(new Error('Dịch vụ asset chưa sẵn sàng.'))
     await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Dịch vụ asset chưa sẵn sàng.')
@@ -616,7 +616,7 @@ describe('search page behavior', () => {
     await screen.findByRole('heading', { name: 'Kết quả tìm kiếm' })
 
     // Resetting API filters while in search success state reruns search with empty filters at page 1
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
     await waitFor(() => expect(searchMock).toHaveBeenLastCalledWith({ query: 'ghế', filters: {}, limit: 12, page: 1 }, expect.any(AbortSignal)))
   })
 

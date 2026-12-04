@@ -451,7 +451,7 @@ export function SearchPage() {
       ) : (
         <div className="search-workbench">
           <aside className="search-rail" aria-label="Công cụ tìm kiếm">
-            <p className="rail-overline"><span aria-hidden="true" /> SEARCH WORKSPACE</p>
+            <p className="rail-overline"><span aria-hidden="true" /> CÔNG CỤ TÌM KIẾM</p>
             <p className="rail-title">Không gian<br />tìm kiếm</p>
             <p className="rail-description">Tìm asset theo mô tả, hình tham chiếu hoặc thuộc tính.</p>
             <nav className="rail-nav" aria-label="Phương thức tìm kiếm">
@@ -474,7 +474,7 @@ export function SearchPage() {
               <strong>Danh mục, license,<br />định dạng và số mặt</strong>
               <span className="rail-refine-arrow" aria-hidden="true">↗</span>
             </a>
-            <div className="rail-footer"><span aria-hidden="true">3D</span><span>ASSET LIBRARY</span></div>
+            <div className="rail-footer"><span aria-hidden="true">3D</span><span>THƯ VIỆN ASSET</span></div>
           </aside>
           <div className="search-main-content">
         <>
@@ -485,7 +485,7 @@ export function SearchPage() {
               <p className="intro-description">Mô tả hình dáng, vật liệu hay không gian. Tìm bằng ảnh khi bạn đã có hình tham chiếu.</p>
             </div>
             <div className="hero-showcase" aria-hidden="true">
-              <span className="hero-showcase-heading">OBJECT STUDY <span>01—02</span></span>
+              <span className="hero-showcase-heading">MẪU VẬT <span>01—02</span></span>
               <figure className="hero-sample hero-sample--arch">
                 <img src={`${import.meta.env.BASE_URL}images/discovery/arch.webp`} alt="" width="768" height="768" />
                 <figcaption>Vòm đá <span>01</span></figcaption>
@@ -522,7 +522,7 @@ export function SearchPage() {
                     <div className="filter-panel">
                       <div className="filter-panel-header">
                         <strong>Lọc thuộc tính</strong>
-                        <p className="filter-scope-note">Kết hợp đồng thời (AND), áp dụng trước khi phân trang</p>
+                        <p className="filter-scope-note">Kết quả phải thỏa tất cả điều kiện</p>
                       </div>
                       <div className="filter-fields">
                         {FILTER_FIELD_META.map(([key, label, placeholder]) => (
@@ -544,7 +544,7 @@ export function SearchPage() {
                       </div>
                       <div className="filter-actions">
                         <button type="submit" disabled={isBusy}>Áp dụng bộ lọc</button>
-                        <button type="button" disabled={isBusy} onClick={clearApiFilters}>Đặt lại bộ lọc API</button>
+                        <button type="button" disabled={isBusy} onClick={clearApiFilters}>Đặt lại bộ lọc</button>
                       </div>
                     </div>
                   </details>

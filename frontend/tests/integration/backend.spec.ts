@@ -74,7 +74,7 @@ test('browses catalog list, filters, paginates, opens asset detail and returns w
   await expect(page.getByRole('heading', { name: 'Bàn gỗ tròn' })).toBeVisible()
   await page.getByText('Bộ lọc', { exact: true }).click()
   await expect(page.getByLabel('Danh mục', { exact: true })).toHaveValue('Nội thất')
-  await page.getByRole('button', { name: 'Đặt lại bộ lọc API' }).click()
+  await page.getByRole('button', { name: 'Đặt lại bộ lọc' }).click()
   await expect(page.locator('.search-pagination')).toContainText('Trang 1 / 3 · 6 kết quả')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
