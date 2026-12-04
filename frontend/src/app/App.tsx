@@ -17,7 +17,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    const themeColor = theme === 'dark' ? '#1c1c1c' : '#ffffff'
+    const themeColor = theme === 'dark' ? '#252928' : '#ffffff'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor)
   }, [theme])
 

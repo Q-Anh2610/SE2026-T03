@@ -72,7 +72,7 @@ describe('theme preference', () => {
     await user.keyboard('{Enter}')
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(localStorage.getItem('connected-theme')).toBe('dark')
-    expect(meta).toHaveAttribute('content', '#1c1c1c')
+    expect(meta).toHaveAttribute('content', '#252928')
     await user.keyboard(' ')
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
     expect(localStorage.getItem('connected-theme')).toBe('light')
