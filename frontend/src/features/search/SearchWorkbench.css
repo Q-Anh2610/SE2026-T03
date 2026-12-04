@@ -565,8 +565,7 @@
   color: var(--filter-primary-ink);
   font-weight: 600;
 }
-.search-page .browse-catalog-button,
-.search-page .image-search-link {
+.search-page .browse-catalog-button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -582,18 +581,11 @@
   text-decoration: none;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
-.search-page .browse-catalog-button:hover:not(:disabled),
-.search-page .image-search-link:hover {
+.search-page .browse-catalog-button:hover:not(:disabled) {
   border-color: var(--work-accent);
   background: rgb(255 255 255 / 13%);
   text-decoration: none;
 }
-.search-page .image-search-link {
-  margin-left: auto;
-  color: var(--work-accent);
-}
-.search-page .image-search-arrow { transition: transform 160ms ease; }
-.search-page .image-search-link:hover .image-search-arrow { transform: translate(2px, -2px); }
 .search-page.is-discovering .field-error { margin: 10px 8px; color: #ffd1cf; }
 
 /* The visual prompts are actual local illustrations and remain clearly selectable. */
@@ -905,7 +897,6 @@
   .search-page.is-discovering .search-field input { height: 44px; font-size: 14px; }
   .search-page.is-discovering .search-submit { width: 44px; height: 44px; }
   .search-page .search-controls-row { gap: 6px; }
-  .search-page .image-search-link { margin-left: 0; }
   .search-page .filter-panel { padding: 12px; }
   .search-page .filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .search-page .filter-fields label { font-size: 12px; }
@@ -940,8 +931,7 @@
   .search-page .category-tabs button { padding: 6px 10px; font-size: 12px; }
   .search-page .search-controls-row { gap: 6px; }
   .search-page .search-filters summary,
-  .search-page .browse-catalog-button,
-  .search-page .image-search-link { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .search-page .browse-catalog-button { min-height: 36px; padding: 6px 10px; font-size: 12px; }
 }
 
 @media (max-width: 420px) {

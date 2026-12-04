@@ -563,15 +563,6 @@ export function SearchPage() {
                     </svg>
                     <span>Danh sách asset</span>
                   </button>
-                  <a className="image-search-link" href="#image-search">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                      <rect x="3" y="4" width="18" height="16" rx="2.5" />
-                      <circle cx="8.5" cy="9.5" r="1.5" />
-                      <path d="m21 15-4.5-4.5L7 20" />
-                    </svg>
-                    <span>Tìm bằng ảnh</span>
-                    <span className="image-search-arrow" aria-hidden="true">↗</span>
-                  </a>
                 </div>
               </form>
             </section>
