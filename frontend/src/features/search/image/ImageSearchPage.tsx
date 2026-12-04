@@ -108,7 +108,6 @@ export function ImageSearchPage() {
       <div className="search-main-content">
         <section id="image-search" className="image-search-page results-section" aria-labelledby="image-search-title">
             <header className="image-search-heading">
-              <p className="intro-eyebrow">TÌM KIẾM TRỰC QUAN</p>
               <h1 id="image-search-title">Tìm kiếm bằng ảnh</h1>
               <p>Chọn ảnh tham chiếu, rồi lọc theo danh mục, định dạng, license hoặc số mặt.</p>
             </header>

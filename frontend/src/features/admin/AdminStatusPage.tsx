@@ -110,7 +110,6 @@ export function AdminStatusPage({ loadJobs = loadFixtureJobs }: AdminStatusPageP
   return (
     <section className="admin-status-page" aria-labelledby="admin-status-title">
       <div className="admin-status-page__intro">
-        <p className="eyebrow">Khu vực quản trị</p>
         <h1 id="admin-status-title">Trạng thái job</h1>
         <p>Theo dõi tình trạng ingestion và indexing.</p>
         <p>

@@ -219,7 +219,7 @@ describe('search page behavior', () => {
     const scrollIntoView = vi.fn()
     Object.defineProperty(summary, 'scrollIntoView', { configurable: true, value: scrollIntoView })
 
-    const filterLink = screen.getByRole('link', { name: /LỌC THUỘC TÍNH/ })
+    const filterLink = screen.getByRole('link', { name: /Lọc thuộc tính/ })
     filterLink.focus()
     await user.keyboard('{Enter}')
 

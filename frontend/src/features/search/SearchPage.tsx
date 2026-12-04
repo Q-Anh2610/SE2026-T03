@@ -460,19 +460,17 @@ export function SearchPage() {
         <>
           <section className="search-intro" aria-labelledby="search-title">
             <div className="intro-copy">
-              <p className="intro-eyebrow">TÌM KIẾM <span> / </span> MÔ HÌNH 3D</p>
               <h1 id="search-title">Tìm mô hình 3D <em>từ ý tưởng của bạn.</em></h1>
               <p className="intro-description">Mô tả hình dáng, vật liệu hay không gian. Tìm bằng ảnh khi bạn đã có hình tham chiếu.</p>
             </div>
             <div className="hero-showcase" aria-hidden="true">
-              <span className="hero-showcase-heading">MẪU VẬT <span>01—02</span></span>
               <figure className="hero-sample hero-sample--arch">
                 <img src={`${import.meta.env.BASE_URL}images/discovery/arch.webp`} alt="" width="768" height="768" />
-                <figcaption>Vòm đá <span>01</span></figcaption>
+                <figcaption>Vòm đá</figcaption>
               </figure>
               <figure className="hero-sample hero-sample--vase">
                 <img src={`${import.meta.env.BASE_URL}images/discovery/vase.webp`} alt="" width="768" height="768" />
-                <figcaption>Bình gốm <span>02</span></figcaption>
+                <figcaption>Bình gốm</figcaption>
               </figure>
             </div>
             <section id="search-panel" className="search-panel" aria-label="Tìm kiếm asset">
