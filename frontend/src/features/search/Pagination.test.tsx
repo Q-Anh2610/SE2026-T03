@@ -83,4 +83,10 @@ describe('Pagination', () => {
     await user.click(screen.getByRole('button', { name: 'Trang sau' }))
     expect(onPageChange).toHaveBeenCalledWith(2)
   })
+
+  it('shows only the summary when there is a single page', () => {
+    render(<Pagination ariaLabel="Phân trang kết quả" page={1} pages={1} hasNext={false} summary="Trang 1 / 1 · 2 kết quả" onPageChange={vi.fn()} />)
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(screen.getByText('Trang 1 / 1 · 2 kết quả')).toBeInTheDocument()
+  })
 })

@@ -23,10 +23,11 @@ export function Pagination({
 }: PaginationProps) {
   const safeTotal = Math.max(1, pages)
   const items = buildPaginationItems(page, safeTotal)
+  const hasControls = safeTotal > 1 || page > 1 || hasNext
 
   return (
     <nav className={className} aria-label={ariaLabel}>
-      <div className="pagination-controls">
+      {hasControls && <div className="pagination-controls">
         <button
           type="button"
           className="pagination-nav"
@@ -60,7 +61,7 @@ export function Pagination({
         >
           Trang sau
         </button>
-      </div>
+      </div>}
       <span className="pagination-summary">{summary}</span>
     </nav>
   )
