@@ -1,10 +1,10 @@
 /* Scoped specificity also isolates cards from the legacy shared stylesheet. */
 .asset-card.asset-gallery-card {
   --card-surface: #fff;
-  --card-preview: #f1f0eb;
+  --card-preview: #f0f0f0;
   --card-ink: #202020;
-  --card-muted: #747470;
-  --card-line: #e5e5e0;
+  --card-muted: #747474;
+  --card-line: #e5e5e5;
   min-width: 0;
   overflow: hidden;
   display: flex;
@@ -22,9 +22,9 @@
 :root[data-theme='dark'] .asset-card.asset-gallery-card {
   --card-surface: #232323;
   --card-preview: #1c1c1c;
-  --card-ink: #f3f3ef;
-  --card-muted: #b1b1aa;
-  --card-line: #393936;
+  --card-ink: #f3f3f3;
+  --card-muted: #b0b0b0;
+  --card-line: #393939;
 }
 
 .asset-card.asset-gallery-card .asset-preview {
@@ -288,8 +288,8 @@
   padding: 8px 16px;
   border: 1px solid var(--card-line);
   border-radius: 20px;
-  background: #615b82;
-  color: #fffefa;
+  background: var(--card-ink);
+  color: var(--card-surface);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
@@ -297,9 +297,9 @@
 }
 
 .asset-card.asset-gallery-card .asset-open-detail:hover {
-  border-color: #4d486b;
-  background: #4d486b;
-  color: #fffefa;
+  border-color: var(--card-muted);
+  background: var(--card-muted);
+  color: var(--card-surface);
 }
 
 .asset-card.asset-gallery-card .asset-details {

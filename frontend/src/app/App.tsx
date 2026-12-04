@@ -17,10 +17,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    const isSearchRoute = route !== '#admin-status'
-    const themeColor = theme === 'dark' && isSearchRoute ? '#202130' : theme === 'dark' ? '#171717' : '#f8f8f6'
+    const themeColor = theme === 'dark' ? '#0f0f0f' : '#ffffff'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor)
-  }, [theme, route])
+  }, [theme])
 
   useEffect(() => {
   const handleHashChange = () => {

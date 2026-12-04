@@ -656,9 +656,5 @@
   }
 }
 
-/* Image search shares the workbench palette. */
-.image-search-page { --ink: #25243a; --muted: #64647b; --line: #dcdbe9; --surface: #fcfbff; --input: #fcfbff; --wash: #eeedf5; --accent: #615b82; color: var(--ink); }
-.image-search-page.results-section { margin-inline: auto; }
-.image-search-page .image-search-submit:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--surface); }
-:root[data-theme='dark'] .image-search-page { --ink: #f3f1f9; --muted: #b9b7c9; --line: #414255; --surface: #292a38; --input: #1f2031; --wash: #363648; --accent: #b8addf; }
+.image-search-page .image-search-submit:not(:disabled) { border-color: var(--ink); background: var(--ink); color: var(--page); }
 .search-page .image-search-page { padding-top: 0; margin-top: 0; }
