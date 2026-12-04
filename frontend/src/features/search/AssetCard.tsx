@@ -34,14 +34,18 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
         <p className="asset-category">{asset.category ?? 'Chưa có thông tin'}</p>
         <h3>{asset.name}</h3>
           {result && (
-            <div className="asset-result-signal">
-              <div className="asset-result-signal-heading">
+            <details className="asset-result-signal">
+              <summary className="asset-result-summary">
+                <span>Vì sao có kết quả?</span>
                 {scoreLabel && (
-                  <p className="asset-score">
+                  <span className="asset-score">
                     <span>Cosine CLIP</span>
                     <strong aria-label={`Điểm cosine CLIP ${scoreLabel}`}>{scoreLabel}</strong>
-                  </p>
+                  </span>
                 )}
+              </summary>
+              <div className="asset-result-details">
+                <div className="asset-result-signal-heading">
                 {result.retrieval_sources.length > 0 && (
                   <div className="asset-retrieval-sources" aria-label="Nguồn truy xuất">
                     {result.retrieval_sources.map((source) => (
@@ -51,9 +55,10 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
                     ))}
                   </div>
                 )}
+                </div>
+                <p className="retrieval-note">{result.explanation.trim() || 'API chưa cung cấp giải thích cho kết quả này.'}</p>
               </div>
-              <p className="retrieval-note">{result.explanation.trim() || 'API chưa cung cấp giải thích cho kết quả này.'}</p>
-            </div>
+            </details>
           )}
         <div className="asset-card-actions">
           {onOpenDetail && (
@@ -67,7 +72,7 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
             </button>
           )}
           <details className="asset-details">
-            <summary>Chi tiết</summary>
+            <summary>Thông số</summary>
             <p className="asset-description">{asset.description ?? 'Chưa có thông tin'}</p>
             <dl className="asset-metadata">
               <div><dt>Định dạng</dt><dd>{asset.formats.join(', ').toUpperCase() || 'Chưa có'}</dd></div>
