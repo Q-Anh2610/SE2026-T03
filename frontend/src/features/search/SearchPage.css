@@ -466,6 +466,11 @@
   border-color: var(--work-select, var(--ink));
   background: var(--work-select-soft, var(--wash));
 }
+.pagination-nav:focus-visible,
+.pagination-page:focus-visible {
+  outline: 2px solid var(--work-select, var(--ink));
+  outline-offset: 2px;
+}
 .pagination-page[aria-current='page'] {
   border-color: var(--work-select, var(--ink));
   background: var(--work-select, var(--ink));
@@ -490,6 +495,21 @@
   color: var(--work-muted, var(--muted));
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .search-page .search-pagination,
+  .image-search-page .image-pagination {
+    justify-content: center;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  .pagination-controls { justify-content: center; gap: 4px; max-width: 100%; }
+  .pagination-pages { flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .pagination-page { min-width: 28px; height: 30px; min-height: 30px; padding: 0 6px; font-size: 12px; border-radius: 7px; }
+  .pagination-nav { min-height: 30px; padding: 4px 8px; font-size: 12px; border-radius: 7px; }
+  .pagination-ellipsis { min-width: 16px; height: 30px; font-size: 12px; }
+  .pagination-summary { width: 100%; text-align: center; font-size: 12px; }
 }
 
 .image-search-page {

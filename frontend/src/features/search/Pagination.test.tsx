@@ -5,35 +5,39 @@ import { Pagination } from './Pagination'
 import { buildPaginationItems } from './pagination-items'
 
 describe('buildPaginationItems', () => {
-  it('returns all pages when total pages is 5 or fewer', () => {
+  it('returns all pages when total pages is 7 or fewer', () => {
     expect(buildPaginationItems(1, 1)).toEqual([{ type: 'page', page: 1 }])
-    expect(buildPaginationItems(2, 4)).toEqual([
+    expect(buildPaginationItems(2, 6)).toEqual([
       { type: 'page', page: 1 },
       { type: 'page', page: 2 },
       { type: 'page', page: 3 },
       { type: 'page', page: 4 },
+      { type: 'page', page: 5 },
+      { type: 'page', page: 6 },
     ])
   })
 
-  it('returns 1 2 3 ... last when on early pages', () => {
+  it('returns 1 2 3 4 5 ... last when on early pages', () => {
     expect(buildPaginationItems(1, 10)).toEqual([
       { type: 'page', page: 1 },
       { type: 'page', page: 2 },
       { type: 'page', page: 3 },
+      { type: 'page', page: 4 },
+      { type: 'page', page: 5 },
       { type: 'ellipsis', key: 'end' },
       { type: 'page', page: 10 },
     ])
   })
 
   it('returns 1 ... window ... last when in middle pages', () => {
-    expect(buildPaginationItems(5, 10)).toEqual([
+    expect(buildPaginationItems(6, 12)).toEqual([
       { type: 'page', page: 1 },
       { type: 'ellipsis', key: 'start' },
-      { type: 'page', page: 4 },
       { type: 'page', page: 5 },
       { type: 'page', page: 6 },
+      { type: 'page', page: 7 },
       { type: 'ellipsis', key: 'end' },
-      { type: 'page', page: 10 },
+      { type: 'page', page: 12 },
     ])
   })
 
@@ -41,6 +45,8 @@ describe('buildPaginationItems', () => {
     expect(buildPaginationItems(10, 10)).toEqual([
       { type: 'page', page: 1 },
       { type: 'ellipsis', key: 'start' },
+      { type: 'page', page: 6 },
+      { type: 'page', page: 7 },
       { type: 'page', page: 8 },
       { type: 'page', page: 9 },
       { type: 'page', page: 10 },
