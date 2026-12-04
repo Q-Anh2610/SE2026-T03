@@ -56,6 +56,24 @@ SHA-256 bytes của manifest:
 
 `93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614`
 
+### home-interior-setup-sample-v1-draft
+
+- Mục đích: sample 5 asset phục vụ setup/smoke, không thay thế candidate 200 hoặc snapshot 354.
+- Nguồn: `data/manifests/objaverse_200.json`, snapshot `home-interior-clear-200-v3`.
+- Quy tắc chọn: 5 asset đầu theo asset_id tăng dần.
+- Selection recipe: `asset-id-sorted-prefix-v1-draft`.
+- Trạng thái lựa chọn: `sample_selection_confirmed`.
+- Script: `scripts/prepare_dataset_sample.py`; chỉ hỗ trợ `count=5`.
+- SHA-256 của `assets.json`: `382edf90aaa35cb02bd2b60deba403aa54a5b0f8f4bd2d3560c679b2ea0b4a6d`.
+
+Tên sample và recipe chứa `draft` được giữ để truy vết bản đã xác nhận; không tự đổi tên chỉ vì trạng thái lựa chọn đã được xác nhận.
+
+Bằng chứng W7 tại #142/PR #143 ghi nhận kiểm checksum/decode đủ 5 preview và đối chiếu độc lập 5/5 của Đoàn Thị Minh Khuê (@doanminhkhue25). Đây là bằng chứng W7, không phải lượt tải hoặc kiểm chứng mới của W8.
+
+Generator chạy offline chỉ xuất metadata/provenance/attribution/checksum; không xác nhận preview đã được tải hoặc quyền phân phối ảnh.
+
+Hướng dẫn: [dataset-sample-142.md](guides/dataset-sample-142.md).
+
 ### Quy tắc sử dụng
 
 Hai snapshot không thay thế nhau trong cùng một phép đánh giá.
@@ -146,8 +164,7 @@ Preflight index, nhãn và split không tự thay thế kết quả benchmark.
 Benchmark text có cấu hình riêng:
 `data/benchmark/manifest.yaml`.
 
-Theo protocol đang trao đổi tại #91, thử nghiệm W5 chỉ dùng
-28 validation query tiếng Anh trên candidate 200.
+Trong phạm vi thử nghiệm W5 tại #91, tập dùng để lựa chọn cấu hình là 28 validation query tiếng Anh trên candidate 200.
 Không dùng 42 test query để chọn passage, model hoặc tham số fusion.
 
 Artifact query canonical W5 đã được đính chính và khóa qua [PR #109](https://github.com/Q-Anh2610/SE2026-T03/pull/109), với raw SHA-256 `e202a0dc62406826ec29a2946d489c359a222133e6c530a9954832760d965470`. Giới hạn provenance của baseline lịch sử vẫn được giữ riêng; phần việc #101 không sửa queries/qrels hoặc chạy lại benchmark.
@@ -256,7 +273,7 @@ Xác nhận tại #91 chỉ áp dụng cho recipe/corpus.
 Không chứng minh PostgreSQL/Qdrant đã được đối chiếu,
 index E5 đã được build hoặc benchmark đã chạy.
 
-Phần đối chiếu metadata/payload tiếp tục theo #101.
+Phần đối chiếu metadata/payload của #101 đã hoàn tất và được tiếp nhận sau khi PR #102 merge. Phạm vi, kết quả và giới hạn được trình bày tại mục 8.
 Nếu recipe hoặc nội dung thay đổi, cần version hóa phù hợp,
 cập nhật hashes/tests và xác nhận lại bên nhận.
 
@@ -278,7 +295,20 @@ Kết quả là kiểm chứng tích hợp trên DB test được nạp từ man
 
 Bằng chứng: [audit JSON](evidence/issue101-metadata-payload-audit-20261115.json). Phạm vi, provenance và cách tái lập: [báo cáo audit](reports/issue101/metadata-payload-audit-20261115.md).
 
-Chuẩn bị DB có ghi dữ liệu được tách khỏi audit chỉ đọc. Schema tạm đã được người chạy báo dọn bằng helper sau khi lưu báo cáo; không xóa database hoặc dữ liệu nghiệp vụ. Kết quả local này còn cần bên nhận review/tiếp nhận và CI của PR mới nhất.
+Chuẩn bị DB có ghi dữ liệu được tách khỏi audit chỉ đọc. Schema tạm đã được người chạy báo dọn bằng helper sau khi lưu báo cáo; không xóa database hoặc dữ liệu nghiệp vụ.
+
+PR #102 đã merge vào develop tại commit `f9ed11e`; CI trên head `bc1db7b` đạt và đã có review APPROVED của Lê Thị Linh Chi (@LLC536).
+
+Báo cáo và JSON bằng chứng đã được tiếp nhận sau merge:
+
+- [Lê Thị Linh Chi (@LLC536) xác nhận phần embedding/retrieval](https://github.com/Q-Anh2610/SE2026-T03/issues/101#issuecomment-6882784095).
+- [Vũ Nguyễn Quỳnh Anh (@Q-Anh2610) xác nhận phần backend/PostgreSQL](https://github.com/Q-Anh2610/SE2026-T03/issues/101#issuecomment-6887242743).
+
+Hai bên tiếp nhận qua đọc và đối chiếu bằng chứng, không ghi nhận là đã chạy lại live audit trên máy riêng.
+
+Các mục sửa cơ chế đồng bộ và kiểm chứng retry/idempotency của thao tác cập nhật được ghi N/A trong lần audit này, vì không phát hiện sai lệch và không thực hiện cập nhật DB/index. Không coi các chức năng đó đã được triển khai hoặc kiểm thử.
+
+[Issue #101 đã chốt nghiệm thu](https://github.com/Q-Anh2610/SE2026-T03/issues/101#issuecomment-6889563239). Kết quả vẫn chỉ chứng minh tính nhất quán tích hợp trên DB test dựng riêng và bản sao index được bàn giao, chưa chứng minh DB nghiệp vụ hiện hành đã đồng bộ.
 
 Phối hợp PostgreSQL: Vũ Nguyễn Quỳnh Anh (https://github.com/Q-Anh2610).
 
