@@ -31,7 +31,9 @@
 .search-filters summary::-webkit-details-marker { display: none; }
 /* The trigger stays in the chip row; only the opened panel wraps onto its own line. */
 .search-filters { display: contents; }
+.search-filters:not([open])::details-content { position: absolute; }
 .search-filters[open]::details-content { order: 1; flex: 0 0 100%; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+.search-filters[open] .filter-panel { animation: rise-in .22s ease-out backwards; }
 .search-filters[open] summary { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--accent-strong); }
 .search-filters[open] .filter-chevron { transform: rotate(180deg); }
 .browse-catalog-button[aria-pressed='true'] { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--accent-strong); }
@@ -52,7 +54,7 @@
 .discovery-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
 .discovery-heading > span { color: var(--muted); font-size: 14px; }
 .discovery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
-.discovery-tile { display: grid; align-content: start; gap: 12px; padding: 10px 10px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); text-align: left; transition: border-color .2s; }
+.discovery-tile { display: grid; align-content: start; gap: 12px; padding: 10px 10px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); text-align: left; }
 .discovery-tile:hover { border-color: var(--accent-strong); }
 .discovery-image-wrap { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--preview); }
 .discovery-image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
@@ -126,6 +128,21 @@
 .image-result-status { color: var(--muted); font-size: 14px; }
 .image-empty-state { display: grid; justify-items: center; gap: 12px; padding: 48px 24px; text-align: center; }
 .image-empty-state p { margin: 0; color: var(--muted); }
+
+/* Motion: a short cascade for the first screen and for new results; hover lifts cards. */
+.is-discovering .intro-copy, .is-discovering .search-panel, .discovery-tile, .asset-card, .image-search-heading > *, .image-search-form { animation: rise-in .5s cubic-bezier(.16, 1, .3, 1) backwards; }
+.is-discovering .search-panel, .image-search-form { animation-delay: .08s; }
+.discovery-tile:nth-child(1), .asset-grid > .asset-card:nth-child(1) { animation-delay: .14s; }
+.discovery-tile:nth-child(2), .asset-grid > .asset-card:nth-child(2) { animation-delay: .2s; }
+.discovery-tile:nth-child(3), .asset-grid > .asset-card:nth-child(3) { animation-delay: .26s; }
+.discovery-tile:nth-child(4), .asset-grid > .asset-card:nth-child(n + 4) { animation-delay: .32s; }
+.search-field, .search-submit, .browse-catalog-button, .image-search-link, .search-filters summary, .category-tabs button { transition: background-color .2s, border-color .2s, box-shadow .2s, scale .12s; }
+.discovery-tile, .asset-card { transition: translate .25s ease, box-shadow .25s ease, border-color .2s; }
+.discovery-tile:hover, .asset-card:hover { translate: 0 -4px; box-shadow: var(--shadow); }
+.search-submit:hover:not(:disabled) svg { transform: translateX(3px); }
+.search-submit svg { transition: transform .2s ease; }
+.skeleton-card { animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes skeleton-pulse { to { opacity: .5; } }
 
 @media (min-width: 1360px) {
   .asset-grid, .loading-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
