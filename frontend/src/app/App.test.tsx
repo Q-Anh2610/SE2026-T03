@@ -79,6 +79,14 @@ describe('theme preference', () => {
     expect(meta).toHaveAttribute('content', '#ffffff')
   })
 
+  it('marks the current page in the header navigation', async () => {
+    window.location.hash = '#admin-status'
+    render(<App />)
+    const navigation = screen.getByRole('navigation', { name: 'Điều hướng chính' })
+    expect(within(navigation).getByRole('link', { name: 'Trạng thái job' })).toHaveAttribute('aria-current', 'page')
+    expect(within(navigation).getByRole('link', { name: 'Khám phá asset' })).not.toHaveAttribute('aria-current')
+  })
+
   it('keeps the theme switch working when browser storage is unavailable', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Storage blocked') })
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage blocked') })
