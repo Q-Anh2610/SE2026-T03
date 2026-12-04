@@ -209,3 +209,10 @@ it.each([true, false])('ignores detail completion after returning (success=%s)',
   await act(async () => { if (success) pending.resolve({ asset: makeResponse().results[0].asset }); else pending.reject(new Error('late')) })
   expect(screen.getByRole('list')).toBeVisible()
 })
+
+it('accepts an image dropped on the drop zone', async () => {
+  const view = render(<ImageSearchPage />)
+  fireEvent.drop(view.container.querySelector('.image-file-drop')!, { dataTransfer: { files: [file] } })
+  expect(await screen.findByRole('img')).toBeVisible()
+  expect(api.validate).toHaveBeenCalledWith(file)
+})

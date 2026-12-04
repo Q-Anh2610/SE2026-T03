@@ -11,7 +11,7 @@ test('selects and previews an image, retries the fixture API and clears the imag
     else await route.fulfill({ json: makeResponse('mock-image:fixture') })
   })
   await page.goto('/#image-search')
-  await expect(page.getByText(/Chọn ảnh và bộ lọc/)).toBeVisible()
+  await expect(page.getByText('Chọn ảnh tham chiếu', { exact: true })).toBeVisible()
   const upload = page.getByLabel(/Chọn hoặc thay ảnh/)
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nO8AAAAASUVORK5CYII=', 'base64')
   await upload.setInputFiles({ name: 'query.png', mimeType: 'image/png', buffer: png })

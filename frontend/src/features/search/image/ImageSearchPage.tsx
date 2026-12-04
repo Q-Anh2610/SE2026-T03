@@ -18,6 +18,9 @@ export function ImageSearchPage() {
   const [preview, setPreview] = useState('')
   const [state, setState] = useState<State>({ status: 'idle' })
   const [detail, setDetail] = useState<DetailState | null>(null)
+  const activeImageFilterCount = Object.values(filters).filter((value) =>
+    typeof value === 'string' ? value.trim() !== '' : value !== undefined && value !== null,
+  ).length
   const detailController = useRef<AbortController | null>(null)
   const generation = useRef(0)
   const controller = useRef<AbortController | null>(null)
@@ -100,27 +103,44 @@ export function ImageSearchPage() {
         event.target.value = ''
         if (chosen) void select(chosen)
       }} />
-      <label className="image-file-drop" htmlFor="query-image" aria-hidden="true">
+      <label className="image-file-drop" htmlFor="query-image" aria-hidden="true" onDragOver={(event) => event.preventDefault()} onDrop={(event) => {
+        event.preventDefault()
+        const dropped = event.dataTransfer.files[0]
+        if (dropped) void select(dropped)
+      }}>
         <span className="image-file-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" /></svg></span>
-        <span className="image-file-copy"><strong>{file ? 'Đổi ảnh tham chiếu' : 'Chọn ảnh tham chiếu'}</strong><small>{file ? file.name : 'JPEG hoặc PNG · tối đa 5 MiB · mỗi chiều tối đa 4096 px'}</small></span>
+        <span className="image-file-copy"><strong>{file ? 'Đổi ảnh tham chiếu' : 'Chọn ảnh tham chiếu'}</strong><small>{file ? file.name : 'Kéo thả hoặc chọn · JPEG/PNG · tối đa 5 MiB · mỗi chiều tối đa 4096 px'}</small></span>
         <span className="image-file-button">Chọn ảnh</span>
       </label>
-      <fieldset className="image-search-filters" disabled={state.status === 'loading'}><legend>Bộ lọc ảnh</legend>
-        {([
-          ['category', 'Danh mục', 'VD: furniture, chair…'],
-          ['license', 'License', 'VD: CC-BY, CC0…'],
-          ['format', 'Định dạng', 'VD: glb, obj, fbx…'],
-        ] as const).map(([key, label, placeholder]) => <label key={key}>
-          {label}
-          <input placeholder={placeholder} value={filters[key] ?? ''} onChange={(event) => setFilters({ ...filters, [key]: event.target.value || undefined })} />
-        </label>)}
-        {(['face_count_min', 'face_count_max'] as const).map((key) => <label key={key}>
-          {key === 'face_count_min' ? 'Số mặt tối thiểu' : 'Số mặt tối đa'}
-          <input type="number" min="0" step="1" placeholder={key === 'face_count_min' ? 'VD: 500' : 'VD: 50000'} value={filters[key] ?? ''} onChange={(event) => setFilters({ ...filters, [key]: event.target.value === '' ? undefined : Number(event.target.value) })} />
-        </label>)}
-        <button type="button" onClick={() => setFilters({})}>Xóa bộ lọc</button>
-      </fieldset>
       {preview && <figure className="image-query-preview"><img src={preview} alt={`Ảnh truy vấn: ${file!.name}`} /><figcaption>Ảnh tham chiếu</figcaption></figure>}
+      <details className="image-filters-disclosure">
+        <summary>
+          <span>Bộ lọc ảnh (tùy chọn)</span>
+          {activeImageFilterCount > 0 && (
+            <span className="image-filter-count" aria-label={`${activeImageFilterCount} bộ lọc đã nhập; sẽ áp dụng khi tìm ảnh`}>
+              {activeImageFilterCount}
+            </span>
+          )}
+          <svg className="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <fieldset className="image-search-filters" disabled={state.status === 'loading'}><legend className="visually-hidden">Bộ lọc ảnh</legend>
+          {([
+            ['category', 'Danh mục', 'VD: furniture, chair…'],
+            ['license', 'License', 'VD: CC-BY, CC0…'],
+            ['format', 'Định dạng', 'VD: glb, obj, fbx…'],
+          ] as const).map(([key, label, placeholder]) => <label key={key}>
+            {label}
+            <input placeholder={placeholder} value={filters[key] ?? ''} onChange={(event) => setFilters({ ...filters, [key]: event.target.value || undefined })} />
+          </label>)}
+          {(['face_count_min', 'face_count_max'] as const).map((key) => <label key={key}>
+            {key === 'face_count_min' ? 'Số mặt tối thiểu' : 'Số mặt tối đa'}
+            <input type="number" min="0" step="1" placeholder={key === 'face_count_min' ? 'VD: 500' : 'VD: 50000'} value={filters[key] ?? ''} onChange={(event) => setFilters({ ...filters, [key]: event.target.value === '' ? undefined : Number(event.target.value) })} />
+          </label>)}
+          <button type="button" onClick={() => setFilters({})}>Xóa bộ lọc</button>
+        </fieldset>
+      </details>
       <div className="image-search-actions">
         {file && <button className="image-search-secondary" type="button" onClick={() => { reset(); input.current!.focus() }}>Xóa ảnh</button>}
         <button className="image-search-submit" type="submit" disabled={!file || state.status === 'loading'}>Tìm bằng ảnh</button>

@@ -91,7 +91,7 @@ describe('theme preference', () => {
 
     window.location.hash = '#image-search'
     window.dispatchEvent(new Event('hashchange'))
-    await waitFor(() => expect(meta).toHaveAttribute('content', '#171717'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#202130'))
 
     window.location.hash = '#admin-status'
     window.dispatchEvent(new Event('hashchange'))
