@@ -9,7 +9,7 @@ không phải tài liệu chính thức của Supabase. Token thật nằm ở `
 | Token | Sáng | Tối | Dùng cho |
 |---|---|---|---|
 | `--page` / `--surface` | `#f2f5f3` / `#ffffff` | `#1a1d1c` / `#252928` | nền trang / header, thẻ |
-| `--band` → `--band-fade` | `#d8f3e6` → `#eaf8f1` | `#17352a` → `#1c2a25` | dải đầu trang, kèm lưới 40px |
+| `--band` → `--band-fade` | `#dcebff` → `#f0f6ff` | `#1b2a40` → `#1d242e` | dải đầu trang |
 | `--footer` | `#171717` | `#111312` | chân trang |
 | `--ink` / `--muted` | `#171717` / `#5c5c5c` | `#ededed` / `#b0b0b0` | chữ chính / phụ |
 | `--line` | `#dfdfdf` | `#383838` | viền 1px |
@@ -24,4 +24,4 @@ không phải tài liệu chính thức của Supabase. Token thật nằm ở `
 - Bo góc: nút và ô nhập `6px`, khối và ảnh `12px`; chỉ nhãn nhỏ được bo tròn hẳn.
 - Tiêu đề weight 500, tracking âm nhẹ. Giữ font self-hosted hiện có, không thêm Circular/Inter.
 - Khoảng cách theo bội số 4/8px. Nền mặc định là sáng.
-- Khác bản gốc: để trang không một màu, chia ba lớp nền (dải xanh nhạt có lưới viewport, nền xám xanh, thẻ trắng) và chân trang tối. Nội dung rộng tối đa 1920px.
+- Khác bản gốc: để trang không một màu, chia ba lớp nền (dải xanh da trời nhạt, nền xám xanh, thẻ trắng) và chân trang tối. Nội dung rộng tối đa 1920px.

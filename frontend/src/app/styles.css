@@ -6,7 +6,7 @@
   text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; color-scheme: light;
   /* Palette and shapes follow ../DESIGN.md. */
   --page: #f2f5f3; --surface: #ffffff; --wash: #e8edea; --preview: #eef2f0;
-  --band: #d8f3e6; --band-fade: #eaf8f1; --grid: rgb(17 116 78 / 9%); --footer: #171717;
+  --band: #dcebff; --band-fade: #f0f6ff; --footer: #171717;
   --gutter: clamp(16px, 3vw, 48px);
   --ink: #171717; --muted: #5c5c5c; --line: #dfdfdf; --line-strong: #c7c7c7;
   --accent: #3ecf8e; --accent-hover: #24b47e; --accent-strong: #11744e; --accent-soft: #e3f8ee;
@@ -17,7 +17,7 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
   --page: #1a1d1c; --surface: #252928; --wash: #303533; --preview: #2e3331;
-  --band: #17352a; --band-fade: #1c2a25; --grid: rgb(93 220 164 / 8%); --footer: #111312;
+  --band: #1b2a40; --band-fade: #1d242e; --footer: #111312;
   --ink: #ededed; --muted: #b0b0b0; --line: #383838; --line-strong: #505050;
   --accent-strong: #5ddca4; --accent-soft: #1d3a2d; --error: #ffb4ab;
   --shadow: 0 1px 3px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
@@ -40,10 +40,10 @@ h3 { font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: -.01e
 
 /* Shell spans the viewport and clips the bleeds; padding keeps content within 1920px. */
 .app-shell { display: flex; flex-direction: column; min-height: 100vh; padding: 0 max(var(--gutter), calc((100% - 1920px) / 2 + var(--gutter))); overflow-x: clip; }
-/* Full-bleed colour behind a contained block; the grid echoes a 3D viewport floor. */
+/* Full-bleed colour behind a contained block. */
 .search-intro, .image-search-heading, .site-footer { box-shadow: 0 0 0 100vmax var(--bleed); clip-path: inset(0 -100vmax); background: var(--bleed); }
 .search-intro, .image-search-heading { --bleed: var(--band-fade); position: relative; isolation: isolate; }
-.search-intro::before, .image-search-heading::before { content: ''; position: absolute; inset: 0 -100vmax; z-index: -1; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 40px 40px, linear-gradient(var(--band), var(--band-fade)); }
+.search-intro::before, .image-search-heading::before { content: ''; position: absolute; inset: 0 -100vmax; z-index: -1; background: linear-gradient(var(--band), var(--band-fade)); }
 .skip-link { position: fixed; left: 16px; top: -120px; z-index: 100; padding: 12px 16px; background: var(--surface); }
 .skip-link:focus { top: 16px; }
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 24px; height: 72px; padding: 0 max(var(--gutter), calc((100% - 1920px) / 2 + var(--gutter))); background: var(--surface); border-bottom: 1px solid var(--line); }
