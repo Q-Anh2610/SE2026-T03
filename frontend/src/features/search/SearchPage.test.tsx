@@ -211,23 +211,6 @@ describe('search page behavior', () => {
     }
   })
 
-  it('opens, scrolls to and focuses the filter summary from the sidebar link', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    const summary = screen.getByText('Bộ lọc', { exact: true })
-    const disclosure = summary.closest('details')!
-    const scrollIntoView = vi.fn()
-    Object.defineProperty(summary, 'scrollIntoView', { configurable: true, value: scrollIntoView })
-
-    const filterLink = screen.getByRole('link', { name: /Lọc thuộc tính/ })
-    filterLink.focus()
-    await user.keyboard('{Enter}')
-
-    expect(disclosure).toHaveAttribute('open', '')
-    expect(summary).toHaveFocus()
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' })
-  })
-
   it('keeps the browse label stable and exposes current, busy and error states', async () => {
     const user = userEvent.setup()
     listAssetsMock.mockImplementation(async (query) => ({
@@ -236,13 +219,12 @@ describe('search page behavior', () => {
       mock: true,
     }))
     render(<App />)
-    const browseButton = screen.getByRole('button', { name: /Duyệt thư viện/ })
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    const browseButton = screen.getByRole('button', { name: 'Danh sách asset' })
     expect(browseButton).toHaveAttribute('aria-pressed', 'false')
-    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    await user.click(browseButton)
     await screen.findByRole('heading', { name: 'Danh sách asset' })
     expect(new URLSearchParams(window.location.search).get('mode')).toBe('browse')
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
     await user.selectOptions(screen.getByLabelText('Số kết quả'), '6')
     await user.click(screen.getByText('Bộ lọc', { exact: true }))
@@ -264,7 +246,7 @@ describe('search page behavior', () => {
       { page: 1, limit: 6, filters: { category: 'Nội thất', format: 'glb' } }, expect.any(AbortSignal),
     ))
     expect(browseButton).toBeDisabled()
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('status')).toHaveTextContent('Đang tải danh sách asset')
 
@@ -278,14 +260,14 @@ describe('search page behavior', () => {
     })
     await screen.findByText('Trang 1 / 2 · 13 kết quả')
     expect(browseButton).toBeEnabled()
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
 
     listAssetsMock.mockRejectedValueOnce(new Error('Lỗi duyệt kiểm thử'))
     await user.click(browseButton)
     expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi duyệt kiểm thử')
-    expect(screen.getByRole('button', { name: /Duyệt thư viện/ })).toBe(browseButton)
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(screen.getByRole('button', { name: 'Danh sách asset' })).toBe(browseButton)
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
   })
 

@@ -1,7 +1,7 @@
 .admin-status-page {
-  max-width: 1100px;
+  max-width: none;
   margin: 0 auto;
-  padding: 8rem 1.5rem 3rem;
+  padding: 3.5rem 0 0;
 }
 
 .admin-status-page__intro {

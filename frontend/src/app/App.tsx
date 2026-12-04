@@ -9,7 +9,7 @@ export function App() {
       const saved = localStorage.getItem('connected-theme')
       if (saved === 'light' || saved === 'dark') return saved
     } catch { /* Storage may be unavailable; the theme control still works. */ }
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    return 'light'
   })
   const [route, setRoute] = useState(
   () => window.location.hash,
@@ -17,7 +17,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    const themeColor = theme === 'dark' ? '#0f0f0f' : '#ffffff'
+    const themeColor = theme === 'dark' ? '#141414' : '#ffffff'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor)
   }, [theme])
 

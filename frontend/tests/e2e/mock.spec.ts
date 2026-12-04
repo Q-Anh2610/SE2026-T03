@@ -32,11 +32,6 @@ test('searches by Enter and returns focus after clearing', async ({ page }) => {
   await expect(page.getByText('Bản mẫu tuần 1')).toHaveCount(0)
   await expect(page.locator('.site-title')).toHaveText('Thư viện 3D')
   await expect(page.getByRole('region', { name: 'Kết quả tìm kiếm' })).toHaveCount(0)
-  const showcaseImages = page.locator('.hero-showcase img')
-  await expect(showcaseImages).toHaveCount(2)
-  for (const img of await showcaseImages.all()) {
-    await expect.poll(() => img.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  }
   const layoutFit = await page.locator('.search-panel').evaluate((panel) => {
     const bounds = panel.getBoundingClientRect()
     const galleryBounds = document.querySelector('.discovery-gallery')!.getBoundingClientRect()
@@ -91,6 +86,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`keeps gallery rows aligned and records the ${theme} UI for review`, async ({ page }, testInfo) => {
     const view = new SearchPage(page)
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.addInitScript((saved) => localStorage.setItem('connected-theme', saved), theme)
     await view.open()
     const images = await view.galleryImages()
     expect(images).toHaveLength(4)
@@ -111,6 +107,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`keeps search results aligned and usable in ${theme} theme`, async ({ page }, testInfo) => {
     const view = new SearchPage(page)
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.addInitScript((saved) => localStorage.setItem('connected-theme', saved), theme)
     await view.open()
     await view.search('glb')
     await expect(view.results).toHaveCount(6)

@@ -34,11 +34,11 @@ describe('theme preference', () => {
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Thư viện 3D')
   })
 
-  it('uses the system preference when no choice is saved', () => {
+  it('starts in the light theme when no choice is saved, even if the system prefers dark', () => {
     vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })))
     render(<App />)
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
-    expect(screen.getByRole('button', { name: 'Chế độ tối' })).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+    expect(screen.getByRole('button', { name: 'Chế độ tối' })).toHaveAttribute('aria-pressed', 'false')
     expect(localStorage.getItem('connected-theme')).toBeNull()
   })
 
@@ -72,7 +72,7 @@ describe('theme preference', () => {
     await user.keyboard('{Enter}')
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(localStorage.getItem('connected-theme')).toBe('dark')
-    expect(meta).toHaveAttribute('content', '#0f0f0f')
+    expect(meta).toHaveAttribute('content', '#141414')
     await user.keyboard(' ')
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
     expect(localStorage.getItem('connected-theme')).toBe('light')

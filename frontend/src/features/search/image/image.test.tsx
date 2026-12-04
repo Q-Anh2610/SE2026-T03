@@ -225,10 +225,3 @@ it('accepts a pasted image and leaves text paste alone', async () => {
   expect(await screen.findByRole('img')).toBeVisible()
   expect(api.validate).toHaveBeenCalledWith(file)
 })
-
-it('keeps the search rail on the image page', () => {
-  render(<ImageSearchPage />)
-  const rail = screen.getByRole('navigation', { name: 'Phương thức tìm kiếm' })
-  expect(rail.querySelector('[aria-current="page"]')).toHaveAttribute('href', '#image-search')
-  expect(screen.getByRole('link', { name: /Duyệt thư viện/ })).toHaveAttribute('href', '?mode=browse')
-})

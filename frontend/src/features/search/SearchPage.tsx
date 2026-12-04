@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, MouseEvent } from 'react'
+import type { FormEvent } from 'react'
 import { getAssetClient, getSearchClient } from '../../lib/api/search'
 import { AssetDetailView, type DetailState } from '../assets/AssetDetailView'
 import { AssetCard } from './AssetCard'
@@ -8,9 +8,7 @@ import { DiscoveryGallery } from './DiscoveryGallery'
 import { Pagination } from './Pagination'
 import { SearchResultsGuide } from './SearchResultsGuide'
 import type { AssetFilters, AssetListQuery, AssetListResponse, SearchRequest, SearchResponse } from './types'
-import { SearchRail } from './SearchRail'
 import './SearchPage.css'
-import './SearchWorkbench.css'
 
 type SearchState =
   | { status: 'idle' }
@@ -322,17 +320,6 @@ export function SearchPage() {
     queryInput.current?.focus()
   }
 
-  function openSearchFilters(event: MouseEvent<HTMLAnchorElement>) {
-    const disclosure = filtersDisclosure.current
-    const summary = filtersSummary.current
-    if (!disclosure || !summary) return
-
-    event.preventDefault()
-    disclosure.open = true
-    summary.scrollIntoView?.({ block: 'start' })
-    summary.focus()
-  }
-
   function changeLimit(nextLimit: number) {
     setLimit(nextLimit)
     if (state.status === 'browsing' || (state.status === 'error' && state.source === 'browse')) {
@@ -451,27 +438,12 @@ export function SearchPage() {
         />
       ) : (
         <div className="search-workbench">
-          <SearchRail
-            current={isBrowsing ? 'browse' : 'text'}
-            browse={{ disabled: isBusy, onClick: () => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) } }}
-            onRefine={openSearchFilters}
-          />
           <div className="search-main-content">
         <>
           <section className="search-intro" aria-labelledby="search-title">
             <div className="intro-copy">
               <h1 id="search-title">Tìm mô hình 3D <em>từ ý tưởng của bạn.</em></h1>
               <p className="intro-description">Mô tả hình dáng, vật liệu hay không gian. Tìm bằng ảnh khi bạn đã có hình tham chiếu.</p>
-            </div>
-            <div className="hero-showcase" aria-hidden="true">
-              <figure className="hero-sample hero-sample--arch">
-                <img src={`${import.meta.env.BASE_URL}images/discovery/arch.webp`} alt="" width="768" height="768" />
-                <figcaption>Vòm đá</figcaption>
-              </figure>
-              <figure className="hero-sample hero-sample--vase">
-                <img src={`${import.meta.env.BASE_URL}images/discovery/vase.webp`} alt="" width="768" height="768" />
-                <figcaption>Bình gốm</figcaption>
-              </figure>
             </div>
             <section id="search-panel" className="search-panel" aria-label="Tìm kiếm asset">
               <form id="asset-search" onSubmit={submit} noValidate role="search">
@@ -529,6 +501,7 @@ export function SearchPage() {
                   <button
                     type="button"
                     className="browse-catalog-button"
+                    aria-pressed={isBrowsing}
                     id="browse-catalog"
                     disabled={isBusy}
                     onClick={() => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) }}
@@ -541,6 +514,7 @@ export function SearchPage() {
                     </svg>
                     <span>Danh sách asset</span>
                   </button>
+                  <a className="image-search-link" href="#image-search">Tìm bằng ảnh</a>
                 </div>
               </form>
             </section>
