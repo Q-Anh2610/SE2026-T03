@@ -8,6 +8,7 @@ import { DiscoveryGallery } from './DiscoveryGallery'
 import { Pagination } from './Pagination'
 import { SearchResultsGuide } from './SearchResultsGuide'
 import type { AssetFilters, AssetListQuery, AssetListResponse, SearchRequest, SearchResponse } from './types'
+import { SearchRail } from './SearchRail'
 import './SearchPage.css'
 import './SearchWorkbench.css'
 
@@ -450,32 +451,11 @@ export function SearchPage() {
         />
       ) : (
         <div className="search-workbench">
-          <aside className="search-rail" aria-label="Công cụ tìm kiếm">
-            <p className="rail-overline"><span aria-hidden="true" /> CÔNG CỤ TÌM KIẾM</p>
-            <p className="rail-title">Không gian<br />tìm kiếm</p>
-            <p className="rail-description">Tìm asset theo mô tả, hình tham chiếu hoặc thuộc tính.</p>
-            <nav className="rail-nav" aria-label="Phương thức tìm kiếm">
-              <p>PHƯƠNG THỨC</p>
-              <a href="#asset-query" aria-current={!isBrowsing ? 'page' : undefined}><span className="rail-number">01</span><span>Mô tả bằng chữ</span><span className="rail-arrow" aria-hidden="true">↗</span></a>
-              <a href="#image-search"><span className="rail-number">02</span><span>Tìm bằng ảnh</span><span className="rail-arrow" aria-hidden="true">↗</span></a>
-              <button
-                type="button"
-                disabled={isBusy}
-                aria-pressed={isBrowsing}
-                onClick={() => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) }}
-              >
-                <span className="rail-number">03</span>
-                <span>Duyệt thư viện</span>
-                <span className="rail-arrow" aria-hidden="true">↗</span>
-              </button>
-            </nav>
-            <a className="rail-refine" href="#search-filters" onClick={openSearchFilters}>
-              <span>LỌC THUỘC TÍNH</span>
-              <strong>Danh mục, license,<br />định dạng và số mặt</strong>
-              <span className="rail-refine-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div className="rail-footer"><span aria-hidden="true">3D</span><span>THƯ VIỆN ASSET</span></div>
-          </aside>
+          <SearchRail
+            current={isBrowsing ? 'browse' : 'text'}
+            browse={{ disabled: isBusy, onClick: () => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) } }}
+            onRefine={openSearchFilters}
+          />
           <div className="search-main-content">
         <>
           <section className="search-intro" aria-labelledby="search-title">

@@ -661,5 +661,4 @@
 .image-search-page.results-section { margin-inline: auto; }
 .image-search-page .image-search-submit:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--surface); }
 :root[data-theme='dark'] .image-search-page { --ink: #f3f1f9; --muted: #b9b7c9; --line: #414255; --surface: #292a38; --input: #1f2031; --wash: #363648; --accent: #b8addf; }
-:root[data-theme='dark'] body:has(.image-search-page) { background: #202130; }
-:root[data-theme='dark'] .app-shell:has(.image-search-page) .site-header { background: #202130; }
+.search-page .image-search-page { padding-top: 0; margin-top: 0; }
