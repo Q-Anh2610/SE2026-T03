@@ -216,3 +216,12 @@ it('accepts an image dropped on the drop zone', async () => {
   expect(await screen.findByRole('img')).toBeVisible()
   expect(api.validate).toHaveBeenCalledWith(file)
 })
+
+it('accepts a pasted image and leaves text paste alone', async () => {
+  render(<ImageSearchPage />)
+  fireEvent.paste(window, { clipboardData: { files: [] } })
+  expect(api.validate).not.toHaveBeenCalled()
+  fireEvent.paste(window, { clipboardData: { files: [file] } })
+  expect(await screen.findByRole('img')).toBeVisible()
+  expect(api.validate).toHaveBeenCalledWith(file)
+})

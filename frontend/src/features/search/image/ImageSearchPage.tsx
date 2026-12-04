@@ -28,6 +28,16 @@ export function ImageSearchPage() {
   const input = useRef<HTMLInputElement | null>(null)
   useEffect(() => () => { generation.current++; controller.current?.abort(); detailController.current?.abort() }, [])
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
+  useEffect(() => {
+    const paste = (event: ClipboardEvent) => {
+      const pasted = event.clipboardData?.files[0]
+      if (!pasted || detail) return
+      event.preventDefault()
+      void select(pasted)
+    }
+    window.addEventListener('paste', paste)
+    return () => window.removeEventListener('paste', paste)
+  })
 
   async function openDetail(assetId: string) {
     detailController.current?.abort()
@@ -109,7 +119,7 @@ export function ImageSearchPage() {
         if (dropped) void select(dropped)
       }}>
         <span className="image-file-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" /></svg></span>
-        <span className="image-file-copy"><strong>{file ? 'Đổi ảnh tham chiếu' : 'Chọn ảnh tham chiếu'}</strong><small>{file ? file.name : 'Kéo thả hoặc chọn · JPEG/PNG · tối đa 5 MiB · mỗi chiều tối đa 4096 px'}</small></span>
+        <span className="image-file-copy"><strong>{file ? 'Đổi ảnh tham chiếu' : 'Chọn ảnh tham chiếu'}</strong><small>{file ? file.name : 'Kéo thả, dán (Ctrl+V) hoặc chọn · JPEG/PNG · tối đa 5 MiB · mỗi chiều tối đa 4096 px'}</small></span>
         <span className="image-file-button">Chọn ảnh</span>
       </label>
       {preview && <figure className="image-query-preview"><img src={preview} alt={`Ảnh truy vấn: ${file!.name}`} /><figcaption>Ảnh tham chiếu</figcaption></figure>}
