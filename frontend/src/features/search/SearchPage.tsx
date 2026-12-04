@@ -190,7 +190,7 @@ export function SearchPage() {
       queryInput.current?.focus()
       return
     }
-    writeSearchUrlState({
+    syncUrlState({
       mode: 'search',
       query: request.query,
       filters: request.filters,
@@ -229,7 +229,7 @@ export function SearchPage() {
       queryInput.current?.focus()
       return
     }
-    writeSearchUrlState({
+    syncUrlState({
       mode: 'browse',
       filters: normalized.filters,
       limit: normalized.limit,
@@ -287,7 +287,7 @@ export function SearchPage() {
     setQuery('')
     setFormError('')
     setState({ status: 'idle' })
-    writeSearchUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false, history })
+    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false, history })
     queryInput.current?.focus()
   }
 
@@ -295,7 +295,7 @@ export function SearchPage() {
     clearQuery('replace')
     setCategory('')
     setFilters({ ...EMPTY_FILTER_FORM })
-    writeSearchUrlState({ mode: null, filters: {}, limit, page: 1, facet: '', filtersOpen: false, history: 'replace' })
+    syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: '', filtersOpen: false, history: 'replace' })
   }
 
   function clearApiFilters() {
@@ -306,7 +306,7 @@ export function SearchPage() {
     } else if (state.status === 'success' || (state.status === 'error' && state.source === 'search' && lastRequest.current)) {
       void search({ ...lastRequest.current!, filters: {}, limit, page: 1 })
     } else {
-      writeSearchUrlState({ mode: null, filters: {}, limit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false })
+      syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false })
     }
   }
 
@@ -337,7 +337,7 @@ export function SearchPage() {
     if (state.status === 'browsing' || (state.status === 'error' && state.source === 'browse')) {
       void loadAssetCatalog({ ...lastListQuery.current!, limit: nextLimit, page: 1 })
     } else if (state.status === 'idle') {
-      writeSearchUrlState({ mode: null, filters: buildFilterDraft(filters), limit: nextLimit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false })
+      syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit: nextLimit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false })
     }
   }
 
@@ -346,50 +346,60 @@ export function SearchPage() {
     if (state.status === 'browsing' || state.status === 'browsing-loading' || (state.status === 'error' && state.source === 'browse')) {
       const request = lastListQuery.current
       if (request) {
-        writeSearchUrlState({ mode: 'browse', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
+        syncUrlState({ mode: 'browse', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
         return
       }
     }
     if (state.status === 'success' || state.status === 'loading' || (state.status === 'error' && state.source === 'search')) {
       const request = lastRequest.current
       if (request) {
-        writeSearchUrlState({ mode: 'search', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
+        syncUrlState({ mode: 'search', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
         return
       }
     }
-    writeSearchUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
+    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
   }
 
   const restoreUrlStateRef = useRef<() => void>(() => {})
   const shouldLoadInitialUrlRef = useRef(initialUrlState.mode !== null)
-  restoreUrlStateRef.current = () => {
-    const next = readSearchUrlState()
-    setQuery(next.query)
-    setLimit(next.limit)
-    setCategory(next.facet)
-    setFilters(next.filters)
-    setFormError('')
-    setDetailState(null)
-    if (filtersDisclosure.current) {
-      filtersDisclosure.current.open = next.filtersOpen
-    }
+  const lastUrlSearchRef = useRef(window.location.search)
 
-    if (next.mode === 'search' && next.query) {
-      void search({ query: next.query, filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
-    } else if (next.mode === 'browse') {
-      void loadAssetCatalog({ filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
-    } else {
-      controller.current?.abort()
-      detailController.current?.abort()
-      lastRequest.current = null
-      lastListQuery.current = null
-      setState({ status: 'idle' })
-    }
+  function syncUrlState(input: Parameters<typeof writeSearchUrlState>[0]) {
+    writeSearchUrlState(input)
+    lastUrlSearchRef.current = window.location.search
   }
+
+  useEffect(() => {
+    restoreUrlStateRef.current = () => {
+      lastUrlSearchRef.current = window.location.search
+      const next = readSearchUrlState()
+      setQuery(next.query)
+      setLimit(next.limit)
+      setCategory(next.facet)
+      setFilters(next.filters)
+      setFormError('')
+      setDetailState(null)
+      if (filtersDisclosure.current) {
+        filtersDisclosure.current.open = next.filtersOpen
+      }
+
+      if (next.mode === 'search' && next.query) {
+        void search({ query: next.query, filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
+      } else if (next.mode === 'browse') {
+        void loadAssetCatalog({ filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
+      } else {
+        controller.current?.abort()
+        detailController.current?.abort()
+        lastRequest.current = null
+        lastListQuery.current = null
+        setState({ status: 'idle' })
+      }
+    }
+  })
 
   function syncFilterDisclosureUrl() {
     const current = readSearchUrlState()
-    writeSearchUrlState({
+    syncUrlState({
       mode: current.mode,
       query: current.query,
       filters: buildFilterDraft(current.filters),
@@ -402,7 +412,10 @@ export function SearchPage() {
   }
 
   useEffect(() => {
-    const handlePopState = () => restoreUrlStateRef.current()
+    const handlePopState = () => {
+      if (window.location.search === lastUrlSearchRef.current) return
+      restoreUrlStateRef.current()
+    }
     window.addEventListener('popstate', handlePopState)
     if (shouldLoadInitialUrlRef.current) restoreUrlStateRef.current()
     return () => window.removeEventListener('popstate', handlePopState)
