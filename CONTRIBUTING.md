@@ -7,7 +7,7 @@
    bash scripts/new-task-branch.sh feat 12 login-form
    ```
 
-3. Thực hiện thay đổi và kiểm thử phù hợp; commit có mô tả rõ ràng.
+3. Thực hiện thay đổi và kiểm thử phù hợp; commit ngay sau mỗi khối công việc hoàn thành, mô tả rõ ràng (xem [AGENTS.md, mục 8.1](AGENTS.md#81-quy-tắc-commit-dành-cho-codex-và-claude)).
 4. Push nhánh nhiệm vụ và mở PR:
 
    ```bash

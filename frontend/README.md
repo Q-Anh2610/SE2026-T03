@@ -5,11 +5,11 @@ bộ lọc thuộc tính và các ảnh gợi ý có thể chọn bằng bàn ph
 điền và đưa focus về ô truy vấn để người dùng chỉnh sửa hoặc nhấn Enter.
 Ảnh gợi ý chỉ minh họa cho màn khám phá. [Nguồn ảnh](public/images/discovery/README.md)
 
-Tìm bằng văn bản, duyệt danh sách và mở chi tiết dùng cùng bố cục kết quả
-responsive. URL có thể lưu truy vấn văn bản đã gửi, bộ lọc, trang và danh
-mục đang xem. Nút giao diện sáng/tối giữ trạng thái tìm kiếm và lưu lựa chọn
-trong trình duyệt khi storage khả dụng. [Font và giấy phép](public/fonts/README.md)
+Giao diện theo [DESIGN.md](DESIGN.md): nền sáng mặc định, một cột, xanh ngọc là màu nhấn duy nhất. Font self-hosted, nguồn/license tại [public/fonts](public/fonts/README.md).
 
+Màn đầu gồm tiêu đề, ô tìm kiếm ở giữa và gallery bốn ảnh gợi ý (bốn cột trên máy tính, hai cột trên điện thoại). Khi gửi truy vấn hợp lệ, phần giới thiệu và gallery được thay bằng loading/kết quả/lỗi; xóa truy vấn đưa trang về màn đầu và giữ bộ lọc. Gallery là hình trang trí độc lập với dữ liệu retrieval. Nguồn ảnh và prompt tại [public/images/discovery](public/images/discovery/README.md).
+
+Nút mặt trăng/mặt trời ở header bật/tắt chế độ tối; mặc định nền sáng khi chưa có lựa chọn, lưu trong `localStorage` (`connected-theme`) và khôi phục khi tải lại. Đổi giao diện không xóa truy vấn, kết quả hay bộ lọc. Nếu storage bị chặn, vẫn đổi được trong phiên; áp dụng theme trước render để tránh lóe nền sáng. Tìm kiếm giữ ô nhập/nút gửi trong cùng một khối; không thêm dependency UI.
 ## Điều hướng bằng bàn phím và màn hình hẹp
 
 - Nhấn Tab để đến **Đến nội dung chính**, rồi nhấn Enter để chuyển focus vào
@@ -23,18 +23,15 @@ trong trình duyệt khi storage khả dụng. [Font và giấy phép](public/fo
 
 Xem [bằng chứng kiểm thử W6 và W7](../docs/evidence/w6-search-navigation.md).
 
-## Giải thích kết quả W5
 
-Thẻ kết quả text và ảnh hiển thị lời giải thích và nguồn truy xuất từ API.
-Khi API khai báo `score_type="cosine"`, thẻ ghi **Điểm cosine** và hiển thị
-giá trị dạng số, kể cả điểm âm hoặc 0. Response cũ có điểm nhưng thiếu
-`score_type` dùng nhãn **Điểm API**. [Contract W5](../docs/contracts/search-explanation-w5.md)
-
-Thông tin phiên hiển thị ID và phiên bản model/index/config, cùng dataset
-snapshot khi có. Feedback dùng đúng cặp event ID và asset ID của kết quả
-đang xem. UI ghi rõ kết quả minh họa và phản hồi lưu tạm khi chạy mock.
+Kết quả dùng lưới 3/2/1 cột theo màn hình, thẻ không có khung bao ngoài; metadata và nguồn nằm trong phần mở rộng của thẻ. Không lấy ảnh gallery làm thumbnail khi API thiếu ảnh.
 
 ## Chạy local
+
+E2E trên frontend production/nginx và backend/PostgreSQL/Qdrant thật dùng
+`npm run test:stack` sau khi đặt `E2E_STACK_URL`, `E2E_STACK_INPUT`. Bộ này
+không tự bật mock/server; xem [runbook #149](../docs/guides/e2e-search-w7.md)
+và [kết quả/lỗi local](../docs/evidence/issue149-w7-search-e2e.md).
 
 E2E trên frontend production/nginx và backend/PostgreSQL/Qdrant thật dùng
 `npm run test:stack` sau khi đặt `E2E_STACK_URL`, `E2E_STACK_INPUT`. Bộ này

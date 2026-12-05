@@ -12,7 +12,7 @@ export function DiscoveryGallery({ onSelectQuery }: { onSelectQuery: (query: str
         <div>
           <h2 id="discovery-title">Bạn đang tìm gì?</h2>
         </div>
-        <span>Chọn một mẫu để điền truy vấn.</span>
+        <span>Chạm vào một mẫu để điền truy vấn.</span>
       </div>
       <div className="discovery-grid">
         {illustrations.map(({ file, name, description }) => (
@@ -31,7 +31,6 @@ export function DiscoveryGallery({ onSelectQuery }: { onSelectQuery: (query: str
               <strong>{name}</strong>
               <span>{description}</span>
             </span>
-            <span className="discovery-tile-arrow" aria-hidden="true">↗</span>
           </button>
       ))}
       </div>

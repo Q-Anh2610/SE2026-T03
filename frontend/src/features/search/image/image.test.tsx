@@ -21,7 +21,7 @@ it('offers a detail action for an image search result', async () => {
   render(<ImageSearchPage />)
   choose()
   await screen.findByRole('img')
-  fireEvent.click(screen.getByText('Tìm bằng ảnh'))
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' }))
   await screen.findByRole('list')
   expect(screen.getByRole('button', { name: /Xem chi tiết/ })).toBeVisible()
 })
@@ -51,7 +51,7 @@ it('ignores validation and HTTP failures after unmount', async () => {
   const request = deferred<ReturnType<typeof makeResponse>>()
   api.search.mockReturnValueOnce(request.promise)
   const next = render(<ImageSearchPage />); choose(); await screen.findByRole('img')
-  fireEvent.click(screen.getByText('Tìm bằng ảnh')); next.unmount()
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' })); next.unmount()
   await act(async () => { request.reject(new Error('old HTTP')) })
 })
 
@@ -104,7 +104,7 @@ it('shows loading/error, retries the same file/page and renders an empty success
   const empty = makeResponse(); empty.results = []; empty.pagination = { page: 1, limit: 12, total: 0, pages: 0, has_next: false }
   api.search.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(empty)
   render(<ImageSearchPage />); choose(); await screen.findByRole('img')
-  fireEvent.click(screen.getByText('Tìm bằng ảnh'))
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' }))
   expect(screen.getByRole('status')).toHaveTextContent('Đang tìm ảnh')
   expect(screen.queryByText('Chưa có asset phù hợp')).not.toBeInTheDocument()
   await act(async () => { pending.reject(new Error('API lỗi')) })
@@ -119,7 +119,7 @@ it('submits selected filters and preserves them on retry', async () => {
   api.search.mockRejectedValueOnce(new Error('API lỗi')).mockResolvedValueOnce(makeResponse())
   render(<ImageSearchPage />); choose(); await screen.findByRole('img')
   fireEvent.change(screen.getByLabelText('Định dạng'), { target: { value: 'glb' } })
-  fireEvent.click(screen.getByText('Tìm bằng ảnh'))
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' }))
   await screen.findByRole('alert')
   fireEvent.change(screen.getByLabelText('Định dạng'), { target: { value: 'obj' } })
   fireEvent.click(screen.getByText('Thử lại'))
@@ -135,11 +135,11 @@ it('paginates mock results and ignores a request after clearing the selected ima
   const pending = deferred<ReturnType<typeof makeResponse>>()
   api.search.mockReturnValueOnce(pending.promise)
   render(<ImageSearchPage />); choose(); await screen.findByRole('img')
-  fireEvent.click(screen.getByText('Tìm bằng ảnh')); await screen.findByRole('list')
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' })); await screen.findByRole('list')
   fireEvent.click(screen.getByText('Trang sau')); await screen.findByRole('list')
   expect(api.search.mock.calls[1][1]).toBe(2)
   fireEvent.click(screen.getByText('Trang trước')); await screen.findByRole('list')
-  fireEvent.click(screen.getByText('Tìm bằng ảnh')); fireEvent.click(screen.getByText('Xóa ảnh'))
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' })); fireEvent.click(screen.getByText('Xóa ảnh'))
   await act(async () => { pending.resolve(first) })
   expect(screen.queryByRole('list')).not.toBeInTheDocument()
 })
@@ -152,7 +152,7 @@ it('renders live metadata and execution versions and retains submitted filters w
   api.search.mockResolvedValueOnce(first).mockResolvedValueOnce(second)
   render(<ImageSearchPage />); choose(); await screen.findByRole('img')
   fireEvent.change(screen.getByLabelText('Định dạng'), { target: { value: 'glb' } })
-  fireEvent.click(screen.getByText('Tìm bằng ảnh'))
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' }))
   expect(await screen.findByText('Kết quả tìm kiếm bằng ảnh')).toBeVisible()
   expect(screen.getByText(first.results[0].asset.name)).toBeVisible()
   fireEvent.click(screen.getByText('Thông tin phiên tìm ảnh'))
@@ -169,7 +169,7 @@ it('submits numeric face bounds and clears the filter form', async () => {
   render(<ImageSearchPage />); choose(); await screen.findByRole('img')
   fireEvent.change(screen.getByLabelText('Số mặt tối thiểu'), { target: { value: '10' } })
   fireEvent.change(screen.getByLabelText('Số mặt tối đa'), { target: { value: '100' } })
-  fireEvent.click(screen.getByText('Tìm bằng ảnh')); await screen.findByRole('list')
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' })); await screen.findByRole('list')
   expect(api.search.mock.calls[0][3]).toEqual({ face_count_min: 10, face_count_max: 100 })
   fireEvent.change(screen.getByLabelText('Số mặt tối thiểu'), { target: { value: '' } })
   fireEvent.click(screen.getByText('Xóa bộ lọc'))
@@ -178,7 +178,7 @@ it('submits numeric face bounds and clears the filter form', async () => {
 
 async function showImageResults() {
   render(<ImageSearchPage />); choose(); await screen.findByRole('img')
-  fireEvent.click(screen.getByText('Tìm bằng ảnh')); await screen.findByRole('list')
+  fireEvent.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' })); await screen.findByRole('list')
   fireEvent.click(screen.getByRole('button', { name: /Xem chi tiết/ }))
 }
 it('loads detail through HTTP using the result ID and returns to unchanged image results', async () => {
@@ -209,4 +209,39 @@ it.each([true, false])('ignores detail completion after returning (success=%s)',
   fireEvent.click(screen.getByRole('button', { name: 'Quay lại danh sách' }))
   await act(async () => { if (success) pending.resolve({ asset: makeResponse().results[0].asset }); else pending.reject(new Error('late')) })
   expect(screen.getByRole('list')).toBeVisible()
+})
+
+it('accepts an image dropped on the drop zone', async () => {
+  const view = render(<ImageSearchPage />)
+  fireEvent.drop(view.container.querySelector('.image-file-drop')!, { dataTransfer: { files: [file] } })
+  expect(await screen.findByRole('img')).toBeVisible()
+  expect(api.validate).toHaveBeenCalledWith(file)
+})
+
+it('accepts a pasted image and leaves text paste alone', async () => {
+  render(<ImageSearchPage />)
+  fireEvent.paste(window, { clipboardData: { files: [] } })
+  expect(api.validate).not.toHaveBeenCalled()
+  fireEvent.paste(window, { clipboardData: { files: [file] } })
+  expect(await screen.findByRole('img')).toBeVisible()
+  expect(api.validate).toHaveBeenCalledWith(file)
+})
+
+it('accepts a dropped image, keeps filters open across detail, and offers another image on empty results', async () => {
+  const user = userEvent.setup()
+  api.search.mockResolvedValue({ ...makeResponse(), results: [], pagination: { page: 1, limit: 12, total: 0, pages: 0, has_next: false } })
+  render(<ImageSearchPage />)
+  const zone = document.querySelector('.image-file-drop')!
+  fireEvent.dragOver(zone)
+  fireEvent.drop(zone, { dataTransfer: { files: [] } })
+  expect(api.validate).not.toHaveBeenCalled()
+  fireEvent.drop(zone, { dataTransfer: { files: [file] } })
+  const disclosure = screen.getByText('Bộ lọc ảnh (tùy chọn)').closest('details')!
+  disclosure.open = true
+  fireEvent(disclosure, new Event('toggle'))
+  expect(disclosure).toHaveAttribute('open')
+  await user.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' }))
+  const picker = vi.spyOn(screen.getByLabelText<HTMLInputElement>(/Chọn hoặc thay ảnh/), 'click')
+  await user.click(await screen.findByRole('button', { name: 'Chọn ảnh khác' }))
+  expect(picker).toHaveBeenCalled()
 })

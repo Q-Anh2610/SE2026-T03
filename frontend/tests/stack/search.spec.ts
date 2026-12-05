@@ -184,6 +184,7 @@ test('image retrieval, pagination, detail and back retain the image', async ({ p
 test('image AND filters and empty state', async ({ page }) => {
   await imageSearch(page)
   const labels = { category: 'Danh mục', license: 'License', format: 'Định dạng', face_count_min: 'Số mặt tối thiểu', face_count_max: 'Số mặt tối đa' }
+  await page.getByText('Bộ lọc ảnh (tùy chọn)').click()
   for (const [key, label] of Object.entries(labels)) await page.getByLabel(label, { exact: true }).fill(String(input.filters[key as keyof AssetFilters]))
   const filtered = await search(page, 'image', () => page.getByRole('button', { name: 'Tìm bằng ảnh', exact: true }).click())
   assertFilters(filtered)

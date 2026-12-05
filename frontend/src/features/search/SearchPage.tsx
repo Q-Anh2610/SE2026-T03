@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, MouseEvent } from 'react'
+import type { FormEvent } from 'react'
 import { getAssetClient, getSearchClient } from '../../lib/api/search'
 import { AssetDetailView, type DetailState } from '../assets/AssetDetailView'
 import { AssetCard } from './AssetCard'
 import { buildFilterDraft, EMPTY_FILTER_FORM, validateListQuery, validateRequest, type FilterFormValues } from './contract'
 import { DiscoveryGallery } from './DiscoveryGallery'
+import { Pagination } from './Pagination'
 import { SearchResultsGuide } from './SearchResultsGuide'
 import type { AssetFilters, AssetListQuery, AssetListResponse, SearchRequest, SearchResponse } from './types'
 import './SearchPage.css'
-import './SearchWorkbench.css'
 
 type SearchState =
   | { status: 'idle' }
@@ -30,6 +30,14 @@ interface SearchUrlState {
   filtersOpen: boolean
   filters: FilterFormValues
 }
+
+const FILTER_FIELD_META = [
+  ['category', 'Danh mục', 'VD: furniture, chair…'],
+  ['format', 'Định dạng', 'VD: glb, obj, fbx…'],
+  ['license', 'License', 'VD: CC-BY, CC0…'],
+  ['face_count_min', 'Số mặt tối thiểu', 'VD: 500'],
+  ['face_count_max', 'Số mặt tối đa', 'VD: 50000'],
+] as const
 
 const FILTER_QUERY_PARAMS = [
   ['category', 'filter_category'],
@@ -136,16 +144,15 @@ export function SearchPage() {
   const lastListQuery = useRef<AssetListQuery | null>(null)
   const queryInput = useRef<HTMLInputElement | null>(null)
   const filtersDisclosure = useRef<HTMLDetailsElement | null>(null)
-  const filtersSummary = useRef<HTMLElement | null>(null)
   const lastSearchParams = useRef(window.location.search)
-
-  function writeSearchUrlState(input: Parameters<typeof updateSearchLocation>[0]) {
-    updateSearchLocation(input)
-    lastSearchParams.current = window.location.search
-  }
 
   function getFiltersOpen() {
     return Boolean(filtersDisclosure.current?.open)
+  }
+
+  function syncUrlState(input: Parameters<typeof updateSearchLocation>[0]) {
+    updateSearchLocation(input)
+    lastSearchParams.current = window.location.search
   }
 
   useEffect(() => () => {
@@ -191,7 +198,7 @@ export function SearchPage() {
       queryInput.current?.focus()
       return
     }
-    writeSearchUrlState({
+    syncUrlState({
       mode: 'search',
       query: request.query,
       filters: request.filters,
@@ -230,7 +237,7 @@ export function SearchPage() {
       queryInput.current?.focus()
       return
     }
-    writeSearchUrlState({
+    syncUrlState({
       mode: 'browse',
       filters: normalized.filters,
       limit: normalized.limit,
@@ -288,7 +295,7 @@ export function SearchPage() {
     setQuery('')
     setFormError('')
     setState({ status: 'idle' })
-    writeSearchUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: category, filtersOpen: getFiltersOpen(), history })
+    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: category, filtersOpen: getFiltersOpen(), history })
     queryInput.current?.focus()
   }
 
@@ -297,7 +304,7 @@ export function SearchPage() {
     setCategory('')
     setFilters({ ...EMPTY_FILTER_FORM })
     filtersDisclosure.current?.removeAttribute('open')
-    writeSearchUrlState({ mode: null, filters: {}, limit, page: 1, facet: '', filtersOpen: false, history: 'replace' })
+    syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: '', filtersOpen: false, history: 'replace' })
   }
 
   function clearApiFilters() {
@@ -308,7 +315,7 @@ export function SearchPage() {
     } else if (state.status === 'success' || (state.status === 'error' && state.source === 'search' && lastRequest.current)) {
       void search({ ...lastRequest.current!, filters: {}, limit, page: 1 })
     } else {
-      writeSearchUrlState({ mode: null, filters: {}, limit, page: 1, facet: category, filtersOpen: getFiltersOpen() })
+      syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: category, filtersOpen: getFiltersOpen() })
     }
   }
 
@@ -323,17 +330,6 @@ export function SearchPage() {
     queryInput.current?.focus()
   }
 
-  function openSearchFilters(event: MouseEvent<HTMLAnchorElement>) {
-    const disclosure = filtersDisclosure.current
-    const summary = filtersSummary.current
-    if (!disclosure || !summary) return
-
-    event.preventDefault()
-    disclosure.open = true
-    summary.scrollIntoView?.({ block: 'start' })
-    summary.focus()
-  }
-
   function changeLimit(nextLimit: number) {
     setLimit(nextLimit)
     if (state.status === 'browsing' || (state.status === 'error' && state.source === 'browse')) {
@@ -343,52 +339,62 @@ export function SearchPage() {
 
   function updateCategoryFacet(nextCategory: string) {
     setCategory(nextCategory)
-    const current = readSearchUrlState()
-    writeSearchUrlState({
-      ...current,
-      filters: buildFilterDraft(current.mode === null ? filters : current.filters),
-      limit: current.mode === null ? limit : current.limit,
-      facet: nextCategory,
-      filtersOpen: getFiltersOpen(),
-    })
+    if (state.status === 'browsing' || state.status === 'browsing-loading' || (state.status === 'error' && state.source === 'browse')) {
+      const request = lastListQuery.current
+      if (request) {
+        syncUrlState({ mode: 'browse', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: getFiltersOpen() })
+        return
+      }
+    }
+    if (state.status === 'success' || state.status === 'loading' || (state.status === 'error' && state.source === 'search')) {
+      const request = lastRequest.current
+      if (request) {
+        syncUrlState({ mode: 'search', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: getFiltersOpen() })
+        return
+      }
+    }
+    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: nextCategory, filtersOpen: getFiltersOpen() })
   }
 
   const restoreUrlStateRef = useRef<(source: 'initial' | 'history') => void>(() => {})
   const shouldLoadInitialUrlRef = useRef(initialUrlState.mode !== null)
-  restoreUrlStateRef.current = (source) => {
-    const { search: params, hash } = window.location
-    if (source === 'history' && params === lastSearchParams.current) {
-      if (hash === '#search-panel' || hash === '#asset-query') closeDetail()
-      return
-    }
-    lastSearchParams.current = params
-    const next = readSearchUrlState()
-    setQuery(next.query)
-    setLimit(next.limit)
-    setCategory(next.facet)
-    setFilters(next.filters)
-    setFormError('')
-    setDetailState(null)
-    if (filtersDisclosure.current) {
-      filtersDisclosure.current.open = next.filtersOpen
-    }
 
-    if (next.mode === 'search' && next.query) {
-      void search({ query: next.query, filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
-    } else if (next.mode === 'browse') {
-      void loadAssetCatalog({ filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
-    } else {
-      controller.current?.abort()
-      detailController.current?.abort()
-      lastRequest.current = null
-      lastListQuery.current = null
-      setState({ status: 'idle' })
+  useEffect(() => {
+    restoreUrlStateRef.current = (source) => {
+      const { search: params, hash } = window.location
+      if (source === 'history' && params === lastSearchParams.current) {
+        if (hash === '#search-panel' || hash === '#asset-query') closeDetail()
+        return
+      }
+      lastSearchParams.current = params
+      const next = readSearchUrlState()
+      setQuery(next.query)
+      setLimit(next.limit)
+      setCategory(next.facet)
+      setFilters(next.filters)
+      setFormError('')
+      setDetailState(null)
+      if (filtersDisclosure.current) {
+        filtersDisclosure.current.open = next.filtersOpen
+      }
+
+      if (next.mode === 'search' && next.query) {
+        void search({ query: next.query, filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
+      } else if (next.mode === 'browse') {
+        void loadAssetCatalog({ filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
+      } else {
+        controller.current?.abort()
+        detailController.current?.abort()
+        lastRequest.current = null
+        lastListQuery.current = null
+        setState({ status: 'idle' })
+      }
     }
-  }
+  })
 
   function syncFilterDisclosureUrl() {
     const current = readSearchUrlState()
-    writeSearchUrlState({
+    syncUrlState({
       mode: current.mode,
       query: current.query,
       filters: buildFilterDraft(current.filters),
@@ -419,6 +425,7 @@ export function SearchPage() {
   const visibleCount = state.status === 'success' ? visibleResults.length : visibleCatalogItems.length
   const pageCount = state.status === 'success' ? results.length : catalogItems.length
   const pagination = state.status === 'success' || state.status === 'browsing' ? state.response.pagination : null
+  const activeFilterCount = Object.values(filters).filter((value) => value.trim() !== '').length
   const isBusy = state.status === 'loading' || state.status === 'browsing-loading'
   const isBrowsing = state.status === 'browsing' || state.status === 'browsing-loading'
     || (state.status === 'error' && state.source === 'browse')
@@ -435,48 +442,13 @@ export function SearchPage() {
         />
       ) : (
         <div className="search-workbench">
-          <aside className="search-rail" aria-label="Công cụ tìm kiếm">
-            <p className="rail-title">Không gian<br />tìm kiếm</p>
-            <p className="rail-description">Tìm asset theo mô tả, hình tham chiếu hoặc thuộc tính.</p>
-            <nav className="rail-nav" aria-label="Phương thức tìm kiếm">
-              <p>PHƯƠNG THỨC</p>
-              <a href="#asset-query" aria-current={!isBrowsing ? 'page' : undefined}><span>Mô tả bằng chữ</span><span className="rail-arrow" aria-hidden="true">↗</span></a>
-              <a href="#image-search"><span>Tìm bằng ảnh</span><span className="rail-arrow" aria-hidden="true">↗</span></a>
-              <button
-                type="button"
-                disabled={isBusy}
-                aria-pressed={isBrowsing}
-                onClick={() => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) }}
-              >
-                <span>Duyệt thư viện</span>
-                <span className="rail-arrow" aria-hidden="true">↗</span>
-              </button>
-            </nav>
-            <a className="rail-refine" href="#search-filters" onClick={openSearchFilters}>
-              <span>LỌC THUỘC TÍNH</span>
-              <strong>Danh mục, license,<br />định dạng và số mặt</strong>
-              <span className="rail-refine-arrow" aria-hidden="true">↗</span>
-            </a>
-          </aside>
           <div className="search-main-content">
         <>
           <section className="search-intro" aria-labelledby="search-title">
             <div className="intro-copy">
-              <p className="intro-eyebrow">TÌM KIẾM <span> / </span> MÔ HÌNH 3D</p>
               <h1 id="search-title">Tìm mô hình 3D <em>từ ý tưởng của bạn.</em></h1>
               <p className="intro-description">Mô tả hình dáng, vật liệu hay không gian. Tìm bằng ảnh khi bạn đã có hình tham chiếu.</p>
             </div>
-            {state.status === 'idle' && <div className="hero-showcase" aria-hidden="true">
-              <span className="hero-showcase-heading">Mẫu minh họa</span>
-              <figure className="hero-sample hero-sample--arch">
-                <img src={`${import.meta.env.BASE_URL}images/discovery/arch.webp`} alt="" width="768" height="768" />
-                <figcaption>Vòm đá</figcaption>
-              </figure>
-              <figure className="hero-sample hero-sample--vase">
-                <img src={`${import.meta.env.BASE_URL}images/discovery/vase.webp`} alt="" width="768" height="768" />
-                <figcaption>Bình gốm</figcaption>
-              </figure>
-            </div>}
             <section id="search-panel" className="search-panel" aria-label="Tìm kiếm asset">
               <form id="asset-search" onSubmit={submit} noValidate role="search">
                 <label className="visually-hidden" htmlFor="asset-query">Bạn đang tìm asset nào?</label>
@@ -487,33 +459,71 @@ export function SearchPage() {
                 {formError && <p id="query-error" className="field-error" role="alert">{formError}</p>}
                 <div className="search-controls-row">
                   <details className="search-filters" id="search-filters" ref={filtersDisclosure} onToggle={syncFilterDisclosureUrl}>
-                    <summary ref={filtersSummary}>Bộ lọc</summary>
+                    <summary>
+                      <svg className="filter-trigger-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                        <path d="M3 5h18l-7 8.5V19l-4 2v-7.5L3 5Z" />
+                      </svg>
+                      Bộ lọc
+                      {activeFilterCount > 0 && (
+                        <span className="filter-count-badge" aria-label={`${activeFilterCount} bộ lọc đang nhập`}>
+                          {activeFilterCount}
+                        </span>
+                      )}
+                      <svg className="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </summary>
                     <div className="filter-panel">
-                      <p className="filter-scope-note">Bộ lọc API (kết hợp AND, áp dụng trước phân trang)</p>
+                      <div className="filter-panel-header">
+                        <strong>Lọc thuộc tính</strong>
+                        <p className="filter-scope-note">Kết quả phải thỏa tất cả điều kiện</p>
+                      </div>
                       <div className="filter-fields">
-                        {([['category', 'Danh mục'], ['format', 'Định dạng'], ['license', 'License'], ['face_count_min', 'Số mặt tối thiểu'], ['face_count_max', 'Số mặt tối đa']] as const).map(([key, label]) => (
-                          <div className="filter-field" key={key}><label htmlFor={`filter-${key}`}>{label}</label><input id={`filter-${key}`} name={key} autoComplete="off" type={key.startsWith('face_count_') ? 'number' : 'text'} min={0} step={1} value={filters[key]} aria-describedby={key === 'category' ? 'filter-category-help' : undefined} onChange={(event) => { setFilters({ ...filters, [key]: event.target.value }); setFormError('') }} />{key === 'category' && <small className="filter-hint" id="filter-category-help">Tên danh mục phải khớp chính xác với dữ liệu, kể cả chữ hoa/thường.</small>}</div>
+                        {FILTER_FIELD_META.map(([key, label, placeholder]) => (
+                          <div className="filter-field" key={key}>
+                            <label htmlFor={`filter-${key}`}>
+                              <span>{label}</span>
+                              <input
+                                id={`filter-${key}`}
+                                name={key}
+                                autoComplete="off"
+                                type={key.startsWith('face_count_') ? 'number' : 'text'}
+                                min={0}
+                                step={1}
+                                placeholder={placeholder}
+                                value={filters[key]}
+                                aria-describedby={key === 'category' ? 'filter-category-help' : undefined}
+                                onChange={(event) => { setFilters({ ...filters, [key]: event.target.value }); setFormError('') }}
+                              />
+                            </label>
+                            {key === 'category' && <small className="filter-hint" id="filter-category-help">Tên danh mục phải khớp chính xác với dữ liệu, kể cả chữ hoa/thường.</small>}
+                          </div>
                         ))}
                       </div>
                       <div className="filter-actions">
                         <button type="submit" disabled={isBusy}>Áp dụng bộ lọc</button>
-                        <button type="button" disabled={isBusy} onClick={clearApiFilters}>Đặt lại bộ lọc API</button>
+                        <button type="button" disabled={isBusy} onClick={clearApiFilters}>Đặt lại bộ lọc</button>
                       </div>
                     </div>
                   </details>
                   <button
                     type="button"
                     className="browse-catalog-button"
+                    aria-pressed={isBrowsing}
                     id="browse-catalog"
                     disabled={isBusy}
                     onClick={() => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) }}
                   >
-                    Danh sách asset
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                    <span>Danh sách asset</span>
                   </button>
+                  <a className="image-search-link" href="#image-search">Tìm bằng ảnh</a>
                 </div>
-                <a className="image-search-link" href="#image-search">
-                  Tìm bằng ảnh <span aria-hidden="true">↗</span>
-                </a>
               </form>
             </section>
           </section>
@@ -566,35 +576,24 @@ export function SearchPage() {
                 ))}
               </ul>
             )}
-            {pagination && <nav className="search-pagination" aria-label="Phân trang kết quả">
-              <button
-                type="button"
-                disabled={pagination.page <= 1}
-                onClick={() => {
+            {pagination && (
+              <Pagination
+                className="search-pagination"
+                ariaLabel="Phân trang kết quả"
+                page={pagination.page}
+                pages={Math.max(1, pagination.pages)}
+                hasNext={pagination.has_next}
+                disabled={isBusy}
+                summary={`Trang ${pagination.page} / ${Math.max(1, pagination.pages)} · ${pagination.total} kết quả`}
+                onPageChange={(nextPage) => {
                   if (state.status === 'browsing') {
-                    void loadAssetCatalog({ ...lastListQuery.current!, page: pagination.page - 1 })
+                    void loadAssetCatalog({ ...lastListQuery.current!, page: nextPage })
                   } else {
-                    void search({ ...lastRequest.current!, page: pagination.page - 1 })
+                    void search({ ...lastRequest.current!, page: nextPage })
                   }
                 }}
-              >
-                Trang trước
-              </button>
-              <span>Trang {pagination.page} / {Math.max(1, pagination.pages)} · {pagination.total} kết quả</span>
-              <button
-                type="button"
-                disabled={!pagination.has_next}
-                onClick={() => {
-                  if (state.status === 'browsing') {
-                    void loadAssetCatalog({ ...lastListQuery.current!, page: pagination.page + 1 })
-                  } else {
-                    void search({ ...lastRequest.current!, page: pagination.page + 1 })
-                  }
-                }}
-              >
-                Trang sau
-              </button>
-            </nav>}
+              />
+            )}
             {state.status === 'success' && <details className="response-details"><summary>Thông tin phiên tìm kiếm</summary><dl><div><dt>Dữ liệu</dt><dd>{state.response.mock ? 'Minh họa (mock)' : 'API khai báo không dùng mock'}</dd></div><div><dt>Query ID</dt><dd>{state.response.query_id}</dd></div><div><dt>Event ID</dt><dd>{state.response.search_event_id}</dd></div><div><dt>Model</dt><dd>{state.response.versions.model_version}</dd></div><div><dt>Index</dt><dd>{state.response.versions.index_version}</dd></div><div><dt>Cấu hình</dt><dd>{state.response.versions.config_version}</dd></div>{!state.response.mock && <div><dt>Dataset snapshot</dt><dd>{state.response.versions.dataset_snapshot}</dd></div>}</dl></details>}
           </section>}
         </>

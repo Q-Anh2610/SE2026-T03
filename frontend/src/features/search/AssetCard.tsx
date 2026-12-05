@@ -14,10 +14,10 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
   const asset = (result ? result.asset : item)!
   const [imageFailed, setImageFailed] = useState(false)
   const thumbnailUrl = !imageFailed ? asset.thumbnail_url : undefined
-  const scoreName = result?.score_type === 'cosine' ? 'Điểm cosine' : 'Điểm API'
+  const scoreName = result?.score_type === 'cosine' ? 'Cosine CLIP' : 'Điểm API'
   const scoreLabel = result?.score === null || result?.score === undefined
     ? null
-    : result.score.toLocaleString('vi-VN', { maximumFractionDigits: 4 })
+    : result.score.toLocaleString('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
 
   return (
     <li className="asset-card asset-gallery-card">
@@ -35,14 +35,18 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
         <p className="asset-category">{asset.category ?? 'Chưa có thông tin'}</p>
         <h3>{asset.name}</h3>
           {result && (
-            <div className="asset-result-signal">
-              <div className="asset-result-signal-heading">
+            <details className="asset-result-signal">
+              <summary className="asset-result-summary">
+                <span>Vì sao có kết quả?</span>
                 {scoreLabel && (
-                  <p className="asset-score">
+                  <span className="asset-score">
                     <span>{scoreName}</span>
-                    <strong>{scoreLabel}</strong>
-                  </p>
+                    <strong aria-label={`${scoreName} ${scoreLabel}`}>{scoreLabel}</strong>
+                  </span>
                 )}
+              </summary>
+              <div className="asset-result-details">
+                <div className="asset-result-signal-heading">
                 {result.retrieval_sources.length > 0 && (
                   <div className="asset-retrieval-sources" aria-label="Nguồn truy xuất">
                     {result.retrieval_sources.map((source) => (
@@ -52,10 +56,10 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
                     ))}
                   </div>
                 )}
+                </div>
+                <p className="retrieval-note">{result.explanation.trim() || 'API chưa cung cấp giải thích cho kết quả này.'}</p>
               </div>
-              <p className="retrieval-note">{result.explanation.trim() || 'API chưa cung cấp giải thích cho kết quả này.'}</p>
-              {result.retrieval_sources.length === 0 && <p className="retrieval-note">API chưa cung cấp nguồn truy xuất.</p>}
-            </div>
+            </details>
           )}
         <div className="asset-card-actions">
           {onOpenDetail && (
@@ -69,7 +73,7 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
             </button>
           )}
           <details className="asset-details">
-            <summary>Chi tiết</summary>
+            <summary>Thông số</summary>
             <p className="asset-description">{asset.description ?? 'Chưa có thông tin'}</p>
             <dl className="asset-metadata">
               <div><dt>Định dạng</dt><dd>{asset.formats.join(', ').toUpperCase() || 'Chưa có'}</dd></div>
@@ -79,6 +83,7 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
                 <a href={asset.source_url} target="_blank" rel="noopener noreferrer">{asset.source}</a>
               ) : asset.source === 'fixture' ? 'Dữ liệu minh họa tự tạo' : asset.source}</dd></div>
             </dl>
+            {result && <p className="retrieval-source">Nguồn truy xuất: {result.retrieval_sources.join(', ') || 'Chưa có'}</p>}
           </details>
           {result && feedback && <Feedback key={`${feedback.eventId}-${asset.asset_id}`} {...feedback} assetId={asset.asset_id} />}
         </div>

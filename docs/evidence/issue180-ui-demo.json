@@ -1,0 +1,674 @@
+{
+ "runs": [
+  {
+   "name": "desktop",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "browser": "158.0.8127.107",
+   "pageErrors": [],
+   "adminWidth": [
+    1265,
+    1280
+   ],
+   "steps": [
+    {
+     "step": "text search",
+     "status": 200,
+     "search_event_id": "0bcd4ee3-d3ab-4dec-9260-cbd37cfc5905",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue65-home-interior-354-v1-clip-v1",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+       "name": "Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3555053332012278
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3353033692388985
+      },
+      {
+       "asset_id": "objaverse_a562af9c76a346faaad36773554c4c28",
+       "name": "wooden chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.33143415370338414
+      }
+     ]
+    },
+    {
+     "step": "text filter license=by format=glb face_count_max=50000",
+     "status": 200,
+     "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue65-home-interior-354-v1-clip-v1",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+       "name": "Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3555053332012278
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3353033692388985
+      },
+      {
+       "asset_id": "objaverse_ab65da1fdec04cfcb583391ae883f6b0",
+       "name": "Table Cherry Wood",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.32683905753710035
+      }
+     ]
+    },
+    {
+     "step": "feedback Kết quả asset Phù hợp",
+     "status": 201,
+     "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+     "feedback": {
+      "feedback_id": "f38fbbf3-bfd2-4ce4-bfb9-fadcb5d94863",
+      "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+      "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+      "relevance": true,
+      "storage": "postgresql",
+      "mock": false
+     }
+    },
+    {
+     "step": "feedback Kết quả asset Không phù hợp",
+     "status": 201,
+     "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+     "feedback": {
+      "feedback_id": "23ae3fb2-5832-46b6-b312-ebb79b0d71db",
+      "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": false,
+      "storage": "postgresql",
+      "mock": false
+     }
+    },
+    {
+     "step": "image search",
+     "status": 200,
+     "search_event_id": "295244b9-282e-4c76-9e49-5d7c97465ccf",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "local-demo-image-v1",
+      "config_version": "image-exact-all-filtered-rgb-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+       "name": "Modern Wood chair for Archviz",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9113409862716572
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9002336224421272
+      },
+      {
+       "asset_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+       "name": "Eames DCM Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.8973530300135597
+      }
+     ]
+    },
+    {
+     "step": "image filter format=glb",
+     "status": 200,
+     "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "local-demo-image-v1",
+      "config_version": "image-exact-all-filtered-rgb-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+       "name": "Modern Wood chair for Archviz",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9113409862716572
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9002336224421272
+      },
+      {
+       "asset_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+       "name": "Eames DCM Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.8973530300135597
+      }
+     ]
+    },
+    {
+     "step": "feedback Kết quả ảnh Phù hợp",
+     "status": 201,
+     "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+     "feedback": {
+      "feedback_id": "1fe58550-9338-4c86-9f69-f324c09bc49d",
+      "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+      "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+      "relevance": true,
+      "storage": "postgresql",
+      "mock": false
+     }
+    },
+    {
+     "step": "feedback Kết quả ảnh Không phù hợp",
+     "status": 201,
+     "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+     "feedback": {
+      "feedback_id": "396f78ff-2aee-4344-8f92-ca42fa8e03f8",
+      "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": false,
+      "storage": "postgresql",
+      "mock": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "mobile",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "browser": "158.0.8127.107",
+   "pageErrors": [],
+   "adminWidth": [
+    375,
+    390
+   ],
+   "steps": [
+    {
+     "step": "text search",
+     "status": 200,
+     "search_event_id": "21f54975-f07a-40bf-a22a-2559e6bee628",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue65-home-interior-354-v1-clip-v1",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+       "name": "Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3555053332012278
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3353033692388985
+      },
+      {
+       "asset_id": "objaverse_a562af9c76a346faaad36773554c4c28",
+       "name": "wooden chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.33143415370338414
+      }
+     ]
+    },
+    {
+     "step": "text filter license=by format=glb face_count_max=50000",
+     "status": 200,
+     "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue65-home-interior-354-v1-clip-v1",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+       "name": "Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3555053332012278
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.3353033692388985
+      },
+      {
+       "asset_id": "objaverse_ab65da1fdec04cfcb583391ae883f6b0",
+       "name": "Table Cherry Wood",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.32683905753710035
+      }
+     ]
+    },
+    {
+     "step": "feedback Kết quả asset Phù hợp",
+     "status": 201,
+     "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+     "feedback": {
+      "feedback_id": "f6f85c70-f4ac-467f-b6a2-3671b72fde0e",
+      "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+      "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+      "relevance": true,
+      "storage": "postgresql",
+      "mock": false
+     }
+    },
+    {
+     "step": "feedback Kết quả asset Không phù hợp",
+     "status": 201,
+     "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+     "feedback": {
+      "feedback_id": "077ed58b-f630-4a94-8920-ceca27775fd5",
+      "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": false,
+      "storage": "postgresql",
+      "mock": false
+     }
+    },
+    {
+     "step": "image search",
+     "status": 200,
+     "search_event_id": "b6d0376c-dd34-41f1-b71e-813c4a283e1a",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "local-demo-image-v1",
+      "config_version": "image-exact-all-filtered-rgb-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+       "name": "Modern Wood chair for Archviz",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9113409862716572
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9002336224421272
+      },
+      {
+       "asset_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+       "name": "Eames DCM Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.8973530300135597
+      }
+     ]
+    },
+    {
+     "step": "image filter format=glb",
+     "status": 200,
+     "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+     "total": 200,
+     "returned": 12,
+     "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "local-demo-image-v1",
+      "config_version": "image-exact-all-filtered-rgb-v1-k200",
+      "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614"
+     },
+     "top": [
+      {
+       "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+       "name": "Modern Wood chair for Archviz",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9113409862716572
+      },
+      {
+       "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+       "name": "wood chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.9002336224421272
+      },
+      {
+       "asset_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+       "name": "Eames DCM Chair",
+       "license": "by",
+       "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+       ],
+       "score": 0.8973530300135597
+      }
+     ]
+    },
+    {
+     "step": "feedback Kết quả ảnh Phù hợp",
+     "status": 201,
+     "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+     "feedback": {
+      "feedback_id": "e2519316-a418-441f-89af-dfce8a5d4918",
+      "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+      "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+      "relevance": true,
+      "storage": "postgresql",
+      "mock": false
+     }
+    },
+    {
+     "step": "feedback Kết quả ảnh Không phù hợp",
+     "status": 201,
+     "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+     "feedback": {
+      "feedback_id": "b7b5ddbe-f46e-47c8-82cb-4a5d9abd0dfc",
+      "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": false,
+      "storage": "postgresql",
+      "mock": false
+     }
+    }
+   ]
+  }
+ ],
+ "query_image": {
+  "source": "frontend/public/images/discovery/chair.webp, chuyen sang JPEG (anh minh hoa do AI tao)",
+  "sha256": "f818cdd0fc7a10549c458e4f3f02f70c1430960a07bcc4dd148644c99f0e00f7"
+ },
+ "postgres_audit": {
+  "method": "psql ket noi moi, transaction read only, join feedbacks voi search_events",
+  "matched": 8,
+  "expected": 8,
+  "all_fields_match": true,
+  "rows": [
+   {
+    "feedback_id": "077ed58b-f630-4a94-8920-ceca27775fd5",
+    "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+    "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+    "relevance": false,
+    "query_type": "text",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue65-home-interior-354-v1-clip-v1",
+    "config_version": "clip-text-exact-all-filtered-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb",
+     "license": "by",
+     "face_count_max": 50000
+    }
+   },
+   {
+    "feedback_id": "1fe58550-9338-4c86-9f69-f324c09bc49d",
+    "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+    "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+    "relevance": true,
+    "query_type": "image",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "local-demo-image-v1",
+    "config_version": "image-exact-all-filtered-rgb-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb"
+    }
+   },
+   {
+    "feedback_id": "23ae3fb2-5832-46b6-b312-ebb79b0d71db",
+    "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+    "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+    "relevance": false,
+    "query_type": "text",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue65-home-interior-354-v1-clip-v1",
+    "config_version": "clip-text-exact-all-filtered-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb",
+     "license": "by",
+     "face_count_max": 50000
+    }
+   },
+   {
+    "feedback_id": "396f78ff-2aee-4344-8f92-ca42fa8e03f8",
+    "search_event_id": "667f7e4b-34cb-44f9-9a4f-494de77d91c1",
+    "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+    "relevance": false,
+    "query_type": "image",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "local-demo-image-v1",
+    "config_version": "image-exact-all-filtered-rgb-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb"
+    }
+   },
+   {
+    "feedback_id": "b7b5ddbe-f46e-47c8-82cb-4a5d9abd0dfc",
+    "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+    "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+    "relevance": false,
+    "query_type": "image",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "local-demo-image-v1",
+    "config_version": "image-exact-all-filtered-rgb-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb"
+    }
+   },
+   {
+    "feedback_id": "e2519316-a418-441f-89af-dfce8a5d4918",
+    "search_event_id": "9b2dbc7b-1b65-4241-aba5-d72beb3a2bff",
+    "asset_id": "objaverse_1891b143ddc44a3aa845bd421a8ae82d",
+    "relevance": true,
+    "query_type": "image",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "local-demo-image-v1",
+    "config_version": "image-exact-all-filtered-rgb-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb"
+    }
+   },
+   {
+    "feedback_id": "f38fbbf3-bfd2-4ce4-bfb9-fadcb5d94863",
+    "search_event_id": "8ca334cf-4c94-4afb-bc3a-4574aca7fccb",
+    "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+    "relevance": true,
+    "query_type": "text",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue65-home-interior-354-v1-clip-v1",
+    "config_version": "clip-text-exact-all-filtered-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb",
+     "license": "by",
+     "face_count_max": 50000
+    }
+   },
+   {
+    "feedback_id": "f6f85c70-f4ac-467f-b6a2-3671b72fde0e",
+    "search_event_id": "71105a30-6880-4d5b-aa01-23430c4ba6be",
+    "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+    "relevance": true,
+    "query_type": "text",
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue65-home-interior-354-v1-clip-v1",
+    "config_version": "clip-text-exact-all-filtered-v1-k200",
+    "dataset_snapshot": "home-interior-354-v1-sha256:93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "asset_in_results": true,
+    "filters": {
+     "format": "glb",
+     "license": "by",
+     "face_count_max": 50000
+    }
+   }
+  ]
+ },
+ "source": {
+  "branch": "feat/180-w8-ui-demo",
+  "merge_commit": "3243245",
+  "note": "Chay voi AssetCard.css da sua ngat dong, commit ngay sau lan chay"
+ },
+ "environment": {
+  "frontend": "Vite dev, VITE_SEARCH_MODE=api, localhost:5173",
+  "backend": "uvicorn 127.0.0.1:8000, text/image search=service, feedback=database, mock API tat, HF offline",
+  "database": "PostgreSQL 17 trong container podman local",
+  "index": "Qdrant local path do mot phien lam viec khac tren cung may chuan bi"
+ },
+ "recorded_at": "2026-12-05"
+}

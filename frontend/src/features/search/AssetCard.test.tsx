@@ -31,25 +31,26 @@ describe('asset result card', () => {
     expect(screen.getByText('Chưa có thông tin')).not.toBeVisible()
     expect(screen.getByText('Dữ liệu minh họa tự tạo')).not.toBeVisible()
     expect(screen.getByText('Chưa có ảnh xem trước')).toBeVisible()
-    expect(screen.getByText('test_metadata')).toBeVisible()
-    fireEvent.click(screen.getByText('Chi tiết'))
+    expect(screen.getByText('Nguồn truy xuất: test_metadata')).not.toBeVisible()
+    fireEvent.click(screen.getByText('Thông số'))
     expect(screen.getByText('GLB')).toBeVisible()
     expect(screen.getByText('Chưa có thông tin')).toBeVisible()
     expect(screen.getByText('Dữ liệu minh họa tự tạo')).toBeVisible()
-    fireEvent.click(screen.getByText('Chi tiết'))
+    expect(screen.getByText('Nguồn truy xuất: test_metadata')).toBeVisible()
+    fireEvent.click(screen.getByText('Thông số'))
     expect(screen.getByText('GLB')).not.toBeVisible()
-    expect(screen.getByText('test_metadata')).toBeVisible()
+    expect(screen.getByText('Nguồn truy xuất: test_metadata')).not.toBeVisible()
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
-  it('labels the image fixture source and handles a blank explanation', () => {
-    const result = makeResponse().results[0]
-    result.explanation = '  '
-    result.retrieval_sources = ['mock_preview_fixture']
+  it('labels the image fixture source, a blank explanation and a non-cosine score', () => {
+    const result = makeResponse().results[0]!
+    Object.assign(result, { score: 0.5, score_type: 'mock', explanation: '  ', retrieval_sources: ['mock_preview_fixture'] })
     render(<ul><AssetCard result={result} /></ul>)
-    expect(screen.getByText('Ảnh xem trước · mock')).toBeVisible()
-    expect(screen.getByText('API chưa cung cấp giải thích cho kết quả này.')).toBeVisible()
+    expect(screen.getByText('Ảnh xem trước · mock')).toBeInTheDocument()
+    expect(screen.getByText('API chưa cung cấp giải thích cho kết quả này.')).toBeInTheDocument()
+    expect(screen.getByText('Điểm API')).toBeVisible()
   })
 
   it('renders a provided image and an external source link with safe link attributes', () => {
@@ -60,7 +61,7 @@ describe('asset result card', () => {
     })
     render(<ul><AssetCard result={result} /></ul>)
     expect(screen.getByRole('img', { name: 'Ảnh xem trước Ghế gỗ kiểm thử' })).toHaveAttribute('src', result.asset.thumbnail_url)
-    fireEvent.click(screen.getByText('Chi tiết'))
+    fireEvent.click(screen.getByText('Thông số'))
     expect(screen.getByText((1200).toLocaleString('vi-VN'))).toBeVisible()
     expect(screen.getByText('Test license')).toBeVisible()
     const source = screen.getByRole('link', { name: 'Test source' })
@@ -87,25 +88,32 @@ describe('asset result card', () => {
     render(<ul><AssetCard result={result} /></ul>)
     expect(screen.getAllByText('Chưa có')).toHaveLength(2)
     expect(screen.getByText('Test source')).not.toBeVisible()
-    fireEvent.click(screen.getByText('Chi tiết'))
+    fireEvent.click(screen.getByText('Thông số'))
     expect(screen.getByText('Test source')).toBeVisible()
-    expect(screen.getByText('API chưa cung cấp nguồn truy xuất.')).toBeVisible()
+    expect(screen.getByText('Nguồn truy xuất: Chưa có')).toBeVisible()
   })
 
-  it('keeps details focusable and toggles all metadata while keeping the title visible', async () => {
+  it('keeps explanation and metadata disclosures keyboard accessible', async () => {
     const user = userEvent.setup()
     const result = makeResponse().results[0]!
     render(<ul><AssetCard result={result} /></ul>)
-    const summary = screen.getByText('Chi tiết')
+    const summary = screen.getByText('Thông số')
+    const explanationSummary = screen.getByText('Vì sao có kết quả?').closest('summary')!
     const details = summary.closest('details')!
     expect(details).not.toHaveAttribute('open')
     expect(screen.getByText(result.asset.description!)).not.toBeVisible()
+    await user.tab()
+    expect(explanationSummary).toHaveFocus()
     await user.tab()
     expect(summary).toHaveFocus()
     await user.click(summary)
     expect(details).toHaveAttribute('open')
     expect(screen.getByText(result.asset.description!)).toBeVisible()
+    expect(screen.getByText(result.explanation)).not.toBeVisible()
+    await user.click(explanationSummary)
     expect(screen.getByText(result.explanation)).toBeVisible()
+    await user.click(explanationSummary)
+    expect(screen.getByText(result.explanation)).not.toBeVisible()
     await user.click(summary)
     expect(details).not.toHaveAttribute('open')
     expect(screen.getByText(result.asset.description!)).not.toBeVisible()
@@ -122,7 +130,7 @@ describe('asset result card', () => {
     expect(placeholders).toHaveLength(3)
     expect(placeholders[0]).toBeVisible()
     expect(placeholders[1]).not.toBeVisible()
-    fireEvent.click(screen.getByText('Chi tiết'))
+    fireEvent.click(screen.getByText('Thông số'))
     for (const placeholder of placeholders) expect(placeholder).toBeVisible()
   })
 

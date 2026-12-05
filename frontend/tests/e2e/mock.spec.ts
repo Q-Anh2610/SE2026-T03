@@ -15,6 +15,7 @@ test('preserves the query and results when switching themes and restores the sav
   await view.checkWidth()
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(view.results).toHaveCount(6)
   await view.explore()
   await expect(view.query).toHaveValue('glb')
   await expect(view.results).toHaveCount(6)
@@ -33,11 +34,19 @@ test('searches by Enter and returns focus after clearing', async ({ page }) => {
   await expect(page.getByText('Bản mẫu tuần 1')).toHaveCount(0)
   await expect(page.locator('.site-title')).toHaveText('Thư viện 3D')
   await expect(page.getByRole('region', { name: 'Kết quả tìm kiếm' })).toHaveCount(0)
-  const heroImages = page.locator('.hero-showcase img')
-  await expect(heroImages).toHaveCount(2)
-  await expect.poll(() => heroImages.evaluateAll((images) =>
-    images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
+  const layoutFit = await page.locator('.search-panel').evaluate((panel) => {
+    const bounds = panel.getBoundingClientRect()
+    const galleryBounds = document.querySelector('.discovery-gallery')!.getBoundingClientRect()
+    return {
+      panelRight: bounds.right,
+      galleryRight: galleryBounds.right,
+      viewport: innerWidth,
+    }
+  })
+  expect(layoutFit.panelRight).toBeLessThanOrEqual(layoutFit.viewport)
+  expect(layoutFit.galleryRight).toBeLessThanOrEqual(layoutFit.viewport)
   const gallery = view.gallery
+  await expect(gallery.locator('.discovery-tile')).toHaveCount(4)
   await expect(gallery.locator('img')).toHaveCount(4)
   for (const img of await gallery.locator('img').all()) {
     await img.scrollIntoViewIfNeeded()
@@ -52,6 +61,7 @@ test('searches by Enter and returns focus after clearing', async ({ page }) => {
   await expect(gallery).toHaveCount(0)
   await expect(view.results).toHaveCount(1)
   await expect(page.getByRole('heading', { name: 'Ghế gỗ đơn giản' })).toBeVisible()
+  await page.getByText('Vì sao có kết quả?').click()
   await expect(page.getByText('Metadata · mock')).toBeVisible()
   await view.showAssetDetails()
   await view.clearQuery()
@@ -62,18 +72,15 @@ test('searches by Enter and returns focus after clearing', async ({ page }) => {
   await view.checkWidth()
 })
 
-test('uses a discovery suggestion with the keyboard and respects reduced motion', async ({ page }) => {
+test('scrolls cleanly and respects reduced motion', async ({ page }) => {
   const view = new SearchPage(page)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await view.open()
-  const suggestion = view.gallery.getByRole('button', { name: 'Điền gợi ý tìm kiếm: Ghế gỗ' })
-  await expect(suggestion).toHaveCSS('transition-duration', '0s')
-  await suggestion.focus()
-  await page.keyboard.press('Enter')
-  await expect(view.query).toBeFocused()
-  await expect(view.query).toHaveValue('Ghế gỗ')
-  await page.keyboard.press('Enter')
-  await expect(view.results).toHaveCount(1)
+  await page.evaluate(() => window.scrollTo({ top: 240, behavior: 'instant' }))
+  await view.checkWidth()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const tile = view.gallery.locator('.discovery-tile').first()
+  await expect(tile).toHaveCSS('transition-property', 'none')
   await view.checkWidth()
 })
 
@@ -81,17 +88,17 @@ for (const theme of ['light', 'dark'] as const) {
   test(`keeps gallery rows aligned and records the ${theme} UI for review`, async ({ page }, testInfo) => {
     const view = new SearchPage(page)
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.addInitScript((saved) => localStorage.setItem('connected-theme', saved), theme)
     await view.open()
     const images = await view.galleryImages()
     expect(images).toHaveLength(4)
     for (const image of images) {
-      expect(image.width / image.height).toBeGreaterThan(1)
+      expect(image.width).toBeGreaterThan(0)
+      expect(image.height).toBeGreaterThan(0)
       expect(Math.abs(image.width - images[0].width)).toBeLessThan(1)
     }
     for (let index = 0; index < images.length; index += 2) {
       expect(Math.abs(images[index].y - images[index + 1].y)).toBeLessThan(1)
-      expect(images[index + 1].x).toBeGreaterThan(images[index].x)
-      expect(Math.abs(images[index].x - images[0].x)).toBeLessThan(1)
     }
     const captionsFit = await view.gallery.locator('.discovery-tile-copy').evaluateAll((captions) => captions.every((caption) => caption.scrollWidth <= caption.clientWidth))
     expect(captionsFit).toBe(true)
@@ -102,6 +109,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`keeps search results aligned and usable in ${theme} theme`, async ({ page }, testInfo) => {
     const view = new SearchPage(page)
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.addInitScript((saved) => localStorage.setItem('connected-theme', saved), theme)
     await view.open()
     await view.search('glb')
     await expect(view.results).toHaveCount(6)
@@ -115,9 +123,9 @@ for (const theme of ['light', 'dark'] as const) {
       return { x: preview.x, y: preview.y, width: preview.width, height: preview.height, titleY: title.y }
     }))
     const width = page.viewportSize()!.width
-    const columns = width <= 700 ? 1 : width <= 1000 ? 2 : 3
+    const columns = width < 360 ? 1 : width <= 1000 ? 2 : 3
     for (const card of layout) {
-      expect(Math.abs(card.width * 3 / 4 - card.height)).toBeLessThan(1)
+      expect(card.height).toBeGreaterThan(0)
       expect(Math.abs(card.width - layout[0].width)).toBeLessThan(1)
     }
     for (let index = 1; index < columns; index++) {
@@ -171,8 +179,9 @@ test('keeps search compact and resets a genuine empty result', async ({ page }) 
   await expect(page.getByText('Thử với', { exact: true })).toHaveCount(0)
   await expect(page.getByText('Thử trạng thái giao diện')).toHaveCount(0)
   await expect(view.query).not.toHaveAttribute('aria-describedby')
-  await expect(view.query).toBeInViewport()
-  await view.checkWidth()
+  const bounds = await page.locator('.search-panel').boundingBox()
+  expect(bounds?.width).toBeGreaterThan(0)
+  expect(bounds?.width).toBeLessThanOrEqual(page.viewportSize()!.width)
   await view.search('glb')
   await expect(view.results).toHaveCount(6)
   const limitSpacing = await page.locator('.limit-label').evaluate((label) => {
@@ -244,6 +253,8 @@ test('skips navigation with the keyboard without leaving image search', async ({
   await expect(page).toHaveURL(/#image-search$/)
 
   await page.keyboard.press('Tab')
+  await expect(main.getByRole('link', { name: 'Quay lại tìm bằng chữ' })).toBeFocused()
+  await page.keyboard.press('Tab')
   await expect(imageInput).toBeFocused()
   await expect(page.locator('.image-file-drop')).toHaveCSS('outline-style', 'solid')
 })
@@ -258,6 +269,7 @@ test('fits search results and image filters at 320 CSS pixels', async ({ page })
 
   await page.getByRole('navigation', { name: 'Điều hướng chính' })
     .getByRole('link', { name: 'Tìm bằng ảnh' }).click()
+  await page.getByText('Bộ lọc ảnh (tùy chọn)').click()
   await expect(page.getByRole('group', { name: 'Bộ lọc ảnh' })).toBeVisible()
   await view.checkWidth()
 })

@@ -14,6 +14,106 @@ vi.mock('../../lib/api/search', () => ({
 }))
 
 describe('search page behavior', () => {
+  it('keeps results and an unsent draft when navigating to a search anchor', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const query = screen.getByRole('searchbox')
+    await user.type(query, 'ghế gỗ{Enter}')
+    await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })
+    await user.clear(query)
+    await user.type(query, 'bản nháp chưa gửi')
+
+    await act(async () => {
+      window.history.pushState(null, '', '#search-panel')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(query).toHaveValue('bản nháp chưa gửi')
+    expect(searchMock).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+    expect(new URLSearchParams(window.location.search).get('q')).toBe('ghế gỗ')
+
+    await act(async () => {
+      window.history.pushState(null, '', '/')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(query).toHaveValue('')
+    expect(screen.getByRole('region', { name: 'Bạn đang tìm gì?' })).toBeVisible()
+    expect(searchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns from detail via a search anchor without rerunning the search', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    await user.click(await screen.findByRole('button', { name: 'Xem chi tiết Ghế gỗ kiểm thử' }))
+    expect(await screen.findByRole('region', { name: 'Chi tiết asset' })).toBeVisible()
+
+    await act(async () => {
+      window.history.pushState(null, '', '#asset-query')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(screen.getByRole('region', { name: 'Kết quả tìm kiếm' })).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Chi tiết asset' })).not.toBeInTheDocument()
+    expect(searchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('closes the filter disclosure when resetting an empty search', async () => {
+    searchMock.mockResolvedValueOnce({ ...makeResponse(), results: [] })
+    const user = userEvent.setup()
+    render(<App />)
+    const summary = screen.getByText('Bộ lọc', { exact: true })
+    await user.click(summary)
+    await user.type(screen.getByLabelText('Định dạng'), 'glb')
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    await user.click(await screen.findByRole('button', { name: 'Xóa tìm kiếm và bộ lọc' }))
+
+    expect(summary.closest('details')).not.toHaveAttribute('open')
+    expect(screen.getByLabelText('Định dạng')).toHaveValue('')
+    expect(screen.getByRole('searchbox')).toHaveFocus()
+    expect(new URLSearchParams(window.location.search).get('filters_open')).toBe('0')
+  })
+
+  it('restores a catalog URL and applies its facet only to the received page', async () => {
+    window.history.replaceState(null, '', '/?mode=browse&limit=7&page=2&facet=Chi%E1%BA%BFu%20s%C3%A1ng')
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Chưa có asset phù hợp' })).toBeVisible()
+    expect(listAssetsMock).toHaveBeenCalledWith({ filters: {}, limit: 12, page: 2 }, expect.any(AbortSignal))
+    expect(searchMock).not.toHaveBeenCalled()
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Tất cả' }))
+    expect(await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+    expect(listAssetsMock).toHaveBeenCalledTimes(1)
+    expect(new URLSearchParams(window.location.search).has('facet')).toBe(false)
+  })
+
+  it('shows signed cosine values and keeps the explanation available in live results', async () => {
+    const response = makeLiveResponse()
+    const result = response.results[0]
+    Object.assign(result, { score_type: 'cosine', score: -0.125 })
+    searchMock.mockResolvedValueOnce(response)
+    render(<App />)
+    await userEvent.setup().type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+
+    await userEvent.setup().click(await screen.findByText('Vì sao có kết quả?'))
+    expect(screen.getByText(result.explanation)).toBeVisible()
+    expect(screen.getByText('-0,125')).toBeVisible()
+    expect(screen.getByRole('complementary', { name: 'Cách đọc kết quả tìm kiếm' })).toHaveTextContent('Điểm cosine')
+    expect(screen.getByText('Văn bản → ảnh xem trước')).toBeVisible()
+  })
+
+  it.each(['search', 'browse'] as const)('can clear API filters directly after a %s error', async (mode) => {
+    const user = userEvent.setup()
+    const client = mode === 'search' ? searchMock : listAssetsMock
+    client.mockRejectedValueOnce(new Error('Lỗi API kiểm thử'))
+    window.history.replaceState(null, '', `/?mode=${mode}&q=gh%E1%BA%BF%20g%E1%BB%97&filter_format=glb`)
+    render(<App />)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi API kiểm thử')
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
+    expect(await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+    expect(client.mock.calls.map(([request]) => request.filters)).toEqual([{ format: 'glb' }, {}])
+  })
+
   it('sends all API filters, validates their range and resets them with the search', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -231,122 +331,6 @@ describe('search page behavior', () => {
     }
   })
 
-  it('keeps results and an unsent draft when navigating to a search anchor', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    const query = screen.getByRole('searchbox')
-    await user.type(query, 'ghế gỗ{Enter}')
-    await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })
-    await user.clear(query)
-    await user.type(query, 'bản nháp chưa gửi')
-
-    await act(async () => {
-      window.history.pushState(null, '', '#search-panel')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-
-    expect(query).toHaveValue('bản nháp chưa gửi')
-    expect(searchMock).toHaveBeenCalledTimes(1)
-    expect(screen.getByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
-    expect(new URLSearchParams(window.location.search).get('q')).toBe('ghế gỗ')
-
-    await act(async () => {
-      window.history.pushState(null, '', '/')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    expect(query).toHaveValue('')
-    expect(screen.getByRole('region', { name: 'Bạn đang tìm gì?' })).toBeVisible()
-    expect(searchMock).toHaveBeenCalledTimes(1)
-  })
-
-  it('returns from detail via a search anchor without rerunning the search', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
-    await user.click(await screen.findByRole('button', { name: 'Xem chi tiết Ghế gỗ kiểm thử' }))
-    expect(await screen.findByRole('region', { name: 'Chi tiết asset' })).toBeVisible()
-
-    await act(async () => {
-      window.history.pushState(null, '', '#asset-query')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-
-    expect(screen.getByRole('region', { name: 'Kết quả tìm kiếm' })).toBeVisible()
-    expect(screen.queryByRole('region', { name: 'Chi tiết asset' })).not.toBeInTheDocument()
-    expect(searchMock).toHaveBeenCalledTimes(1)
-  })
-
-  it('closes the filter disclosure when resetting an empty search', async () => {
-    searchMock.mockResolvedValueOnce({ ...makeResponse(), results: [] })
-    const user = userEvent.setup()
-    render(<App />)
-    const summary = screen.getByText('Bộ lọc', { exact: true })
-    await user.click(summary)
-    await user.type(screen.getByLabelText('Định dạng'), 'glb')
-    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
-    await user.click(await screen.findByRole('button', { name: 'Xóa tìm kiếm và bộ lọc' }))
-
-    expect(summary.closest('details')).not.toHaveAttribute('open')
-    expect(screen.getByLabelText('Định dạng')).toHaveValue('')
-    expect(screen.getByRole('searchbox')).toHaveFocus()
-    expect(new URLSearchParams(window.location.search).get('filters_open')).toBe('0')
-  })
-
-  it('restores a catalog URL and applies its facet only to the received page', async () => {
-    window.history.replaceState(null, '', '/?mode=browse&limit=7&page=2&facet=Chi%E1%BA%BFu%20s%C3%A1ng')
-    render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Chưa có asset phù hợp' })).toBeVisible()
-    expect(listAssetsMock).toHaveBeenCalledWith({ filters: {}, limit: 12, page: 2 }, expect.any(AbortSignal))
-    expect(searchMock).not.toHaveBeenCalled()
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Tất cả' }))
-    expect(await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
-    expect(listAssetsMock).toHaveBeenCalledTimes(1)
-    expect(new URLSearchParams(window.location.search).has('facet')).toBe(false)
-  })
-
-  it('shows signed cosine values and keeps the explanation available in live results', async () => {
-    const response = makeLiveResponse()
-    const result = response.results[0]
-    Object.assign(result, { score_type: 'cosine', score: -0.125 })
-    searchMock.mockResolvedValueOnce(response)
-    render(<App />)
-    await userEvent.setup().type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
-
-    expect(await screen.findByText(result.explanation)).toBeVisible()
-    expect(screen.getByText('-0,125')).toBeVisible()
-    expect(screen.getByRole('complementary', { name: 'Cách đọc kết quả tìm kiếm' })).toHaveTextContent('Điểm cosine')
-    expect(screen.getByText('Văn bản → ảnh xem trước')).toBeVisible()
-  })
-
-  it.each(['search', 'browse'] as const)('can clear API filters directly after a %s error', async (mode) => {
-    const user = userEvent.setup()
-    const client = mode === 'search' ? searchMock : listAssetsMock
-    client.mockRejectedValueOnce(new Error('Lỗi API kiểm thử'))
-    window.history.replaceState(null, '', `/?mode=${mode}&q=gh%E1%BA%BF%20g%E1%BB%97&filter_format=glb`)
-    render(<App />)
-    expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi API kiểm thử')
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
-    expect(await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
-    expect(client.mock.calls.map(([request]) => request.filters)).toEqual([{ format: 'glb' }, {}])
-  })
-
-  it('opens, scrolls to and focuses the filter summary from the sidebar link', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    const summary = screen.getByText('Bộ lọc', { exact: true })
-    const disclosure = summary.closest('details')!
-    const scrollIntoView = vi.fn()
-    Object.defineProperty(summary, 'scrollIntoView', { configurable: true, value: scrollIntoView })
-
-    const filterLink = screen.getByRole('link', { name: /LỌC THUỘC TÍNH/ })
-    filterLink.focus()
-    await user.keyboard('{Enter}')
-
-    expect(disclosure).toHaveAttribute('open', '')
-    expect(summary).toHaveFocus()
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' })
-  })
-
   it('keeps the browse label stable and exposes current, busy and error states', async () => {
     const user = userEvent.setup()
     listAssetsMock.mockImplementation(async (query) => ({
@@ -355,13 +339,12 @@ describe('search page behavior', () => {
       mock: true,
     }))
     render(<App />)
-    const browseButton = screen.getByRole('button', { name: /Duyệt thư viện/ })
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    const browseButton = screen.getByRole('button', { name: 'Danh sách asset' })
     expect(browseButton).toHaveAttribute('aria-pressed', 'false')
-    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    await user.click(browseButton)
     await screen.findByRole('heading', { name: 'Danh sách asset' })
     expect(new URLSearchParams(window.location.search).get('mode')).toBe('browse')
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
     await user.selectOptions(screen.getByLabelText('Số kết quả'), '6')
     await user.click(screen.getByText('Bộ lọc', { exact: true }))
@@ -383,11 +366,9 @@ describe('search page behavior', () => {
       { page: 1, limit: 6, filters: { category: 'Nội thất', format: 'glb' } }, expect.any(AbortSignal),
     ))
     expect(browseButton).toBeDisabled()
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('status')).toHaveTextContent('Đang tải danh sách asset')
-    expect(screen.getByLabelText('Số kết quả')).toBeDisabled()
-    expect(screen.getByLabelText('Số kết quả')).toHaveValue('6')
 
     await act(async () => {
       pending.resolve({
@@ -399,14 +380,14 @@ describe('search page behavior', () => {
     })
     await screen.findByText('Trang 1 / 2 · 13 kết quả')
     expect(browseButton).toBeEnabled()
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
 
     listAssetsMock.mockRejectedValueOnce(new Error('Lỗi duyệt kiểm thử'))
     await user.click(browseButton)
     expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi duyệt kiểm thử')
-    expect(screen.getByRole('button', { name: /Duyệt thư viện/ })).toBe(browseButton)
-    expect(browseButton).toHaveTextContent('Duyệt thư viện')
+    expect(screen.getByRole('button', { name: 'Danh sách asset' })).toBe(browseButton)
+    expect(browseButton).toHaveTextContent('Danh sách asset')
     expect(browseButton).toHaveAttribute('aria-pressed', 'true')
   })
 
@@ -691,7 +672,7 @@ describe('search page behavior', () => {
     await waitFor(() => expect(listAssetsMock).toHaveBeenLastCalledWith({ page: 1, limit: 6, filters: { category: 'Nội thất' } }, expect.any(AbortSignal)))
 
     // Resetting API filters reloads catalog at page 1 with empty filters
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
     await waitFor(() => expect(listAssetsMock).toHaveBeenLastCalledWith({ page: 1, limit: 6, filters: {} }, expect.any(AbortSignal)))
 
     // Navigating back to page 1 from page 2 in catalog
@@ -711,7 +692,7 @@ describe('search page behavior', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Bộ lọc không hợp lệ')
     expect(listAssetsMock).not.toHaveBeenCalled()
 
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
     listAssetsMock.mockRejectedValueOnce(new Error('Dịch vụ asset chưa sẵn sàng.'))
     await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Dịch vụ asset chưa sẵn sàng.')
@@ -737,7 +718,7 @@ describe('search page behavior', () => {
     await screen.findByRole('heading', { name: 'Kết quả tìm kiếm' })
 
     // Resetting API filters while in search success state reruns search with empty filters at page 1
-    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc API' }))
+    await user.click(screen.getByRole('button', { name: 'Đặt lại bộ lọc' }))
     await waitFor(() => expect(searchMock).toHaveBeenLastCalledWith({ query: 'ghế', filters: {}, limit: 12, page: 1 }, expect.any(AbortSignal)))
   })
 

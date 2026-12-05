@@ -48,11 +48,11 @@ describe('theme preference', () => {
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Thư viện 3D')
   })
 
-  it('uses the system preference when no choice is saved', () => {
+  it('starts in the light theme when no choice is saved, even if the system prefers dark', () => {
     vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })))
     render(<App />)
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
-    expect(screen.getByRole('button', { name: 'Chế độ tối' })).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+    expect(screen.getByRole('button', { name: 'Chế độ tối' })).toHaveAttribute('aria-pressed', 'false')
     expect(localStorage.getItem('connected-theme')).toBeNull()
   })
 
@@ -86,11 +86,19 @@ describe('theme preference', () => {
     await user.keyboard('{Enter}')
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(localStorage.getItem('connected-theme')).toBe('dark')
-    expect(meta).toHaveAttribute('content', '#202130')
+    expect(meta).toHaveAttribute('content', '#252928')
     await user.keyboard(' ')
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
     expect(localStorage.getItem('connected-theme')).toBe('light')
-    expect(meta).toHaveAttribute('content', '#f8f8f6')
+    expect(meta).toHaveAttribute('content', '#ffffff')
+  })
+
+  it('marks the current page in the header navigation', async () => {
+    window.location.hash = '#admin-status'
+    render(<App />)
+    const navigation = screen.getByRole('navigation', { name: 'Điều hướng chính' })
+    expect(within(navigation).getByRole('link', { name: 'Trạng thái job' })).toHaveAttribute('aria-current', 'page')
+    expect(within(navigation).getByRole('link', { name: 'Khám phá asset' })).not.toHaveAttribute('aria-current')
   })
 
   it('updates the dark browser theme color when switching between search and non-search routes', async () => {
@@ -101,19 +109,19 @@ describe('theme preference', () => {
     window.location.hash = '#search-panel'
     render(<App />)
 
-    expect(meta).toHaveAttribute('content', '#202130')
+    expect(meta).toHaveAttribute('content', '#252928')
 
     window.location.hash = '#image-search'
     window.dispatchEvent(new Event('hashchange'))
-    await waitFor(() => expect(meta).toHaveAttribute('content', '#171717'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#252928'))
 
     window.location.hash = '#admin-status'
     window.dispatchEvent(new Event('hashchange'))
-    await waitFor(() => expect(meta).toHaveAttribute('content', '#171717'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#252928'))
 
     window.location.hash = '#search-panel'
     window.dispatchEvent(new Event('hashchange'))
-    await waitFor(() => expect(meta).toHaveAttribute('content', '#202130'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#252928'))
   })
 
   it('keeps the theme switch working when browser storage is unavailable', async () => {

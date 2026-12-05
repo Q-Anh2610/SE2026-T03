@@ -20,7 +20,7 @@ test('PostgreSQL list → detail → back preserves filters, page and limit', as
   await page.getByRole('button', { name: 'Quay lại danh sách', exact: true }).click()
   await expect(page.locator('.search-pagination')).toContainText('Trang 2 / 2')
   await expect(page.getByLabel('Số kết quả')).toHaveValue('2')
-  await page.getByText('Bộ lọc', { exact: true }).click()
+  await page.locator('#search-filters > summary').click()
   await expect(page.getByLabel('Danh mục', { exact: true })).toHaveValue('issue49-fixture')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
