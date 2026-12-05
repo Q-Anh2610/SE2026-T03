@@ -1,16 +1,42 @@
 # Frontend — Nguyễn Văn Duy
 
-React + TypeScript + Vite cho UI tìm kiếm W1. Bố cục responsive, ô tìm kiếm hỗ trợ Enter, trạng thái idle/loading/empty/error/retry, xóa truy vấn có trả focus, lọc danh mục cục bộ và thẻ asset với preview/metadata/nguồn.
+React, TypeScript và Vite cho thư viện mô hình 3D. Màn khám phá có ô tìm kiếm,
+bộ lọc thuộc tính và các ảnh gợi ý có thể chọn bằng bàn phím. Chọn gợi ý sẽ
+điền và đưa focus về ô truy vấn để người dùng chỉnh sửa hoặc nhấn Enter.
+Ảnh gợi ý chỉ minh họa cho màn khám phá. [Nguồn ảnh](public/images/discovery/README.md)
 
 Giao diện theo [DESIGN.md](DESIGN.md): nền sáng mặc định, một cột, xanh ngọc là màu nhấn duy nhất. Font self-hosted, nguồn/license tại [public/fonts](public/fonts/README.md).
 
 Màn đầu gồm tiêu đề, ô tìm kiếm ở giữa và gallery bốn ảnh gợi ý (bốn cột trên máy tính, hai cột trên điện thoại). Khi gửi truy vấn hợp lệ, phần giới thiệu và gallery được thay bằng loading/kết quả/lỗi; xóa truy vấn đưa trang về màn đầu và giữ bộ lọc. Gallery là hình trang trí độc lập với dữ liệu retrieval. Nguồn ảnh và prompt tại [public/images/discovery](public/images/discovery/README.md).
 
 Nút mặt trăng/mặt trời ở header bật/tắt chế độ tối; mặc định nền sáng khi chưa có lựa chọn, lưu trong `localStorage` (`connected-theme`) và khôi phục khi tải lại. Đổi giao diện không xóa truy vấn, kết quả hay bộ lọc. Nếu storage bị chặn, vẫn đổi được trong phiên; áp dụng theme trước render để tránh lóe nền sáng. Tìm kiếm giữ ô nhập/nút gửi trong cùng một khối; không thêm dependency UI.
+## Điều hướng bằng bàn phím và màn hình hẹp
+
+- Nhấn Tab để đến **Đến nội dung chính**, rồi nhấn Enter để chuyển focus vào
+  nội dung của trang đang mở. Trên trang tìm bằng ảnh, lần Tab tiếp theo
+  đưa focus đến ô chọn tệp và làm hiện viền quanh vùng chọn ảnh.
+- Khi có kết quả tìm văn bản, liên kết **Khám phá asset** giữ kết quả và
+  bản nháp chưa gửi. Nút Back/Forward khôi phục truy vấn, bộ lọc và trang
+  khi tham số tìm kiếm trong URL thay đổi.
+- Trên màn hình hẹp, kết quả xếp một cột và bộ lọc ảnh xếp dọc. Chrome đã
+  được kiểm tra ở 320 CSS px cho kết quả văn bản và bộ lọc ảnh.
+
+Xem [bằng chứng kiểm thử W6 và W7](../docs/evidence/w6-search-navigation.md).
+
 
 Kết quả dùng lưới 3/2/1 cột theo màn hình, thẻ không có khung bao ngoài; metadata và nguồn nằm trong phần mở rộng của thẻ. Không lấy ảnh gallery làm thumbnail khi API thiếu ảnh.
 
 ## Chạy local
+
+E2E trên frontend production/nginx và backend/PostgreSQL/Qdrant thật dùng
+`npm run test:stack` sau khi đặt `E2E_STACK_URL`, `E2E_STACK_INPUT`. Bộ này
+không tự bật mock/server; xem [runbook #149](../docs/guides/e2e-search-w7.md)
+và [kết quả/lỗi local](../docs/evidence/issue149-w7-search-e2e.md).
+
+E2E trên frontend production/nginx và backend/PostgreSQL/Qdrant thật dùng
+`npm run test:stack` sau khi đặt `E2E_STACK_URL`, `E2E_STACK_INPUT`. Bộ này
+không tự bật mock/server; xem [runbook #149](../docs/guides/e2e-search-w7.md)
+và [kết quả/lỗi local](../docs/evidence/issue149-w7-search-e2e.md).
 
 ### UI ảnh W4 — multipart và response service
 
@@ -101,7 +127,7 @@ Unit/component test kiểm tra validator, mock, HTTP client, loading/error/retry
 
 - [Contract backend](../docs/contracts/api-v1.md) và [Draft contract canonical](../docs/contracts/search-text.md), DTO tại `src/features/search/types.ts`. `src/types/search.ts` chỉ re-export để các import cũ dùng cùng một nguồn.
 - Query 1–500 Unicode code points sau trim; limit 1–50 (UI chọn 2/6/12/24). Không gửi query trống cho text search; nút “Danh sách asset” hoặc gửi bộ lọc khi chưa nhập query sẽ gọi `GET /api/v1/assets`.
-- Nhóm danh mục trên kết quả chỉ lọc trang đã nhận; mục Bộ lọc gửi filters HTTP (`category`, `format`, `license`, `face_count_min`, `face_count_max`) theo contract #9 và có nút “Đặt lại bộ lọc API”. Nhãn đang lọc và số hiển thị/tổng kết quả thể hiện phạm vi này.
+- Nhóm danh mục trên kết quả chỉ lọc trang đã nhận; mục Bộ lọc gửi filters HTTP (`category`, `format`, `license`, `face_count_min`, `face_count_max`) theo contract #9 và có nút “Đặt lại bộ lọc API”. Giá trị `category`, `format` và `license` phải khớp chính xác metadata, kể cả chữ hoa/thường. Nhãn đang lọc và số hiển thị/tổng kết quả thể hiện phạm vi này.
 - Xóa truy vấn giữ danh mục cục bộ và trả focus về ô nhập. Nút “Xóa bộ lọc” xóa danh mục cục bộ độc lập. Reset ở empty state xóa cả truy vấn lẫn bộ lọc.
 - Mở chi tiết asset từ thẻ trong danh sách hoặc kết quả tìm kiếm sẽ gọi `GET /api/v1/assets/{asset_id}`, hiển thị đầy đủ metadata thực tế, xử lý loading/404/lỗi mạng/retry/ảnh hỏng và quay lại giữ nguyên filters, `page` và `limit`.
 - Preview thật dùng `thumbnail_url`, lazy loading và fallback khi lỗi; hình ghế ở intro là minh họa giao diện tự tạo. Metadata thiếu để null, không bịa license/tác giả/số mặt. `description`/`category` null hiện “Chưa có thông tin”.
@@ -245,19 +271,72 @@ Không dùng bộ `test:integration` hiện tại làm smoke thật vì nó ch�
 backend fixture. Không tải model/dataset hoặc rebuild index dùng chung để chạy
 smoke frontend.
 
-## Admin job status — Issue #70
+## Admin job status — Issue #103 (tiếp nối #70)
 
-Mở `/#admin-status` (hoặc chọn **Trạng thái job** trên thanh điều hướng) để xem UI.
-Trang hiện dùng fixtures xem trước; trạng thái và progress trong đó chỉ minh họa,
-không phải contract backend. Endpoint jobs/status chưa có, nên chưa thể nghiệm thu
-việc kết nối API thật. Lỗi tải được hiển thị riêng và không thay bằng fixtures.
+Mở `/#admin-status` hoặc chọn **Trạng thái job**. Trang gọi
+`GET /api/v1/admin/jobs` theo [contract W5](../docs/contracts/jobs-status-w5.md),
+lọc AND theo kind/status và phân trang 12 job. Đổi bộ lọc về trang 1; Tải lại và
+Thử lại giữ bộ lọc/trang của lượt đọc. Phần danh sách chỉ đọc; thao tác reindex
+của #104 được mô tả ở mục riêng bên dưới.
 
-Kiểm tra riêng các trạng thái loading, empty, danh sách fixture, lỗi và retry:
+Backend cần PostgreSQL, migration `0003` và `APP_ADMIN_API_KEY`; xem
+[hướng dẫn backend](../docs/guides/jobs-status-api.md). Từ thư mục frontend:
 
-```bash
-npm test -- src/features/admin/AdminStatusPage.test.tsx
+```powershell
+$env:VITE_API_BASE_URL = 'http://127.0.0.1:8000'
+rtk proxy npm.cmd run dev:api
 ```
 
-Component nhận prop `loadJobs` để tests thay loader và điều khiển kết quả; loader
-mặc định chỉ trả fixtures. Việc nối API thật và smoke test với dữ liệu backend
-được để lại cho W5 sau khi contract và nguồn trạng thái được chốt.
+Nhập khóa vào ô password rồi nhấn **Kết nối**. Khóa chỉ giữ trong state của trang,
+truyền qua `X-Admin-Key`; không đặt khóa trong biến `VITE_*`, URL, localStorage,
+sessionStorage hoặc logs. Rời trang, tải lại trang hoặc **Xóa khóa khỏi phiên**
+đưa UI về yêu cầu nhập khóa; request cũ được hủy và kết quả đến muộn bị bỏ qua.
+Frontend khác origin cần backend cho phép origin/CORS và header quản trị.
+
+UI xử lý loading, empty, lỗi HTTP/mạng/contract, retry đọc dữ liệu và phân trang.
+403 yêu cầu nhập lại khóa; 503 `ADMIN_API_UNAVAILABLE` thông báo backend chưa cấu
+hình. Job failed trong response 200 vẫn là dữ liệu, khác lỗi tải API. Progress
+null hiển thị chưa xác định; 100% không đồng nghĩa thành công. Ingestion succeeded
+chưa xác nhận searchable; indexing standalone chưa xác nhận đổi active index.
+Không fallback fixtures khi API lỗi. Trang không tự polling; dùng **Tải lại**.
+
+Fixtures W3 chỉ còn ở `/#admin-status-preview` khi development, có nhãn preview;
+route này không bật trong build production. Component preview và tests cũ vẫn giữ.
+
+```powershell
+rtk proxy npm.cmd test -- src/features/admin
+rtk proxy npm.cmd run test:coverage
+rtk proxy npm.cmd run lint
+rtk proxy npm.cmd run build
+```
+
+E2E dùng HTTP interception, khóa giả và jobs giả; chạy trên API desktop và
+production mobile. Để request cùng origin trong môi trường E2E, từ frontend:
+
+```powershell
+$env:VITE_API_BASE_URL = ''
+rtk proxy npm.cmd run test:e2e
+```
+
+Lệnh E2E build trước rồi tự quản lý server ở 5193/5194/5195; cần các cổng trống
+và Chrome đã cài theo cấu hình repo. E2E không gọi DB/model hoặc tải asset thật.
+Các smoke HTTP/UI với PostgreSQL và runner thật, kết quả local và giới hạn được
+ghi riêng tại [bàn giao Admin W5](../docs/guides/admin-jobs-w5.md).
+
+## Admin reindex — Issue #104
+
+Sau khi kết nối tại `/#admin-status`, chọn **Yêu cầu reindex** và xác nhận để
+dựng index CLIP riêng cho candidate 200. UI chỉ gửi profile cố định và UUID,
+không nhận path/model/URL tùy ý. Loading chặn gửi lặp; khi timeout/mất response,
+**Gửi lại cùng yêu cầu** giữ UUID. Không coi 202 hoặc replay 200 là job thành công.
+
+**Theo dõi job này** mở `/#admin-status/job/<UUID>` và dùng GET mỗi 3 giây đến
+terminal; lỗi tải dừng polling và cho retry đọc. Khóa giữ trong phiên Admin,
+không vào URL/storage; tải lại hoặc mở bookmark cần nhập lại khóa. Rời trang
+không hủy operation backend đã nhận. Result hiển thị versions/count và kiểm
+chứng search; succeeded chưa có nghĩa active index đã chuyển.
+
+Backend cần API #117, migration `0004`, bật reindex và cache/model/output riêng
+được owner chuẩn bị. Không chạy smoke trên index dùng chung. Chi tiết contract,
+commands, kiểm thử giả lập và checklist smoke thật còn chờ tại
+[bàn giao reindex UI W5](../docs/guides/admin-reindex-w5.md).

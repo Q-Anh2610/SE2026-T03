@@ -80,14 +80,14 @@ function readSearchUrlState(): SearchUrlState {
   }
 }
 
-function writeSearchUrlState(input: {
+function updateSearchLocation(input: {
   mode: SearchUrlMode
   query?: string
   filters: AssetFilters
   limit: number
   page: number
   facet: string
-  filtersOpen?: boolean
+  filtersOpen: boolean
   history?: SearchUrlHistory
 }) {
   const url = new URL(window.location.href)
@@ -101,7 +101,7 @@ function writeSearchUrlState(input: {
   if (input.limit !== 12) params.set('limit', String(input.limit))
   if (input.page > 1) params.set('page', String(input.page))
   if (input.facet) params.set('facet', input.facet)
-  if (input.filtersOpen !== undefined) params.set('filters_open', input.filtersOpen ? '1' : '0')
+  params.set('filters_open', input.filtersOpen ? '1' : '0')
   for (const [key, param] of FILTER_QUERY_PARAMS) {
     const value = input.filters[key]
     if (value !== null && value !== undefined && !(typeof value === 'number' && !Number.isFinite(value)) && String(value).trim() !== '') {
@@ -144,7 +144,16 @@ export function SearchPage() {
   const lastListQuery = useRef<AssetListQuery | null>(null)
   const queryInput = useRef<HTMLInputElement | null>(null)
   const filtersDisclosure = useRef<HTMLDetailsElement | null>(null)
-  const filtersSummary = useRef<HTMLElement | null>(null)
+  const lastSearchParams = useRef(window.location.search)
+
+  function getFiltersOpen() {
+    return Boolean(filtersDisclosure.current?.open)
+  }
+
+  function syncUrlState(input: Parameters<typeof updateSearchLocation>[0]) {
+    updateSearchLocation(input)
+    lastSearchParams.current = window.location.search
+  }
 
   useEffect(() => () => {
     controller.current?.abort()
@@ -196,7 +205,7 @@ export function SearchPage() {
       limit: request.limit,
       page: request.page ?? 1,
       facet,
-      filtersOpen: filtersDisclosure.current?.open ?? false,
+      filtersOpen: getFiltersOpen(),
       history,
     })
     controller.current?.abort()
@@ -234,7 +243,7 @@ export function SearchPage() {
       limit: normalized.limit,
       page: normalized.page ?? 1,
       facet,
-      filtersOpen: filtersDisclosure.current?.open ?? false,
+      filtersOpen: getFiltersOpen(),
       history,
     })
     controller.current?.abort()
@@ -286,7 +295,7 @@ export function SearchPage() {
     setQuery('')
     setFormError('')
     setState({ status: 'idle' })
-    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false, history })
+    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: category, filtersOpen: getFiltersOpen(), history })
     queryInput.current?.focus()
   }
 
@@ -294,6 +303,7 @@ export function SearchPage() {
     clearQuery('replace')
     setCategory('')
     setFilters({ ...EMPTY_FILTER_FORM })
+    filtersDisclosure.current?.removeAttribute('open')
     syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: '', filtersOpen: false, history: 'replace' })
   }
 
@@ -305,7 +315,7 @@ export function SearchPage() {
     } else if (state.status === 'success' || (state.status === 'error' && state.source === 'search' && lastRequest.current)) {
       void search({ ...lastRequest.current!, filters: {}, limit, page: 1 })
     } else {
-      syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false })
+      syncUrlState({ mode: null, filters: {}, limit, page: 1, facet: category, filtersOpen: getFiltersOpen() })
     }
   }
 
@@ -324,8 +334,6 @@ export function SearchPage() {
     setLimit(nextLimit)
     if (state.status === 'browsing' || (state.status === 'error' && state.source === 'browse')) {
       void loadAssetCatalog({ ...lastListQuery.current!, limit: nextLimit, page: 1 })
-    } else if (state.status === 'idle') {
-      syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit: nextLimit, page: 1, facet: category, filtersOpen: filtersDisclosure.current?.open ?? false })
     }
   }
 
@@ -334,32 +342,31 @@ export function SearchPage() {
     if (state.status === 'browsing' || state.status === 'browsing-loading' || (state.status === 'error' && state.source === 'browse')) {
       const request = lastListQuery.current
       if (request) {
-        syncUrlState({ mode: 'browse', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
+        syncUrlState({ mode: 'browse', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: getFiltersOpen() })
         return
       }
     }
     if (state.status === 'success' || state.status === 'loading' || (state.status === 'error' && state.source === 'search')) {
       const request = lastRequest.current
       if (request) {
-        syncUrlState({ mode: 'search', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
+        syncUrlState({ mode: 'search', ...request, page: request.page ?? 1, facet: nextCategory, filtersOpen: getFiltersOpen() })
         return
       }
     }
-    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: nextCategory, filtersOpen: filtersDisclosure.current?.open ?? false })
+    syncUrlState({ mode: null, filters: buildFilterDraft(filters), limit, page: 1, facet: nextCategory, filtersOpen: getFiltersOpen() })
   }
 
-  const restoreUrlStateRef = useRef<() => void>(() => {})
+  const restoreUrlStateRef = useRef<(source: 'initial' | 'history') => void>(() => {})
   const shouldLoadInitialUrlRef = useRef(initialUrlState.mode !== null)
-  const lastUrlSearchRef = useRef(window.location.search)
-
-  function syncUrlState(input: Parameters<typeof writeSearchUrlState>[0]) {
-    writeSearchUrlState(input)
-    lastUrlSearchRef.current = window.location.search
-  }
 
   useEffect(() => {
-    restoreUrlStateRef.current = () => {
-      lastUrlSearchRef.current = window.location.search
+    restoreUrlStateRef.current = (source) => {
+      const { search: params, hash } = window.location
+      if (source === 'history' && params === lastSearchParams.current) {
+        if (hash === '#search-panel' || hash === '#asset-query') closeDetail()
+        return
+      }
+      lastSearchParams.current = params
       const next = readSearchUrlState()
       setQuery(next.query)
       setLimit(next.limit)
@@ -394,18 +401,15 @@ export function SearchPage() {
       limit: current.limit,
       page: current.page,
       facet: current.facet,
-      filtersOpen: filtersDisclosure.current?.open ?? false,
+      filtersOpen: getFiltersOpen(),
       history: 'replace',
     })
   }
 
   useEffect(() => {
-    const handlePopState = () => {
-      if (window.location.search === lastUrlSearchRef.current) return
-      restoreUrlStateRef.current()
-    }
+    const handlePopState = () => restoreUrlStateRef.current('history')
     window.addEventListener('popstate', handlePopState)
-    if (shouldLoadInitialUrlRef.current) restoreUrlStateRef.current()
+    if (shouldLoadInitialUrlRef.current) restoreUrlStateRef.current('initial')
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
@@ -455,7 +459,7 @@ export function SearchPage() {
                 {formError && <p id="query-error" className="field-error" role="alert">{formError}</p>}
                 <div className="search-controls-row">
                   <details className="search-filters" id="search-filters" ref={filtersDisclosure} onToggle={syncFilterDisclosureUrl}>
-                    <summary ref={filtersSummary}>
+                    <summary>
                       <svg className="filter-trigger-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                         <path d="M3 5h18l-7 8.5V19l-4 2v-7.5L3 5Z" />
                       </svg>
@@ -476,20 +480,24 @@ export function SearchPage() {
                       </div>
                       <div className="filter-fields">
                         {FILTER_FIELD_META.map(([key, label, placeholder]) => (
-                          <label key={key} htmlFor={`filter-${key}`}>
-                            <span>{label}</span>
-                            <input
-                              id={`filter-${key}`}
-                              name={key}
-                              autoComplete="off"
-                              type={key.startsWith('face_count_') ? 'number' : 'text'}
-                              min={0}
-                              step={1}
-                              placeholder={placeholder}
-                              value={filters[key]}
-                              onChange={(event) => { setFilters({ ...filters, [key]: event.target.value }); setFormError('') }}
-                            />
-                          </label>
+                          <div className="filter-field" key={key}>
+                            <label htmlFor={`filter-${key}`}>
+                              <span>{label}</span>
+                              <input
+                                id={`filter-${key}`}
+                                name={key}
+                                autoComplete="off"
+                                type={key.startsWith('face_count_') ? 'number' : 'text'}
+                                min={0}
+                                step={1}
+                                placeholder={placeholder}
+                                value={filters[key]}
+                                aria-describedby={key === 'category' ? 'filter-category-help' : undefined}
+                                onChange={(event) => { setFilters({ ...filters, [key]: event.target.value }); setFormError('') }}
+                              />
+                            </label>
+                            {key === 'category' && <small className="filter-hint" id="filter-category-help">Tên danh mục phải khớp chính xác với dữ liệu, kể cả chữ hoa/thường.</small>}
+                          </div>
                         ))}
                       </div>
                       <div className="filter-actions">
@@ -544,7 +552,7 @@ export function SearchPage() {
             {category && <div className="active-filter"><span>Đang lọc: <strong>{category}</strong> · chỉ trong trang đã nhận</span><button type="button" onClick={clearFilter}>Xóa bộ lọc</button></div>}
             {isBusy && <><p className="loading-message" aria-hidden="true">{state.status === 'browsing-loading' ? 'Đang tải danh sách asset…' : 'Đang tìm asset…'}</p><div className="loading-grid" aria-hidden="true">{[1, 2, 3].map((value) => <div className="skeleton-card" key={value}><div /><span /><span /></div>)}</div></>}
             {state.status === 'error' && <div className="empty-state error-state" role="alert"><h3>Chưa thể lấy kết quả</h3><p>{state.message}</p><button className="primary-button" type="button" onClick={retry}>Thử lại</button></div>}
-            {(state.status === 'success' || state.status === 'browsing') && visibleCount === 0 && <div className="empty-state"><h3>Chưa có asset phù hợp</h3><p>Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
+            {(state.status === 'success' || state.status === 'browsing') && visibleCount === 0 && <div className="empty-state"><h3>Chưa có asset phù hợp</h3><p>{isCatalogView ? 'Kiểm tra cách viết bộ lọc hoặc đặt lại bộ lọc API để xem thư viện.' : 'Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.'}</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
             {state.status === 'success' && visibleResults.length > 0 && (
               <ul className={assetGridClass(visibleResults.length)} aria-label="Kết quả asset">
                 {visibleResults.map((result) => (

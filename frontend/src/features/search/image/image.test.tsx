@@ -110,7 +110,8 @@ it('shows loading/error, retries the same file/page and renders an empty success
   await act(async () => { pending.reject(new Error('API lỗi')) })
   expect(await screen.findByRole('alert')).toHaveTextContent('API lỗi')
   fireEvent.click(screen.getByText('Thử lại'))
-  expect(await screen.findByText('Chưa có asset phù hợp')).toBeVisible()
+  expect(await screen.findByRole('heading', { name: 'Chưa có asset phù hợp' })).toBeVisible()
+  expect(screen.getByRole('status')).toHaveTextContent('Chưa có asset phù hợp')
   expect(api.search.mock.calls[0].slice(0, 2)).toEqual(api.search.mock.calls[1].slice(0, 2))
 })
 
@@ -224,4 +225,23 @@ it('accepts a pasted image and leaves text paste alone', async () => {
   fireEvent.paste(window, { clipboardData: { files: [file] } })
   expect(await screen.findByRole('img')).toBeVisible()
   expect(api.validate).toHaveBeenCalledWith(file)
+})
+
+it('accepts a dropped image, keeps filters open across detail, and offers another image on empty results', async () => {
+  const user = userEvent.setup()
+  api.search.mockResolvedValue({ ...makeResponse(), results: [], pagination: { page: 1, limit: 12, total: 0, pages: 0, has_next: false } })
+  render(<ImageSearchPage />)
+  const zone = document.querySelector('.image-file-drop')!
+  fireEvent.dragOver(zone)
+  fireEvent.drop(zone, { dataTransfer: { files: [] } })
+  expect(api.validate).not.toHaveBeenCalled()
+  fireEvent.drop(zone, { dataTransfer: { files: [file] } })
+  const disclosure = screen.getByText('Bộ lọc ảnh (tùy chọn)').closest('details')!
+  disclosure.open = true
+  fireEvent(disclosure, new Event('toggle'))
+  expect(disclosure).toHaveAttribute('open')
+  await user.click(screen.getByRole('button', { name: 'Tìm bằng ảnh' }))
+  const picker = vi.spyOn(screen.getByLabelText<HTMLInputElement>(/Chọn hoặc thay ảnh/), 'click')
+  await user.click(await screen.findByRole('button', { name: 'Chọn ảnh khác' }))
+  expect(picker).toHaveBeenCalled()
 })

@@ -1,6 +1,13 @@
 # Backend — Vũ Nguyễn Quỳnh Anh, Trịnh Thị Thu Huyền, Lê Thị Linh Chi
 
-FastAPI skeleton dùng Python 3.13, Uvicorn, pydantic-settings và pytest.
+FastAPI dùng Python 3.13, Uvicorn, pydantic-settings và pytest; assets DB,
+text/image CLIP hoặc mock, feedback PostgreSQL hoặc RAM và jobs/reindex quản trị.
+Xem [contract API hiện hành](../docs/contracts/api-v1.md) và
+[hướng dẫn tái lập W7](../docs/guides/api-reproducibility-w7.md) để chọn đúng
+mode, OpenAPI, persistence và giới hạn proxy Docker.
+
+W7 / #148: [stack Docker đầy đủ và runbook máy sạch](../docs/guides/docker-clean-setup-w7.md).
+Compose chạy migration bằng container riêng trước backend; `/healthz` vẫn chỉ là liveness.
 
 ## Chạy local trên Windows PowerShell
 
@@ -49,17 +56,18 @@ chứa user/password; đường dẫn file local trả null cho đến khi có c
 source_url không hợp lệ hoặc chứa credentials cũng trả null; không sửa dữ liệu
 gốc trong DB. Xem [bàn giao asset API](../docs/guides/asset-api.md).
 
-## Các API mock còn lại (Issue #9)
+## Mock và service: chọn chế độ hiện có
 
 Contract text search thật và search event persistence của Issue #63 đã có tại
 [bàn giao W3](../docs/contracts/text-search-w3.md). Chế độ `service` của #65
 đã nối CLIP/Qdrant #60 và persistence; chế độ mock phát triển vẫn riêng.
 JSON Schema W3 xuất bằng `python -m app.export_text_search_contract`.
 
-Swagger `/docs` có đủ GET assets/list-detail, POST search/text, search/image và
-feedback dưới `/api/v1`. Xem [contract mock v1](../docs/contracts/api-v1.md) và
-`docs/openapi.json`. Text chỉ khớp từ khóa fixture, ảnh trả dữ liệu mẫu cố định;
-feedback lưu trong RAM, không ghi PostgreSQL. List/detail mặc định đọc DB như trên.
+Swagger `/docs` và runtime `/openapi.json` phản ánh routes/modes của tiến trình.
+Xem [bảng profiles và endpoints](../docs/contracts/api-v1.md). Mặc định text chỉ
+khớp fixture, image trả fixture và feedback lưu RAM. Khi chọn text/image service,
+API dùng CLIP/Qdrant và lưu search event PostgreSQL; feedback thật cần chọn riêng
+`APP_FEEDBACK_SOURCE=database`. List/detail mặc định đọc DB như trên.
 
 Mock chỉ bật khi `APP_MOCK_API_ENABLED=true` và `APP_ENV` khác `production`.
 Mặc định CORS cho Vite localhost:5173; cấu hình `APP_CORS_ORIGINS` bằng mảng JSON.
@@ -80,6 +88,16 @@ API text search #65: [bootstrap, cấu hình và kiểm chứng](../docs/guides/
 `APP_TEXT_SEARCH_SOURCE=service` chọn router dùng PostgreSQL và search service;
 startup nạp adapter #60 từ index manifest và model cache. Cấu hình/cache/index
 chưa sẵn sàng trả 503, không fallback mock. Mặc định `mock` giữ luồng phát triển cũ.
+Với text/image `service`, bootstrap chạy một lượt inference bằng đầu vào cố định
+trước khi công bố adapter: text `warmup`, ảnh RGB 224×224. Lượt này không tìm kiếm,
+không tạo event/feedback và không ghi index. Vì vậy startup có thể lâu hơn;
+đợi lifecycle/health của backend hoàn tất trước khi gửi tìm kiếm. Nếu warmup lỗi,
+client Qdrant được đóng và luồng search tương ứng trả 503 như lỗi bootstrap khác.
+Khi có search service dựng thành công, lifecycle cũng khởi tạo DB engine/driver
+trước request đầu (chưa mở kết nối, không query/seed/migrate). Chế độ mock và
+bootstrap search thất bại giữ engine lười như trước; lỗi cấu hình/driver vẫn giữ
+liveness và đường xử lý lỗi DB hiện có khi có request.
+Không cần đổi model/index, rebuild dữ liệu hoặc tăng timeout UI cho thay đổi này.
 Exporter OpenAPI hiện xuất cả `docs/openapi.json` (mock mặc định) và
 `docs/openapi-text-search.json` (service). Không đổi dependencies/migrations.
 
@@ -108,6 +126,48 @@ asset fixture, để dùng cùng nguồn metadata và asset IDs với search.
 Ứng dụng từ chối giá trị `APP_ENV`/`APP_DEBUG` sai định dạng.
 
 ## Kiểm thử
+
+Chẩn đoán request đầu W7 (#147): [timing tại biên API/DB và phần phối hợp Khuê](../docs/guides/api-cold-start-diagnostics-w7.md).
+Diagnostics đã ghép với warm-up/lifecycle từ PR #160 (`20f16f0`); không đổi timeout.
+Kiểm chứng API/DB local không thay cold E2E trên commit tích hợp; xem
+[bàn giao tích hợp](../docs/evidence/issue147-integrated-review.md).
+Diagnostics retrieval #147: [lock, encoder, Qdrant và cách ghép log API](../docs/guides/retrieval-phase-timing-147.md).
+
+Request/error logging W6 (#137): [contract header/CORS và tra log](../docs/contracts/request-logging-w6.md),
+[tests và bằng chứng](../docs/evidence/issue137-request-logging.md).
+Server trả `X-Request-ID` UUID v4 trên mỗi request; không đổi response body.
+Khi dùng structured app logs, khởi chạy Uvicorn với `--no-access-log` để tránh
+access log riêng chứa raw URL. Header truy vết khác search event/job/reindex ID.
+
+Rà lỗi API/DB W6 (#136): [lỗi parser đã sửa, ma trận rà soát và bằng chứng PostgreSQL](../docs/evidence/issue136-api-db-error-review.md).
+
+Runner/jobs/reindex W6 (#138): [chẩn đoán theo job ID và hướng xử lý queued/running](../docs/guides/job-failure-diagnostics-w6.md),
+[bằng chứng hồi quy và smoke](../docs/evidence/issue138-job-failures.md).
+Outcome không hợp lệ không được báo succeeded; lỗi operation và lỗi lưu trạng thái
+được ghi riêng. Không tự resume, retry, unlock hoặc activate index.
+Tests bổ sung kiểm tra lỗi ngay tại COMMIT, rollback và request tiếp theo phục hồi;
+không thay schema, retrieval config hoặc dependencies.
+
+Kiểm chứng tích hợp W5 (#118): [ma trận, tests và smoke API/browser thật](../docs/guides/w5-api-integration.md).
+Verifier dùng app/DB test riêng để kiểm search/image/feedback/explanation cùng
+jobs/reindex, giữ baseline index đang phục vụ và kiểm output mới qua app riêng.
+
+Reindex W5 (#117): [contract](../docs/contracts/reindex-w5.md),
+[migration/cấu hình/smoke](../docs/guides/reindex-api.md).
+POST `/api/v1/admin/reindex` dùng profile CLIP candidate 200 cố định, request UUID
+chống trùng và jobs/status; mặc định tắt. Cần migration `0004`, khóa admin và
+cache preview. Chỉ dựng index riêng, không tự chuyển active index.
+
+Explanation text/image W5 (#116): [contract và bàn giao cho frontend](../docs/contracts/search-explanation-w5.md).
+Response search thật thêm `results[].score_type=cosine`, giữ explanation dạng
+chuỗi, nguồn retrieval và versions thực tế; không đổi search mock hoặc bật RRF.
+
+Jobs/status W5 (#115): [contract và JSON](../docs/contracts/jobs-status-w5.md),
+[migration, runner CLI và smoke](../docs/guides/jobs-status-api.md).
+Hai GET `/api/v1/admin/jobs` và `/api/v1/admin/jobs/{job_id}` đọc PostgreSQL;
+cần migration `0003` và `APP_ADMIN_API_KEY` (header `X-Admin-Key`).
+Chưa cấu hình khóa thì API quản trị trả 503. Tạo reindex qua POST #117 nêu trên;
+không có endpoint retry/cancel/resume hoặc tạo ingestion job tùy ý.
 
 Quy trình kiểm chứng migration, lỗi và Frontend–PostgreSQL của Issue #49:
 [hướng dẫn và lệnh chạy lại](../docs/guides/asset-api-verification.md).
@@ -151,16 +211,19 @@ dụng, kiểm tra tiến trình/container đang giữ cổng trước khi dừn
 `BACKEND_PORT` thành cổng host còn trống trong `.env`. Khi đổi cổng, dùng cổng
 đó trong URL health check, ví dụ `http://127.0.0.1:<BACKEND_PORT>/healthz`.
 
-Compose khởi chạy backend và PostgreSQL 17; backend chờ PostgreSQL healthy.
+Compose có PostgreSQL 17, Qdrant, migration, backend và frontend. Backend chờ
+PostgreSQL/Qdrant healthy và migration container hoàn tất thành công.
 Container chạy user non-root, có healthcheck và chỉ publish lên localhost.
-Migration và seed chạy riêng theo [hướng dẫn database](../docs/guides/database.md).
+Compose tự chạy migration qua service `migrate`; seed vẫn là bước riêng theo
+[hướng dẫn database](../docs/guides/database.md). Dựng cả UI và kiểm chứng sạch:
+xem [runbook W7](../docs/guides/docker-clean-setup-w7.md).
 
 ```powershell
 docker compose -f docker-compose.yml logs backend
 docker compose -f docker-compose.yml stop
 ```
 
-Lệnh `stop` dừng backend và PostgreSQL, giữ nguyên volume/database. Không dùng
+Lệnh `stop` dừng các services đang chạy của project, giữ nguyên volume/database. Không dùng
 `down -v` hoặc lệnh prune khi chỉ cần dừng stack.
 
 Để build/run Dockerfile riêng, cũng chạy từ gốc repository:

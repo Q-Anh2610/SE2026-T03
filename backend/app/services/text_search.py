@@ -7,15 +7,17 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import api_error
+from app.core.search_timing import search_phase
 from app.models import Asset
-from app.schemas.api import Pagination, SearchResult
+from app.schemas.api import Pagination
 from app.schemas.text_search import (
-    LiveTextSearchRequest, LiveTextSearchResponse, TextSearchCandidates, TextSearchFilters,
+    LiveSearchResult, LiveTextSearchRequest, LiveTextSearchResponse, TextSearchCandidates, TextSearchFilters,
 )
 from app.services.assets import asset_metadata
 from app.services.search_events import persist_text_search_event
 from app.services.search_events import persist_image_search_event
 from app.schemas.image_search import LiveImageSearchRequest, LiveImageSearchResponse
+from app.services.search_explanation import clip_explanation
 
 
 class SearchUnavailable(RuntimeError):
@@ -59,11 +61,12 @@ def execute_search(
 ) -> LiveTextSearchResponse:
     image_search = isinstance(request, LiveImageSearchRequest)
     ids = [hit.asset_id for hit in candidates.hits]
-    assets = {} if not ids else {
-        asset.asset_id: asset for asset in session.scalars(select(Asset).where(Asset.asset_id.in_(ids)))
-    }
-    if len(assets) != len(ids) or any(not matches_database_filters(asset, request.filters) for asset in assets.values()):
-        raise unavailable()
+    with search_phase('metadata'):
+        assets = {} if not ids else {
+            asset.asset_id: asset for asset in session.scalars(select(Asset).where(Asset.asset_id.in_(ids)))
+        }
+        if len(assets) != len(ids) or any(not matches_database_filters(asset, request.filters) for asset in assets.values()):
+            raise unavailable()
 
     total = len(ids)
     pages = (total + request.limit - 1) // request.limit
@@ -72,20 +75,21 @@ def execute_search(
     # Kiểm tra mapping + response trước commit. UUID tạm chỉ tồn tại nội bộ,
     # sau commit thay đúng hai trường ID bằng UUID do persistence cấp.
     response_model = LiveImageSearchResponse if image_search else LiveTextSearchResponse
-    response = response_model(
-        query_id=UUID(int=0), search_event_id=UUID(int=0),
-        query=request.query_image_ref if image_search else request.query,
-        results=[SearchResult(
-            rank=rank, asset=asset_metadata(assets[hit.asset_id]), score=hit.score,
-            retrieval_sources=[response_model.retrieval_source],
-            explanation=("Xếp hạng theo tương đồng cosine giữa ảnh truy vấn và ảnh preview bằng CLIP."
-                         if image_search else "Xếp hạng theo tương đồng cosine giữa văn bản và ảnh preview bằng CLIP."),
-        ) for rank, hit in enumerate(selected, 1)],
-        versions=candidates.versions,
-        pagination=Pagination(page=request.page, limit=request.limit, total=total, pages=pages,
-                              has_next=request.page < pages), mock=False,
-    )
-    response.model_dump_json()  # Serialization cũng phải hợp lệ trước khi ghi event.
+    explanation = clip_explanation(response_model.retrieval_source)
+    with search_phase('response_build'):
+        response = response_model(
+            query_id=UUID(int=0), search_event_id=UUID(int=0),
+            query=request.query_image_ref if image_search else request.query,
+            results=[LiveSearchResult(
+                rank=rank, asset=asset_metadata(assets[hit.asset_id]), score=hit.score,
+                retrieval_sources=[response_model.retrieval_source],
+                score_type="cosine", explanation=explanation,
+            ) for rank, hit in enumerate(selected, 1)],
+            versions=candidates.versions,
+            pagination=Pagination(page=request.page, limit=request.limit, total=total, pages=pages,
+                                  has_next=request.page < pages), mock=False,
+        )
+        response.model_dump_json()  # Serialization cũng phải hợp lệ trước khi ghi event.
     persist = persist_image_search_event if image_search else persist_text_search_event
     identifier = persist(session, request, candidates.versions,
         result_asset_ids=[result.asset.asset_id for result in response.results])

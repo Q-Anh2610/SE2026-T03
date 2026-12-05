@@ -44,6 +44,15 @@ describe('asset result card', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
+  it('labels the image fixture source, a blank explanation and a non-cosine score', () => {
+    const result = makeResponse().results[0]!
+    Object.assign(result, { score: 0.5, score_type: 'mock', explanation: '  ', retrieval_sources: ['mock_preview_fixture'] })
+    render(<ul><AssetCard result={result} /></ul>)
+    expect(screen.getByText('Ảnh xem trước · mock')).toBeInTheDocument()
+    expect(screen.getByText('API chưa cung cấp giải thích cho kết quả này.')).toBeInTheDocument()
+    expect(screen.getByText('Điểm API')).toBeVisible()
+  })
+
   it('renders a provided image and an external source link with safe link attributes', () => {
     const result = makeResponse().results[0]!
     Object.assign(result.asset, {

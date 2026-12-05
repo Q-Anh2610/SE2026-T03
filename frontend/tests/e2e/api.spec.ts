@@ -34,6 +34,8 @@ test('selects and previews an image, retries the fixture API and clears the imag
 test('shows the live response snapshot and API event IDs without generating request IDs', async ({ page }) => {
   const view = new SearchPage(page)
   const response = makeLiveResponse('ghế')
+  response.results[0].score_type = 'cosine'
+  response.results[0].explanation = 'CLIP so khớp truy vấn với ảnh xem trước.'
   await page.route('**/api/v1/search/text', async (route) => {
     expect(route.request().postDataJSON()).toEqual({ query: 'ghế', filters: {}, page: 1, limit: 12 })
     await route.fulfill({ json: response })
@@ -41,6 +43,11 @@ test('shows the live response snapshot and API event IDs without generating requ
   await view.open()
   await view.search('  ghế  ')
   await expect(view.results).toHaveCount(1)
+  await page.getByText('Vì sao có kết quả?').click()
+  await expect(page.getByText('Văn bản → ảnh xem trước', { exact: true })).toBeVisible()
+  await expect(page.getByText(response.results[0].explanation, { exact: true })).toBeVisible()
+  await expect(page.getByText('Cosine CLIP', { exact: true })).toBeVisible()
+  await expect(page.getByText('0,250', { exact: true })).toBeVisible()
   await page.getByText('Thông tin phiên tìm kiếm').click()
   await expect(page.getByText(response.versions.dataset_snapshot)).toBeVisible()
   await expect(page.getByText(response.search_event_id, { exact: true })).toHaveCount(2)
@@ -261,6 +268,8 @@ test('browses asset list, handles error/retry, request race, and detail 404/erro
 
 test('renders the live image contract and rejects a malformed service result', async ({ page }) => {
   const response = makeLiveResponse(`sha256:${'a'.repeat(64)}`)
+  response.results[0].score_type = 'cosine'
+  response.results[0].explanation = 'CLIP so khớp truy vấn với ảnh xem trước.'
   response.results[0].retrieval_sources = ['clip_image_to_preview']
   let calls = 0
   await page.route('**/api/v1/search/image', async route => {
@@ -273,6 +282,11 @@ test('renders the live image contract and rejects a malformed service result', a
   await expect(page.getByRole('img', { name: 'Ảnh truy vấn: query.png' })).toBeVisible()
   await page.getByRole('button', { name: 'Tìm bằng ảnh', exact: true }).click()
   await expect(page.getByRole('status')).toHaveText('Kết quả tìm kiếm bằng ảnh')
+  await page.getByText('Vì sao có kết quả?').click()
+  await expect(page.getByText('Ảnh → ảnh xem trước', { exact: true })).toBeVisible()
+  await expect(page.getByText(response.results[0].explanation, { exact: true })).toBeVisible()
+  await expect(page.getByText('Cosine CLIP', { exact: true })).toBeVisible()
+  await expect(page.getByText('0,250', { exact: true })).toBeVisible()
   await page.getByText('Thông tin phiên tìm ảnh').click()
   await expect(page.getByText(response.versions.dataset_snapshot)).toBeVisible()
   await expect(page.getByText(response.search_event_id, { exact: true })).toHaveCount(2)

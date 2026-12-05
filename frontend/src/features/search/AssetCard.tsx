@@ -14,6 +14,7 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
   const asset = (result ? result.asset : item)!
   const [imageFailed, setImageFailed] = useState(false)
   const thumbnailUrl = !imageFailed ? asset.thumbnail_url : undefined
+  const scoreName = result?.score_type === 'cosine' ? 'Cosine CLIP' : 'Điểm API'
   const scoreLabel = result?.score === null || result?.score === undefined
     ? null
     : result.score.toLocaleString('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
@@ -39,8 +40,8 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
                 <span>Vì sao có kết quả?</span>
                 {scoreLabel && (
                   <span className="asset-score">
-                    <span>Cosine CLIP</span>
-                    <strong aria-label={`Điểm cosine CLIP ${scoreLabel}`}>{scoreLabel}</strong>
+                    <span>{scoreName}</span>
+                    <strong aria-label={`${scoreName} ${scoreLabel}`}>{scoreLabel}</strong>
                   </span>
                 )}
               </summary>

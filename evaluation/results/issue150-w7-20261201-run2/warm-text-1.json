@@ -1,0 +1,1431 @@
+{
+  "kind": "text",
+  "phase": "warm",
+  "pid": 28180,
+  "status": "complete",
+  "runtime_setup_ms": 26778.6925,
+  "model_load_ms": 5082.7098,
+  "setup_to_first_result_ms": null,
+  "first_service_call_ms": null,
+  "samples": [
+    {
+      "query_id": "q0001",
+      "phase": "warmup",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 2851.9744,
+      "ranking_count": 200,
+      "ranking_sha256": "410ec1e8435983a5597e728af5b41f4c4dec678e713f073dd333e0692f8355c4",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0002",
+      "phase": "warmup",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1846.9285,
+      "ranking_count": 200,
+      "ranking_sha256": "9d2a119bc2ae57d4420fd982e1a0a0d3b4dfbbd177bb32418dc5206fa0ceceba",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0003",
+      "phase": "warmup",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1732.5425,
+      "ranking_count": 200,
+      "ranking_sha256": "74aa67318f8834b1bb010e2afd8139165931f7a3794fff855ffc71f7989b62c5",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0004",
+      "phase": "warmup",
+      "repetition": 4,
+      "status": "ok",
+      "latency_ms": 1604.4104,
+      "ranking_count": 200,
+      "ranking_sha256": "15de703a3b7450decb1f31bbe4b8c48415cd52c8251a0845ef964749371a2324",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0005",
+      "phase": "warmup",
+      "repetition": 5,
+      "status": "ok",
+      "latency_ms": 1549.1483,
+      "ranking_count": 200,
+      "ranking_sha256": "9d617c9ff60155aabc641d13ab492cfeb72505d82db367375734632b9c7d4d9d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0061",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1552.7883,
+      "ranking_count": 200,
+      "ranking_sha256": "8513d77c192d93cd217cefd311997d0ed50c7218e262157ad06d63696491bcb0",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0028",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1500.3244,
+      "ranking_count": 200,
+      "ranking_sha256": "7394cf001810a737ab02f46e382747196c7716d9613af3ca663dc47aeff045c8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0058",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1524.3096,
+      "ranking_count": 200,
+      "ranking_sha256": "7b4531eb2c35fe6c7c3a5cfdf6de209690c6698c091f70d0e71d2dce28e20c0d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0001",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1604.1651,
+      "ranking_count": 200,
+      "ranking_sha256": "410ec1e8435983a5597e728af5b41f4c4dec678e713f073dd333e0692f8355c4",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0062",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1601.062,
+      "ranking_count": 200,
+      "ranking_sha256": "c581e40ba7d9a3ce79ca56602b47475be2726dba548baaefe393be8e303240ea",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0037",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1598.3705,
+      "ranking_count": 200,
+      "ranking_sha256": "70149fd949448a82e7fcd195d517fd6c22f962016e06167fddf89d324a56b01a",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0031",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1525.113,
+      "ranking_count": 200,
+      "ranking_sha256": "b69b486387276444815dfa3ae2018041de595f1cee055cc7cca27b250813c4e7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0008",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1751.1978,
+      "ranking_count": 200,
+      "ranking_sha256": "cbbe916b8b919c2e717e1c854accdbbefdb4dbda6e3411e1d82471766fb48d85",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0035",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1583.8939,
+      "ranking_count": 200,
+      "ranking_sha256": "d4232cd3b5d7304db99665c2dcb34b95d4d7a5435c226c5a1920925ba1c8ab42",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0038",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1544.3686,
+      "ranking_count": 200,
+      "ranking_sha256": "9c21174f47695573267c689c6708628afb60094bf66b0a627c3ce2b704356c95",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0029",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1570.1402,
+      "ranking_count": 200,
+      "ranking_sha256": "9dc6a900831ee66c7ba6d1e646d21a22f05be3b81593be2763ff96b1cb7ac02f",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0007",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1546.7456,
+      "ranking_count": 200,
+      "ranking_sha256": "1927303e1e963ae3f37a4ee4d0a6c87a46ca910003b38e93eafe8bbc5d130316",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0006",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1581.0786,
+      "ranking_count": 200,
+      "ranking_sha256": "d8c34cd7e970e5401ad7ab648dcedb0050dd5c70af4f7d8a1ae341522a112940",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0002",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1797.6477,
+      "ranking_count": 200,
+      "ranking_sha256": "9d2a119bc2ae57d4420fd982e1a0a0d3b4dfbbd177bb32418dc5206fa0ceceba",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0040",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1823.7024,
+      "ranking_count": 200,
+      "ranking_sha256": "909506fa15947a31ead7c14fe54767e8944238c06d1a83337be4a0c19fcf1a24",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0032",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1694.9054,
+      "ranking_count": 200,
+      "ranking_sha256": "3746f50e5d8436d1b4106316c1138e124616f31fd786aeb34e4e690dc63a56a7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0027",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1534.4973,
+      "ranking_count": 200,
+      "ranking_sha256": "0d063e1ecfbb4e5eef5b9d9c406b3e6409f9ca8710ce67a5256eb09144fa71e0",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0064",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1663.3515,
+      "ranking_count": 200,
+      "ranking_sha256": "3b052653dac42645533760510ac73fe15aa19cc967b350efba9b65d5102d6961",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0060",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1833.4613,
+      "ranking_count": 200,
+      "ranking_sha256": "badf7d8261ee458d2ffe5047e66f970a571a52bc4720cb34cebfec59b59bf146",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0053",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 2068.8963,
+      "ranking_count": 200,
+      "ranking_sha256": "c34ae2bd20e239ed1a5c4a9495f1ff212e1abb1c860634560fbd4baddb606e76",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0052",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1755.6834,
+      "ranking_count": 200,
+      "ranking_sha256": "a79a099620898f49eecb2bf1442c1b0ce67635cb8f5f5706ec3e9698c407bdf3",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0065",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1621.5979,
+      "ranking_count": 200,
+      "ranking_sha256": "3354885d2e20bf4520058400e14a7962e23e7c01d8e99e4b70746b70b24ac7eb",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0034",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1564.464,
+      "ranking_count": 200,
+      "ranking_sha256": "ea845bbe1ee5d62f3f1b1780b3bf261fcbe2d9d0d2ad2c4cc4a7977522659d96",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0025",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1531.8805,
+      "ranking_count": 200,
+      "ranking_sha256": "01c0ff45f71509c158f2298388517ed924ee9a7c0a80e3b9e3ffae67017a58b1",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0059",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1540.3169,
+      "ranking_count": 200,
+      "ranking_sha256": "8a4d8cea511485a7697b5b55f2325d678e01331aea9ebc5482af0d4c103356e8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0004",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1554.9937,
+      "ranking_count": 200,
+      "ranking_sha256": "15de703a3b7450decb1f31bbe4b8c48415cd52c8251a0845ef964749371a2324",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0066",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1558.323,
+      "ranking_count": 200,
+      "ranking_sha256": "e35a221854f7d016e7ecc248961aba3d9297c85c441273c7f0a64963b863ddb7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0054",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1564.2298,
+      "ranking_count": 200,
+      "ranking_sha256": "4226ee21ee13e2ef5d905c0308bbb60822e133ca38498c2b96c69c936432b742",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0026",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1792.0681,
+      "ranking_count": 200,
+      "ranking_sha256": "fbca518c615eb181acd18ec4433c96548366edf5cf2fe99c50bbb287a635091d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0005",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1770.5419,
+      "ranking_count": 200,
+      "ranking_sha256": "9d617c9ff60155aabc641d13ab492cfeb72505d82db367375734632b9c7d4d9d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0063",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1897.4766,
+      "ranking_count": 200,
+      "ranking_sha256": "90e86b9cbda67ed04ade3af220f0df8f816cc904e0111ad7a67f82e870b72c2f",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0030",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1647.5076,
+      "ranking_count": 200,
+      "ranking_sha256": "a0a0bf32a2d4970f6b22d9fc4b28428db346162d6ab209cf8f0834ec678435be",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0039",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1823.718,
+      "ranking_count": 200,
+      "ranking_sha256": "6499198390dfd7004bf55e54f3aa7e062f802dcc13df90d89d5f956aebd818c8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0055",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1665.9087,
+      "ranking_count": 200,
+      "ranking_sha256": "e430f95873e1a49b55ee282718df32c5a41cc662252980be7dcff7397b4f6ee7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0036",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1622.1954,
+      "ranking_count": 200,
+      "ranking_sha256": "a6c911208ddbb1a58513faf18d5a7a8e3dc944c6f5885929f090ebdc85dc748b",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0050",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1593.5262,
+      "ranking_count": 200,
+      "ranking_sha256": "2ea7b242d3ade96830de5c790f33a9c8c7137c49339dfe4b172b6c87f4a4f3af",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0056",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1590.0069,
+      "ranking_count": 200,
+      "ranking_sha256": "b3445d72bbfa0aab60983994a854d0ea74b82ae44fa1d21dd3269ab3b777b1fa",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0057",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1642.9026,
+      "ranking_count": 200,
+      "ranking_sha256": "61cbba4668be4663580e6206de62280b56271c7aa0a7022ec97cbf221fec82b6",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0033",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1549.0286,
+      "ranking_count": 200,
+      "ranking_sha256": "fb58fe627a3b94d827724e93be1430a37675626491fbaa792cd85b1ebdeedbbe",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0003",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1595.5556,
+      "ranking_count": 200,
+      "ranking_sha256": "74aa67318f8834b1bb010e2afd8139165931f7a3794fff855ffc71f7989b62c5",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0051",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 1564.3333,
+      "ranking_count": 200,
+      "ranking_sha256": "e56f26ea5b372457e1a685190c630f78b1afa57de23a3873cfbb7f4940c705ac",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0049",
+      "phase": "warm",
+      "repetition": 1,
+      "status": "ok",
+      "latency_ms": 2260.1548,
+      "ranking_count": 200,
+      "ranking_sha256": "844f8aa7dbc97e3386e465ea2ca1c19c075696deaf0433196cdb7a6ba0ef7a55",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0002",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1627.8228,
+      "ranking_count": 200,
+      "ranking_sha256": "9d2a119bc2ae57d4420fd982e1a0a0d3b4dfbbd177bb32418dc5206fa0ceceba",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0007",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1801.9201,
+      "ranking_count": 200,
+      "ranking_sha256": "1927303e1e963ae3f37a4ee4d0a6c87a46ca910003b38e93eafe8bbc5d130316",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0066",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1582.179,
+      "ranking_count": 200,
+      "ranking_sha256": "e35a221854f7d016e7ecc248961aba3d9297c85c441273c7f0a64963b863ddb7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0049",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1682.2657,
+      "ranking_count": 200,
+      "ranking_sha256": "844f8aa7dbc97e3386e465ea2ca1c19c075696deaf0433196cdb7a6ba0ef7a55",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0058",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1827.1951,
+      "ranking_count": 200,
+      "ranking_sha256": "7b4531eb2c35fe6c7c3a5cfdf6de209690c6698c091f70d0e71d2dce28e20c0d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0062",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1796.1492,
+      "ranking_count": 200,
+      "ranking_sha256": "c581e40ba7d9a3ce79ca56602b47475be2726dba548baaefe393be8e303240ea",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0064",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1839.5817,
+      "ranking_count": 200,
+      "ranking_sha256": "3b052653dac42645533760510ac73fe15aa19cc967b350efba9b65d5102d6961",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0008",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1690.2031,
+      "ranking_count": 200,
+      "ranking_sha256": "cbbe916b8b919c2e717e1c854accdbbefdb4dbda6e3411e1d82471766fb48d85",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0054",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1706.3022,
+      "ranking_count": 200,
+      "ranking_sha256": "4226ee21ee13e2ef5d905c0308bbb60822e133ca38498c2b96c69c936432b742",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0028",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1744.6499,
+      "ranking_count": 200,
+      "ranking_sha256": "7394cf001810a737ab02f46e382747196c7716d9613af3ca663dc47aeff045c8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0051",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1574.2338,
+      "ranking_count": 200,
+      "ranking_sha256": "e56f26ea5b372457e1a685190c630f78b1afa57de23a3873cfbb7f4940c705ac",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0035",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1657.0043,
+      "ranking_count": 200,
+      "ranking_sha256": "d4232cd3b5d7304db99665c2dcb34b95d4d7a5435c226c5a1920925ba1c8ab42",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0039",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1627.8306,
+      "ranking_count": 200,
+      "ranking_sha256": "6499198390dfd7004bf55e54f3aa7e062f802dcc13df90d89d5f956aebd818c8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0025",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1674.7276,
+      "ranking_count": 200,
+      "ranking_sha256": "01c0ff45f71509c158f2298388517ed924ee9a7c0a80e3b9e3ffae67017a58b1",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0030",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1613.055,
+      "ranking_count": 200,
+      "ranking_sha256": "a0a0bf32a2d4970f6b22d9fc4b28428db346162d6ab209cf8f0834ec678435be",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0040",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1587.4494,
+      "ranking_count": 200,
+      "ranking_sha256": "909506fa15947a31ead7c14fe54767e8944238c06d1a83337be4a0c19fcf1a24",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0060",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1579.2477,
+      "ranking_count": 200,
+      "ranking_sha256": "badf7d8261ee458d2ffe5047e66f970a571a52bc4720cb34cebfec59b59bf146",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0036",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1554.6365,
+      "ranking_count": 200,
+      "ranking_sha256": "a6c911208ddbb1a58513faf18d5a7a8e3dc944c6f5885929f090ebdc85dc748b",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0052",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1570.6629,
+      "ranking_count": 200,
+      "ranking_sha256": "a79a099620898f49eecb2bf1442c1b0ce67635cb8f5f5706ec3e9698c407bdf3",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0026",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1534.803,
+      "ranking_count": 200,
+      "ranking_sha256": "fbca518c615eb181acd18ec4433c96548366edf5cf2fe99c50bbb287a635091d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0004",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1660.854,
+      "ranking_count": 200,
+      "ranking_sha256": "15de703a3b7450decb1f31bbe4b8c48415cd52c8251a0845ef964749371a2324",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0063",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1579.2682,
+      "ranking_count": 200,
+      "ranking_sha256": "90e86b9cbda67ed04ade3af220f0df8f816cc904e0111ad7a67f82e870b72c2f",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0033",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 2100.3823,
+      "ranking_count": 200,
+      "ranking_sha256": "fb58fe627a3b94d827724e93be1430a37675626491fbaa792cd85b1ebdeedbbe",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0027",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1960.0244,
+      "ranking_count": 200,
+      "ranking_sha256": "0d063e1ecfbb4e5eef5b9d9c406b3e6409f9ca8710ce67a5256eb09144fa71e0",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0053",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1767.8877,
+      "ranking_count": 200,
+      "ranking_sha256": "c34ae2bd20e239ed1a5c4a9495f1ff212e1abb1c860634560fbd4baddb606e76",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0003",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1607.6774,
+      "ranking_count": 200,
+      "ranking_sha256": "74aa67318f8834b1bb010e2afd8139165931f7a3794fff855ffc71f7989b62c5",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0057",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1803.0612,
+      "ranking_count": 200,
+      "ranking_sha256": "61cbba4668be4663580e6206de62280b56271c7aa0a7022ec97cbf221fec82b6",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0034",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1716.1127,
+      "ranking_count": 200,
+      "ranking_sha256": "ea845bbe1ee5d62f3f1b1780b3bf261fcbe2d9d0d2ad2c4cc4a7977522659d96",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0055",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1830.8208,
+      "ranking_count": 200,
+      "ranking_sha256": "e430f95873e1a49b55ee282718df32c5a41cc662252980be7dcff7397b4f6ee7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0059",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1906.0783,
+      "ranking_count": 200,
+      "ranking_sha256": "8a4d8cea511485a7697b5b55f2325d678e01331aea9ebc5482af0d4c103356e8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0065",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1853.1998,
+      "ranking_count": 200,
+      "ranking_sha256": "3354885d2e20bf4520058400e14a7962e23e7c01d8e99e4b70746b70b24ac7eb",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0061",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1883.9473,
+      "ranking_count": 200,
+      "ranking_sha256": "8513d77c192d93cd217cefd311997d0ed50c7218e262157ad06d63696491bcb0",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0031",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1841.4969,
+      "ranking_count": 200,
+      "ranking_sha256": "b69b486387276444815dfa3ae2018041de595f1cee055cc7cca27b250813c4e7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0029",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1904.6297,
+      "ranking_count": 200,
+      "ranking_sha256": "9dc6a900831ee66c7ba6d1e646d21a22f05be3b81593be2763ff96b1cb7ac02f",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0005",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1689.215,
+      "ranking_count": 200,
+      "ranking_sha256": "9d617c9ff60155aabc641d13ab492cfeb72505d82db367375734632b9c7d4d9d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0037",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1546.3188,
+      "ranking_count": 200,
+      "ranking_sha256": "70149fd949448a82e7fcd195d517fd6c22f962016e06167fddf89d324a56b01a",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0032",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1598.9118,
+      "ranking_count": 200,
+      "ranking_sha256": "3746f50e5d8436d1b4106316c1138e124616f31fd786aeb34e4e690dc63a56a7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0038",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1546.4947,
+      "ranking_count": 200,
+      "ranking_sha256": "9c21174f47695573267c689c6708628afb60094bf66b0a627c3ce2b704356c95",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0056",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1569.4502,
+      "ranking_count": 200,
+      "ranking_sha256": "b3445d72bbfa0aab60983994a854d0ea74b82ae44fa1d21dd3269ab3b777b1fa",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0001",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1577.3009,
+      "ranking_count": 200,
+      "ranking_sha256": "410ec1e8435983a5597e728af5b41f4c4dec678e713f073dd333e0692f8355c4",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0050",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1620.6651,
+      "ranking_count": 200,
+      "ranking_sha256": "2ea7b242d3ade96830de5c790f33a9c8c7137c49339dfe4b172b6c87f4a4f3af",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0006",
+      "phase": "warm",
+      "repetition": 2,
+      "status": "ok",
+      "latency_ms": 1510.035,
+      "ranking_count": 200,
+      "ranking_sha256": "d8c34cd7e970e5401ad7ab648dcedb0050dd5c70af4f7d8a1ae341522a112940",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0050",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1520.5567,
+      "ranking_count": 200,
+      "ranking_sha256": "2ea7b242d3ade96830de5c790f33a9c8c7137c49339dfe4b172b6c87f4a4f3af",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0032",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1498.2371,
+      "ranking_count": 200,
+      "ranking_sha256": "3746f50e5d8436d1b4106316c1138e124616f31fd786aeb34e4e690dc63a56a7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0001",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1517.0539,
+      "ranking_count": 200,
+      "ranking_sha256": "410ec1e8435983a5597e728af5b41f4c4dec678e713f073dd333e0692f8355c4",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0036",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1523.3806,
+      "ranking_count": 200,
+      "ranking_sha256": "a6c911208ddbb1a58513faf18d5a7a8e3dc944c6f5885929f090ebdc85dc748b",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0052",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1498.6422,
+      "ranking_count": 200,
+      "ranking_sha256": "a79a099620898f49eecb2bf1442c1b0ce67635cb8f5f5706ec3e9698c407bdf3",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0059",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1494.698,
+      "ranking_count": 200,
+      "ranking_sha256": "8a4d8cea511485a7697b5b55f2325d678e01331aea9ebc5482af0d4c103356e8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0004",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1493.058,
+      "ranking_count": 200,
+      "ranking_sha256": "15de703a3b7450decb1f31bbe4b8c48415cd52c8251a0845ef964749371a2324",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0056",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1521.2487,
+      "ranking_count": 200,
+      "ranking_sha256": "b3445d72bbfa0aab60983994a854d0ea74b82ae44fa1d21dd3269ab3b777b1fa",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0063",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1496.0882,
+      "ranking_count": 200,
+      "ranking_sha256": "90e86b9cbda67ed04ade3af220f0df8f816cc904e0111ad7a67f82e870b72c2f",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0060",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1485.372,
+      "ranking_count": 200,
+      "ranking_sha256": "badf7d8261ee458d2ffe5047e66f970a571a52bc4720cb34cebfec59b59bf146",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0058",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1476.3437,
+      "ranking_count": 200,
+      "ranking_sha256": "7b4531eb2c35fe6c7c3a5cfdf6de209690c6698c091f70d0e71d2dce28e20c0d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0040",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1535.5913,
+      "ranking_count": 200,
+      "ranking_sha256": "909506fa15947a31ead7c14fe54767e8944238c06d1a83337be4a0c19fcf1a24",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0027",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1524.7142,
+      "ranking_count": 200,
+      "ranking_sha256": "0d063e1ecfbb4e5eef5b9d9c406b3e6409f9ca8710ce67a5256eb09144fa71e0",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0031",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1472.0272,
+      "ranking_count": 200,
+      "ranking_sha256": "b69b486387276444815dfa3ae2018041de595f1cee055cc7cca27b250813c4e7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0066",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1505.666,
+      "ranking_count": 200,
+      "ranking_sha256": "e35a221854f7d016e7ecc248961aba3d9297c85c441273c7f0a64963b863ddb7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0037",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1516.1678,
+      "ranking_count": 200,
+      "ranking_sha256": "70149fd949448a82e7fcd195d517fd6c22f962016e06167fddf89d324a56b01a",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0030",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1529.4015,
+      "ranking_count": 200,
+      "ranking_sha256": "a0a0bf32a2d4970f6b22d9fc4b28428db346162d6ab209cf8f0834ec678435be",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0007",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1657.3684,
+      "ranking_count": 200,
+      "ranking_sha256": "1927303e1e963ae3f37a4ee4d0a6c87a46ca910003b38e93eafe8bbc5d130316",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0008",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1489.3456,
+      "ranking_count": 200,
+      "ranking_sha256": "cbbe916b8b919c2e717e1c854accdbbefdb4dbda6e3411e1d82471766fb48d85",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0049",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1431.584,
+      "ranking_count": 200,
+      "ranking_sha256": "844f8aa7dbc97e3386e465ea2ca1c19c075696deaf0433196cdb7a6ba0ef7a55",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0057",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1485.7863,
+      "ranking_count": 200,
+      "ranking_sha256": "61cbba4668be4663580e6206de62280b56271c7aa0a7022ec97cbf221fec82b6",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0061",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1493.8585,
+      "ranking_count": 200,
+      "ranking_sha256": "8513d77c192d93cd217cefd311997d0ed50c7218e262157ad06d63696491bcb0",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0053",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1481.1353,
+      "ranking_count": 200,
+      "ranking_sha256": "c34ae2bd20e239ed1a5c4a9495f1ff212e1abb1c860634560fbd4baddb606e76",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0064",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1577.1593,
+      "ranking_count": 200,
+      "ranking_sha256": "3b052653dac42645533760510ac73fe15aa19cc967b350efba9b65d5102d6961",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0038",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1523.1294,
+      "ranking_count": 200,
+      "ranking_sha256": "9c21174f47695573267c689c6708628afb60094bf66b0a627c3ce2b704356c95",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0034",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1461.2031,
+      "ranking_count": 200,
+      "ranking_sha256": "ea845bbe1ee5d62f3f1b1780b3bf261fcbe2d9d0d2ad2c4cc4a7977522659d96",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0039",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1518.0292,
+      "ranking_count": 200,
+      "ranking_sha256": "6499198390dfd7004bf55e54f3aa7e062f802dcc13df90d89d5f956aebd818c8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0062",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1503.4541,
+      "ranking_count": 200,
+      "ranking_sha256": "c581e40ba7d9a3ce79ca56602b47475be2726dba548baaefe393be8e303240ea",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0051",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1452.6802,
+      "ranking_count": 200,
+      "ranking_sha256": "e56f26ea5b372457e1a685190c630f78b1afa57de23a3873cfbb7f4940c705ac",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0002",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1501.8399,
+      "ranking_count": 200,
+      "ranking_sha256": "9d2a119bc2ae57d4420fd982e1a0a0d3b4dfbbd177bb32418dc5206fa0ceceba",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0054",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1611.9116,
+      "ranking_count": 200,
+      "ranking_sha256": "4226ee21ee13e2ef5d905c0308bbb60822e133ca38498c2b96c69c936432b742",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0026",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1684.5534,
+      "ranking_count": 200,
+      "ranking_sha256": "fbca518c615eb181acd18ec4433c96548366edf5cf2fe99c50bbb287a635091d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0025",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1525.3957,
+      "ranking_count": 200,
+      "ranking_sha256": "01c0ff45f71509c158f2298388517ed924ee9a7c0a80e3b9e3ffae67017a58b1",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0006",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1647.1084,
+      "ranking_count": 200,
+      "ranking_sha256": "d8c34cd7e970e5401ad7ab648dcedb0050dd5c70af4f7d8a1ae341522a112940",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0005",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1590.4925,
+      "ranking_count": 200,
+      "ranking_sha256": "9d617c9ff60155aabc641d13ab492cfeb72505d82db367375734632b9c7d4d9d",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0055",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1579.6301,
+      "ranking_count": 200,
+      "ranking_sha256": "e430f95873e1a49b55ee282718df32c5a41cc662252980be7dcff7397b4f6ee7",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0033",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1509.784,
+      "ranking_count": 200,
+      "ranking_sha256": "fb58fe627a3b94d827724e93be1430a37675626491fbaa792cd85b1ebdeedbbe",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0003",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1506.2534,
+      "ranking_count": 200,
+      "ranking_sha256": "74aa67318f8834b1bb010e2afd8139165931f7a3794fff855ffc71f7989b62c5",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0065",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1482.9061,
+      "ranking_count": 200,
+      "ranking_sha256": "3354885d2e20bf4520058400e14a7962e23e7c01d8e99e4b70746b70b24ac7eb",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0029",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1548.7902,
+      "ranking_count": 200,
+      "ranking_sha256": "9dc6a900831ee66c7ba6d1e646d21a22f05be3b81593be2763ff96b1cb7ac02f",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0028",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1511.4941,
+      "ranking_count": 200,
+      "ranking_sha256": "7394cf001810a737ab02f46e382747196c7716d9613af3ca663dc47aeff045c8",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    },
+    {
+      "query_id": "q0035",
+      "phase": "warm",
+      "repetition": 3,
+      "status": "ok",
+      "latency_ms": 1492.2882,
+      "ranking_count": 200,
+      "ranking_sha256": "d4232cd3b5d7304db99665c2dcb34b95d4d7a5435c226c5a1920925ba1c8ab42",
+      "versions_sha256": "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072"
+    }
+  ],
+  "warm_summary": {
+    "attempts": 126,
+    "successes": 126,
+    "errors": 0,
+    "latency_ms": {
+      "method": "nearest_rank",
+      "successful_samples_only": true,
+      "p50": 1579.2682,
+      "p95": 1897.4766,
+      "min": 1431.584,
+      "max": 2260.1548
+    },
+    "wall_seconds": 205.0499517,
+    "successful_requests_per_second": 0.6144844168719694,
+    "attempted_requests_per_second": 0.6144844168719694,
+    "throughput_scope": "sequential wall window including validation and errors; not capacity"
+  },
+  "reference_fingerprints_before_queries": {
+    "clip": "5db69a3156a6b1a428d1f0c1f7d2d891c9ec99266d55ebc7d93a7926fb2093e9",
+    "e5": "91a0cb9729333d90b38677fa740832a424be57e9d029f896a2c42eb0fdc1be1f"
+  },
+  "response_versions": {
+    "456c8d9ff3197ec247bda1935bc5b2a10db78a668ec8b88cac32b8ab6a937072": {
+      "config_version": "experimental-fusion-v1-4f51ac0f1b059492",
+      "sources": [
+        {
+          "source": "clip_text_to_preview",
+          "model_id": "openai/clip-vit-base-patch32",
+          "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "index_version": "issue89-clip-preflight-76d5d2c095b6",
+          "config_version": "clip-text-exact-all-filtered-v1-k200",
+          "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+          "source_manifest_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+          "index_manifest_ref": "data/processed/issue89/clip-preflight-76d5d2c095b6/index-manifest.json",
+          "index_manifest_sha256": "7ebba709c46fec69dc4485cd0b358e82ca48c60ce568b3a03111ac943b882528",
+          "collection": "issue89_image_previews",
+          "vector_name": "clip_bdd84b49a263010b",
+          "candidate_limit": 200,
+          "corpus_sha256": null,
+          "recipe_version": null,
+          "corpus_manifest_sha256": null,
+          "audit_policy": "exact-pre-post-local-cosine-transition-v1"
+        },
+        {
+          "source": "e5_text_to_metadata",
+          "model_id": "intfloat/multilingual-e5-small",
+          "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index_version": "issue91-e5-metadata-1588f4dc33fbe62609d8",
+          "config_version": "e5-metadata-exact-all-filtered-maskmean512-l2-v1-k200",
+          "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+          "source_manifest_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+          "index_manifest_ref": "data/processed/issue91/e5-index-20261113-2/index-manifest.json",
+          "index_manifest_sha256": "b89e50f8dbf3a5d6e57e41f5302a585fd06afb05f09eeb41fe0e09fdaf22a51d",
+          "collection": "issue91_e5_metadata",
+          "vector_name": "e5_0c0cbdfd79bca607",
+          "candidate_limit": 200,
+          "corpus_sha256": "66efd87e34447c23b4171e13ac77d78a9c193519141d0dd6a31985c01e65b4f5",
+          "recipe_version": "e5-metadata-passage-v1-draft",
+          "corpus_manifest_sha256": "d069a0f126812e39785a6395aec5e0c03195abbe596abb5a2e3aecc7a5d6f922",
+          "audit_policy": "exact-pre-post-local-cosine-transition-v1"
+        }
+      ],
+      "parameters": {
+        "schema_version": "rrf-config-v1",
+        "rank_constant": 20,
+        "clip_candidate_limit": 200,
+        "e5_candidate_limit": 200,
+        "cutoff": 200,
+        "sources": [
+          "clip_text_to_preview",
+          "e5_text_to_metadata"
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "rank_origin": 1,
+        "deduplication": "first_occurrence_then_contiguous_unique_rank",
+        "ordering": [
+          "rrf_score_desc",
+          "asset_id_asc"
+        ],
+        "missing_source_contribution": 0,
+        "rrf_config_version": "rrf-v1-60eb3c31b7172bdc",
+        "source_retrieval_window": 200,
+        "clip_config_version": "clip-text-exact-all-filtered-v1-k200",
+        "e5_config_version": "e5-metadata-exact-all-filtered-maskmean512-l2-v1-k200",
+        "audit_policy": "exact-pre-post-local-cosine-transition-v1",
+        "orchestration_policy": "audit-both-same-inputs-all200-before-fusion-v2"
+      },
+      "corpus_sha256": "66efd87e34447c23b4171e13ac77d78a9c193519141d0dd6a31985c01e65b4f5"
+    }
+  },
+  "torch_threads": 4,
+  "torch_interop_threads": 4,
+  "models": [
+    {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "resolved_config_commit": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "preprocessing_version": "clip-slow-processor-rgb-l2-v1"
+    },
+    {
+      "model_id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "resolved_config_commit": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "preprocessing_version": "e5-fast-right-truncate512-mask-mean-fp32-l2-v1"
+    }
+  ]
+}

@@ -15,6 +15,20 @@ afterEach(() => {
   document.querySelector('meta[name="theme-color"]')?.remove()
 })
 
+it('moves focus into the current page without changing the route', async () => {
+  window.history.replaceState(null, '', '#image-search')
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.tab()
+  expect(screen.getByRole('link', { name: 'Đến nội dung chính' })).toHaveFocus()
+  await user.keyboard('{Enter}')
+
+  expect(screen.getByRole('main')).toHaveFocus()
+  expect(window.location.hash).toBe('#image-search')
+  expect(screen.getByRole('heading', { name: 'Tìm kiếm bằng ảnh' })).toBeVisible()
+})
+
 describe('theme preference', () => {
   it('renders one actual header and footer with the current navigation and no stale slogan', () => {
     render(<App />)
@@ -87,6 +101,29 @@ describe('theme preference', () => {
     expect(within(navigation).getByRole('link', { name: 'Khám phá asset' })).not.toHaveAttribute('aria-current')
   })
 
+  it('updates the dark browser theme color when switching between search and non-search routes', async () => {
+    localStorage.setItem('connected-theme', 'dark')
+    const meta = document.createElement('meta')
+    meta.name = 'theme-color'
+    document.head.append(meta)
+    window.location.hash = '#search-panel'
+    render(<App />)
+
+    expect(meta).toHaveAttribute('content', '#252928')
+
+    window.location.hash = '#image-search'
+    window.dispatchEvent(new Event('hashchange'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#252928'))
+
+    window.location.hash = '#admin-status'
+    window.dispatchEvent(new Event('hashchange'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#252928'))
+
+    window.location.hash = '#search-panel'
+    window.dispatchEvent(new Event('hashchange'))
+    await waitFor(() => expect(meta).toHaveAttribute('content', '#252928'))
+  })
+
   it('keeps the theme switch working when browser storage is unavailable', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Storage blocked') })
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage blocked') })
@@ -97,12 +134,43 @@ describe('theme preference', () => {
 })
 
 describe('admin status routing', () => {
+  it('opens a bookmarked job route without putting the admin key in the URL', () => {
+    window.location.hash = '#admin-status/job/a0b674d2-1286-401f-b73b-72cae159fcad'
+    render(<App />)
+    expect(screen.getByRole('heading', { name: 'Trạng thái job' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Khóa quản trị')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Theo dõi job đã chọn' })).not.toBeInTheDocument()
+  })
   it('renders the admin status page when loaded with the admin hash', () => {
     window.location.hash = '#admin-status'
 
     render(<App />)
 
     expect(screen.getByRole('heading', { name: 'Trạng thái job' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Khóa quản trị')).toBeInTheDocument()
+    expect(screen.queryByText('job-ingestion-001')).not.toBeInTheDocument()
+  })
+
+  it('keeps fixtures on an explicitly selected development preview route', async () => {
+    vi.stubEnv('DEV', true)
+    window.location.hash = '#admin-status-preview'
+
+    render(<App />)
+
+    expect(await screen.findByText('job-ingestion-001')).toBeInTheDocument()
+    expect(screen.getByText(/Đây là chế độ preview riêng/)).toBeInTheDocument()
+    expect(screen.queryByLabelText('Khóa quản trị')).not.toBeInTheDocument()
+  })
+
+  it('does not expose the fixture preview route in production', () => {
+    vi.stubEnv('DEV', false)
+    window.location.hash = '#admin-status-preview'
+
+    render(<App />)
+
+    expect(document.querySelector('#search-panel')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Trạng thái job' })).not.toBeInTheDocument()
+    expect(screen.queryByText('job-ingestion-001')).not.toBeInTheDocument()
   })
 
   it('switches to the admin status page when the hash changes', async () => {

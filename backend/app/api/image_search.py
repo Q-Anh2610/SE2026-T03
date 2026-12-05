@@ -14,18 +14,21 @@ from app.api.image_upload import read_validated_image
 from app.api.text_search import ERRORS, EXAMPLE
 from app.api.examples import response_example
 from app.core.errors import api_error
+from app.core.request_logging import log_request_error
+from app.core.search_timing import search_phase
 from app.db.dependencies import get_db_session
 from app.schemas.image_search import LiveImageSearchRequest, LiveImageSearchResponse
 from app.schemas.text_search import TextSearchCandidates, TextSearchFilters
 from app.search.image_search import InvalidQueryImageError
 from app.services.text_search import SearchUnavailable, execute_search, unavailable
+from app.services.search_explanation import clip_explanation
 
 logger = logging.getLogger(__name__)
 IMAGE_EXAMPLE = {
     **EXAMPLE, "query": "sha256:" + "0" * 64,
     "results": [{
         **EXAMPLE["results"][0], "retrieval_sources": ["clip_image_to_preview"],
-        "explanation": "Ví dụ cấu trúc cosine CLIP giữa ảnh truy vấn và preview.",
+        "explanation": clip_explanation("clip_image_to_preview"),
     }],
 }
 router = APIRouter(prefix="/api/v1", responses=ERRORS)
@@ -48,7 +51,8 @@ async def image_parameters(
             parsed = TextSearchFilters.model_validate_json(filters)
         except ValidationError:
             raise api_error(400, "INVALID_FILTERS", "Bộ lọc JSON không hợp lệ.") from None
-        content = await read_validated_image(image)
+        with search_phase('image_validation'):
+            content = await read_validated_image(image)
         value = LiveImageSearchRequest(
             query_image_ref="sha256:" + sha256(content).hexdigest(),
             filters=parsed, page=page, limit=limit,
@@ -58,6 +62,7 @@ async def image_parameters(
         await image.close()
 
 
+@search_phase('retrieval')
 def image_candidates(
     request: Request, image: Annotated[ImageInput, Depends(image_parameters)],
 ) -> TextSearchCandidates:
@@ -79,8 +84,8 @@ def image_candidates(
         raise api_error(500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau.") from None
     except SearchUnavailable:
         raise unavailable() from None
-    except Exception as exc:
-        logger.error("Image retrieval failed: %s", type(exc).__name__)
+    except Exception:
+        log_request_error(logger, "Image retrieval failed", stage="image_retrieval")
         raise api_error(500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau.") from None
 
 
@@ -91,7 +96,7 @@ def image_session(request: Request, candidates: Annotated[TextSearchCandidates, 
 @router.post(
     "/search/image", response_model=LiveImageSearchResponse, tags=["search"],
     summary="Tìm asset bằng ảnh qua CLIP",
-    description="JPEG/PNG tối đa 5 MiB và 4096 px mỗi chiều. Filters AND, cửa sổ 200 ứng viên. Query là SHA-256 bytes ảnh gốc; event được commit trước HTTP 200.",
+    description="CLIP image-to-preview; score_type=cosine trong [-1,1], không phải phần trăm chính xác. JPEG/PNG tối đa 5 MiB và 4096 px mỗi chiều. Filters AND, cửa sổ 200 ứng viên. Query là SHA-256 bytes ảnh gốc; event được commit trước HTTP 200. Ví dụ dùng dữ liệu minh họa.",
     responses={
         200: response_example(IMAGE_EXAMPLE),
         400: {"description": "INVALID_REQUEST, INVALID_FILTERS, INVALID_IMAGE, UNSUPPORTED_IMAGE, IMAGE_TOO_LARGE, IMAGE_DIMENSIONS_EXCEEDED.", **ERRORS[400]},
