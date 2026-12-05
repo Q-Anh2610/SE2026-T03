@@ -7,10 +7,10 @@
 .asset-category { margin: 0; color: var(--accent-strong); font-size: 13px; font-weight: 600; }
 .asset-content h3 { margin: 0; }
 .asset-result-signal { margin-top: 4px; }
-.asset-result-summary { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--muted); font-size: 13px; list-style: none; }
+.asset-result-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; color: var(--muted); font-size: 13px; list-style: none; }
 .asset-result-summary::-webkit-details-marker { display: none; }
 .asset-result-summary > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
-.asset-score { display: inline-flex; gap: 6px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.asset-score { display: inline-flex; white-space: nowrap; gap: 6px; margin-left: auto; font-variant-numeric: tabular-nums; }
 .asset-score strong { color: var(--ink); }
 .asset-result-details { padding: 8px 12px; border-radius: 12px; background: var(--wash); font-size: 13px; overflow-wrap: anywhere; }
 .asset-retrieval-sources { display: flex; flex-wrap: wrap; gap: 6px; }
