@@ -1,5 +1,8 @@
 # Rà soát SRS và kiến trúc W8 — Issue #172
 
+> Nội dung rà soát 03/12 bên dưới giữ như lịch sử. Bổ sung 05/12 ở cuối ghi
+> bàn giao evaluation đã tích hợp; các kết quả kiểm ban đầu không đổi source.
+
 Ngày 03/12/2026, nhánh `docs/172-w8-srs-architecture`, source đối chiếu develop
 `f0b9962e9288bb6762d96522fbfba8d9cb183d29`. Đây là kiểm tra tài liệu và contract
 trên source hiện có; không là nghiệm thu release hoặc lượt chạy model mới.
@@ -68,3 +71,19 @@ Helper hoàn thành với exit 0; output của lượt kiểm giữ tại
 - PR/CI/approval/merge và checklist Issue chưa được thực hiện từ thay đổi local
   này. Không tự đóng #172, #167 hoặc M7; nghiệm thu candidate/main/release theo
   #169/#170/#174 riêng. Nếu source đổi, cập nhật phần tài liệu bị ảnh hưởng.
+
+## Bổ sung sau tích hợp evaluation — 05/12/2026
+
+PR #176 đã merge tại `d8947c0032f3945029552cb7d72eea5415ad8976`;
+PR #175 đã merge tại `de7a7f356825f5a8e58a7b1bd7a1c66bf2d92f34`.
+Source đối chiếu cho bổ sung này là develop `fa2c4598a52d72cd345e766815badcd8cc1ab8ca`.
+Đã liên kết [báo cáo tổng hợp #167](../evaluation/issue167-w8-evaluation-report.md)
+và [runbook tái lập/demo](../guides/evaluation-reproducibility-w8.md) tại SRS
+FR-11/mục 7–8 và kiến trúc mục 7 theo
+[phản hồi của Khuê](https://github.com/Q-Anh2610/SE2026-T03/pull/175#issuecomment-7372063228).
+Ghi chú còn chờ #167 phía trên chỉ phản ánh thời điểm rà soát cũ.
+
+Chi/Huyền/Duy/Khuê đã đối chiếu theo phạm vi tại PR #175; Chi gửi Approve.
+Các phản hồi này không chứng minh chạy lại model/benchmark hoặc kiểm candidate
+mới. Kết quả 123 links/OpenAPI ở phần trước vẫn thuộc lượt rà soát ban đầu.
+PR bổ sung #174 cần review/CI riêng trước tích hợp; chưa phát hành từ tài liệu này.
