@@ -1,0 +1,85 @@
+{
+  "issue": 174,
+  "scope": "local_preflight_not_semantic_acceptance",
+  "base_sha": "fa2c4598a52d72cd345e766815badcd8cc1ab8ca",
+  "run_id": "20261205-59740907",
+  "started_at_utc": "2026-12-05T16:53:32.330511+00:00",
+  "finished_at_utc": "2026-12-05T16:57:10.284717+00:00",
+  "checks": [
+    {
+      "name": "worktree-add",
+      "exit_code": 0
+    },
+    {
+      "name": "frozen-git",
+      "exit_code": 0
+    },
+    {
+      "name": "archive-audit",
+      "exit_code": 0
+    },
+    {
+      "name": "frontend-lint",
+      "exit_code": 0
+    },
+    {
+      "name": "frontend-coverage",
+      "exit_code": 0
+    },
+    {
+      "name": "frontend-build",
+      "exit_code": 0
+    },
+    {
+      "name": "frontend-e2e-fixture",
+      "exit_code": 0
+    },
+    {
+      "name": "worktree-remove",
+      "exit_code": 0
+    }
+  ],
+  "frontend_component_tests_passed": 616,
+  "frontend_e2e_stats": {
+    "startTime": "2026-12-05T16:55:21.775Z",
+    "duration": 106085.444,
+    "expected": 52,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "archive_audit": {
+    "status": "passed",
+    "protected_file_count": 66,
+    "protected_raw_bytes_unchanged": true,
+    "total_calls": 178,
+    "worker_pids": 8,
+    "models_loaded": false,
+    "benchmark_executed": false
+  },
+  "semantic_e2e_executed": false,
+  "candidate_announced": false,
+  "direct_actions_runs_for_base": 0,
+  "ci_comparison": {
+    "pr": 181,
+    "checkout_sha": "4c560e55236c9dafa213a2c204a06b852ba1ac11",
+    "same_tree_as_base": "83d37dcd9d69e87d7c26448bfec75bf1f0973ebd",
+    "run_ids": [
+      47539387137,
+      47539387233,
+      47539387130
+    ],
+    "conclusions": "success",
+    "not_a_direct_run_on_base": true
+  },
+  "clean_checkout_removed": true,
+  "raw_report_sha256": {
+    "archive-audit.json": "2f5a18ddd15f8f43539f9e25aab894428267a0a2ed0cc8fa28dceecdfb4af6ca",
+    "summary.json": "6804c4ea017211c68f0b262d0b2455545c33db50a6aa0c9f5f03f4ac4401a85c"
+  },
+  "limits": [
+    "Frontend fixture E2E only; no new model, DB integration, Docker or semantic stack acceptance.",
+    "CI source trees compared; distinct commit SHAs retained.",
+    "Docs follow-up needs PR review and integration before selecting final develop SHA."
+  ]
+}

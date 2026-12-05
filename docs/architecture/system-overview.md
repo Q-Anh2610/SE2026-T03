@@ -210,8 +210,11 @@ tất cả timing thành latency. Không log query/ảnh/key/SQL/exception text 
   cold/warm, không gồm HTTP/nginx/DB/UI hoặc cam kết SLA/concurrent capacity.
 - [#146](../evidence/issue146-integration-readiness.md): Docker/API mock smoke
   và giới hạn local inputs; containers healthy không xác nhận model sẵn sàng.
-- Tổng hợp evaluation W8 #167 còn chờ tại ngày rà soát; #169/#170/#174 là gate
-  candidate/main/release riêng. Không gán source/metric cũ cho SHA release mới.
+- [Tổng hợp evaluation W8 #167](../evaluation/issue167-w8-evaluation-report.md)
+  và [runbook tái lập/demo](../guides/evaluation-reproducibility-w8.md) đã bàn
+  giao qua PR #176, merge `d8947c0`. Các phép đo giữ source/provenance gốc;
+  kiểm offline #167 không là model rerun. #169/#170/#174 vẫn là gate
+  candidate/main/release riêng, không gán source/metric cũ cho SHA mới.
 
 [Báo cáo #172](../evidence/issue172-srs-architecture-review.md) ghi phần kiểm tra
 tài liệu/OpenAPI và review còn chờ; không thêm checker/abstraction hoặc sửa

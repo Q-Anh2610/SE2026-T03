@@ -1,6 +1,6 @@
 # SRS — Hệ thống 3D Asset Semantic Search
 
-- Phiên bản: **0.2 — cập nhật bản nộp W8**, ngày 03/12/2026, Issue [#172](https://github.com/Q-Anh2610/SE2026-T03/issues/172).
+- Phiên bản: **0.2 — cập nhật bản nộp W8**, ngày 03/12/2026; bổ sung bàn giao evaluation ngày 05/12 tại [#174](https://github.com/Q-Anh2610/SE2026-T03/issues/174), kế thừa [#172](https://github.com/Q-Anh2610/SE2026-T03/issues/172).
 - Source đối chiếu: develop `f0b9962e9288bb6762d96522fbfba8d9cb183d29`.
 - Nguồn yêu cầu ban đầu: kế hoạch AI-04 v1.0 ngày 08/10/2026; SRS W1 được giữ trong lịch sử Git. Bản W8 bổ sung quyết định đã triển khai từ code, contract, ADR và bằng chứng, không coi các chi tiết này là trích từ PDF.
 - Trạng thái: tài liệu đối chiếu hiện trạng, chờ review cho Issue #172; không xác nhận release `v1.0.0` hoặc nghiệm thu toàn M7. Số PR thực tế được bổ sung khi mở, không suy từ số Issue.
@@ -82,7 +82,7 @@ Các tiêu chí dưới đây mô tả hành vi cần duy trì, không phải t�
 | FR-08 | CLI batch chuẩn hóa, retry preview có giới hạn, checksum và upsert không trùng; lỗi một asset có report và rollback riêng | [Ingestion incremental](contracts/ingestion-incremental-w6.md) |
 | FR-09 | Admin xem list/detail jobs PostgreSQL, lọc kind/status, thấy progress/result/error; GET 200 không có nghĩa job succeeded | [Jobs](contracts/jobs-status-w5.md) |
 | FR-10 | Retrieval dùng index/model tương thích, trả versions thực; mapping metadata/index không hợp lệ phải báo lỗi, không fallback mock | [Bàn giao retrieval W8](guides/issue161-w8-retrieval-handoff.md) |
-| FR-11 | Evaluation tái lập bằng frozen config, split/nhãn và provenance; tách quality/service latency/HTTP-UI và validation/test | [Benchmark #128](evaluation/issue128-w6-test-benchmark.md), [performance #150](evaluation/issue150-w7-performance.md) |
+| FR-11 | Evaluation tái lập bằng frozen config, split/nhãn và provenance; tách quality/service latency/HTTP-UI và validation/test | [Tổng hợp W8 #167](evaluation/issue167-w8-evaluation-report.md), [runbook/demo](guides/evaluation-reproducibility-w8.md), [benchmark #128](evaluation/issue128-w6-test-benchmark.md), [performance #150](evaluation/issue150-w7-performance.md) |
 | FR-12 | Admin yêu cầu reindex profile được phép bằng request_id; job/output riêng, không tự activate hoặc ghi đè reference index | [Reindex](contracts/reindex-w5.md) |
 
 ### Filters, phân trang và ranking
@@ -243,7 +243,7 @@ gắn latency RRF service cho API CLIP. Xem [phương pháp performance](guides/
 | Feedback | FR-07; UC-04 | [API guide](guides/feedback-api.md), [UI âm/DB audit](evidence/issue149-negative-feedback-ui.md) |
 | Ingestion | FR-08 | [Batch validation](guides/ingestion-batch-validation.md), [incremental W6](contracts/ingestion-incremental-w6.md) |
 | Jobs/reindex | FR-09/12; UC-06 | [Jobs guide](guides/jobs-status-api.md), [reindex guide](guides/reindex-api.md), [diagnostics](guides/job-failure-diagnostics-w6.md) |
-| Evaluation/tái lập | FR-11; NFR-01/03/04/08 | [Quality #128](evaluation/issue128-w6-test-benchmark.md), [performance #150](evaluation/issue150-w7-performance.md), [readiness #146](release/w7-integration-readiness.md) |
+| Evaluation/tái lập | FR-11; NFR-01/03/04/08 | [Tổng hợp W8](evaluation/issue167-w8-evaluation-report.md), [tái lập/demo](guides/evaluation-reproducibility-w8.md), [quality #128](evaluation/issue128-w6-test-benchmark.md), [performance #150](evaluation/issue150-w7-performance.md), [readiness #146](release/w7-integration-readiness.md) |
 
 ## 8. Quyết định đã chốt, giới hạn và phần cần đối chiếu W8
 
@@ -254,7 +254,7 @@ gắn latency RRF service cho API CLIP. Xem [phương pháp performance](guides/
 | Upload / API | JPEG/PNG, 5 MiB, 4096 px; API và bốn OpenAPI modes tại [API v1](contracts/api-v1.md). Đây là quyết định triển khai, không phải thông số từ PDF |
 | Latency / storage / quy mô | Có số đo đúng phạm vi; chưa có SLA, ngân sách GB/GiB hoặc nghiệm thu 1.000–3.000 asset |
 | Tái lập local | Missing cache/input/index là gate môi trường, không tự là bug sản phẩm. Giữ [giới hạn local #146](evidence/issue146-integration-readiness.md), không sửa raw pins |
-| Báo cáo cuối / release | #167 còn chờ tổng hợp evaluation W8 tại lần rà soát 03/12. Dẫn reports #128/#150 trước; đối chiếu lại khi bàn giao. Candidate #169, main #170 và release #174 là các bước nghiệm thu riêng |
+| Báo cáo cuối / release | [#167 đã bàn giao](evaluation/issue167-w8-evaluation-report.md) qua PR #176, merge `d8947c0`; [runbook](guides/evaluation-reproducibility-w8.md) tách metric offline, service và HTTP/UI. Raw W6 text dùng 38 query positive cho Recall, đủ 42 cho nDCG/Hit; không gán số đo lịch sử cho lượt mới. Candidate #169, main #170 và release #174 vẫn là các bước riêng |
 
 ## 9. Bàn giao tài liệu #172
 
