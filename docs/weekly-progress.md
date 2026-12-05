@@ -255,7 +255,7 @@ theo từng thành viên. Không tự suy các tag `v0.1.0`/`v0.5.0` đã đư�
 |---|---|---|
 | Vũ Nguyễn Quỳnh Anh | API docs/OpenAPI, proxy fix, diagnostics/warm-up integration và readiness. [#146](evidence/issue146-integration-readiness.md) ghi smoke checkout sạch, 144 fixture tests và raw review; model rerun local bị chặn inputs. | [#145](https://github.com/Q-Anh2610/SE2026-T03/issues/145), [#147](https://github.com/Q-Anh2610/SE2026-T03/issues/147), [#146](https://github.com/Q-Anh2610/SE2026-T03/issues/146), [PR #153](https://github.com/Q-Anh2610/SE2026-T03/pull/153), [PR #158](https://github.com/Q-Anh2610/SE2026-T03/pull/158), [PR #159](https://github.com/Q-Anh2610/SE2026-T03/pull/159), [PR #154](https://github.com/Q-Anh2610/SE2026-T03/pull/154); PR #154 đã merge 182f22f, #146 đóng; không coi đó là phát hành. |
 | Trịnh Thị Thu Huyền | Sample 5 deterministic/provenance/attribution; bản cuối 222 ingestion tests, 19 exporter tests theo [bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/142#issuecomment-7221999189). Preview 5/5 kiểm hash/decode. | [#142](https://github.com/Q-Anh2610/SE2026-T03/issues/142), [PR #143](https://github.com/Q-Anh2610/SE2026-T03/pull/143); Sample5 không thay candidate200; license metadata chưa tự cấp quyền phân phối ảnh. |
-| Lê Thị Linh Chi | Rebuild CLIP/E5 200/200 mỗi loại, reopen/smoke; report ghi 0 vector khác reference và 310 fixture regressions. [Evidence](evidence/issue135-w7-rebuild-20261126.md). | [#135](https://github.com/Q-Anh2610/SE2026-T03/issues/135), [PR #144](https://github.com/Q-Anh2610/SE2026-T03/pull/144); Review mapping không tự cấp binding benchmark mới hoặc activate index. |
+| Lê Thị Linh Chi | Rebuild CLIP/E5 200/200 mỗi loại, reopen/smoke; report ghi 0 vector khác reference và 310 fixture regressions. Chi còn triển khai retrieval phase timing tại [830189e](https://github.com/Q-Anh2610/SE2026-T03/commit/830189ec16559332dd9f2148eb6af7bf97a42e3d), tách lock wait/locked, encoder/Qdrant và payload/ranking; [Quỳnh Anh tích hợp](evidence/issue147-chi-integration.md) qua PR #159. Instrumentation không tự chứng minh cải thiện latency. [Evidence](evidence/issue135-w7-rebuild-20261126.md). | [#135](https://github.com/Q-Anh2610/SE2026-T03/issues/135), [PR #144](https://github.com/Q-Anh2610/SE2026-T03/pull/144); Review mapping không tự cấp binding benchmark mới hoặc activate index. |
 | Nguyễn Văn Duy | Phần responsive/keyboard/screen reader cơ bản và UI docs; 606 component +52 Playwright fixture tests theo evidence W6–W7. PR đã merge dafdafd. | [#151](https://github.com/Q-Anh2610/SE2026-T03/issues/151), [PR #155](https://github.com/Q-Anh2610/SE2026-T03/pull/155); Không cộng bộ tests W6/W7; không suy chứng nhận accessibility toàn bộ. |
 | Đoàn Thị Minh Khuê | Docker clean setup, E2E/audit thật và service performance; [UI âm](evidence/issue149-negative-feedback-ui.md) có riêng 4/4 và full20/20; [#150](evaluation/issue150-w7-performance.md) 178/178 calls. | [#148](https://github.com/Q-Anh2610/SE2026-T03/issues/148), [#149](https://github.com/Q-Anh2610/SE2026-T03/issues/149), [#150](https://github.com/Q-Anh2610/SE2026-T03/issues/150), [PR #152](https://github.com/Q-Anh2610/SE2026-T03/pull/152), [PR #156](https://github.com/Q-Anh2610/SE2026-T03/pull/156), [PR #164](https://github.com/Q-Anh2610/SE2026-T03/pull/164), [PR #165](https://github.com/Q-Anh2610/SE2026-T03/pull/165); Không cộng hai suite UI; service benchmark không là HTTP/UI SLA. |
 
@@ -313,3 +313,29 @@ mọi SLA, storage budget hoặc chất lượng trên miền/ngôn ngữ khác 
   phản hồi sau, giữ các tiêu chí xác nhận/demo chưa hoàn thành.
 - Kết quả #169/#170 và release #174 bổ sung ở nhiệm vụ phát hành; không chặn
   việc viết bảng hiện tại và không tự được đánh dấu hoàn tất trong #173.
+
+
+## Cập nhật bàn giao trước candidate — 05/12/2026
+
+Đối chiếu develop `fa2c4598a52d72cd345e766815badcd8cc1ab8ca` cho #174/#169.
+Các bảng 03/12 giữ thời điểm/source lịch sử; trạng thái hiện tại đọc tại đây.
+Không gán kết quả tests/model/demo cũ cho SHA develop mới.
+
+| Người / phần việc | Bàn giao mới đã có | Phần còn chờ |
+|---|---|---|
+| Quỳnh Anh — #172/#173 | [PR #175](https://github.com/Q-Anh2610/SE2026-T03/pull/175) merge de7a7f3, [PR #178](https://github.com/Q-Anh2610/SE2026-T03/pull/178) merge 7171843. Nhánh #174 bổ sung liên kết evaluation đã nhận và phản hồi timing của Chi | Demo API/DB W8 trực tiếp của Quỳnh Anh chưa được xác nhận từ lần cập nhật này. Sửa tài liệu #174 cần PR/CI/review riêng |
+| Huyền — #177 | [PR #179](https://github.com/Q-Anh2610/SE2026-T03/pull/179) merge 72a86f0; [report W8](reports/issue177/ingestion-handoff-w8.md): 222 unit, 8 PostgreSQL integration; 5 retry +3 pipeline cases nằm trong 222, không cộng thêm. Demo tự động/source baseline f0b9962 | Tách buổi trình bày và nghiệm thu candidate khỏi tests/demo tự động; không coi PR merge là người nhận đã trình bày |
+| Chi — #161/#147 | [Xác nhận W1–W8](https://github.com/Q-Anh2610/SE2026-T03/pull/178#issuecomment-7371267056) và đề nghị ghi đóng góp timing đã tiếp nhận tại dòng W7 ở hai bảng. Demo #161 giữ source 281f50b | Không yêu cầu chạy lại demo đã đủ bằng chứng, không gọi instrumentation là bằng chứng latency cải thiện |
+| Duy — #180 | [PR #181](https://github.com/Q-Anh2610/SE2026-T03/pull/181) đã merge fa2c459, [guide](guides/frontend-w8-demo.md), [evidence](evidence/issue180-ui-demo.json). Theo PR: 616 component, 52 fixture E2E, 8 feedback PostgreSQL được audit 8/8 trên stack local chuẩn bị sẵn | Demo này không là nghiệm thu candidate #169; trang job/reindex mới chỉ kiểm fixture. Stack suite theo dõi cùng Khuê |
+| Khuê — #167/#168 | [PR #176](https://github.com/Q-Anh2610/SE2026-T03/pull/176) merge d8947c0, [báo cáo](evaluation/issue167-w8-evaluation-report.md), [runbook/demo](guides/evaluation-reproducibility-w8.md). CI #168/PR #171 đã tích hợp | #169 chờ SHA candidate và CI có provenance rõ; #170 kiểm main sau release. Chưa ghi Khuê đã xác nhận toàn bảng #173 |
+
+Phản hồi theo người trên PR #178: [Huyền xác nhận W1–W7](https://github.com/Q-Anh2610/SE2026-T03/pull/178#issuecomment-7371668620),
+[Duy xác nhận W6–W7](https://github.com/Q-Anh2610/SE2026-T03/pull/178#pullrequestreview-6165393279),
+Chi xác nhận W1–W8 và Approve. Các phản hồi này không tự thành xác nhận W8/demo
+của cả nhóm. Huyền W7 có 19 exporter tests **nằm trong** 222 ingestion tests;
+không ghi thành 241. Nội dung bổ sung này là rà hồ sơ, không chạy lại tests của owner.
+
+Phần cần gửi Khuê để tiếp tục #169: SHA develop đầy đủ được chọn, danh sách PR
+đã tích hợp/phần ngoài phạm vi và CI đúng source/checkout. Bản #174 hiện mới
+chuẩn bị hồ sơ; không tự coi candidate/main/tag đã nghiệm thu. Chi tiết kiểm
+tra local và CI đối chiếu tại [readiness #174](release/w8-candidate-handoff.md).
