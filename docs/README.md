@@ -8,6 +8,7 @@
 - `guides/`: hướng dẫn dựng/chạy/vận hành dựa trên lệnh thực tế.
 - [E2E search W7 — #149](guides/e2e-search-w7.md): stack thật, manifests và desktop/mobile;
   [kết quả local và lỗi lịch sử](evidence/issue149-w7-search-e2e.md).
+- [Nghiệm thu kỹ thuật candidate W8 — #169](release/issue169-candidate-readiness.md): runtime `2c245ae`, 20/20 E2E sau sửa selector harness, cold-first và audit DB/Qdrant; còn gate dựng độc lập/review, [evidence](evidence/issue169-w8-rc-checks.json).
 - `evaluation/`: báo cáo thí nghiệm có kết quả thật.
 - [Báo cáo tổng hợp evaluation W8 — #167](evaluation/issue167-w8-evaluation-report.md): validation/test, metric và mẫu số, source/model/index, performance và giới hạn; [tái lập/demo](guides/evaluation-reproducibility-w8.md), [kiểm chứng offline](evidence/issue167-w8-evaluation-checks.md).
 - [Benchmark W2/W3](evaluation/home-interior-text-v2-keyword-baseline.md): trạng thái bộ query/qrels đã khóa, phép đo keyword diagnostic và phần CLIP text retrieval còn chờ trên snapshot nội thất.

@@ -150,3 +150,15 @@ Phần cần gửi Khuê để tiếp tục #169: SHA develop đầy đủ đư�
 đã tích hợp/phần ngoài phạm vi và CI đúng source/checkout. Bản #174 hiện mới
 chuẩn bị hồ sơ; không tự coi candidate/main/tag đã nghiệm thu. Chi tiết kiểm
 tra local và CI đối chiếu tại [readiness #174](release/w8-candidate-handoff.md).
+
+## Kiểm chứng và bàn giao candidate của Khuê — 06/12/2026
+
+Khuê/Codex tiếp nhận SHA `2c245aeed6706d57806f8b5522b34fffa5568d73` do Quỳnh Anh chốt tại #169.
+[Báo cáo nghiệm thu kỹ thuật](release/issue169-candidate-readiness.md) và
+[evidence](evidence/issue169-w8-rc-checks.json): dựng project/DB/Qdrant riêng,
+CLIP offline 200/200; harness nguyên bản 18 đạt/2 lỗi selector, sau sửa hai locator
+đạt 20/20; audit READ ONLY xác nhận 26 events/10 receipts, đủ 4 UI âm.
+Hai request đầu sau restart riêng trả 200; giữ cả lỗi giả định request ID của observer.
+Nhánh bàn giao `test/169-rc-acceptance`; PR, CI và trạng thái review được theo dõi tại #169.
+Còn review/tích hợp sửa harness, thành viên khác tác giả hướng dẫn dựng/smoke
+độc lập và owner tiếp nhận readiness; không ghi #169/#170/M7 hoặc release đã hoàn tất.
