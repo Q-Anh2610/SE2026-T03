@@ -155,13 +155,13 @@ test('text retrieval, pagination, detail and back use real metadata', async ({ p
 test('text AND filters and empty state', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('Bạn đang tìm asset nào?').fill('chair')
-  await page.locator('summary').filter({ hasText: /^Bộ lọc$/ }).click()
+  await page.locator('#search-filters > summary').click()
   for (const [key, value] of Object.entries(input.filters)) await page.locator(`#filter-${key}`).fill(String(value))
   const filtered = await search(page, 'text', () => page.getByRole('button', { name: 'Áp dụng bộ lọc', exact: true }).click())
   assertFilters(filtered)
   await detailAndBack(page, 'text', filtered)
   // Disclosure state may be restored closed after leaving the detail view.
-  if (!(await page.locator('#filter-category').isVisible())) await page.locator('summary').filter({ hasText: /^Bộ lọc$/ }).click()
+  if (!(await page.locator('#filter-category').isVisible())) await page.locator('#search-filters > summary').click()
   await page.locator('#filter-category').fill('__issue149_no_category__')
   const empty = await search(page, 'text', () => page.getByRole('button', { name: 'Áp dụng bộ lọc', exact: true }).click())
   expect(empty.results).toEqual([])
