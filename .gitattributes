@@ -1,0 +1,57 @@
+data/manifests/home-interior-354-v1/*.json text eol=lf
+docs/evidence/issue89-*.json text eol=lf
+scripts/audit_issue101_metadata.py text eol=lf
+scripts/prepare_issue101_db.py text eol=lf
+docs/evidence/issue101-metadata-payload-audit-20261115.json text eol=lf
+
+# #91: pin raw-byte artifacts; query LF, existing label/qrels/candidate pins CRLF.
+data/benchmark/queries.csv text eol=lf
+data/benchmark/qrels.csv text eol=crlf
+data/benchmark/labels_khue.csv text eol=crlf
+data/benchmark/labels_huyen.csv text eol=crlf
+data/benchmark/candidate_assets.csv text eol=crlf
+
+# #114: stable W6 artifact/code bytes; keep raw archived E5 snapshots unchanged.
+evaluation/configs/issue114-w6-retrieval.frozen.json text eol=lf
+evaluation/configs/issue114-w6-retrieval.frozen.sha256 text eol=lf
+evaluation/configs/issue114/*.json -text
+backend/app/search/frozen_retrieval_config.py text eol=lf
+backend/tests/unit/test_issue114_frozen_config.py text eol=lf
+scripts/verify_issue114_frozen_config.py text eol=lf
+docs/adr/0001-w6-retrieval-config.md text eol=lf
+docs/guides/issue114-w6-freeze.md text eol=lf
+docs/evidence/issue114-local-checks-20261119.json text eol=lf
+# Preserve the already-recorded input bytes on every checkout; no input edits.
+data/manifests/objaverse_200.json text eol=lf
+data/benchmark/manifest.yaml text eol=crlf
+data/benchmark/image_benchmark_v1.yaml text eol=crlf
+data/benchmark/image_queries_v1.csv text eol=crlf
+data/benchmark/image_qrels_v1.csv text eol=crlf
+
+# #135: protocol and new verification artifacts use stable LF bytes.
+docs/configs/issue135-rebuild-protocol-v1.json text eol=lf
+docs/guides/issue135-w7-rebuild.md text eol=lf
+backend/app/search/rebuild_audit.py text eol=lf
+backend/tests/unit/test_issue135_rebuild.py text eol=lf
+scripts/verify_issue135_rebuild.py text eol=lf
+
+# #135: preserve raw local evidence bytes, including archived corpus manifest.
+docs/evidence/issue135-rebuild-*/** -text
+docs/evidence/issue135-w7-rebuild-20261126.md text eol=lf
+
+# #149: keep copied evidence bytes and hashed E2E harness stable on checkout.
+docs/evidence/issue149/*.json -text
+scripts/prepare_w7_e2e.py text eol=lf
+scripts/audit_w7_e2e.py text eol=lf
+backend/tests/unit/test_w7_e2e_preparation.py text eol=lf
+frontend/playwright.stack.config.ts text eol=lf
+frontend/tests/stack/search.spec.ts text eol=lf
+
+# #150: preserve hashed protocol/source bytes and recorded benchmark evidence.
+docs/configs/issue150-performance-protocol-v1.json text eol=lf
+evaluation/performance.py text eol=lf
+scripts/run_issue150_performance.py text eol=lf
+evaluation/tests/test_performance.py text eol=lf
+docs/guides/performance-w7.md text eol=lf
+docs/evaluation/issue150-w7-performance.md text eol=lf
+evaluation/results/issue150-*/*.json -text

@@ -1,13 +1,28 @@
 # Tài liệu dự án
 
-- `requirements/`: yêu cầu, use cases và acceptance criteria.
-- `architecture/`: kiến trúc và luồng dữ liệu.
+- [SRS bản đối chiếu W8](srs.md): phạm vi, yêu cầu, use cases và bằng chứng; `requirements/` dành cho tài liệu yêu cầu bổ sung.
+- [Kiến trúc hệ thống W8](architecture/system-overview.md): thành phần, luồng search/feedback/ingestion/reindex, persistence và giới hạn.
+- [Rà soát tài liệu #172](evidence/issue172-srs-architecture-review.md): source đối chiếu, kiểm tra và các bàn giao/review còn chờ.
 - `contracts/`: API/schema dùng chung giữa backend, frontend và evaluation.
 - `adr/`: quyết định kỹ thuật đã chốt, có lý do và tradeoff.
 - `guides/`: hướng dẫn dựng/chạy/vận hành dựa trên lệnh thực tế.
+- [E2E search W7 — #149](guides/e2e-search-w7.md): stack thật, manifests và desktop/mobile;
+  [kết quả local và lỗi lịch sử](evidence/issue149-w7-search-e2e.md).
+- [Nghiệm thu kỹ thuật candidate W8 — #169](release/issue169-candidate-readiness.md): runtime `2c245ae`, 20/20 E2E sau sửa selector harness, cold-first và audit DB/Qdrant; còn gate dựng độc lập/review, [evidence](evidence/issue169-w8-rc-checks.json).
 - `evaluation/`: báo cáo thí nghiệm có kết quả thật.
+- [Báo cáo tổng hợp evaluation W8 — #167](evaluation/issue167-w8-evaluation-report.md): validation/test, metric và mẫu số, source/model/index, performance và giới hạn; [tái lập/demo](guides/evaluation-reproducibility-w8.md), [kiểm chứng offline](evidence/issue167-w8-evaluation-checks.md).
+- [Benchmark W2/W3](evaluation/home-interior-text-v2-keyword-baseline.md): trạng thái bộ query/qrels đã khóa, phép đo keyword diagnostic và phần CLIP text retrieval còn chờ trên snapshot nội thất.
+- [Báo cáo so sánh ban đầu W5 — #105](evaluation/issue105-w5-initial-comparison.md): CLIP/E5/RRF trên validation đã bàn giao ở #91, giới hạn ảnh và checklist kiểm chứng; xem [các bước thực hiện](guides/issue105-w5-evaluation-report.md).
+- [Bàn giao retrieval W8 - #161](guides/issue161-w8-retrieval-handoff.md): source/model/index, [tổng kết và giới hạn](evaluation/issue161-retrieval-summary.md), [demo HTTP đã chạy](guides/issue161-search-demo.md), [evidence 01/12](evidence/issue161-demo-20261201.json) và [kiểm chứng/trạng thái](evidence/issue161-w8-status.md).
+- [ADR W6 — cấu hình CLIP/E5 RRF k=20](adr/0001-w6-retrieval-config.md): lựa chọn từ validation, latency tradeoff và pins; [kiểm tra/bàn giao trước test](guides/issue114-w6-freeze.md).
+- [Quy trình gán nhãn benchmark](evaluation/benchmark-labeling.md): tiêu chí relevance, split và cách khóa benchmark.
+- [Tiến độ theo tuần](weekly-progress.md): phần đã hoàn thành và việc chuyển tiếp giữa các tuần.
 - `contributions.md`: ghi đóng góp thực tế khi có; không tạo thành tích mẫu.
 - `BRANCHING.md`: quy trình Git.
+- [CI release W8 — #168](guides/release-ci-w8.md): bảng kiểm PR/release/main,
+  required checks quan sát trên GitHub và cách chạy lại, xác minh đúng SHA.
 - `STRUCTURE.md`: cấu trúc repository.
+- [Chuẩn bị demo API/DB W8 — #173](evidence/issue173-api-db-demo.md): walkthrough
+  CLIP/PostgreSQL thật, kết quả kỹ thuật và kịch bản trực tiếp trình bày còn chờ.
 
-Thư mục mới chỉ là vị trí dự kiến để đặt tài liệu; chưa có contract, ADR hoặc báo cáo kết quả được chốt.
+Benchmark `home-interior-text-v2` đã khóa 70 query tiếng Anh và 14.000 qrels trên snapshot `home-interior-clear-200-v3`. Phép đo keyword cũ là diagnostic. Validation W5 28 query và held-out W6 42 query có báo cáo riêng; [tổng hợp W8](evaluation/issue167-w8-evaluation-report.md) dẫn raw/provenance và phân biệt các lượt, không gộp thành một phép đo đủ 70 query hoặc gán kết quả RRF cho API CLIP baseline.

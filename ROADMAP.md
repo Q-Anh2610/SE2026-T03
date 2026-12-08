@@ -136,7 +136,7 @@ Mỗi nhiệm vụ dưới đây chuyển thành Issue có owner, reviewer, depe
 - Trịnh Thị Thu Huyền: tăng dữ liệu; batch tests cho ảnh hỏng, thiếu trường, chạy lại.
 - Lê Thị Linh Chi: text-to-preview retrieval, filters và index manifest.
 - Nguyễn Văn Duy: tìm text thật, loading/empty/error, nguồn asset trên detail.
-- Đoàn Thị Minh Khuê: smoke text search, báo cáo baseline, status UI nối API.
+- Đoàn Thị Minh Khuê: smoke text search, báo cáo baseline; hoàn thiện UI trạng thái job và tests độc lập với fixtures được ghi nhãn rõ. Kết nối jobs/status API thật chuyển sang W5 vì backend chưa có endpoint và nguồn trạng thái chưa được chốt.
 - Gate: text search trên web dùng dữ liệu thật; tag `v0.1.0` sau review.
 
 ### W4 / M3 - Image search và khóa dữ liệu đánh giá
@@ -150,11 +150,11 @@ Mỗi nhiệm vụ dưới đây chuyển thành Issue có owner, reviewer, depe
 
 ### W5 / M4 - MVP đầy đủ
 
-- Vũ Nguyễn Quỳnh Anh: explanation response, jobs/reindex API theo runner đã chọn, nghiệp vụ tests.
+- Vũ Nguyễn Quỳnh Anh: explanation response, jobs/reindex API theo runner đã chọn, nghiệp vụ tests; phối hợp Huyền/Chi chốt nguồn trạng thái ingestion/indexing và contract read-only jobs/status API cần cho #70.
 - Trịnh Thị Thu Huyền: dataset card, cập nhật metadata và đồng bộ payload.
 - Lê Thị Linh Chi: E5/RRF thử nghiệm trên validation, dedup theo asset.
 - Nguyễn Văn Duy: explanation/feedback hoàn chỉnh, xử lý trạng thái cần thiết.
-- Đoàn Thị Minh Khuê: admin job/reindex UI, integration tests, báo cáo so sánh ban đầu.
+- Đoàn Thị Minh Khuê: hoàn tất kết nối admin jobs/status UI với API thật theo contract/backend endpoint đã bàn giao ở #70; kiểm thử tích hợp/smoke với dữ liệu trạng thái thật, cùng admin reindex UI và báo cáo so sánh ban đầu. Phạm vi này không bao gồm tạo job, retry job hoặc triển khai reindex API.
 - Gate: chức năng bắt buộc hoàn chỉnh; tag `v0.5.0`; ngừng thêm tính năng lớn.
 
 ### W6 / M5 - Chọn cấu hình và sửa lỗi
@@ -202,6 +202,8 @@ Chọn **một** mở rộng sau M7: multi-view retrieval hoặc viewer GLB. Tr�
 - GitHub protections là cấu hình repo cần thực hiện, không được coi file Markdown đã tự áp dụng.
 
 ## 8. Điều phối tải và bằng chứng
+
+Theo dõi thực hiện: [Tiến độ và điều phối theo tuần](docs/weekly-progress.md).
 
 Ước lượng 1/2/3/5 points; >5 chia nhỏ. Mục tiêu khoảng 20% tải/người, cân theo thực tế; review/test/documentation được tính. Mỗi tuần: đầu tuần chọn việc, giữa tuần xử lý blocker, cuối tuần demo và cân lại.
 

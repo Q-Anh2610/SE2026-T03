@@ -1,6 +1,12 @@
-# AGENTS.md - Hướng dẫn Codex cho AI-04
+# AGENTS.md - Luật chung Codex và Claude cho AI-04
 
-> File bàn giao có tên `AGENT.md` theo yêu cầu. **Đổi tên thành `AGENTS.md` và đặt ở gốc repository** để Codex tự khám phá theo quy ước mặc định. Nếu giữ tên AGENT.md, phải yêu cầu Codex đọc file này rõ ràng; không giả định tự nạp. Không giữ hai bản hướng dẫn độc lập dễ lệch nhau.
+`AGENTS.md` là nguồn luật chung; `CLAUDE.md` nạp file này và `CONTRIBUTING.md`, không duy trì một bộ luật sao chép độc lập hoặc import ngược.
+
+## 0. Đồng bộ luật
+
+- Codex và Claude cùng tuân thủ các quy tắc phạm vi, Git, kiểm thử và bảo mật dưới đây; chi tiết riêng công cụ chỉ áp dụng cho công cụ tương ứng.
+- Khi sửa luật chung, kiểm tra cả `AGENTS.md` lẫn `CLAUDE.md` và giữ `CONTRIBUTING.md`, `docs/BRANCHING.md`, PR template nhất quán. Chỉ sửa file có nội dung/tham chiếu bị ảnh hưởng, không tạo diff vô nghĩa.
+- Bàn giao luật bằng đường dẫn và SHA hoặc diff local; agent đang chạy phải đọc lại trước phần việc phụ thuộc. Quy tắc này không tự cấp quyền spawn agent, commit/push, approve hoặc merge.
 
 ## 1. Mục tiêu và cách làm việc
 
@@ -105,7 +111,7 @@ Không ghi bí mật vào logs. Validate ảnh theo nội dung decode được, 
 - Làm trên feature branch đã được giao; không tự chuyển nhánh khi working tree chứa thay đổi của người khác.
 - Nếu cần nhánh mới và tree sạch: từ develop hiện có, đặt `feat/<issue>-<task>` hoặc fix/test/chore/docs. Không bịa Issue ID.
 - Không push trực tiếp main/develop; không force push, reset --hard, clean -fd hoặc xóa thay đổi người khác.
-- Chỉ commit/push/mở PR khi nhiệm vụ đã yêu cầu hoặc phạm vi phiên làm việc cho phép. Nếu chỉ yêu cầu sửa code, giao diff và báo cáo để người dùng commit.
+- Commit theo từng khối công việc đã hoàn thành (mục 8.1). Chỉ push/mở PR khi nhiệm vụ đã yêu cầu hoặc phạm vi phiên làm việc cho phép.
 - Khi commit, chỉ stage file liên quan; không dùng git add . một cách máy móc.
 - Giữ danh tính Git của người dùng hiện tại; không tự đổi user.name/email, giả co-author hoặc tạo commit cho thành viên khác.
 - Commit có ý nghĩa, ví dụ `feat(search): add image retrieval`; không tạo commit rỗng để đủ KPI.
@@ -113,9 +119,11 @@ Không ghi bí mật vào logs. Validate ảnh theo nội dung decode được, 
 - Không tự approve; merge/release phải theo phân quyền nhóm và yêu cầu cụ thể, không coi file này là quyền tự phát hành.
 - Nếu nhiều người/agent làm đồng thời, dùng checkout/worktree riêng khi phù hợp; thống nhất shared files. Không can thiệp branch/worktree người khác.
 
-### 8.1. Quy tắc commit dành cho Codex
+### 8.1. Quy tắc commit dành cho Codex và Claude
 
-**Quyền thực hiện:** yêu cầu sửa file hoặc thêm quy tắc không tự cho phép commit/push. Nếu người dùng đã giao commit, push hoặc mở PR trong phiên thì thực hiện đúng phạm vi đó, không hỏi lại cho từng commit. Quyền commit không tự bao gồm push; quyền push không tự bao gồm merge/release. Không commit trên `main`/`develop`; nếu chưa có bản clone Git hợp lệ hoặc nhánh nhiệm vụ đúng, giao diff và nêu blocker, không tự `git init` hay bịa Issue để tạo nhánh.
+**Quyền thực hiện:** khi được giao sửa code hoặc tài liệu trên đúng nhánh nhiệm vụ, tự commit sau mỗi khối công việc hoàn thành, không đợi cuối phiên và không hỏi lại cho từng commit; nếu người dùng yêu cầu không commit thì chỉ giao diff. Push hoặc mở PR vẫn phải được giao rõ. Quyền commit không tự bao gồm push; quyền push không tự bao gồm merge/release. Không commit trên `main`/`develop`; nếu chưa có bản clone Git hợp lệ hoặc nhánh nhiệm vụ đúng, giao diff và nêu blocker, không tự `git init` hay bịa Issue để tạo nhánh.
+
+**Nhịp commit:** một khối hoàn thành là một lỗi đã sửa, một hành vi đã chạy được, một lượt refactor hoặc một phần tài liệu trọn vẹn đã qua kiểm tra phù hợp. Commit khối đó trước khi bắt đầu khối kế tiếp; không để nhiều mục đích dồn thành một diff lớn. Trước khi báo cáo kết thúc, mọi khối đã hoàn thành phải được commit; phần dở dang hoặc chưa đạt kiểm tra thì giữ ngoài commit và nêu rõ.
 
 **Đơn vị commit:** mỗi commit giải quyết một thay đổi có mục đích rõ và review được. Gộp code, tests và docs trực tiếp liên quan khi cần để thay đổi nhất quán; tách refactor/format diện rộng hoặc thay đổi độc lập. Không chia thành commit theo từng file, không gộp nhiều Issue không liên quan, không tạo commit rỗng hoặc commit chỉ để tăng số lượng. Không bắt buộc một Issue chỉ có một commit.
 
@@ -201,6 +209,16 @@ Khi đã được giao push:
 4. Nếu mở PR đã được giao, PR nhiệm vụ có base `develop`; chỉ PR release được giao riêng mới có base `main`, head `develop`. Không tự approve/merge. Chỉ báo push thành công khi lệnh thành công; chỉ báo CI xanh khi đã kiểm tra kết quả CI thật.
 
 Không tự push tags, dùng `--tags`/`--follow-tags`, xóa nhánh remote hoặc phát hành release khi chỉ được giao push nhánh nhiệm vụ. Việc xóa nhánh nhiệm vụ sau merge và tạo release tag thực hiện khi được giao hoặc nhóm đã cho phép trong phạm vi phiên.
+
+### 8.4. Checklist Issue và pull request
+
+- Mọi PR dùng [template chung](.github/PULL_REQUEST_TEMPLATE.md), liên kết Issue thật và có checklist riêng cho triển khai/kiểm chứng và review/tích hợp. PR nhiệm vụ vào `develop`; PR release vẫn theo mục 8.3.
+- Khi được giao rà soát/cập nhật một PR đang mở, chuẩn hóa mô tả PR đó theo template mới, không chỉ áp dụng cho PR tạo sau này. Giữ nguyên mục tiêu, acceptance criteria, bằng chứng và các việc còn chờ; không tự sửa PR ngoài phạm vi được giao hoặc viết lại lịch sử PR đã đóng/merge.
+- Chỉ đánh dấu `[x]` khi mục đó đã hoàn thành và có bằng chứng phù hợp: file/commit, lệnh kèm kết quả, report hoặc phản hồi review. Chưa làm, bị chặn hoặc chưa xác minh thì giữ `[ ]` và nêu việc còn thiếu. Không áp dụng: ghi `N/A` cùng lý do cạnh ô chưa tích; không tạo việc giả để tích đủ các ô.
+- Kiểm thử local, trạng thái CI, review của thành viên khác và merge là các việc riêng. Không dùng test local để tích CI xanh; không tự tích approve/merge thay reviewer. Chỉ cập nhật trạng thái đã quan sát được trên GitHub.
+- Sau khi sửa code, cập nhật bằng chứng và checklist theo commit mới; chạy lại kiểm tra bị ảnh hưởng. Không bỏ test, giảm coverage hoặc che lỗi để đủ ô tích. Nếu bỏ code không còn dùng cùng test riêng của nó, nêu lý do và kiểm tra hành vi ứng dụng còn lại.
+- Khi bàn giao PR, cập nhật checklist acceptance criteria trong Issue liên quan và liên kết PR, giữ nguyên tiêu chí đã thống nhất. Mục cần owner review/chốt contract phải để chưa tích đến khi có xác nhận; không tự đóng Issue hoặc đánh dấu cả milestone xong chỉ vì có PR.
+- Trước merge: required checks hiện có đạt, ít nhất một thành viên khác approve và các trao đổi chặn được xử lý; người có quyền và được giao mới merge. Checklist là công cụ theo dõi, không thay thế branch protection hoặc quyền review/merge.
 
 ## 9. Kiểm thử và lệnh
 

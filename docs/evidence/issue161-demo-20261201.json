@@ -1,0 +1,670 @@
+{
+  "schema_version": "issue161-demo-evidence-v1",
+  "observed_on_local_date": "2026-12-01",
+  "run_started_at_utc": "2026-12-01T12:17:03.019249+00:00",
+  "run_finished_at_utc": "2026-12-01T12:17:31.009983+00:00",
+  "status": "passed",
+  "operator": "Lê Thị Linh Chi (@LLC536)",
+  "checkout": {
+    "branch_from_user": "test/161-search-demo",
+    "commit_from_user": "281f50b56f556a1feb0e5340793878740644e493",
+    "working_tree_dirty_at_run_from_user": false,
+    "git_executed_by_runner": false,
+    "note": "Runner executed outside checkout; later docs/tool commit does not relabel the measured source."
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.7",
+    "packages": {
+      "torch": "2.8.0",
+      "transformers": "4.57.1",
+      "Pillow": "13.0.0",
+      "qdrant-client": "1.15.1",
+      "fastapi": "0.143.3",
+      "sqlalchemy": "2.1.5",
+      "psycopg": "3.3.6"
+    },
+    "offline": true,
+    "threads": {
+      "torch_intraop": 2,
+      "torch_interop": 1
+    },
+    "readiness": {
+      "observed_at_utc": "2026-12-01T12:17:23.014843+00:00",
+      "startup_wall_seconds": 12.509252000018023,
+      "text_adapter_ready": true,
+      "image_adapter_ready": true,
+      "startup_warmup_included": true,
+      "mock_api_enabled": false,
+      "text_source": "service",
+      "image_source": "service"
+    },
+    "storage": "Two independent persistent local Qdrant copies; PostgreSQL 17 isolated tmpfs container",
+    "postgres_image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "migration_head": "0004",
+    "alembic_check": "No new upgrade operations detected",
+    "feedback_source": "database; no feedback calls in this run",
+    "demo_http_timeout_seconds": 15,
+    "demo_retries": 0,
+    "helper_regression_timeout_seconds": {
+      "text": 60,
+      "image": 90
+    }
+  },
+  "index_binding": {
+    "scope": "Demo-only use of unchanged W6 CLIP vectors; not benchmark binding or rebuild",
+    "review_status": "pending_review_of_this_handoff",
+    "original_image_manifest_sha256": "7ebba709c46fec69dc4485cd0b358e82ca48c60ce568b3a03111ac943b882528",
+    "source_manifest_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "original_ready_manifest_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+    "frozen_config_sha256": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5",
+    "derived_text_manifest_sha256": "5878370fb66096db1efae4919a0f65064a90f83b8ec67c47d985161417f7dff4",
+    "derived_text_ready_manifest_sha256": "6d74d832f4488de1963bf799e6fcedb5bbfadcbf1e3a23f937efd25bd7f7ce25",
+    "provenance": {
+      "vector_producer_commit": "05895389ae62133ac6144ebcbdc4b59702eca82e",
+      "vector_producer_dirty": true,
+      "original_reference": {
+        "model_id": "openai/clip-vit-base-patch32",
+        "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "dimension": 512,
+        "preprocessing_version": "clip-slow-processor-rgb-l2-v1",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+        "index_version": "issue89-clip-preflight-76d5d2c095b6"
+      },
+      "collection": "issue89_image_previews",
+      "vector_name": "clip_bdd84b49a263010b"
+    },
+    "changes": [
+      "Text manifest schema and top-200 text retrieval policy for API bootstrap",
+      "Add checksum alias equal to preview_sha256 in a new text-ready.json",
+      "Two private storage copies to avoid simultaneous local-Qdrant locks"
+    ],
+    "private_storage_before": {
+      "text": {
+        "count": 200,
+        "fingerprint": "4286b4822b58d9b0458ee501dbd2998107b45c82a818511277bdd7868a43e743"
+      },
+      "image": {
+        "count": 200,
+        "fingerprint": "4286b4822b58d9b0458ee501dbd2998107b45c82a818511277bdd7868a43e743"
+      }
+    },
+    "image_manifest_policy_preserved": "historical k10; actual HTTP image request uses k200",
+    "text_manifest_policy": "clip-text-exact-all-filtered-v1-k200",
+    "previews_verified": 200,
+    "text_fingerprint_before_after": "4286b4822b58d9b0458ee501dbd2998107b45c82a818511277bdd7868a43e743",
+    "image_storage_after": {
+      "count": 200,
+      "fingerprint": "4286b4822b58d9b0458ee501dbd2998107b45c82a818511277bdd7868a43e743"
+    },
+    "reference_files_verified_unchanged": 207,
+    "source_modules_sha256": {
+      "backend/app/__init__.py": "c9049e082750149525aaba7029bcbf01733f6e8c587627a97fadc162a15ac7bb",
+      "backend/app/api/__init__.py": "53020bea238cfd79e6bb3c034e66e3f3a7522d2cb5a780e0f0b585b7db58d41e",
+      "backend/app/api/assets.py": "8b8986d36706c7659b28a4d41b54ee767f59011590a863ec6e8ce61b128db932",
+      "backend/app/api/examples.py": "c6905c3ffe0afcb9ae047b8e0cfa126fb510e551267fd8a78539bbd5f1537c46",
+      "backend/app/api/feedback.py": "058cc7ca08f513c9e53f428fc84c91cd8516f2706d48a8d6c5b5eb5cb25814a1",
+      "backend/app/api/health.py": "7401f4c1404c0253ff25a0c50b7c2c63bd2b897eac895726b66b5553351aafbe",
+      "backend/app/api/image_search.py": "c87eeea871ca6afb5019486e41db1c294fb6666436a7bdf3065d70150ca4cf29",
+      "backend/app/api/image_upload.py": "160af91c04d9b6042007ac30be1902b84e7f2882a08be8ad080ad146f79d89f7",
+      "backend/app/api/jobs.py": "94c933d42cebb2e4f9412ec8e955b3cc36a5aa53a72118ea249895aab2a84cdd",
+      "backend/app/api/mock.py": "375d4d07da1096aed9aa0e1116a2a7551f917e6b6844841b4f8f800f09ea2d93",
+      "backend/app/api/reindex.py": "ba5857f1c02aecc7f03ffec87fd216dadd74a5c0965c0231143fc6e0ac6596cc",
+      "backend/app/api/text_search.py": "5eceaf5001ec4869bb932936793cf3542680b7e6c8e3d75b539524ef963da1b7",
+      "backend/app/core/__init__.py": "ff674f4f1c387b1f39e53b9762152b0f1287f93e2ccef3aeeea026e941115d4a",
+      "backend/app/core/admin.py": "eafe57ebcdd5676b327057a808171c9fc0b6335f23c91ae6d8dfb6c4fd6483d8",
+      "backend/app/core/config.py": "7d0dd0faf6ef60f09619a49ac94041ad68c2713ce9254abed801986cd19bd976",
+      "backend/app/core/errors.py": "b84b08a3d0ddc7e1887d25cf0dff45449418e21f15c32f8814ec3620bdea585d",
+      "backend/app/core/request_logging.py": "49356beb97d7e0df7e933c290a022b90a0ebafcd77a1cbe57401a1bf2a53ed96",
+      "backend/app/core/search_timing.py": "0fd6d46a8bd731ab109b038a95a7d7598c01b2e2f1ce76afcfa1b4e8dcb99c92",
+      "backend/app/db/__init__.py": "440ef50f3fa92e18b10592782177ab2385ccf53bd07a4cc6bb74b8b9d10d647a",
+      "backend/app/db/base.py": "9c10794eb2af278798676b59485483196e3e81a76ec2a4794f234a63631d92ec",
+      "backend/app/db/dependencies.py": "3f348dce409ceaed8d0d11264f131f40916f068da34b92f1e9d1b95b865d2c4c",
+      "backend/app/db/seed.py": "8e0a00b1abaa0044b6e580d7c6461b5aa3bfebfd0d9dd977ed4e050fb65190e4",
+      "backend/app/db/session.py": "6e5b40eaa88ddf851092a358b93978e775c429cf38c9dc883ecf6e2a84a4e787",
+      "backend/app/embedding/batch.py": "c9aa719554d99b7ee5b12ea17f5f7e201362c628d391ddc4b5ec9ea3e96fcc95",
+      "backend/app/embedding/clip_encoder.py": "6838eaba9e553797378cba35d71e2ca7823c48a3edd22902f8337996bbd100ec",
+      "backend/app/embedding/clip_poc.py": "0395a33ecb1625218d3a253fc354454eb56aa9e61f8b1cc46d09daf9bf214e02",
+      "backend/app/embedding/e5_encoder.py": "14e29e2c37fd92086cf282b85b2c95fbf06272cdbb2ba89495ec592a9b578552",
+      "backend/app/embedding/image_encoding.py": "266726aa61be23e8c95df39e8d15e40aa8011a7208315179f816730caab6bc18",
+      "backend/app/embedding/siglip2_encoder.py": "513bd37bcf93ee95e2bd4c49c623a814997eb5d56d534a6b7469df37b90ddc4e",
+      "backend/app/export_openapi.py": "2a1b064de7cc8a6bc5a046d9958e23155ebb6f4f8ea7182b13ca7ad69adb69eb",
+      "backend/app/export_text_search_contract.py": "0d62174ec09f400f581545f461be01879fa5a2021306bc3a59a64ebf9a7f25e2",
+      "backend/app/ingestion/cache.py": "face5c7c47bef84cda06f0e2cfcb25e2e38fe45c355ba6538960642bf3f5df88",
+      "backend/app/ingestion/cli.py": "1499d5b26aeb78dd93f16c5ac0bf306b22a6839dc38208242c598e610a3fc7e1",
+      "backend/app/ingestion/db_writer.py": "444f3881a8c0ff0e48e970c2541cea12b299915b7baa6b413f64371bfae18435",
+      "backend/app/ingestion/downloader.py": "ea71da6d1d880ee34ffd32ab638df164d99561c930cd12bb234626f846f0d4f9",
+      "backend/app/ingestion/objaverse.py": "dba44a13bf40c194cd810ead505b6110ef16a3a14ecfe757ec3eb7dfbcc21f5b",
+      "backend/app/ingestion/pipeline.py": "8915a77de896602d70ff3a82a9411b413a0d334f80ff05f27c7f49b72968e4dd",
+      "backend/app/ingestion/repository.py": "cce565c57e1914e8f6b77170d659e4542da9ac72db67caaf0f430aaac3913172",
+      "backend/app/ingestion/source_adapter.py": "38ad083b7de231471b7c272b3dcfbb4887cc3a54e9611e661eb6b9a5e7879aa7",
+      "backend/app/main.py": "4eaa150e31776bfcf0c29aad36e70a4e36818e90f37cce6a8b3c775a4b1bf5d5",
+      "backend/app/models/__init__.py": "c28c8d1561a9f290f13e3a9459ced796459cea4775385d9945eb6715f87cd3fa",
+      "backend/app/models/asset.py": "c4f96fd07a49efa676463929c3b989d723fca1284fe29ce6ec923fc1f6447f2e",
+      "backend/app/models/feedback.py": "f6993e3e752641e39b8a7a88b7245f66b1f10d90969bed4fa82d217fd7a3afe1",
+      "backend/app/models/job.py": "99e5a12f9867ce9d2a5999cdd3d740a871eb7557b9a2f6559298be49c12fed82",
+      "backend/app/models/search_event.py": "4abbdc4e7413d0185453e9617cc49dca080fee0abc93690838882131be0905bb",
+      "backend/app/schemas/__init__.py": "f18bd3a5b766d1d7981b904707f1ee5a2099c0f07968bd55ae4adb302ad6fa03",
+      "backend/app/schemas/api.py": "f3bd1f583c5b1a4a789e2e755c4e51135a9a2f5bd2a252d7ed32e94f67ae4a16",
+      "backend/app/schemas/feedback.py": "411f29c3db63c20413830daa72608e7291a7f5ec85175b385affa18bb48b6400",
+      "backend/app/schemas/image_search.py": "5c9bba8095d181530fc15aedee8daa3260b3b47c34dbc6546c26610a66158463",
+      "backend/app/schemas/jobs.py": "5dc8ab20cebcea9e54fc3100d9a2a0f19cd5e742a175b0a2174c03fe67dbc7a6",
+      "backend/app/schemas/reindex.py": "fdc538b341ba41debcf7fc14299457c662468dc47cf42f448cfe5f3fdac58b23",
+      "backend/app/schemas/text_search.py": "124527b55e350c91ca37631bf875184d8d3c2de88bcb6cbeaab0dd9284bd15ba",
+      "backend/app/search/configurable_search.py": "9a9779c5c6f3f4bdf3a57561baf2bb677b526f3921ed4506b45749620a7b1747",
+      "backend/app/search/e5_index.py": "fdf63b7c92d0fa3206aea0792d9d9d3cd71042f610a2ec04eae87f0717fd7348",
+      "backend/app/search/experimental_text_search.py": "9dbb5ef4d939c974e397c62dddb96729f0b7b6cc77f81be893aba1ed47719bbb",
+      "backend/app/search/filters.py": "358c4cf4822e157c41bab1f2dd5081e41a5087608e7e37318f2a8d8f9f070c72",
+      "backend/app/search/frozen_retrieval_config.py": "6c2ec2ec0274164bff0b948647be38ad42c831887b84d91c6331ad0d78b9864c",
+      "backend/app/search/image_index_manifest.py": "7a9b449e9a2cb684679b72d578d1823a2c6fec673a03f7dd3a81997383436d8d",
+      "backend/app/search/image_search.py": "fddecb1677c985609c0beed07596872405d64b2124657c770c95fe28fdbb2fdd",
+      "backend/app/search/index_manifest.py": "40c5da3c8344a88ea53dc8f024709e41ec5334618a5b3898bd5f69bdf084abc9",
+      "backend/app/search/keyword.py": "639703a9cf61b3dd177a48ebaa31a698dcf2083494ce88201ea253aa2adc8bf7",
+      "backend/app/search/qdrant_store.py": "124a1a12e79314890c79e7b59d7de45360d161e1fd4ae00a551c4e63961f573f",
+      "backend/app/search/rebuild_audit.py": "775906b0a69012359cb0ac738f9c32969b019d7457c451d5b46d2137ace3993a",
+      "backend/app/search/retrieval_config.py": "ccf4602c51bdf233f77e0cb55c0f5ff822c2709ce93e438fc428aafcee355203",
+      "backend/app/search/retrieval_timing.py": "aa574a5ef0cff489b34620a2c12a1ba885ea3eca28dcb15fbdfddc1c7efae946",
+      "backend/app/search/rrf.py": "1e25edfc74d365fb289bf423d75513dbe36b59ab20adc9df13c7f84d967ee748",
+      "backend/app/search/smoke.py": "eb6f39b2f54f02064dd9695b13e0b161b9de3b6ba926e9997f9264e960c4762d",
+      "backend/app/search/text_search.py": "021fa376a9b86f4bb58d9ae16e07fd67144d196718cc1bda25f0ed640abac809",
+      "backend/app/search/vector_search.py": "cdd27b2d8ff4b00e0b87e629e15e34e12ef7e521a95d6bc705232d26f6186c38",
+      "backend/app/services/__init__.py": "e35cc6e9976b6a82c5baaa36abb67b33d00785d430af98784f389d39c202fcf9",
+      "backend/app/services/assets.py": "c89412c0953f971eb0cc4b663506a41544952dcd95631e80dc64a0e844a10859",
+      "backend/app/services/feedback.py": "116236228ba2a9ef058c2b72c21b095ca9e023912eba67747ffa1829884a1a30",
+      "backend/app/services/image_search_runtime.py": "3b5d55c2d8a81dc8440afb3f2cc7db46c37614f0c8a39a36edc6d799a1dd1535",
+      "backend/app/services/job_diagnostics.py": "0a134bda518dcb135dfe2f20d44515f2824ad419525677d1c84c4332426ca0ec",
+      "backend/app/services/job_runner.py": "0b701f769d5ed1afe1ace73622c98fc6717d20512f684fabe1f7a5990cd31c5c",
+      "backend/app/services/jobs.py": "276e94a281fb17b91f762907bb1a50b4a6f1b045a018a044739fb4ea7de7a23a",
+      "backend/app/services/mock_api.py": "1c5fcefea919279a674ffdba84ec81c41a3259c67ab473e4bce5f1b215d5d8ff",
+      "backend/app/services/reindex.py": "2f7e31fb476485c8ec0ecaca44982460595b84da9d1817745f125f9ac0a30f0b",
+      "backend/app/services/search_events.py": "1fb0b44115c28d4ad25906b75c0f00f5c4ead14c24ae71c5decd85dc077853bc",
+      "backend/app/services/search_explanation.py": "2680ecdd85540c32f8ef99656f00adf5be8b854d2bcd3a6e3ab2a00cfdefba6e",
+      "backend/app/services/text_search.py": "a919cb7af3d0cf5298a179bd1d90c3550e9c485c4f488e7b9d9cdcf8b587f7a4",
+      "backend/app/services/text_search_runtime.py": "1abcd59b03d6aa0fff3bec429b51f0b98c11fcd9444f1cc9207c55915929d209",
+      "scripts/asset_api_test_support.py": "94e11b718d5112d22bf7d0d2d73458af7612a89b49c04b305b571f63474f5bfc",
+      "scripts/verify_image_search_api.py": "7023f8d393f824c38dec75d241d3a9b0eafbc2a1c96cb5d7ef696012abd5dfab",
+      "scripts/verify_text_search_api.py": "5407ffc1006e3d569324d26db1b52f51716343713202b7736c1a2bd27ebfe82b"
+    }
+  },
+  "regression": {
+    "tests": 390,
+    "passed": 390,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "pytest_wall_seconds": 114.48,
+    "junit_wall_seconds": 114.458,
+    "scope": "Fixture encoders; real PostgreSQL private test DB for integration; no real model or benchmark",
+    "test_files_sha256": {
+      "backend/tests/unit/test_retrieval_timing.py": "295d870cab3a7a8e124b5a099731c92d5c077a87a187a6c92842cd8c40efec8a",
+      "backend/tests/unit/test_search_phase_logging.py": "9ecc1dc25a3a9e55963eb9743f7e1d9686e6249db4400e6c83cf258eb60a5a54",
+      "backend/tests/unit/test_search_database_bootstrap.py": "5dbd36e0faa6dd5961dd57966cd8c863a044bac14d592bdc33888df0eb00ea09",
+      "backend/tests/unit/test_search_runtime_warmup.py": "c8ad23a053923fed6e037497533780df51e5c6cc7375aaf447a607819d0c564c",
+      "backend/tests/unit/test_text_search_runtime.py": "fddd09c2052409691a348f6fe196296486f69bd17401cbaad9f184e82b853598",
+      "backend/tests/unit/test_text_search_service.py": "e0e59c8b1933481776143ebe6ff15bbf25f1d2d0509c5c8f024ceaa9e421a62c",
+      "backend/tests/unit/test_text_retrieval_smoke.py": "da64570a98d430a1af4f34d161335a203933487e3db4c1c9558554d347a152f9",
+      "backend/tests/unit/test_text_search_contract.py": "2b6bcf5c7249664fcb0b93db7f2524a044b846e4520780112ead9d9c819a2321",
+      "backend/tests/unit/test_text_search_api.py": "f6cacf9b4f074933ead8521b69f0785b0bb12a399ff68c87b89ebdc8ec5aeef6",
+      "backend/tests/unit/test_image_search.py": "ee191c0f8915ff3fa716a25c29d1964edd8601037c09d319c498033d972e85b1",
+      "backend/tests/unit/test_image_search_api.py": "dbb24ebbbd50d8ecd47be2f63ed58c7ed7d617731846171f1257fa51f5c4c9bb",
+      "backend/tests/unit/test_search_filters.py": "08b0ae2e57e7561735d02d579ef66185c0837582b6a476c408fae9ca6455c505",
+      "backend/tests/unit/test_index_manifest.py": "a40c67e2d84c61d10d9e9e3ec4ac5dc150c5fe79e102982a0b2b14d733ab9830",
+      "backend/tests/unit/test_search_explanation.py": "307f18a5f12c30e38ad25b4cf68bd002896ca98d4b6a4f898015d68176091d79",
+      "backend/tests/unit/test_api_error_envelope.py": "2bf8bc1b9118e7f2faacb9e8523bc6a5ce11b9f32b985be928e436dcb9850a55",
+      "backend/tests/integration/test_text_search_bootstrap.py": "4a61eab9e192c7f454839e1e67bc7982cd32515d8e5f3113c5c3d8131a78f96a",
+      "backend/tests/integration/test_api_commit_recovery.py": "4b13aa34269de38a3fee00f5da8bc1ad6b894316f930a74de9c504ecb5b7469b",
+      "backend/tests/integration/test_image_search_stack.py": "bad7f3d72a03234cd4f150c165bbdbfd7df47d07e62129ba10e2d06c9631345b",
+      "backend/tests/integration/test_text_search_stack.py": "eec0a4273b0825386461abc56e9952cd125925d74fef66a1cc69627b1c6fd3ba",
+      "backend/tests/integration/test_search_explanation_stack.py": "5f476b29cf8336462de63c110e91ac5de6522255016c173ce88a536ba02ba8f5"
+    },
+    "git_subprocesses": 0,
+    "model_weight_access_attempts": 0
+  },
+  "http_regression": {
+    "text_checks": [
+      "live_http_pagination_unique_ids_detail",
+      "clip_explanation_score_type_and_actual_versions",
+      "live_and_filters_inclusive_face_bounds",
+      "live_empty_and_out_of_range_events",
+      "http_400_validation",
+      "committed_events_match_actual_execution_versions",
+      "persisted_qdrant_fingerprint_unchanged"
+    ],
+    "text_events": 5,
+    "max_independent_text_score_delta": 1.1102230246251565e-16,
+    "score_tolerance": 1e-06,
+    "image_cases": 6,
+    "image_events_including_recovery": 7,
+    "injected_error_statuses": [
+      503,
+      500
+    ],
+    "invalid_text_status": 400,
+    "invalid_image_status": 400,
+    "recovery_status": 200,
+    "total_committed_events": 15,
+    "request_completed_records": 38,
+    "request_status_counts": {
+      "200": 34,
+      "400": 2,
+      "500": 1,
+      "503": 1
+    }
+  },
+  "demo_cases": [
+    {
+      "case": "text",
+      "status": 200,
+      "request_id": "edb5036f-115b-4769-85c9-c7e218afd2c7",
+      "search_event_id": "e3fe97e2-7102-4b07-adcd-cc9cc63aa51f",
+      "query": "a blue chair with wooden legs for a reading corner",
+      "input": {
+        "query": "a blue chair with wooden legs for a reading corner",
+        "filters": {},
+        "page": 1,
+        "limit": 6
+      },
+      "versions": {
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "issue89-clip-preflight-76d5d2c095b6",
+        "config_version": "clip-text-exact-all-filtered-v1-k200",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 6,
+        "total": 200,
+        "pages": 34,
+        "has_next": true
+      },
+      "result_asset_ids": [
+        "objaverse_0a5c822aa06b4b4e819eca2a5053eaac",
+        "objaverse_690c8fdb9c3548b89b5226a90637d41b",
+        "objaverse_d1d82eaefc084cbea3dc33b302d5ef31",
+        "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+        "objaverse_e80439dbb3b543c78ddb17d63368a283",
+        "objaverse_95c5111de4c74a8d8bc017306217321b"
+      ],
+      "result_names": [
+        "Bangku / Chair",
+        "Eames Style Molded Plastic Chair",
+        "Office Chair - Free",
+        "wood chair",
+        "Ikea Chair Zoveelste",
+        "Ada Bedside Table, Oak"
+      ],
+      "result_scores": [
+        0.30961801020073415,
+        0.30602542634073426,
+        0.2963132913029669,
+        0.2904640580064904,
+        0.28353920994614445,
+        0.28342113234478616
+      ],
+      "score_type": "cosine",
+      "retrieval_sources": [
+        "clip_text_to_preview"
+      ],
+      "client_wall_ms": 97.4117000005208,
+      "backend_duration_ms": 95.68,
+      "event_audit": "Matching query/filter/versions/result IDs, committed and visible on new READ ONLY connection",
+      "request_log": {
+        "timestamp": "2026-12-01T12:17:25.463826+00:00",
+        "event": "request.completed",
+        "component": "app.request",
+        "request_id": "edb5036f-115b-4769-85c9-c7e218afd2c7",
+        "method": "POST",
+        "route": "/api/v1/search/text",
+        "status": 200,
+        "duration_ms": 95.68,
+        "error_code": null,
+        "stage": null,
+        "search_phases_ms": {
+          "retrieval": 62.325,
+          "db_engine": 0.009,
+          "metadata": 16.715,
+          "response_build": 0.603,
+          "event_commit": 7.975
+        },
+        "search_failed_phases": [],
+        "retrieval_phases_ms": {
+          "adapter_lock_wait": 0.003,
+          "collection_validate": 0.173,
+          "text_preprocess": 1.009,
+          "text_forward": 35.522,
+          "text_postprocess": 0.385,
+          "encoder_total": 37.051,
+          "query_vector_validate": 0.357,
+          "qdrant_count": 0.178,
+          "qdrant_query": 21.073,
+          "payload_validate": 1.655,
+          "rank_and_build": 0.207,
+          "adapter_locked": 61.123
+        },
+        "retrieval_phase_calls": {
+          "adapter_lock_wait": 1,
+          "collection_validate": 1,
+          "text_preprocess": 1,
+          "text_forward": 1,
+          "text_postprocess": 1,
+          "encoder_total": 1,
+          "query_vector_validate": 1,
+          "qdrant_count": 1,
+          "qdrant_query": 1,
+          "payload_validate": 1,
+          "rank_and_build": 1,
+          "adapter_locked": 1
+        },
+        "retrieval_failed_phases": [],
+        "outcome": "completed",
+        "level": "INFO"
+      }
+    },
+    {
+      "case": "image",
+      "status": 200,
+      "request_id": "0b4d5b0a-a858-4c13-b71e-21216f94b2f4",
+      "search_event_id": "92be7a3b-3847-438a-941c-5abf678a73af",
+      "query": "sha256:703ab241bbc1800eb70ee9a08898954be0090655383e3a9263b3da840ca37358",
+      "input": {
+        "image_sha256": "703ab241bbc1800eb70ee9a08898954be0090655383e3a9263b3da840ca37358",
+        "filters": {},
+        "page": 1,
+        "limit": 6,
+        "scope": "indexed_preview_self_match_diagnostic"
+      },
+      "versions": {
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "issue89-clip-preflight-76d5d2c095b6",
+        "config_version": "image-exact-all-filtered-rgb-v1-k200",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 6,
+        "total": 200,
+        "pages": 34,
+        "has_next": true
+      },
+      "result_asset_ids": [
+        "objaverse_0060af6f4da24224a4770eea54685ecf",
+        "objaverse_ef56fceaeccd4e068236eec7ad55ed39",
+        "objaverse_447a958614524af09826c60303e445b3",
+        "objaverse_668d5ed647fd49bcacb406f3ec7920d4",
+        "objaverse_e80439dbb3b543c78ddb17d63368a283",
+        "objaverse_a028928b36a449248464bbe50f4dc62b"
+      ],
+      "result_names": [
+        "Chair",
+        "Becca Armchair, Dusk Pink",
+        "Sofa Kenni_Pawsome",
+        "Sofa",
+        "Ikea Chair Zoveelste",
+        "Bodil Accent Chair, Dogtooth Printed and Leather"
+      ],
+      "result_scores": [
+        0.9999999999998485,
+        0.9306024496291487,
+        0.9242238249770968,
+        0.9102627619866662,
+        0.9093795038382537,
+        0.9070410128243546
+      ],
+      "score_type": "cosine",
+      "retrieval_sources": [
+        "clip_image_to_preview"
+      ],
+      "client_wall_ms": 313.07859998196363,
+      "backend_duration_ms": 312.031,
+      "event_audit": "Matching query/filter/versions/result IDs, committed and visible on new READ ONLY connection",
+      "request_log": {
+        "timestamp": "2026-12-01T12:17:25.778950+00:00",
+        "event": "request.completed",
+        "component": "app.request",
+        "request_id": "0b4d5b0a-a858-4c13-b71e-21216f94b2f4",
+        "method": "POST",
+        "route": "/api/v1/search/image",
+        "status": 200,
+        "duration_ms": 312.031,
+        "error_code": null,
+        "stage": null,
+        "search_phases_ms": {
+          "image_validation": 38.535,
+          "retrieval": 212.477,
+          "db_engine": 0.008,
+          "metadata": 28.221,
+          "response_build": 0.862,
+          "event_commit": 7.775
+        },
+        "search_failed_phases": [],
+        "retrieval_phases_ms": {
+          "adapter_lock_wait": 0.003,
+          "image_decode": 2.552,
+          "collection_validate": 0.191,
+          "image_rgb_conversion": 0.475,
+          "image_preprocess": 10.071,
+          "image_forward": 171.956,
+          "image_postprocess": 0.333,
+          "encoder_total": 183.287,
+          "query_vector_validate": 0.294,
+          "qdrant_count": 0.118,
+          "qdrant_query": 22.998,
+          "payload_validate": 1.329,
+          "rank_and_build": 0.122,
+          "adapter_locked": 211.598
+        },
+        "retrieval_phase_calls": {
+          "adapter_lock_wait": 1,
+          "image_decode": 1,
+          "collection_validate": 1,
+          "image_rgb_conversion": 1,
+          "image_preprocess": 1,
+          "image_forward": 1,
+          "image_postprocess": 1,
+          "encoder_total": 1,
+          "query_vector_validate": 1,
+          "qdrant_count": 1,
+          "qdrant_query": 1,
+          "payload_validate": 1,
+          "rank_and_build": 1,
+          "adapter_locked": 1
+        },
+        "retrieval_failed_phases": [],
+        "outcome": "completed",
+        "level": "INFO"
+      }
+    },
+    {
+      "case": "empty",
+      "status": 200,
+      "request_id": "36c02220-1eef-483f-b75f-50230d176ed8",
+      "search_event_id": "2d72b048-cfa9-4920-8bc3-03743379d46e",
+      "query": "a blue chair with wooden legs for a reading corner",
+      "input": {
+        "query": "a blue chair with wooden legs for a reading corner",
+        "filters": {
+          "category": "__issue161_no_such_category__"
+        },
+        "page": 1,
+        "limit": 6
+      },
+      "versions": {
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "issue89-clip-preflight-76d5d2c095b6",
+        "config_version": "clip-text-exact-all-filtered-v1-k200",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+      },
+      "pagination": {
+        "page": 1,
+        "limit": 6,
+        "total": 0,
+        "pages": 0,
+        "has_next": false
+      },
+      "result_asset_ids": [],
+      "result_names": [],
+      "result_scores": [],
+      "score_type": null,
+      "retrieval_sources": [],
+      "client_wall_ms": 55.776000022888184,
+      "backend_duration_ms": 55.22,
+      "event_audit": "Matching query/filter/versions/result IDs, committed and visible on new READ ONLY connection",
+      "request_log": {
+        "timestamp": "2026-12-01T12:17:25.836996+00:00",
+        "event": "request.completed",
+        "component": "app.request",
+        "request_id": "36c02220-1eef-483f-b75f-50230d176ed8",
+        "method": "POST",
+        "route": "/api/v1/search/text",
+        "status": 200,
+        "duration_ms": 55.22,
+        "error_code": null,
+        "stage": null,
+        "search_phases_ms": {
+          "retrieval": 41.048,
+          "db_engine": 0.009,
+          "metadata": 0.006,
+          "response_build": 0.137,
+          "event_commit": 7.721
+        },
+        "search_failed_phases": [],
+        "retrieval_phases_ms": {
+          "adapter_lock_wait": 0.002,
+          "collection_validate": 0.188,
+          "text_preprocess": 0.801,
+          "text_forward": 36.33,
+          "text_postprocess": 0.295,
+          "encoder_total": 37.552,
+          "query_vector_validate": 0.222,
+          "qdrant_count": 2.71,
+          "payload_validate": 0.018,
+          "rank_and_build": 0.021,
+          "adapter_locked": 40.926
+        },
+        "retrieval_phase_calls": {
+          "adapter_lock_wait": 1,
+          "collection_validate": 1,
+          "text_preprocess": 1,
+          "text_forward": 1,
+          "text_postprocess": 1,
+          "encoder_total": 1,
+          "query_vector_validate": 1,
+          "qdrant_count": 1,
+          "payload_validate": 1,
+          "rank_and_build": 1,
+          "adapter_locked": 1
+        },
+        "retrieval_failed_phases": [],
+        "outcome": "completed",
+        "level": "INFO"
+      }
+    }
+  ],
+  "query_image": {
+    "asset_id": "objaverse_0060af6f4da24224a4770eea54685ecf",
+    "relative_path": "previews/703ab241bbc1800eb70ee9a08898954be0090655383e3a9263b3da840ca37358.jpg",
+    "sha256": "703ab241bbc1800eb70ee9a08898954be0090655383e3a9263b3da840ca37358",
+    "license": "by",
+    "source": {
+      "asset_id": "objaverse_0060af6f4da24224a4770eea54685ecf",
+      "source": "objaverse",
+      "source_id": "0060af6f4da24224a4770eea54685ecf",
+      "source_url": "https://sketchfab.com/3d-models/0060af6f4da24224a4770eea54685ecf",
+      "author": "3thAN03",
+      "license": "by",
+      "name": "Chair",
+      "description": "",
+      "tags": [
+        "penwithdigital"
+      ],
+      "category": "furniture-home",
+      "thumbnail_path": "https://media.sketchfab.com/models/0060af6f4da24224a4770eea54685ecf/thumbnails/8701412221144cb285ae4224828eede8/3cfd457317914913b314edd065c8fbbf.jpeg",
+      "model_path": null,
+      "formats": [
+        "glb",
+        "gltf",
+        "usdz"
+      ],
+      "face_count": 12974,
+      "checksum": null,
+      "ingestion_status": "PENDING",
+      "model_version": null,
+      "index_version": null
+    },
+    "scope": "indexed_preview_self_match_diagnostic"
+  },
+  "raw_artifacts": [
+    {
+      "name": "binding.json",
+      "bytes": 53118,
+      "sha256": "9e26ece42cb9a4b9f197bb38b71722eaf9f4875a16be165c4a301803e0673bc6"
+    },
+    {
+      "name": "empty.json",
+      "bytes": 1170,
+      "sha256": "ee8c782395ef8458471b8af0e53ac2e09194cd7a25244550761a027f50c5bf10"
+    },
+    {
+      "name": "image-regression.json",
+      "bytes": 4869,
+      "sha256": "f8fa6ef6a479ce41f653eeae7d44a3dea9b0a0ca6a0ff4a25f08bb0e6b64984f"
+    },
+    {
+      "name": "image.json",
+      "bytes": 7928,
+      "sha256": "c94228513d8e3d7d33175fe4dbf1d591807790a45212740137d8656fe49cfd37"
+    },
+    {
+      "name": "persistence-audit.json",
+      "bytes": 1303,
+      "sha256": "4401a59c0278a89504f39fd79bf2e530f1e50f7b519de89807077ac609c78775"
+    },
+    {
+      "name": "report.json",
+      "bytes": 34680,
+      "sha256": "5fb96f56c3155af189f5a5831d5aa337c0453c29330f37baa1c7f8dfdaeac95a"
+    },
+    {
+      "name": "request-completed.json",
+      "bytes": 33271,
+      "sha256": "ac99e2ef3a511cd98683c78cc2300870c46264133c31e39a7ca003e1581fa891"
+    },
+    {
+      "name": "runtime-readiness.json",
+      "bytes": 288,
+      "sha256": "801194ca67772cd309a601f0be946153fb0282436d98bef31cced9ed0612ed24"
+    },
+    {
+      "name": "text.json",
+      "bytes": 8326,
+      "sha256": "3d104275e22f7c7f403b35660cdb0e36d78f4a6e9e5e4e231d5924e20befed9d"
+    }
+  ],
+  "additional_artifacts": [
+    {
+      "name": "run_issue161_demo.py",
+      "bytes": 18363,
+      "sha256": "d609d4bd7751e13f489947122b9573c43ea391aa75e5ce05ec3f93e2c7c8b9aa"
+    },
+    {
+      "name": "issue161-final-source-regression.xml",
+      "bytes": 59008,
+      "sha256": "c9fc450368872faf5f46470588bffa34518e455841c5614b9db1136b69b2278b"
+    },
+    {
+      "name": "issue161-final-source-regression.json",
+      "bytes": 2914,
+      "sha256": "5ab73cfd347010293664b9b334db9ce807f1f242c781a8b8ae472cc6b90b439d"
+    }
+  ],
+  "limits": [
+    "No browser UI or full E2E executed by Chi; inherit PR164 with its own source and run boundaries",
+    "CPU model, host RAM capacity/utilization and peak process memory were not recorded during this run",
+    "Image is an indexed preview self-match diagnostic, not unseen-image relevance evaluation",
+    "Empty state is caused by an absent filter category, not out-of-domain detection",
+    "Sequential post-readiness run; not cold-first restart cases or benchmark/SLA",
+    "No model/k/weights/tolerance tuning or held-out query use; no E5/RRF activation",
+    "Own temporary test schema removed by existing helper; no containers/volumes/reference indexes cleaned"
+  ],
+  "checked_by_independent_artifact_audit_at_utc": "2026-12-01T12:25:43.348295+00:00"
+}

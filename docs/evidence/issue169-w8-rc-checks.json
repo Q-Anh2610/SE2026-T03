@@ -1,0 +1,745 @@
+{
+  "issue": 169,
+  "stack_stopped_after_checks": true,
+  "containers_volumes_and_raw_evidence_retained": true,
+  "status": "technical_checks_passed_pending_independent_reproduction_and_review",
+  "candidate_sha": "2c245aeed6706d57806f8b5522b34fffa5568d73",
+  "candidate_confirmation": "https://github.com/Q-Anh2610/SE2026-T03/issues/169#issuecomment-7442203798",
+  "ci_checkout_sha": "19e72d98cf083e7af40a09d7f36a607b69eadab3",
+  "git_tree": "8612bd9f20fe3ca3b884a7d9c78e391460f86127",
+  "ci_runs": [
+    47545927842,
+    47545927765,
+    47545927745,
+    47545927772
+  ],
+  "ci_provenance": "PR #182 merge checkout; same Git tree as selected develop; not a direct Actions run on develop SHA",
+  "source_clean_at_preparation": true,
+  "runtime_source_unchanged_from_candidate": true,
+  "local_branch": "test/169-rc-acceptance",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+    "logical_cpus": 16,
+    "ram_bytes": 7951708160,
+    "node": "v24.18.1",
+    "chrome": "158.0.8127.108",
+    "host_python": "3.13.15",
+    "docker_engine": "29.6.1",
+    "same_physical_host": true,
+    "model_cache_reused": true,
+    "npm_cache_reused": true
+  },
+  "container_image_ids": {
+    "backend": "sha256:7f231993dbc79d2922aa458070c3d41780fae28b72999186335d2486229ff593",
+    "frontend": "sha256:e27012d9757da5f4359b93280fad784356f8ce37f1ec66646c5d2860eae0bdbb",
+    "postgres": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "qdrant": "sha256:d122138f76868edba68d36cb0833139c1d1761f00f09e48e61f8314196e6a4c6"
+  },
+  "isolation": {
+    "project": "issue169-20261206-1fed298b",
+    "database": "test_issue149_issue169_20261206_1fed298b",
+    "frontend": "http://127.0.0.1:18069",
+    "backend": "http://127.0.0.1:18070",
+    "qdrant": "http://127.0.0.1:16369",
+    "new_project_volumes_and_collection": true,
+    "reference_files_checked": 216,
+    "reference_raw_bytes_unchanged": true
+  },
+  "preparation": {
+    "status": "prepared",
+    "run_id": "20261206T044840Z-80521416",
+    "code_commit": "2c245aeed6706d57806f8b5522b34fffa5568d73",
+    "working_tree_dirty": false,
+    "database": "test_issue149_issue169_20261206_1fed298b",
+    "collection": "issue149_cb7b2717a6ef47639435fc2dd710bf7c",
+    "embedding": {
+      "embedded": 200,
+      "failed": 0,
+      "skipped": 0
+    },
+    "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "dimension": 512,
+    "source_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "ready_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+    "input_previews_unchanged": true,
+    "packages": {
+      "torch": "2.8.0",
+      "transformers": "4.57.1",
+      "qdrant-client": "1.15.1",
+      "Pillow": "13.0.0"
+    },
+    "manifests": {
+      "text-index-manifest.json": "adee6163533ec9fa74e16926589dbff0b53e37308dde1f80d0c1f240303a1111",
+      "image-index-manifest.json": "09e2475692053fa384e22db0614de073d3c0fe9d4ff93454bf188a4860e4f46b"
+    },
+    "module_sha256": {
+      "scripts/prepare_w7_e2e.py": "5652596bbdc24650aa25ca5e3279134d3438b67db3242312eebc16600208bc33",
+      "backend/app/embedding/clip_encoder.py": "ff79a6227b46c381a88268298c12c21e630d1add1196f633ccc1afd84f5caaaa",
+      "backend/app/embedding/batch.py": "9ef382a5a0a5e4ddee41b8048876a06ca9193a81b0606c17faf4a6e800571388",
+      "backend/app/search/qdrant_store.py": "55cc08cf9d3c11682120cc47e2bb91d506f22fbb524d17fef7480ed979455b91"
+    }
+  },
+  "frozen_tracked_pins": "passed; models_loaded=false and benchmark_executed=false in the pin-only verifier",
+  "cold": {
+    "status": "passed",
+    "candidate_sha": "2c245aeed6706d57806f8b5522b34fffa5568d73",
+    "timeout_ms": 15000,
+    "retries": 0,
+    "checks": [
+      {
+        "mode": "text",
+        "original_observer_outcome": "failed",
+        "http_status": 200,
+        "elapsed_ms": 2320.0065,
+        "request_id": "df3077ce-a870-418a-98cf-1f9c2d1a6dfb",
+        "search_event_id": "b9b420f0-884d-466f-b94f-afba7821c553",
+        "startup": {
+          "mode": "cold-text",
+          "startup_begin_utc": "2026-12-06T05:10:53.8441916Z",
+          "compose_ready_utc": "2026-12-06T05:12:02.8902751Z",
+          "startup_wall_ms": 69046.08350000001,
+          "protocol": "separate new backend/frontend containers; built-in application startup warmup only; first semantic HTTP request follows; 15000ms timeout; zero application retries"
+        },
+        "gap_after_compose_ready_ms": 401,
+        "request_log": {
+          "timestamp": "2026-12-06T05:12:05.590020+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "df3077ce-a870-418a-98cf-1f9c2d1a6dfb",
+          "method": "POST",
+          "route": "/api/v1/search/text",
+          "status": 200,
+          "duration_ms": 2168.432,
+          "error_code": null,
+          "stage": null,
+          "search_phases_ms": {
+            "retrieval": 281.648,
+            "db_engine": 0.023,
+            "metadata": 1793.934,
+            "response_build": 2.021,
+            "event_commit": 27.031
+          },
+          "search_failed_phases": [],
+          "retrieval_phases_ms": {
+            "adapter_lock_wait": 0.007,
+            "collection_validate": 9.526,
+            "text_preprocess": 2.411,
+            "text_forward": 96.269,
+            "text_postprocess": 0.237,
+            "encoder_total": 99.078,
+            "query_vector_validate": 0.36,
+            "qdrant_count": 17.466,
+            "qdrant_query": 148.179,
+            "payload_validate": 1.966,
+            "rank_and_build": 0.399,
+            "adapter_locked": 279.75
+          },
+          "retrieval_phase_calls": {
+            "adapter_lock_wait": 1,
+            "collection_validate": 1,
+            "text_preprocess": 1,
+            "text_forward": 1,
+            "text_postprocess": 1,
+            "encoder_total": 1,
+            "query_vector_validate": 1,
+            "qdrant_count": 1,
+            "qdrant_query": 1,
+            "payload_validate": 1,
+            "rank_and_build": 1,
+            "adapter_locked": 1
+          },
+          "retrieval_failed_phases": [],
+          "outcome": "completed",
+          "level": "INFO"
+        },
+        "verdict": "passed"
+      },
+      {
+        "mode": "image",
+        "original_observer_outcome": "passed",
+        "http_status": 200,
+        "elapsed_ms": 2936.0421,
+        "request_id": "e43e1a93-c3e6-4795-9270-7033c45ac625",
+        "search_event_id": "8fe0b4d2-c452-4ca2-a8be-41211ef6dee4",
+        "startup": {
+          "mode": "cold-image",
+          "startup_begin_utc": "2026-12-06T05:14:23.9503215Z",
+          "compose_ready_utc": "2026-12-06T05:15:32.4207639Z",
+          "startup_wall_ms": 68470.4424,
+          "protocol": "separate new backend/frontend containers; built-in application startup warmup only; first semantic HTTP request follows; 15000ms timeout; zero application retries"
+        },
+        "gap_after_compose_ready_ms": 439,
+        "request_log": {
+          "timestamp": "2026-12-06T05:15:35.771037+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "e43e1a93-c3e6-4795-9270-7033c45ac625",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 2854.544,
+          "error_code": null,
+          "stage": null,
+          "search_phases_ms": {
+            "image_validation": 44.36,
+            "retrieval": 2567.837,
+            "db_engine": 0.018,
+            "metadata": 128.69,
+            "response_build": 1.731,
+            "event_commit": 20.306
+          },
+          "search_failed_phases": [],
+          "retrieval_phases_ms": {
+            "adapter_lock_wait": 0.007,
+            "image_decode": 1.73,
+            "collection_validate": 20.17,
+            "image_rgb_conversion": 0.272,
+            "image_preprocess": 102.467,
+            "image_forward": 236.246,
+            "image_postprocess": 0.864,
+            "encoder_total": 342.723,
+            "query_vector_validate": 0.549,
+            "qdrant_count": 19.221,
+            "qdrant_query": 2177.013,
+            "payload_validate": 2.192,
+            "rank_and_build": 0.39,
+            "adapter_locked": 2566.229
+          },
+          "retrieval_phase_calls": {
+            "adapter_lock_wait": 1,
+            "image_decode": 1,
+            "collection_validate": 1,
+            "image_rgb_conversion": 1,
+            "image_preprocess": 1,
+            "image_forward": 1,
+            "image_postprocess": 1,
+            "encoder_total": 1,
+            "query_vector_validate": 1,
+            "qdrant_count": 1,
+            "qdrant_query": 1,
+            "payload_validate": 1,
+            "rank_and_build": 1,
+            "adapter_locked": 1
+          },
+          "retrieval_failed_phases": [],
+          "outcome": "completed",
+          "level": "INFO"
+        },
+        "verdict": "passed"
+      }
+    ],
+    "note": "Original text observation retained with failed observer assumption: server assigns its own request UUID. No semantic request rerun for text; response and actual server log correlated independently."
+  },
+  "original_candidate_harness": {
+    "stats": {
+      "startTime": "2026-12-06T05:16:41.564Z",
+      "duration": 258108.666,
+      "expected": 18,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "nginx exposes the live feedback OpenAPI contract",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1222
+          }
+        ]
+      },
+      {
+        "title": "text retrieval, pagination, detail and back use real metadata",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 5912
+          }
+        ]
+      },
+      {
+        "title": "text AND filters and empty state",
+        "project": "stack-desktop",
+        "status": "unexpected",
+        "attempts": [
+          {
+            "status": "timedOut",
+            "duration_ms": 93123
+          }
+        ]
+      },
+      {
+        "title": "image retrieval, pagination, detail and back retain the image",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 8643
+          }
+        ]
+      },
+      {
+        "title": "image AND filters and empty state",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3934
+          }
+        ]
+      },
+      {
+        "title": "text UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3436
+          }
+        ]
+      },
+      {
+        "title": "text UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2461
+          }
+        ]
+      },
+      {
+        "title": "image UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2689
+          }
+        ]
+      },
+      {
+        "title": "image UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2813
+          }
+        ]
+      },
+      {
+        "title": "direct API feedback and invalid input use real endpoints",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 925
+          }
+        ]
+      },
+      {
+        "title": "nginx exposes the live feedback OpenAPI contract",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1059
+          }
+        ]
+      },
+      {
+        "title": "text retrieval, pagination, detail and back use real metadata",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 4349
+          }
+        ]
+      },
+      {
+        "title": "text AND filters and empty state",
+        "project": "stack-mobile",
+        "status": "unexpected",
+        "attempts": [
+          {
+            "status": "timedOut",
+            "duration_ms": 92907
+          }
+        ]
+      },
+      {
+        "title": "image retrieval, pagination, detail and back retain the image",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 6960
+          }
+        ]
+      },
+      {
+        "title": "image AND filters and empty state",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3792
+          }
+        ]
+      },
+      {
+        "title": "text UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3145
+          }
+        ]
+      },
+      {
+        "title": "text UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2158
+          }
+        ]
+      },
+      {
+        "title": "image UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2369
+          }
+        ]
+      },
+      {
+        "title": "image UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2212
+          }
+        ]
+      },
+      {
+        "title": "direct API feedback and invalid input use real endpoints",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 544
+          }
+        ]
+      }
+    ],
+    "report_sha256": "6ef6e326441160a937c3967805094290104ac6e6d03ef212133dd4290c091e0f",
+    "failure": "Two text filter/empty tests wait for summary text exactly matching Bộ lọc after the badge changes it to Bộ lọc 5. Reports/screenshots/traces preserved."
+  },
+  "playwright": {
+    "stats": {
+      "startTime": "2026-12-06T05:29:49.745Z",
+      "duration": 64791.21100000001,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "nginx exposes the live feedback OpenAPI contract",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1131
+          }
+        ]
+      },
+      {
+        "title": "text retrieval, pagination, detail and back use real metadata",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 6564
+          }
+        ]
+      },
+      {
+        "title": "text AND filters and empty state",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 4469
+          }
+        ]
+      },
+      {
+        "title": "image retrieval, pagination, detail and back retain the image",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 5733
+          }
+        ]
+      },
+      {
+        "title": "image AND filters and empty state",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3958
+          }
+        ]
+      },
+      {
+        "title": "text UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2300
+          }
+        ]
+      },
+      {
+        "title": "text UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2459
+          }
+        ]
+      },
+      {
+        "title": "image UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2515
+          }
+        ]
+      },
+      {
+        "title": "image UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2880
+          }
+        ]
+      },
+      {
+        "title": "direct API feedback and invalid input use real endpoints",
+        "project": "stack-desktop",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 617
+          }
+        ]
+      },
+      {
+        "title": "nginx exposes the live feedback OpenAPI contract",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 1100
+          }
+        ]
+      },
+      {
+        "title": "text retrieval, pagination, detail and back use real metadata",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 4435
+          }
+        ]
+      },
+      {
+        "title": "text AND filters and empty state",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3719
+          }
+        ]
+      },
+      {
+        "title": "image retrieval, pagination, detail and back retain the image",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3980
+          }
+        ]
+      },
+      {
+        "title": "image AND filters and empty state",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 3788
+          }
+        ]
+      },
+      {
+        "title": "text UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2233
+          }
+        ]
+      },
+      {
+        "title": "text UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2063
+          }
+        ]
+      },
+      {
+        "title": "image UI feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2271
+          }
+        ]
+      },
+      {
+        "title": "image UI negative feedback is accepted by PostgreSQL mode",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 2375
+          }
+        ]
+      },
+      {
+        "title": "direct API feedback and invalid input use real endpoints",
+        "project": "stack-mobile",
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "duration_ms": 537
+          }
+        ]
+      }
+    ],
+    "report_sha256": "752392392e406384631959b8bf51cac1ef5912a2a23c5f884e7665babfcd1e81"
+  },
+  "local_harness_fix": "Two locators use #search-filters > summary. No runtime, timeout, retries, coverage or behavior assertion changed. Review and integration are tracked in issue #169.",
+  "harness_patch_sha256": "e555ee8b61e115fa9ad629ad2826b2e299350b07b0d34b3b9cc6bcfb066f610c",
+  "audit": {
+    "status": "persistence_verified",
+    "read_only": true,
+    "observed_search_events_verified": 26,
+    "feedback_receipts_verified": 10,
+    "ui_feedback_verified_count": 8,
+    "ui_negative_receipts_verified": 4,
+    "database_counts": {
+      "assets": 200,
+      "search_events": 56,
+      "feedbacks": 20
+    },
+    "qdrant": {
+      "collection": "issue149_cb7b2717a6ef47639435fc2dd710bf7c",
+      "point_count": 200,
+      "payload_versions_verified": true
+    },
+    "report_sha256": "752392392e406384631959b8bf51cac1ef5912a2a23c5f884e7665babfcd1e81",
+    "audit_sha256": "3cf628102732a4d3c3015689781907d1d2429d95d41c78af9570fe8fee5836b2"
+  },
+  "source_file_sha256": {
+    "scripts/prepare_w7_e2e.py": "5652596bbdc24650aa25ca5e3279134d3438b67db3242312eebc16600208bc33",
+    "scripts/audit_w7_e2e.py": "85ef1903cc8b4e3b5be6a8682887562f4d33a73b9b25fbcb29630c5f8dac380d",
+    "frontend/tests/stack/search.spec.ts": "3edb0e491c295a574813b86b9b32e6a23d7cf01451a2a02c5af6ddb77c50a353",
+    "frontend/playwright.stack.config.ts": "85303860e8eb5a93c5e2e1255eb656afe1257c51340929216f7995ecd06b2430",
+    "docker-compose.yml": "a0f6c8c7c8fa7507c56bcd4b8dbfd160c0bbbfe7455cfe23728c9fdbc09c573d",
+    "docker-compose.search.yml": "286b4f2571055b380963a0725cd92edfc312e6dde0149c10873d96662023d291",
+    "frontend/package-lock.json": "3ac641a4ea0e338fbb4809bb4e7a97d59b7d5e6fc015c197ee0bb30a76ab2422"
+  },
+  "raw": {
+    "location": "data/runtime/issue169/20261206-1fed298b",
+    "prepared_location": "data/runtime/issue149/20261206T044840Z-80521416",
+    "final_stack_report": "frontend/test-results/stack-report.json",
+    "original_stack_report_sha256": "6ef6e326441160a937c3967805094290104ac6e6d03ef212133dd4290c091e0f",
+    "cold_verification_sha256": "01baec33e2f03019e0f975e9b4ec6d2913dc9ed8026a446b821ccd102f35a13b",
+    "reference_snapshot_sha256": "52a1f22a34e57545883e564fcd7448a27cdc7db27cc754c295a666b9d3ed4c62"
+  },
+  "independent_member_reproduction": "pending confirmation; guide author run does not satisfy this gate",
+  "owner_readiness_review": "pending",
+  "release_main_tag": "not performed",
+  "recorded_utc": "2026-12-06T05:48:42.387Z"
+}

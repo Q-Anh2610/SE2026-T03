@@ -1,0 +1,1736 @@
+{
+  "date": "2026-11-29",
+  "issue": 147,
+  "related": [
+    149,
+    156,
+    157,
+    158
+  ],
+  "base_commit": "8af9670ec0ae17ebe1a9fc217476d1c1c396334f",
+  "working_tree_dirty": true,
+  "branch": "fix/147-image-cold-start",
+  "harness_source_commit": "dd714aa739173740cd14eff780ae2582737356d5",
+  "runtime_entrypoint_verified": [
+    "python",
+    "-m",
+    "uvicorn",
+    "app.main:app",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000"
+  ],
+  "runtime_image_id": "sha256:b0cc47559194b93db9fb8660f324f584c4ef82f43a32e13a228dbaac0a04102c",
+  "runtime_source_bytes_sha256": {
+    "backend/app/main.py": "4eaa150e31776bfcf0c29aad36e70a4e36818e90f37cce6a8b3c775a4b1bf5d5",
+    "backend/app/services/image_search_runtime.py": "18033772e9a117656709f133dd9c8f423a98b73c2cc9796681a638c5d294657c",
+    "backend/app/services/text_search_runtime.py": "e8d5c195926c7c48a03193a5267957efb2eaebdf0839dbfad9febb9ded8f34c5"
+  },
+  "unit_tests": {
+    "passed": 1283,
+    "failed": 0,
+    "seconds": 455.51,
+    "focused": {
+      "passed": 52,
+      "failed": 0,
+      "seconds": 8.68
+    }
+  },
+  "environment": {
+    "host": "Windows",
+    "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics",
+    "physical_cores": 8,
+    "logical_processors": 16,
+    "docker_memory_observed": "3.595 GiB",
+    "omp_threads": 4,
+    "mkl_threads": 4,
+    "torch_threads_observed": 4,
+    "torch_interop_threads_observed": 16
+  },
+  "input_sha256": "0a2f3047f0ee3ec0ee5862e811e017ee9cd1ffa14aa427171f3e03743f413f9e",
+  "query_image_sha256": "703ab241bbc1800eb70ee9a08898954be0090655383e3a9263b3da840ca37358",
+  "source_working_bytes_sha256": {
+    "backend/app/main.py": "4eaa150e31776bfcf0c29aad36e70a4e36818e90f37cce6a8b3c775a4b1bf5d5",
+    "backend/app/services/text_search_runtime.py": "e8d5c195926c7c48a03193a5267957efb2eaebdf0839dbfad9febb9ded8f34c5",
+    "backend/app/services/image_search_runtime.py": "18033772e9a117656709f133dd9c8f423a98b73c2cc9796681a638c5d294657c",
+    "backend/tests/unit/test_search_runtime_warmup.py": "c2e11f5acc5158942edb1382307f3220d1609e5ea4a54f3d522a55c31b83de6f",
+    "backend/tests/unit/test_search_database_bootstrap.py": "e81d78e890a964e5ffd7d8c137d601691d1edcbbddd652fc08da454db8b091e0"
+  },
+  "runs": {
+    "baseline01": {
+      "candidate": "base",
+      "report_sha256": "07cbd38140c6e5bafca24d61e4c68cc1b9d0cbb1e7a0ed678dd11286cd294520",
+      "report_stats": {
+        "startTime": "2026-11-29T10:34:58.201Z",
+        "duration": 92198.11899999999,
+        "expected": 14,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "backend_log_sha256": "472aabd5724a3c0e5aa61e65a9c7d2a631ae6e3d8e5f9e54891ac59afb189289",
+      "first_search": {
+        "text": {
+          "timestamp": "2026-11-29T10:35:19.298208+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "03ec2569-642a-4c3d-a21a-ec2ea9b043f0",
+          "method": "POST",
+          "route": "/api/v1/search/text",
+          "status": 200,
+          "duration_ms": 15310.404,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        },
+        "image": {
+          "timestamp": "2026-11-29T10:35:52.860068+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "969755ff-b997-439f-b42f-ba577bf7cc24",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 25374.265,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [],
+      "audit": {
+        "status": "persistence_verified",
+        "report_sha256": "07cbd38140c6e5bafca24d61e4c68cc1b9d0cbb1e7a0ed678dd11286cd294520",
+        "stats": {
+          "startTime": "2026-11-29T10:34:58.201Z",
+          "duration": 92198.11899999999,
+          "expected": 14,
+          "skipped": 0,
+          "unexpected": 2,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "nginx exposes the live feedback OpenAPI contract",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1751
+              }
+            ]
+          },
+          {
+            "title": "text retrieval, pagination, detail and back use real metadata",
+            "project": "stack-desktop",
+            "status": "unexpected",
+            "attempts": [
+              {
+                "status": "failed",
+                "duration_ms": 17229
+              }
+            ]
+          },
+          {
+            "title": "text AND filters and empty state",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4210
+              }
+            ]
+          },
+          {
+            "title": "image retrieval, pagination, detail and back retain the image",
+            "project": "stack-desktop",
+            "status": "unexpected",
+            "attempts": [
+              {
+                "status": "failed",
+                "duration_ms": 16289
+              }
+            ]
+          },
+          {
+            "title": "image AND filters and empty state",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 11975
+              }
+            ]
+          },
+          {
+            "title": "text UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4031
+              }
+            ]
+          },
+          {
+            "title": "image UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2589
+              }
+            ]
+          },
+          {
+            "title": "direct API feedback and invalid input use real endpoints",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 962
+              }
+            ]
+          },
+          {
+            "title": "nginx exposes the live feedback OpenAPI contract",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1309
+              }
+            ]
+          },
+          {
+            "title": "text retrieval, pagination, detail and back use real metadata",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4105
+              }
+            ]
+          },
+          {
+            "title": "text AND filters and empty state",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2045
+              }
+            ]
+          },
+          {
+            "title": "image retrieval, pagination, detail and back retain the image",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4046
+              }
+            ]
+          },
+          {
+            "title": "image AND filters and empty state",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 3166
+              }
+            ]
+          },
+          {
+            "title": "text UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2044
+              }
+            ]
+          },
+          {
+            "title": "image UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1784
+              }
+            ]
+          },
+          {
+            "title": "direct API feedback and invalid input use real endpoints",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 951
+              }
+            ]
+          }
+        ],
+        "observed_search_events_verified": 18,
+        "feedback_receipts_verified": 6,
+        "database_counts": {
+          "assets": 200,
+          "search_events": 121,
+          "feedbacks": 22
+        },
+        "qdrant": {
+          "collection": "issue149_7419c6ca20524df5998c7f2d3e185935",
+          "point_count": 200,
+          "payload_versions_verified": true
+        },
+        "receipt_ids": [
+          "84edcefb-7ea7-4787-a9fe-de90fc7b117f",
+          "241a0796-62d4-4801-a056-21f763a0c442",
+          "f8ea41c1-9fc9-4f7a-a392-92e16e48bb20",
+          "cd056d21-8185-4e65-a99b-eda179280e5b",
+          "05a89305-4ed2-49e9-af59-f8b3e1a5fddb",
+          "cdc62a98-7d8c-4bc4-9f32-f6c5c127794b"
+        ],
+        "note": "Audit persistence không biến E2E thất bại thành đạt."
+      },
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "profile01": {
+      "candidate": "base",
+      "report_sha256": "cb256fae731dac93012fc41e83e58c2bcd63ee973a219684c219a1bb954a18b9",
+      "report_stats": {
+        "startTime": "2026-11-29T10:43:03.040Z",
+        "duration": 42440.024000000005,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "backend_log_sha256": "c78b043b7bfcde8efbb56a9dadedf04300870aa9774fb3d898b96eb591e6babc",
+      "first_search": {
+        "text": {
+          "timestamp": "2026-11-29T10:43:23.943633+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "7935c143-fb9a-4666-9480-d29b39a6e145",
+          "method": "POST",
+          "route": "/api/v1/search/text",
+          "status": 200,
+          "duration_ms": 16726.675,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        },
+        "image": {
+          "timestamp": "2026-11-29T10:43:51.311938+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "9efdc1f2-fe57-4fe4-8d4b-c241ef385a5d",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 23106.687,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 28.463,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 15,
+          "major_faults": 0,
+          "cpu_s": 0.006,
+          "max_rss_kib": 393464
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 32.435,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 7,
+          "major_faults": 0,
+          "cpu_s": 0.004,
+          "max_rss_kib": 393464
+        },
+        {
+          "diagnostic": "CLIPEncoder.__init__",
+          "elapsed_ms": 12807.592,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 11125,
+          "major_faults": 14,
+          "cpu_s": 2.324,
+          "max_rss_kib": 530304
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 14.104,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.003,
+          "max_rss_kib": 530304
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 32.128,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.003,
+          "max_rss_kib": 530304
+        },
+        {
+          "diagnostic": "CLIPEncoder.__init__",
+          "elapsed_ms": 12671.019,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 7708,
+          "major_faults": 0,
+          "cpu_s": 2.226,
+          "max_rss_kib": 558196
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 96.142,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.056,
+          "max_rss_kib": 558196
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_text",
+          "elapsed_ms": 10716.414,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 2543,
+          "major_faults": 998,
+          "cpu_s": 6.411,
+          "max_rss_kib": 616160
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 62.174,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.02,
+          "max_rss_kib": 616160
+        },
+        {
+          "diagnostic": "QdrantClient.query_points",
+          "elapsed_ms": 186.767,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 4,
+          "major_faults": 0,
+          "cpu_s": 0.12,
+          "max_rss_kib": 616160
+        },
+        {
+          "diagnostic": "app.services.text_search.execute_search",
+          "elapsed_ms": 446.706,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 494,
+          "major_faults": 0,
+          "cpu_s": 0.193,
+          "max_rss_kib": 626956
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 27.208,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.009,
+          "max_rss_kib": 626956
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 22341.248,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 6297,
+          "major_faults": 2519,
+          "cpu_s": 8.009,
+          "max_rss_kib": 980336
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 111.056,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.054,
+          "max_rss_kib": 980336
+        },
+        {
+          "diagnostic": "QdrantClient.query_points",
+          "elapsed_ms": 110.032,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 12,
+          "major_faults": 0,
+          "cpu_s": 0.056,
+          "max_rss_kib": 981576
+        },
+        {
+          "diagnostic": "app.services.text_search.execute_search",
+          "elapsed_ms": 261.526,
+          "thread": "AnyIO worker thread",
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 122,
+          "major_faults": 0,
+          "cpu_s": 0.215,
+          "max_rss_kib": 982104
+        }
+      ],
+      "audit": null,
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "after01": {
+      "candidate": "warmup_only",
+      "report_sha256": "910be3dfd0712c9324c100b630e0a0686644b73149fc076c9f2c4014ddb1a070",
+      "report_stats": {
+        "startTime": "2026-11-29T10:50:38.184Z",
+        "duration": 148069.747,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "backend_log_sha256": "7b9b7bf18c359a189f6ba9225941553789de347008c2ec60b7d54c1c93272bb9",
+      "first_search": {
+        "text": {
+          "timestamp": "2026-11-29T10:50:59.813952+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "c9605e03-14e2-467d-aa4b-86457d531842",
+          "method": "POST",
+          "route": "/api/v1/search/text",
+          "status": 200,
+          "duration_ms": 13304.057,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        },
+        "image": {
+          "timestamp": "2026-11-29T10:51:14.199296+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "b3f66afa-8ab7-43ac-99b8-128cea510ac4",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 3646.874,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [],
+      "audit": {
+        "status": "persistence_verified",
+        "report_sha256": "910be3dfd0712c9324c100b630e0a0686644b73149fc076c9f2c4014ddb1a070",
+        "stats": {
+          "startTime": "2026-11-29T10:50:38.184Z",
+          "duration": 148069.747,
+          "expected": 16,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "nginx exposes the live feedback OpenAPI contract",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2308
+              }
+            ]
+          },
+          {
+            "title": "text retrieval, pagination, detail and back use real metadata",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 21743
+              }
+            ]
+          },
+          {
+            "title": "text AND filters and empty state",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 3491
+              }
+            ]
+          },
+          {
+            "title": "image retrieval, pagination, detail and back retain the image",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 7607
+              }
+            ]
+          },
+          {
+            "title": "image AND filters and empty state",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 3087
+              }
+            ]
+          },
+          {
+            "title": "text UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4704
+              }
+            ]
+          },
+          {
+            "title": "image UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 8390
+              }
+            ]
+          },
+          {
+            "title": "direct API feedback and invalid input use real endpoints",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2422
+              }
+            ]
+          },
+          {
+            "title": "nginx exposes the live feedback OpenAPI contract",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1505
+              }
+            ]
+          },
+          {
+            "title": "text retrieval, pagination, detail and back use real metadata",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 5764
+              }
+            ]
+          },
+          {
+            "title": "text AND filters and empty state",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2497
+              }
+            ]
+          },
+          {
+            "title": "image retrieval, pagination, detail and back retain the image",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 9807
+              }
+            ]
+          },
+          {
+            "title": "image AND filters and empty state",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 14702
+              }
+            ]
+          },
+          {
+            "title": "text UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 5456
+              }
+            ]
+          },
+          {
+            "title": "image UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 3997
+              }
+            ]
+          },
+          {
+            "title": "direct API feedback and invalid input use real endpoints",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1180
+              }
+            ]
+          }
+        ],
+        "observed_search_events_verified": 22,
+        "feedback_receipts_verified": 6,
+        "database_counts": {
+          "assets": 200,
+          "search_events": 118,
+          "feedbacks": 22
+        },
+        "qdrant": {
+          "collection": "issue149_7419c6ca20524df5998c7f2d3e185935",
+          "point_count": 200,
+          "payload_versions_verified": true
+        },
+        "receipt_ids": [
+          "c3bfba93-58e7-4c7e-ac9a-08155e8613b4",
+          "40792103-64cd-445a-8250-f5878a1e222f",
+          "c9a5eee7-3653-4720-83de-81359146a60e",
+          "08b8329d-4d26-41f4-89ef-ca1b4ba64233",
+          "2d8452f4-d9ff-4596-8485-e2891275f26b",
+          "213a5655-66c3-4ae7-8457-bf4fb9cc8893"
+        ],
+        "note": "Audit persistence không biến E2E thất bại thành đạt."
+      },
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "after02": {
+      "candidate": "warmup_only",
+      "report_sha256": "04debab21e66ece55692f12aeeb7bed5c8c6f454a12a54e7af46148d98099da5",
+      "report_stats": {
+        "startTime": "2026-11-29T10:58:02.761Z",
+        "duration": 47836.323,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "backend_log_sha256": "fa5bdba1cb422cd3fcdb90f55f39fa2de7b1259df549316addfcba6f02bfc865",
+      "first_search": {
+        "text": null,
+        "image": {
+          "timestamp": "2026-11-29T10:58:41.395186+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "9d746f45-958d-4f38-aaf9-f4e2618f433c",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 19800.126,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [],
+      "audit": null,
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "profile02": {
+      "candidate": "warmup_only",
+      "report_sha256": "b3a1b6a13e9e20321807768c88902438bfe73197da6fdcc016c4eb8e996656e8",
+      "report_stats": {
+        "startTime": "2026-11-29T11:04:13.715Z",
+        "duration": 23273.477,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "backend_log_sha256": "4db87fe1b6c4156813ce7c82d9bb6f03614eca8f4070887858e91a3b7e61015f",
+      "first_search": {
+        "text": null,
+        "image": {
+          "timestamp": "2026-11-29T11:04:32.092942+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "ea05bf33-cf6c-40d3-a1b5-beb3ba11eb89",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 13761.092,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 38.619,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 15,
+          "major_faults": 0,
+          "cpu_s": 0.006,
+          "max_rss_kib": 392776
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 28.599,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 8,
+          "major_faults": 0,
+          "cpu_s": 0.004,
+          "max_rss_kib": 392776
+        },
+        {
+          "diagnostic": "CLIPEncoder.__init__",
+          "elapsed_ms": 12361.384,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 10978,
+          "major_faults": 14,
+          "cpu_s": 2.464,
+          "max_rss_kib": 529192
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_text",
+          "elapsed_ms": 6355.059,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 2212,
+          "major_faults": 1348,
+          "cpu_s": 6.446,
+          "max_rss_kib": 583280
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 18.088,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.004,
+          "max_rss_kib": 583280
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 21.114,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.002,
+          "max_rss_kib": 583280
+        },
+        {
+          "diagnostic": "CLIPEncoder.__init__",
+          "elapsed_ms": 9161.901,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 7529,
+          "major_faults": 0,
+          "cpu_s": 2.246,
+          "max_rss_kib": 706612
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 12076.72,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 5619,
+          "major_faults": 2524,
+          "cpu_s": 6.227,
+          "max_rss_kib": 968520
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 353.348,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.189,
+          "max_rss_kib": 968520
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 3876.885,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 500,
+          "major_faults": 0,
+          "cpu_s": 12.361,
+          "max_rss_kib": 971188
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 136.446,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.05,
+          "max_rss_kib": 971188
+        },
+        {
+          "diagnostic": "QdrantClient.query_points",
+          "elapsed_ms": 355.178,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 2,
+          "major_faults": 0,
+          "cpu_s": 0.265,
+          "max_rss_kib": 971188
+        },
+        {
+          "diagnostic": "app.services.text_search.execute_search",
+          "elapsed_ms": 400.908,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 223,
+          "major_faults": 0,
+          "cpu_s": 0.277,
+          "max_rss_kib": 980268
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 48.377,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.017,
+          "max_rss_kib": 980268
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 1121.016,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 431,
+          "major_faults": 0,
+          "cpu_s": 4.028,
+          "max_rss_kib": 982116
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 28.578,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.035,
+          "max_rss_kib": 982116
+        },
+        {
+          "diagnostic": "QdrantClient.query_points",
+          "elapsed_ms": 64.192,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 4,
+          "major_faults": 0,
+          "cpu_s": 0.013,
+          "max_rss_kib": 982380
+        },
+        {
+          "diagnostic": "app.services.text_search.execute_search",
+          "elapsed_ms": 40.965,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 140104031688384,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 17,
+          "major_faults": 0,
+          "cpu_s": 0.031,
+          "max_rss_kib": 982380
+        }
+      ],
+      "audit": null,
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "profile03": {
+      "candidate": "warmup_only",
+      "report_sha256": "f3a1a015de980b8ca308842d6834c1fee01e8b81789825d00badc76ee0391cfc",
+      "report_stats": {
+        "startTime": "2026-11-29T11:09:10.744Z",
+        "duration": 37046.878,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "backend_log_sha256": "4e1293d7ce2d414efca6e7babe346fbbc21b18d7520186791fe985ffaaedfddc",
+      "first_search": {
+        "text": null,
+        "image": {
+          "timestamp": "2026-11-29T11:09:22.290969+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "13c4e107-0868-4436-89b4-42fc6e3e3fc1",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 5606.936,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 34.245,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 14,
+          "major_faults": 0,
+          "cpu_s": 0.005,
+          "max_rss_kib": 391964
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 27.237,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 9,
+          "major_faults": 0,
+          "cpu_s": 0.004,
+          "max_rss_kib": 391964
+        },
+        {
+          "diagnostic": "CLIPEncoder.__init__",
+          "elapsed_ms": 11537.651,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 17082,
+          "major_faults": 14,
+          "cpu_s": 2.275,
+          "max_rss_kib": 529108
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_text",
+          "elapsed_ms": 6086.88,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 2221,
+          "major_faults": 1371,
+          "cpu_s": 6.289,
+          "max_rss_kib": 586244
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 18.345,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.003,
+          "max_rss_kib": 586244
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 25.382,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.003,
+          "max_rss_kib": 586244
+        },
+        {
+          "diagnostic": "CLIPEncoder.__init__",
+          "elapsed_ms": 10290.335,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 13888,
+          "major_faults": 0,
+          "cpu_s": 2.442,
+          "max_rss_kib": 709704
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 14694.741,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 5624,
+          "major_faults": 2516,
+          "cpu_s": 6.334,
+          "max_rss_kib": 968320
+        },
+        {
+          "diagnostic": "app.api.image_upload._verify_image",
+          "elapsed_ms": 155.103,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 21,
+          "major_faults": 0,
+          "cpu_s": 0.155,
+          "max_rss_kib": 969704
+        },
+        {
+          "diagnostic": "app.api.image_upload.read_validated_image",
+          "elapsed_ms": 166.235,
+          "thread_native_id": 1
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 86.578,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.05,
+          "max_rss_kib": 969704
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 1241.851,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 500,
+          "major_faults": 0,
+          "cpu_s": 4.313,
+          "max_rss_kib": 972248
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 29.122,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.008,
+          "max_rss_kib": 972248
+        },
+        {
+          "diagnostic": "QdrantClient.query_points",
+          "elapsed_ms": 172.102,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.096,
+          "max_rss_kib": 972248
+        },
+        {
+          "diagnostic": "app.db.session.create_db_engine",
+          "elapsed_ms": 3298.487,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 349,
+          "major_faults": 0,
+          "cpu_s": 3.319,
+          "max_rss_kib": 976380
+        },
+        {
+          "diagnostic": "app.services.text_search.execute_search",
+          "elapsed_ms": 295.628,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 65,
+          "major_faults": 0,
+          "cpu_s": 0.211,
+          "max_rss_kib": 978316
+        },
+        {
+          "diagnostic": "app.api.image_upload._verify_image",
+          "elapsed_ms": 10.645,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.011,
+          "max_rss_kib": 978316
+        },
+        {
+          "diagnostic": "app.api.image_upload.read_validated_image",
+          "elapsed_ms": 11.677,
+          "thread_native_id": 1
+        },
+        {
+          "diagnostic": "QdrantClient.get_collection",
+          "elapsed_ms": 7.656,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.003,
+          "max_rss_kib": 978316
+        },
+        {
+          "diagnostic": "CLIPEncoder.encode_images",
+          "elapsed_ms": 743.645,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 431,
+          "major_faults": 0,
+          "cpu_s": 2.716,
+          "max_rss_kib": 979900
+        },
+        {
+          "diagnostic": "QdrantClient.count",
+          "elapsed_ms": 4.927,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "cpu_s": 0.003,
+          "max_rss_kib": 979900
+        },
+        {
+          "diagnostic": "QdrantClient.query_points",
+          "elapsed_ms": 36.617,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 3,
+          "major_faults": 0,
+          "cpu_s": 0.051,
+          "max_rss_kib": 979900
+        },
+        {
+          "diagnostic": "app.services.text_search.execute_search",
+          "elapsed_ms": 41.604,
+          "thread": "AnyIO worker thread",
+          "thread_ident": 139711009314496,
+          "thread_native_id": 28,
+          "torch_threads": 4,
+          "torch_interop_threads": 16,
+          "minor_faults": 12,
+          "major_faults": 0,
+          "cpu_s": 0.035,
+          "max_rss_kib": 979900
+        }
+      ],
+      "audit": null,
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "after03": {
+      "candidate": "warmup_and_driver_lifespan",
+      "report_sha256": "00facfa2ac680c3d78fc58bd5d893c69ffed5e8d7e7212e91505b78a5b4745b4",
+      "report_stats": {
+        "startTime": "2026-11-29T11:20:27.170Z",
+        "duration": 54642.321,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "backend_log_sha256": "dd6fda51b82d50ec32023deceacca0b448905ae7e424ca92692bf48cd9075e15",
+      "first_search": {
+        "text": {
+          "timestamp": "2026-11-29T11:20:40.636666+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "8a5828d8-7981-4e7e-b3ee-07ea7ec1210f",
+          "method": "POST",
+          "route": "/api/v1/search/text",
+          "status": 200,
+          "duration_ms": 2562.329,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        },
+        "image": {
+          "timestamp": "2026-11-29T11:20:49.148147+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "b5171d62-3078-4bb4-9eb2-062e689f2aa8",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 2339.273,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [],
+      "audit": {
+        "status": "persistence_verified",
+        "report_sha256": "00facfa2ac680c3d78fc58bd5d893c69ffed5e8d7e7212e91505b78a5b4745b4",
+        "stats": {
+          "startTime": "2026-11-29T11:20:27.170Z",
+          "duration": 54642.321,
+          "expected": 16,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "cases": [
+          {
+            "title": "nginx exposes the live feedback OpenAPI contract",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 6910
+              }
+            ]
+          },
+          {
+            "title": "text retrieval, pagination, detail and back use real metadata",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 7180
+              }
+            ]
+          },
+          {
+            "title": "text AND filters and empty state",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2616
+              }
+            ]
+          },
+          {
+            "title": "image retrieval, pagination, detail and back retain the image",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 5221
+              }
+            ]
+          },
+          {
+            "title": "image AND filters and empty state",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 3240
+              }
+            ]
+          },
+          {
+            "title": "text UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2053
+              }
+            ]
+          },
+          {
+            "title": "image UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1684
+              }
+            ]
+          },
+          {
+            "title": "direct API feedback and invalid input use real endpoints",
+            "project": "stack-desktop",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1033
+              }
+            ]
+          },
+          {
+            "title": "nginx exposes the live feedback OpenAPI contract",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1498
+              }
+            ]
+          },
+          {
+            "title": "text retrieval, pagination, detail and back use real metadata",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4297
+              }
+            ]
+          },
+          {
+            "title": "text AND filters and empty state",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2591
+              }
+            ]
+          },
+          {
+            "title": "image retrieval, pagination, detail and back retain the image",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 4271
+              }
+            ]
+          },
+          {
+            "title": "image AND filters and empty state",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 2487
+              }
+            ]
+          },
+          {
+            "title": "text UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1590
+              }
+            ]
+          },
+          {
+            "title": "image UI feedback is accepted by PostgreSQL mode",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 1317
+              }
+            ]
+          },
+          {
+            "title": "direct API feedback and invalid input use real endpoints",
+            "project": "stack-mobile",
+            "status": "expected",
+            "attempts": [
+              {
+                "status": "passed",
+                "duration_ms": 581
+              }
+            ]
+          }
+        ],
+        "observed_search_events_verified": 22,
+        "feedback_receipts_verified": 6,
+        "database_counts": {
+          "assets": 200,
+          "search_events": 147,
+          "feedbacks": 28
+        },
+        "qdrant": {
+          "collection": "issue149_7419c6ca20524df5998c7f2d3e185935",
+          "point_count": 200,
+          "payload_versions_verified": true
+        },
+        "receipt_ids": [
+          "61cb28f0-7d5e-4024-b305-11122ba0e0f6",
+          "0945d107-ee5d-4c7d-be0b-d76888cf7e94",
+          "920e1de5-7b98-4f88-8b86-faf826720c86",
+          "a4990846-d4f4-4d74-9ea9-55007e042619",
+          "0a08aa6e-bcbd-476c-bd53-c242ca49f121",
+          "f3956f22-26dc-452a-9f87-c9fe29b92302"
+        ],
+        "note": "Audit persistence không biến E2E thất bại thành đạt."
+      },
+      "events_only_audit": null,
+      "full_suite_audit_attempt": null
+    },
+    "after04": {
+      "candidate": "warmup_and_driver_lifespan",
+      "report_sha256": "c2a3b7744d5640a06cdf17655b937287ecf8742be58eded18e068b528db51a7b",
+      "report_stats": {
+        "startTime": "2026-11-29T11:26:46.605Z",
+        "duration": 11862.856,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "backend_log_sha256": "364f65e8dd786655dc5dcf63f959c8b1e59a12c941dc9f66e0f6a0dc38067862",
+      "first_search": {
+        "text": null,
+        "image": {
+          "timestamp": "2026-11-29T11:26:56.136973+00:00",
+          "event": "request.completed",
+          "component": "app.request",
+          "request_id": "3356f699-9e4c-46b7-9495-3066905b6485",
+          "method": "POST",
+          "route": "/api/v1/search/image",
+          "status": 200,
+          "duration_ms": 5978.562,
+          "error_code": null,
+          "stage": null,
+          "outcome": "completed",
+          "level": "INFO"
+        }
+      },
+      "stage_timings": [],
+      "audit": null,
+      "events_only_audit": {
+        "status": "image_search_events_verified",
+        "read_only": true,
+        "search_events_verified": 2,
+        "feedback_receipts_checked": 0,
+        "scope": "Focused image-first test; full-suite auditor requires receipts and is not applicable.",
+        "report_sha256": "c2a3b7744d5640a06cdf17655b937287ecf8742be58eded18e068b528db51a7b",
+        "event_ids": [
+          "5800774e-9569-4c43-8b1a-abd62448b767",
+          "b012ed68-c1c9-4c0d-99e0-d8896b78e70b"
+        ]
+      },
+      "full_suite_audit_attempt": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "reason": "Original full-suite auditor requires feedback receipts; focused image-first test has none."
+      }
+    }
+  },
+  "limits": [
+    "Fresh backend processes; no global/host filesystem cache flush.",
+    "Final candidate: one full after suite and one focused image-first test after a separate restart.",
+    "Warmup-only failed on a separate restart; all intermediate observations retained.",
+    "UI relevance=true only; relevance=false receipts came from direct API tests.",
+    "Measurements predate publication; working_tree_dirty describes measurement provenance. GitHub CI/review/merge are tracked separately on the branch PR.",
+    "Large first-inference page-fault counts observed; no claim that all delay is CPU or disk IO.",
+    "Uncontrolled background load; host backend unit tests overlapped the final full E2E run. Not a benchmark."
+  ]
+}

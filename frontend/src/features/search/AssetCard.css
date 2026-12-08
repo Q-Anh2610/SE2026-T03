@@ -1,0 +1,61 @@
+.asset-card { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 0 0 16px; border: 0; border-radius: var(--radius-lg); box-shadow: 0 2px 4px rgb(0 0 0 / .05); background: transparent; }
+.asset-preview { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: radial-gradient(120% 90% at 50% 30%, var(--surface), var(--preview)); }
+.asset-preview img { width: 100%; height: 100%; padding: 8%; object-fit: contain; }
+.rank { position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px; background: var(--surface); font-size: 12px; font-weight: 600; box-shadow: var(--shadow); }
+.preview-caption { padding: 0 12px; color: var(--muted); font-size: 13px; text-align: center; }
+.asset-content { display: grid; gap: 4px; min-width: 0; padding: 0 6px; }
+.asset-category { margin: 0; color: var(--accent-strong); font-size: 13px; font-weight: 600; }
+.asset-content h3 { margin: 0; }
+.asset-result-signal { margin-top: 4px; }
+.asset-result-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; color: var(--muted); font-size: 13px; list-style: none; }
+.asset-result-summary::-webkit-details-marker { display: none; }
+.asset-result-summary > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.asset-score { display: inline-flex; white-space: nowrap; gap: 6px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.asset-score strong { color: var(--ink); }
+.asset-result-details { padding: 8px 12px; border-radius: 12px; background: var(--wash); font-size: 13px; overflow-wrap: anywhere; }
+.asset-retrieval-sources { display: flex; flex-wrap: wrap; gap: 6px; }
+.asset-retrieval-sources span { padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; }
+.retrieval-note { margin: 8px 0 0; }
+.asset-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
+.asset-open-detail { min-height: 40px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-size: 13px; font-weight: 600; }
+.asset-open-detail:hover { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--accent-strong); }
+.asset-details { flex: 1 1 90px; min-width: 0; }
+.asset-details[open] { flex-basis: 100%; }
+.asset-details summary { display: list-item; padding: 10px 0; color: var(--muted); font-size: 13px; }
+.asset-description, .retrieval-source { margin: 4px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.asset-metadata { margin: 0 0 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.asset-metadata > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.asset-metadata dt { color: var(--muted); }
+.asset-metadata dd { margin: 0; overflow-wrap: anywhere; }
+.feedback-panel { flex: 1 0 100%; min-width: 0; margin: 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
+.feedback-panel legend { float: left; width: 100%; padding: 12px 0 8px; color: var(--muted); font-size: 13px; }
+.feedback-actions { display: flex; flex-wrap: wrap; clear: both; gap: 8px; }
+.feedback-choice { min-height: 36px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-size: 13px; }
+.feedback-choice:hover:not(:disabled) { background: var(--wash); }
+.feedback-panel:disabled .feedback-choice { opacity: .5; }
+.feedback-message { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.feedback-message--error { color: var(--error); }
+
+@media (max-width: 700px) {
+  .asset-card { padding-bottom: 12px; }
+  .asset-card > :not(.asset-preview) { margin-inline: 12px; }
+  .asset-content h3 { font-size: 15px; }
+  .asset-open-detail { width: 100%; padding: 0 10px; }
+  .feedback-choice { flex: 1 1 100%; padding: 0 8px; }
+}
+
+/* Product frame (same pattern as shop-base-ai ProductCard): borderless card, edge-to-edge image, lift on hover. */
+.asset-card > :not(.asset-preview) { margin-inline: 16px; }
+.asset-card, .discovery-tile { position: relative; isolation: isolate; transition: transform .2s, box-shadow .2s; }
+/* ::after is the card surface; ::before is a blurred rainbow behind it that shows on every edge. */
+.asset-card::after, .discovery-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--surface); }
+@property --glow-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.asset-card::before, .discovery-tile::before { content: ''; position: absolute; inset: -1px; z-index: -2; border-radius: inherit; background: conic-gradient(from var(--glow-angle), #ff3d6e, #ffb13d, #c6ff3d, #3dffb4, #3db8ff, #7a3dff, #ff3dd8, #ff3d6e); filter: blur(7px); opacity: 0; transition: opacity .3s ease; animation: glow-spin 4s linear infinite; animation-play-state: paused; pointer-events: none; }
+@keyframes glow-spin { to { --glow-angle: 360deg; } }
+.asset-preview img, .discovery-image-wrap img { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.asset-card:focus-within::before, .discovery-tile:focus-visible::before { opacity: .4; }
+@media (hover: hover) and (pointer: fine) {
+  .asset-card:hover, .discovery-tile:hover { transform: translateY(-4px); }
+  .asset-card:hover::before, .discovery-tile:hover::before { opacity: .45; animation-play-state: running; }
+  .asset-card:hover .asset-preview img, .discovery-tile:hover .discovery-image-wrap img { transform: scale(1.06); }
+}

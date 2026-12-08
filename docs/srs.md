@@ -1,245 +1,267 @@
-# SRS - Hệ thống 3D Asset Semantic Search
+# SRS — Hệ thống 3D Asset Semantic Search
 
-- Phiên bản tài liệu: 0.1 - dự thảo tuần 1.
-- Trạng thái: chờ nhóm review; mô tả yêu cầu, không xác nhận chức năng đã triển khai.
-- Phạm vi đầu việc: SRS và use cases; FastAPI skeleton, DB schema và API contract là các đầu việc riêng.
-- Nguồn nội dung: kế hoạch AI-04 phiên bản 1.0 ngày 08/10/2026, file AI04_Ke_hoach_nhom_5_thanh_vien.pdf.
-- Phạm vi bàn giao: Issue #1, tài liệu docs/srs.md.
-- Cách trình bày: các chức năng trong kế hoạch được diễn đạt thành yêu cầu và luồng use case. Các ngưỡng, chính sách hoặc quyết định chưa có trong PDF không được tự bổ sung thành yêu cầu đã chốt.
+- Phiên bản: **0.2 — cập nhật bản nộp W8**, ngày 03/12/2026; bổ sung bàn giao evaluation ngày 05/12 tại [#174](https://github.com/Q-Anh2610/SE2026-T03/issues/174), kế thừa [#172](https://github.com/Q-Anh2610/SE2026-T03/issues/172).
+- Source đối chiếu: develop `f0b9962e9288bb6762d96522fbfba8d9cb183d29`.
+- Nguồn yêu cầu ban đầu: kế hoạch AI-04 v1.0 ngày 08/10/2026; SRS W1 được giữ trong lịch sử Git. Bản W8 bổ sung quyết định đã triển khai từ code, contract, ADR và bằng chứng, không coi các chi tiết này là trích từ PDF.
+- Trạng thái: tài liệu đối chiếu hiện trạng, chờ review cho Issue #172; không xác nhận release `v1.0.0` hoặc nghiệm thu toàn M7. Số PR thực tế được bổ sung khi mở, không suy từ số Issue.
 
 ## 1. Mục đích và phạm vi
 
-Xây dựng ứng dụng web giúp người dùng tìm asset 3D bằng mô tả văn bản hoặc ảnh tham chiếu. Hệ thống truy xuất dựa trên ảnh preview và metadata, trả kết quả xếp hạng, hỗ trợ lọc, xem chi tiết và gửi phản hồi độ phù hợp. Nhóm có pipeline nhập dữ liệu theo batch và benchmark tái lập để đánh giá chất lượng, hiệu năng và lựa chọn cấu hình.
+Ứng dụng web giúp tìm asset 3D bằng mô tả hoặc ảnh tham chiếu, dựa trên ảnh preview
+và metadata. Người dùng xem kết quả xếp hạng, lọc thuộc tính, mở chi tiết và gửi
+feedback phù hợp/không phù hợp. Nhóm vận hành ingestion theo batch, index có
+phiên bản và evaluation tái lập. [ROADMAP](../ROADMAP.md) là kế hoạch tổng thể;
+[kiến trúc](architecture/system-overview.md) giải thích implementation hiện có.
 
-MVP gồm text search, image search, filters, chi tiết asset, giải thích kết quả, feedback, ingestion/status và evaluation/versioning. Tìm kiếm công khai không bắt buộc đăng nhập; chức năng nhập dữ liệu được giới hạn cho quản trị.
+MVP đã có các đường code text/image search, asset list/detail, explanation,
+feedback PostgreSQL, jobs/status và reindex có kiểm soát. Khả năng chạy thật
+phụ thuộc cấu hình, metadata và index/model cache tương thích; route tồn tại
+không tự chứng minh dependency đã sẵn sàng. Mặc định phát triển/Compose dùng
+search mock và feedback RAM, **không phải semantic stack đã nạp dữ liệu**.
 
-Ngoài MVP: sinh mesh 3D, huấn luyện foundation model, phân tích hình học trực tiếp. Viewer GLB tương tác, nhiều góc render và caption tự động là mở rộng; chi tiết asset trong MVP chỉ cần preview và metadata.
+Ngoài phạm vi bản này: sinh mesh, huấn luyện model từ đầu, phân tích hình học,
+viewer GLB tương tác, multi-view, tự sinh caption, tài khoản/role/SSO và tự động
+activate index mới. Chi tiết asset hiện là preview 2D và metadata, không phải
+trình xem mesh 3D. SigLIP 2 có mã/thử nghiệm riêng nhưng không là default API.
 
-## 2. Thuật ngữ và tác nhân
+## 2. Thuật ngữ, tác nhân và quyền
 
-| Thuật ngữ | Ý nghĩa |
+| Thuật ngữ | Nghĩa trong hệ thống |
 |---|---|
-| Asset | Một đối tượng 3D có ID ổn định, metadata và ảnh preview |
-| Semantic search | Tìm theo ý nghĩa/tương đồng của truy vấn với dữ liệu đã lập chỉ mục |
-| Ingestion | Đọc nguồn, chuẩn hóa, kiểm tra ảnh, tạo embedding và lập chỉ mục |
-| Search event | Bản ghi một lần tìm kiếm, gắn truy vấn, filters và phiên bản cấu hình |
-| Top K | Tối đa K asset duy nhất theo thứ hạng; có thể ít hơn nếu không đủ kết quả |
-| p50 / p95 | Phân vị 50% / 95% của thời gian phản hồi đo được |
+| Asset | Một đối tượng có `asset_id` ổn định, nguồn, metadata và preview nếu có |
+| Candidate window | Tối đa 200 asset sau lọc/dedup dùng để phân trang search; không phải tổng toàn thư viện |
+| Search event | Một request search thành công đã commit, gồm truy vấn, filters, IDs của trang kết quả và versions |
+| Feedback | Boolean relevance của một asset thuộc đúng trang kết quả event; khác nhãn benchmark 0/1/2 |
+| Snapshot / index version | Định danh dữ liệu và index; không đồng nhất với Git SHA của source hoặc ID event |
+| p50/p95 | Phân vị latency với phạm vi đo, mẫu, máy và cold/warm được công bố |
 
-| Tác nhân | Nhu cầu và quyền |
+| Tác nhân | Quyền / cách thao tác |
 |---|---|
-| Người tìm kiếm | Nhập text/ảnh, lọc, xem chi tiết và gửi feedback |
-| Quản trị viên | Chạy batch được kiểm soát, xem trạng thái/lỗi và retry |
-| Thành viên đánh giá | Chạy benchmark theo dataset, nhãn và cấu hình cố định |
+| Người tìm kiếm | Search, filters, detail, feedback công khai; không có bước đăng nhập |
+| Người vận hành | Chạy CLI ingestion/indexing bằng quyền máy; GET jobs và POST reindex cần `X-Admin-Key` |
+| Thành viên evaluation | Chạy runner trên inputs/model/index đúng pins; không tự thay runtime phục vụ |
+
+Admin API dùng khóa local/nội bộ tối thiểu 32 ký tự, không phải hệ thống phân
+quyền theo người dùng. Không cấu hình key trả 503; thiếu/sai key trả 403.
+Không đưa key vào Git, URL hoặc bundle frontend. Ingestion chưa có HTTP upload
+dataset tùy ý. Xem [jobs contract](contracts/jobs-status-w5.md).
 
 ## 3. Bối cảnh và dữ liệu
 
-Định hướng của kế hoạch: React + TypeScript, FastAPI, PostgreSQL, Qdrant và lưu trữ file local; môi trường tái lập bằng Docker Compose. PostgreSQL là nguồn metadata nghiệp vụ; payload Qdrant cần đồng bộ khi cập nhật. Các định hướng này không thay thế API contract hoặc ADR.
+React/TypeScript gọi FastAPI qua HTTP; PostgreSQL giữ metadata và lịch sử nghiệp
+vụ, Qdrant giữ vectors/payload cho retrieval. Preview/model cache/storage nằm
+ngoài Git; đường dẫn local không được coi là URL công khai. API chỉ xuất URL
+HTTP(S) hợp lệ; chưa có route phục vụ file preview/model local.
 
-Dataset chính là Objaverse subset: bắt đầu với manifest 200 asset; mục tiêu mở rộng 1.000-3.000 asset đã kiểm tra trong một miền được nhóm chọn. ABO là phương án dữ liệu thay thế được kế hoạch nêu. Mỗi asset phải có nguồn/license rõ, preview dùng được và metadata hữu ích trước khi được công bố searchable.
+Dataset là Objaverse subset miền nội thất. Phân biệt sample setup 5 asset,
+candidate benchmark `home-interior-clear-200-v3` gồm 200 asset và snapshot 354
+asset của các lượt tích hợp trước. Không thay lẫn snapshot chỉ vì chạy được.
+Mục tiêu kế hoạch mở rộng 1.000–3.000 asset chưa được xác nhận bởi các báo cáo
+200/354 asset; không dùng mục tiêu đó như quy mô đã nghiệm thu.
 
-Metadata tối thiểu: asset_id, source, source_id, source_url, author, license, name, description, tags, category, thumbnail_path, model_path nếu có, formats, face_count nếu biết, checksum, ingestion_status, model_version và index_version. Thuộc tính thiếu để null; không suy đoán license, số mặt, vật liệu hoặc rigging từ ảnh.
+Asset giữ source/source_id/source_url/author/license, name/description/tags,
+category/formats/face_count, thumbnail/model path, checksum, ingestion status,
+model/index version và timestamps. Trường thiếu giữ null hoặc mảng rỗng theo
+schema; không suy license, số mặt hoặc vật liệu từ ảnh. Nguồn/license thiếu
+không tự thành quyền phân phối. Xem [dataset sample/provenance](guides/dataset-sample-142.md).
 
-Baseline ban đầu là CLIP. SigLIP 2 và E5 + RRF là cấu hình thử nghiệm được lựa chọn theo benchmark. Không so/cộng trực tiếp vector từ các không gian không tương thích; không trộn embedding các phiên bản trong cùng index phục vụ tìm kiếm.
+## 4. Yêu cầu chức năng và quy tắc hiện hành
 
-## 4. Yêu cầu chức năng
+Giữ FR-01 đến FR-11 từ SRS W1 để truy vết; thêm FR-12 cho reindex đã triển khai.
+Các tiêu chí dưới đây mô tả hành vi cần duy trì, không phải tự tích toàn bộ tests.
 
-Các yêu cầu dưới đây diễn đạt các chức năng trong PDF thành tiêu chí kiểm chứng. Không bổ sung giới hạn số hoặc chính sách ngoài kế hoạch.
-
-| ID | Yêu cầu | Tiêu chí nghiệm thu |
+| ID | Yêu cầu / tiêu chí kiểm chứng | Nguồn implementation/contract |
 |---|---|---|
-| FR-01 | Tìm asset bằng văn bản cùng filters và K | Truy vấn hợp lệ trả tối đa K asset duy nhất, có thứ hạng; truy vấn rỗng bị từ chối |
-| FR-02 | Tìm bằng ảnh upload cùng filters và K | Ảnh hợp lệ được mã hóa để tìm trong preview index; ảnh hỏng/sai định dạng/quá giới hạn bị từ chối có thông báo |
-| FR-03 | Lọc category, license, formats và khoảng face_count có dữ liệu | Kết quả đáp ứng filters trên thuộc tính có dữ liệu; không suy đoán giá trị thiếu |
-| FR-04 | Hiển thị kết quả và trạng thái UI | Có loading, empty và error riêng; mỗi kết quả có ID, tên, thumbnail, thứ hạng và dữ liệu đủ để mở chi tiết |
-| FR-05 | Xem chi tiết asset | Hiển thị preview, metadata, tags, nguồn, tác giả/license, định dạng và face_count nếu có; giá trị thiếu được ghi chưa có thông tin; ID không tồn tại có lỗi rõ |
-| FR-06 | Giải thích kết quả theo tín hiệu thực tế | Nêu nguồn truy xuất preview/metadata, thuộc tính và filters liên quan; score không được gọi là xác suất đúng |
-| FR-07 | Gửi feedback phù hợp/không phù hợp | Lưu search_event_id, asset_id, relevance và thời điểm; liên kết được với truy vấn và model/index/config version; không báo thành công nếu lưu thất bại |
-| FR-08 | Nhập dữ liệu theo batch và chống trùng | Ghi trạng thái/lỗi từng asset, retry có giới hạn; chạy lại cùng manifest không tạo asset trùng; lỗi một asset không làm mất toàn batch |
-| FR-09 | Xem trạng thái ingestion cho quản trị | Hiển thị trạng thái xử lý và lỗi ingestion; có trang quản trị tác vụ kết nối API theo lịch triển khai |
-| FR-10 | Quản lý khả năng tìm kiếm và phiên bản | Lưu model/revision, dataset snapshot và index version; thay model tạo index mới, không trộn embedding cũ/mới; metadata và payload cần đồng bộ |
-| FR-11 | Benchmark và đối chiếu baseline | Có nhãn liên quan, script đo, cấu hình cố định và báo cáo so sánh keyword/CLIP/cấu hình thử nghiệm; đo Recall@5/10, nDCG@10, p50/p95; có thể thêm Hit@K cho cùng ID |
+| FR-01 | Text query trim 1–500 Unicode code points, nhận filters/page/limit; service trả asset duy nhất, score/rank/versions và event đã lưu | [Text contract](contracts/text-search-w3.md) |
+| FR-02 | Upload JPEG/PNG decode được, file ≤5 MiB, mỗi chiều ≤4096 px; tìm preview tương tự, lưu hash tham chiếu ảnh và event | [Upload](contracts/image-upload-w4.md), [image API](guides/image-search-api.md) |
+| FR-03 | Lọc category/license/format và khoảng face_count, AND trước chọn candidate/phân trang; không đoán metadata thiếu | [API v1](contracts/api-v1.md) |
+| FR-04 | Hiển thị loading/empty/error, results và pagination; không coi request lỗi là kết quả mới thành công | [Frontend](../frontend/README.md) |
+| FR-05 | List/detail đọc PostgreSQL; detail có preview, metadata/nguồn/license nếu có và trạng thái không tìm thấy; chưa có viewer GLB | [Asset API](guides/asset-api.md) |
+| FR-06 | Explanation nêu tín hiệu retrieval thật; API service dùng cosine [-1,1], score không là xác suất/độ chính xác phần trăm | [Explanation](contracts/search-explanation-w5.md) |
+| FR-07 | Lưu feedback true/false vào PostgreSQL sau kiểm event, asset và result snapshot; 201 chỉ sau commit; không báo lưu nếu DB lỗi | [Feedback](contracts/feedback-w4.md) |
+| FR-08 | CLI batch chuẩn hóa, retry preview có giới hạn, checksum và upsert không trùng; lỗi một asset có report và rollback riêng | [Ingestion incremental](contracts/ingestion-incremental-w6.md) |
+| FR-09 | Admin xem list/detail jobs PostgreSQL, lọc kind/status, thấy progress/result/error; GET 200 không có nghĩa job succeeded | [Jobs](contracts/jobs-status-w5.md) |
+| FR-10 | Retrieval dùng index/model tương thích, trả versions thực; mapping metadata/index không hợp lệ phải báo lỗi, không fallback mock | [Bàn giao retrieval W8](guides/issue161-w8-retrieval-handoff.md) |
+| FR-11 | Evaluation tái lập bằng frozen config, split/nhãn và provenance; tách quality/service latency/HTTP-UI và validation/test | [Tổng hợp W8 #167](evaluation/issue167-w8-evaluation-report.md), [runbook/demo](guides/evaluation-reproducibility-w8.md), [benchmark #128](evaluation/issue128-w6-test-benchmark.md), [performance #150](evaluation/issue150-w7-performance.md) |
+| FR-12 | Admin yêu cầu reindex profile được phép bằng request_id; job/output riêng, không tự activate hoặc ghi đè reference index | [Reindex](contracts/reindex-w5.md) |
 
-### Quy tắc từ kế hoạch
+### Filters, phân trang và ranking
 
-- BR-01: Lọc trên thuộc tính có dữ liệu; trường thiếu để null, không bịa số mặt hoặc license.
-- BR-02: Các luồng tìm kiếm dùng cùng filters; kết quả top K là asset duy nhất.
-- BR-03: Phản hồi phù hợp/không phù hợp phải gắn truy vấn và phiên bản tìm kiếm.
-- BR-04: Chỉ so sánh embedding của encoder tương thích trong cùng model; không so trực tiếp hoặc cộng vector E5 với vector CLIP/SigLIP 2.
-- BR-05: Điểm tương đồng không phải xác suất đúng; explanation chỉ nêu tín hiệu và metadata thực tế.
-- BR-06: Tìm kiếm công khai không bắt buộc đăng nhập; nhập dữ liệu giới hạn cho quản trị.
+- `page` ≥1; `limit` 1–50, mặc định page=1/limit=12. JSON text không nhận bool,
+  float hoặc chuỗi số thay integer. Asset list dùng query; image dùng multipart
+  `filters` là **chuỗi JSON**, text dùng object `filters`.
+- Category/license khớp chính xác sau trim, phân biệt hoa/thường; format là
+  thành viên mảng formats. Cận face_count không âm, inclusive, min≤max.
+  Field null/bỏ qua nghĩa không lọc; metadata thiếu không khớp điều kiện tương ứng.
+- Service baseline lọc ở retrieval, gom mỗi asset bằng max score, sort score
+  giảm rồi asset_id tăng trước cắt 200. API kiểm phòng vệ metadata PostgreSQL;
+  candidate thiếu/mâu thuẫn không bị âm thầm bỏ để giả thành công.
+- `total` search là số candidates trong cửa sổ ≤200, không phải tổng thư viện.
+  `rank` **bắt đầu từ 1 trên mỗi trang**; total=0 thì pages=0; trang vượt phạm vi
+  trả results rỗng/200. List asset độc lập sort asset_id ASC.
 
-PDF chưa quy định AND/OR của filter, cách xử lý null khi lọc hoặc cập nhật feedback nhiều lần; tài liệu này không tự chốt các chính sách đó.
+### Event, feedback và lỗi
 
-## 5. Yêu cầu phi chức năng
+- Trong service mode, mỗi request search thành công tạo event mới, kể cả empty,
+  đổi trang hoặc retry. `query_id=search_event_id` là cùng UUID; lưu đúng IDs của
+  **trang đã trả**, filters và model/index/config/dataset versions thực tế.
+- Retrieval/mapping/response validation đi trước event commit. Validation hoặc
+  retrieval thất bại không ghi event thành công; lỗi commit rollback và trả 500.
+  Session được đóng theo request. Không nhận mock versions cho service thật.
+- Image query lưu `sha256:<hex>` của bytes ảnh, không lưu một kho ảnh upload
+  hoặc cung cấp URL tải lại ảnh. Text event lưu query text đã trim.
+- Feedback yêu cầu JSON Boolean; event/asset tồn tại và asset thuộc result
+  snapshot. Mỗi lần gửi hợp lệ tạo row mới, kể cả đổi lựa chọn/retry; **không có
+  idempotency feedback**. Event cũ thiếu snapshot yêu cầu search lại.
+- Frontend đọc runtime `/openapi.json` để chọn đúng feedback contract; không trộn
+  event mock trong RAM với feedback PostgreSQL. Chọn feedback database riêng
+  bằng `APP_FEEDBACK_SOURCE=database`, không tự đổi khi bật service search.
+- API dùng envelope `error.code/message/details`, validation 400 thay 422.
+  404 cho asset/event/job không có, 500 cho lỗi nội bộ/DB, 503 khi dependency
+  search chưa sẵn sàng; admin có 403 và reindex resource bận có 409.
+  Lỗi do nginx có thể không dùng envelope backend. [API v1](contracts/api-v1.md)
+  là đầu mối error codes và bốn OpenAPI modes.
 
-| ID | Yêu cầu dựa trên kế hoạch | Cách kiểm chứng |
+## 5. Yêu cầu phi chức năng và bằng chứng
+
+| ID | Yêu cầu / hiện trạng | Bằng chứng và giới hạn |
 |---|---|---|
-| NFR-01 | Đo latency p50/p95, tách text/ảnh và ghi máy, cấu hình đo; tối ưu theo máy demo | Báo cáo benchmark và raw results. PDF chưa có ngưỡng giây cụ thể, nên chưa thể kết luận đạt một ngưỡng hiệu năng |
-| NFR-02 | Quy mô dữ liệu: 200 asset thử nghiệm, mở rộng 1.000-3.000 asset đã kiểm tra; lưu metadata, thumbnail, vector và model mẫu phù hợp subset | Kiểm tra manifest và đo dung lượng lưu trữ thực tế. PDF chưa quy định ngân sách GB/GiB; số asset không đồng nghĩa dung lượng byte |
-| NFR-03 | Môi trường chạy tái lập bằng Docker Compose và hướng dẫn dựng hệ thống | Thành viên khác dựng được hệ thống theo hướng dẫn ở mốc tuần 7 |
-| NFR-04 | Tái lập model/index và thí nghiệm: lưu model ID/revision, processor/tokenizer revision, dimension, chuẩn hóa, dataset snapshot, ngày tạo, index version; ghi máy, seed nếu có, versions/configs và raw results | Đối chiếu manifest, cấu hình, script và báo cáo khi chạy lại |
-| NFR-05 | Pipeline chịu lỗi dữ liệu: ghi lỗi từng asset, retry ảnh/URL hỏng và chạy lại không tạo bản ghi trùng | Batch tests cho ảnh hỏng, thiếu trường và nhập lại |
-| NFR-06 | Kiểm tra đầu vào ảnh theo kích thước/định dạng; chức năng nhập dữ liệu giới hạn cho quản trị | Kiểm tra validation và quyền nhập dữ liệu. PDF chưa quy định kích thước tối đa hay danh sách định dạng cụ thể |
-| NFR-07 | Giao diện có trạng thái loading/empty/error; hoàn thiện responsive/accessibility theo lịch tuần 7 | Review UI và kiểm thử các luồng tìm kiếm |
-| NFR-08 | Đánh giá chất lượng minh bạch trên cùng tập; tách text/ảnh và tiếng Việt/tiếng Anh; không đặt sẵn số chất lượng chưa đo | Báo cáo keyword, CLIP, SigLIP 2 và fusion trên cùng dữ liệu/truy vấn/máy |
+| NFR-01 | Báo p50/p95 theo loại truy vấn, máy/cấu hình/phạm vi và cold/warm; không đặt SLA chưa thống nhất | #150: warm service text CLIP+E5/RRF p50/p95 1579.2682/1897.4766 ms (126 samples), image CLIP 254.4324/320.7342 ms (36). CPU/local Qdrant; không gồm HTTP/nginx/DB/UI. Đây là số đo của Khuê, không là phép đo mới của #172 |
+| NFR-02 | Khai báo quy mô và dung lượng thực tế theo metadata/preview/vector/cache | 200/354 là snapshots đã có evidence, không là ngân sách byte. Chưa có ngân sách GB/GiB hoặc phép nghiệm thu storage toàn bộ bản release; cache/sample/index khác nhau không cộng thành một dataset |
+| NFR-03 | Dựng theo README trên checkout/môi trường cô lập, ghi cache và mức cô lập | [Docker W7](guides/docker-clean-setup-w7.md), [smoke #146](evidence/issue146-integration-readiness.md); healthy/mock không chứng minh semantic retrieval |
+| NFR-04 | Pin checkpoint/revision/preprocessing/dimension/snapshot/index/config; giữ raw hashes, seed và provenance để tái lập | [ADR](adr/0001-w6-retrieval-config.md), [freeze](guides/issue114-w6-freeze.md). Không normalize frozen artifacts để vượt gate |
+| NFR-05 | Transaction và lỗi có thể truy vết; một asset hỏng không mất cả batch, DB lỗi không giả báo lưu | [Ingestion W6](contracts/ingestion-incremental-w6.md), [API/DB W5](guides/w5-api-integration.md); không có retry DB tự động hay transaction nguyên tử giữa PostgreSQL/Qdrant |
+| NFR-06 | Validate bytes ảnh và quyền admin; không lộ secrets/SQL/raw exception trong response/logs | [Upload](contracts/image-upload-w4.md), [logging](contracts/request-logging-w6.md). File limit 5 MiB khác proxy body limit; admin key chưa thay auth công khai đầy đủ |
+| NFR-07 | UI có loading/empty/error/retry, keyboard/focus và responsive cơ bản | [UI W6/W7](evidence/w6-search-navigation.md); bằng chứng viewport/screen reader có phạm vi, không tuyên bố chứng nhận WCAG toàn bộ. Client timeout 15 giây không là SLA backend |
+| NFR-08 | Đánh giá trên query/qrels đã khóa, tách validation/test, text/image; công bố cỡ mẫu và giới hạn nhãn | #128: 42 text tiếng Anh +12 image similarity test trên candidate200. Không phải same-ID; chưa chứng minh chất lượng tiếng Việt hoặc SigLIP tốt hơn tương đương. Recall theo nhãn đã biết |
 
-### Quy định đánh giá trong PDF
-
-- Đề xuất 60-80 truy vấn text và 20-40 ảnh khác góc hoặc ngoài index.
-- Hai người đánh giá độc lập; giải quyết bất đồng; nhãn relevance 0/1/2 dùng cho benchmark, phân biệt với feedback phù hợp/không phù hợp của người dùng.
-- Chia khoảng 40% validation, 60% test; giữ truy vấn gần trùng cùng nhóm và khóa test trước tối ưu.
-- Đo Recall@5/10, nDCG@10 và latency p50/p95; có thể thêm Hit@K cho tìm cùng ID. Nếu nhãn chưa đầy đủ, ghi Recall theo tập nhãn đã biết.
-- Top 50 mỗi luồng rồi trả top 10 là cấu hình thử trong kế hoạch, cần chỉnh trên validation; không phải giới hạn K cố định của sản phẩm.
-
-Không bổ sung ngưỡng p50/p95, giới hạn upload, ngân sách dung lượng hay số request benchmark khi PDF chưa quy định. Các giá trị này được bổ sung sau khi nhóm có quyết định và dữ liệu đo.
+Cold #150 là fresh Python/model process (3 samples/type), không flush OS cache;
+p95 với n=3 bằng max. Không suy throughput concurrent từ concurrency=1 hoặc
+gắn latency RRF service cho API CLIP. Xem [phương pháp performance](guides/performance-w7.md).
 
 ## 6. Use cases
 
-Các luồng dưới đây diễn giải chức năng và trạng thái xử lý trong PDF theo cấu trúc use case để phục vụ Issue #1. Đây không phải trích nguyên văn; không chốt endpoint, mã lỗi, định danh phiên hoặc chính sách lưu ảnh ngoài kế hoạch.
+### UC-01 — Tìm kiếm asset bằng văn bản
 
-### UC-01 - Tìm kiếm asset bằng văn bản
+- **Tác nhân/mục tiêu:** người tìm kiếm tìm asset theo mô tả; FR-01/03/04/06/10.
+- **Tiền điều kiện:** dùng service mode, model/index tương thích và metadata DB;
+  mock chỉ phục vụ phát triển. Không cần đăng nhập.
+- **Kích hoạt:** gửi query cùng filters/page/limit.
+- **Luồng chính:** (1) UI loading; (2) API trim/validate; (3) CLIP encode text;
+  (4) retrieval lọc/dedup/sort/cắt tối đa 200; (5) API đối chiếu DB và chia trang;
+  (6) commit event với IDs trang/versions; (7) trả 200, UI hiện kết quả/detail/feedback.
+- **Thay thế:** empty hoặc page vượt phạm vi vẫn 200, event mới và mảng rỗng;
+  đổi trang/retry là request và event mới. Không tự bật E5/RRF vào API.
+- **Ngoại lệ:** query/filters/page sai →400; model/index/mapping chưa sẵn sàng
+  →503, không fixture fallback; DB/commit lỗi →500, không trả success giả.
+- **Hậu điều kiện/nghiệm thu:** response có cùng UUID query/event, rank từng
+  trang từ 1, IDs duy nhất đúng filters và versions thực; event đã commit trước 200.
 
-- Tác nhân: người tìm kiếm.
-- Mục tiêu: tìm asset phù hợp mô tả, ví dụ "ghế gỗ phong cách tối giản".
-- Liên kết: FR-01, FR-03, FR-04, FR-06, FR-10; NFR-01, NFR-08.
-- Tiền điều kiện: hệ thống có index đang phục vụ với asset searchable; không yêu cầu đăng nhập.
-- Kích hoạt: người dùng gửi mô tả text, K và filters hiện hành.
+### UC-02 — Tìm kiếm asset bằng ảnh preview
 
-Luồng chính:
-1. Người dùng nhập mô tả và nhấn tìm kiếm.
-2. UI hiển thị loading; API trim và kiểm tra text, K, filters.
-3. Hệ thống mã hóa truy vấn bằng encoder tương thích index; chạy metadata retrieval/fusion nếu cấu hình đó được bật.
-4. Retrieval áp dụng filters, gom theo asset_id và xếp hạng tối đa K asset.
-5. Hệ thống ghi search event với truy vấn, filters, cấu hình và model/index/dataset version.
-6. Hệ thống trả event ID, kết quả, thứ hạng và explanation; UI hiển thị kết quả để người dùng mở chi tiết/gửi feedback.
+- **Tác nhân/mục tiêu:** người tìm kiếm upload ảnh để tìm preview tương tự; FR-02/03/04/10.
+- **Tiền điều kiện:** service image/CLIP/index và DB tương thích; người dùng có ảnh local.
+- **Kích hoạt:** chọn file, xem preview rồi gửi multipart `image`, `filters`, page/limit.
+- **Luồng chính:** (1) UI loading; (2) kiểm file JPEG/PNG bằng decode, ≤5 MiB,
+  mỗi chiều ≤4096; (3) tạo hash tham chiếu và CLIP image embedding;
+  (4) retrieval áp dụng cùng quy tắc lọc/xếp hạng; (5) mapping DB/chia trang;
+  (6) commit image event và IDs trang/versions; (7) trả 200 và hiển thị kết quả.
+- **Thay thế:** thay ảnh trước khi gửi dùng ảnh mới; empty/page vượt phạm vi
+  có event hợp lệ. Không khẳng định tìm đúng cùng asset ID hoặc nhận dạng hình học.
+- **Ngoại lệ:** thiếu file/form/filters sai hoặc ảnh hỏng/quá giới hạn →400
+  với mã upload tương ứng; retrieval unavailable →503; DB →500.
+- **Hậu điều kiện/nghiệm thu:** kết quả duy nhất đúng filters, event query_type=image
+  giữ hash và versions; không tạo kho ảnh upload. Decode bytes không chỉ kiểm đuôi file.
 
-Luồng thay thế và ngoại lệ:
-- A1: Không có kết quả -> hiển thị empty và gợi ý đổi mô tả hoặc bỏ bớt filters.
-- A2: Có ít hơn K asset đáp ứng -> trả số có sẵn, không thêm kết quả vi phạm filter hoặc trùng ID.
-- E1: Đầu vào không hợp lệ -> hệ thống thông báo lỗi để người dùng chỉnh và gửi lại; giới hạn cụ thể chưa được PDF quy định.
-- E2: Encoder/index/DB không sẵn sàng hoặc timeout -> báo lỗi có thể thử lại, không giả kết quả thành công.
+### UC-03 — Lọc thuộc tính asset
 
-Hậu điều kiện thành công: có search event hợp lệ và danh sách kết quả gắn đúng phiên bản. Khi lỗi, không có kết quả mới được tuyên bố thành công.
+- **Tác nhân/mục tiêu:** người tìm kiếm thu hẹp list hoặc search; FR-03/04.
+- **Tiền điều kiện:** biết trường/value được hỗ trợ; search giữ query text/ảnh hiện hành.
+- **Kích hoạt:** áp dụng hoặc xóa category/license/format/cận face_count.
+- **Luồng chính:** (1) UI gửi đúng representation; (2) API validate;
+  (3) DB list hoặc retrieval áp dụng AND trước phân trang;
+  (4) search đối chiếu DB, ghi event mới; (5) UI hiện filters và trang kết quả.
+- **Thay thế:** bỏ filter chạy lại với điều kiện còn lại; metadata null không
+  khớp điều kiện tương ứng; không kết quả thì empty, không nới filter ngầm.
+- **Ngoại lệ:** cận âm/min>max/filter sai →400; dịch vụ lỗi hiển thị error,
+  không gọi dữ liệu cũ là kết quả mới. Casing khác như `Nội Thất`/`Nội thất`
+  có thể khác kết quả vì exact match.
+- **Hậu điều kiện/nghiệm thu:** đúng AND/null/casing và min/max inclusive;
+  không chỉ lọc các thẻ đã tải trên UI. List không tạo search event.
 
-Nghiệm thu: text hợp lệ trả <= K ID duy nhất, đúng filters; whitespace bị từ chối; empty và lỗi dịch vụ được phân biệt; event/phiên bản liên kết được với kết quả.
+### UC-04 — Gửi phản hồi độ phù hợp
 
-### UC-02 - Tìm kiếm asset bằng ảnh preview
+- **Tác nhân/mục tiêu:** người tìm kiếm đánh giá một kết quả; FR-07.
+- **Tiền điều kiện:** event search thật đã commit, asset thuộc đúng trang kết quả;
+  feedback database được cấu hình, UI xác định đúng runtime contract.
+- **Kích hoạt:** chọn Phù hợp hoặc Không phù hợp.
+- **Luồng chính:** (1) UI gửi event/asset và relevance Boolean;
+  (2) API kiểm và khóa đọc event/asset trong transaction;
+  (3) kiểm result snapshot; (4) tạo feedback, validate response và commit;
+  (5) trả 201/storage=postgresql/mock=false; (6) UI mới báo đã lưu.
+- **Thay thế:** không feedback vẫn tiếp tục search; đổi đánh giá/gửi lại tạo
+  row mới. Retry sau mất response có thể trùng feedback, không tự dedup.
+- **Ngoại lệ:** payload sai →400; event/asset thiếu →404; asset không thuộc event
+  hoặc event cũ thiếu snapshot →400; DB lỗi →500, UI chưa báo lưu thành công.
+- **Hậu điều kiện/nghiệm thu:** feedback true/false truy vết được tới query,
+  asset và versions qua event; kiểm bằng kết nối DB mới khi nghiệm thu persistence.
 
-- Tác nhân: người tìm kiếm.
-- Mục tiêu: tìm asset có preview tương tự ảnh tham chiếu.
-- Liên kết: FR-02, FR-03, FR-04, FR-06, FR-10; NFR-01, NFR-06.
-- Tiền điều kiện: preview index hoạt động, model truy vấn tương thích index.
-- Kích hoạt: người dùng chọn file ảnh và nhấn tìm kiếm.
+### UC-05 — Xem danh sách và chi tiết asset
 
-Luồng chính:
-1. Người dùng chọn ảnh; UI hiển thị preview để kiểm tra trước khi gửi.
-2. Người dùng gửi ảnh cùng K và filters; UI hiển thị loading.
-3. API kiểm tra đầu vào ảnh theo kích thước/định dạng; giới hạn cụ thể chưa được PDF quy định.
-4. Hệ thống xử lý ảnh bằng processor của checkpoint và tạo image embedding.
-5. Hệ thống tìm trong preview index với filters, loại trùng asset và trả tối đa K kết quả.
-6. Hệ thống ghi nhận truy vấn ảnh và phiên bản tìm kiếm để liên kết với feedback; cách lưu ảnh không được PDF quy định.
-7. UI hiển thị kết quả, explanation, liên kết chi tiết và feedback.
+- **Tác nhân/tiền điều kiện:** người tìm kiếm; PostgreSQL sẵn sàng; FR-05.
+- **Luồng:** list có filters/page → chọn ID từ list/search → GET detail → UI
+  hiện preview, metadata/nguồn/license; Back trở lại trạng thái tìm kiếm.
+- **Ngoại lệ/hậu điều kiện:** ID không tồn tại →404/không tìm thấy, DB →500;
+  thiếu URL/ảnh/metadata có placeholder, không suy giá trị giả. Không hiển thị mesh 3D.
+- **Nghiệm thu:** cùng asset ID giữa search/detail; source URL an toàn;
+  loading/not-found/error khác nhau; điều hướng theo [bằng chứng UI](evidence/w6-search-navigation.md).
 
-Luồng thay thế và ngoại lệ:
-- A1: Người dùng thay ảnh trước khi gửi -> cập nhật preview, sử dụng ảnh mới.
-- A2: Không có kết quả -> empty; không khẳng định hệ thống nhận diện được vật thể.
-- E1: Ảnh hỏng hoặc không đáp ứng kiểm tra kích thước/định dạng -> thông báo lỗi để người dùng chọn ảnh khác.
-- E2: Encoder/index/DB lỗi hoặc timeout -> báo lỗi và cho thử lại.
+### UC-06 — Xem jobs và yêu cầu reindex quản trị
 
-Hậu điều kiện thành công: truy vấn ảnh trả kết quả gắn phiên bản tìm kiếm, có thông tin để liên kết feedback.
+- **Tác nhân/tiền điều kiện:** người vận hành có admin key; FR-09/12.
+  Reindex mặc định tắt, cần inputs/cache/output và profile `clip-candidate200-v1`.
+- **Luồng:** (1) đọc jobs có filters/page; (2) xác nhận reindex với UUID request_id;
+  (3) commit queued rồi trả 202/job_id/status_url; (4) worker nền chạy runner và
+  xác minh output; (5) UI theo dõi queued/running/succeeded/failed qua GET job.
+- **Thay thế:** cùng request_id →200/reused=true/job cũ kể cả failed; request ID
+  khác khi resource bận →409; muốn operation mới sau terminal dùng UUID mới.
+- **Ngoại lệ:** thiếu key cấu hình →503, sai key →403, input sai →400,
+  reindex unavailable →503, commit request lỗi →500. Sau 202, operation có thể
+  failed trong GET 200; crash/lỗi ghi terminal có thể giữ queued/running.
+- **Hậu điều kiện/nghiệm thu:** chỉ sau kiểm manifest/count/search và commit mới
+  báo succeeded; progress null là chưa đo, không là 0%. Output index UUID riêng,
+  không activate, không cập nhật searchable hay đồng bộ payload tự động.
+  Chưa có HTTP retry/cancel/resume hoặc auto-recovery worker.
 
-Nghiệm thu: ảnh hợp lệ trả ID duy nhất đúng filters; đầu vào không hợp lệ và lỗi truy xuất có thông báo; đo p50/p95 cho luồng ảnh và ghi cách đo.
+## 7. Ma trận truy vết và bằng chứng
 
-### UC-03 - Lọc thuộc tính asset
-
-- Tác nhân: người tìm kiếm.
-- Mục tiêu: thu hẹp kết quả theo metadata xác thực.
-- Liên kết: FR-03, FR-04; BR-01, BR-02.
-- Tiền điều kiện: có truy vấn text/ảnh hợp lệ; hệ thống có định nghĩa thuộc tính và giá trị filter được hỗ trợ.
-- Kích hoạt: người dùng chọn hoặc xóa filter rồi áp dụng.
-
-Luồng chính:
-1. UI cung cấp category, license, formats và khoảng face_count có dữ liệu.
-2. Người dùng chọn điều kiện và áp dụng.
-3. API kiểm tra giá trị filter và cận số mặt.
-4. Hệ thống chạy lại truy vấn trên index với tất cả filters; không chỉ lọc những thẻ đã tải trên UI.
-5. Hệ thống ghi event mới cho truy vấn/filters hiện hành và trả top K duy nhất.
-6. UI hiển thị kết quả cùng các filter đang áp dụng.
-
-Luồng thay thế và ngoại lệ:
-- A1: Xóa một/toàn bộ filter -> chạy lại truy vấn với điều kiện còn lại.
-- A2: Không có asset đáp ứng -> empty, cho bỏ bớt điều kiện.
-- A3: Asset thiếu face_count hoặc thuộc tính khác -> giữ giá trị null, không tạo dữ liệu giả; cách xử lý null trong filter chưa được kế hoạch chốt.
-- E1: Filter không hợp lệ -> thông báo lỗi để người dùng chỉnh; quy tắc validation chi tiết được xác định khi xây contract.
-- E2: Dịch vụ lỗi -> UI báo lỗi, không trình bày kết quả cũ như kết quả của filters mới.
-
-Hậu điều kiện thành công: mọi kết quả thỏa quy tắc lọc và gắn event mới; query text/ảnh vẫn là query người dùng đang sử dụng.
-
-Nghiệm thu: filters hoạt động trên thuộc tính có dữ liệu; các luồng retrieval dùng cùng filters; kết quả không trùng asset; trường thiếu không bị bịa thành giá trị có thật.
-
-### UC-04 - Gửi phản hồi độ phù hợp
-
-- Tác nhân: người tìm kiếm.
-- Mục tiêu: đánh dấu kết quả phù hợp/không phù hợp để nhóm phân tích.
-- Liên kết: FR-07; BR-03.
-- Tiền điều kiện: người dùng đã thực hiện tìm kiếm và có kết quả để đánh giá; truy vấn và phiên bản được ghi nhận.
-- Kích hoạt: người dùng chọn phù hợp hoặc không phù hợp trên một kết quả.
-
-Luồng chính:
-1. UI gửi search_event_id, asset_id và relevance theo lựa chọn.
-2. API kiểm tra đầu vào, event tồn tại và asset thuộc kết quả event.
-3. Hệ thống lưu feedback gắn với asset, truy vấn và phiên bản tìm kiếm.
-4. API xác nhận lưu thành công.
-5. UI mới hiển thị lựa chọn đã ghi nhận.
-
-Luồng thay thế và ngoại lệ:
-- A1: Người dùng không gửi feedback -> vẫn tiếp tục xem và tìm asset.
-- Việc đổi lựa chọn/gửi lại feedback chưa được PDF quy định; tài liệu không tự chốt cơ chế cập nhật hoặc nhận diện phiên.
-- E1: Event/asset không hợp lệ, asset không thuộc event hoặc relevance không hỗ trợ -> từ chối có lỗi rõ.
-- E2: DB hoặc mạng lỗi -> UI báo chưa lưu được, cho thử lại; không đánh dấu đã lưu.
-
-Hậu điều kiện thành công: feedback liên kết đúng asset, truy vấn và phiên bản tìm kiếm.
-
-Nghiệm thu: lưu được cả hai lựa chọn phù hợp/không phù hợp và liên kết đúng truy vấn/phiên bản; lỗi lưu có thông báo để người dùng nhận biết.
-
-## 7. Ma trận truy vết và kiểm chứng bổ sung
-
-| Phạm vi | Yêu cầu | Kiểm chứng |
+| Phạm vi | FR / UC | Nguồn kiểm chứng đã công bố (không là lượt chạy mới #172) |
 |---|---|---|
-| Text | FR-01, FR-04, FR-06, FR-10 | UC-01, test top K/empty/validation/event |
-| Image | FR-02, FR-04, FR-10 | UC-02, ảnh hợp lệ/hỏng và validation kích thước/định dạng |
-| Filters | FR-03 | UC-03, test tổ hợp/null/fusion |
-| Feedback | FR-07 | UC-04, lưu feedback và đối chiếu truy vấn/phiên bản |
-| Detail | FR-05 | Mở ID hợp lệ: preview/nguồn/license; null hiển thị rõ; ID không tồn tại có lỗi |
-| Ingestion/status | FR-08, FR-09, FR-10 | Nhập lại không trùng; lỗi một asset vẫn có summary; metadata/payload đồng bộ; nhập dữ liệu giới hạn cho quản trị |
-| Evaluation | FR-11, NFR-01, NFR-04, NFR-08 | Runner, nhãn/split cố định, raw metrics và manifest phiên bản |
-| Storage/rebuild | NFR-02, NFR-03 | Đo dung lượng theo nhóm dữ liệu; dựng/rebuild trên máy khác |
+| Text/image, filters, event | FR-01/02/03/04/10; UC-01/02/03 | [#161 demo HTTP](guides/issue161-search-demo.md), [E2E #149](guides/e2e-search-w7.md) |
+| Detail/UI | FR-05; UC-05 | [Asset verification](guides/asset-api-verification.md), [UI W6/W7](evidence/w6-search-navigation.md) |
+| Explanation | FR-06; UC-01/02 | [Contract](contracts/search-explanation-w5.md), [W5 integration](guides/w5-api-integration.md) |
+| Feedback | FR-07; UC-04 | [API guide](guides/feedback-api.md), [UI âm/DB audit](evidence/issue149-negative-feedback-ui.md) |
+| Ingestion | FR-08 | [Batch validation](guides/ingestion-batch-validation.md), [incremental W6](contracts/ingestion-incremental-w6.md) |
+| Jobs/reindex | FR-09/12; UC-06 | [Jobs guide](guides/jobs-status-api.md), [reindex guide](guides/reindex-api.md), [diagnostics](guides/job-failure-diagnostics-w6.md) |
+| Evaluation/tái lập | FR-11; NFR-01/03/04/08 | [Tổng hợp W8](evaluation/issue167-w8-evaluation-report.md), [tái lập/demo](guides/evaluation-reproducibility-w8.md), [quality #128](evaluation/issue128-w6-test-benchmark.md), [performance #150](evaluation/issue150-w7-performance.md), [readiness #146](release/w7-integration-readiness.md) |
 
-## 8. Những nội dung kế hoạch còn để mở
+## 8. Quyết định đã chốt, giới hạn và phần cần đối chiếu W8
 
-Mục này giúp người đọc phân biệt yêu cầu đã có trong PDF với lựa chọn sẽ được nhóm quyết định khi triển khai. Đây không phải danh sách issue mới và không yêu cầu hoàn thành thêm module trong Issue #1.  
-Thông tin tổng hợp từ kế hoạch; các thông số chưa được tài liệu quy định.
+| Nội dung từng để mở ở W1 | Hiện trạng W8 |
+|---|---|
+| Miền dữ liệu / model | Nội thất; HTTP baseline CLIP. Frozen evaluation text CLIP+E5/RRF k20, weights 1/1. Không gọi fusion là default API |
+| Retrieval / filters / event / feedback | Cửa sổ 200, limit≤50, rank mỗi trang; AND/null/casing và append-only feedback theo mục 4 |
+| Upload / API | JPEG/PNG, 5 MiB, 4096 px; API và bốn OpenAPI modes tại [API v1](contracts/api-v1.md). Đây là quyết định triển khai, không phải thông số từ PDF |
+| Latency / storage / quy mô | Có số đo đúng phạm vi; chưa có SLA, ngân sách GB/GiB hoặc nghiệm thu 1.000–3.000 asset |
+| Tái lập local | Missing cache/input/index là gate môi trường, không tự là bug sản phẩm. Giữ [giới hạn local #146](evidence/issue146-integration-readiness.md), không sửa raw pins |
+| Báo cáo cuối / release | [#167 đã bàn giao](evaluation/issue167-w8-evaluation-report.md) qua PR #176, merge `d8947c0`; [runbook](guides/evaluation-reproducibility-w8.md) tách metric offline, service và HTTP/UI. Raw W6 text dùng 38 query positive cho Recall, đủ 42 cho nDCG/Hit; không gán số đo lịch sử cho lượt mới. Candidate #169, main #170 và release #174 vẫn là các bước riêng |
 
-| Nội dung | PDF đã nêu | Điều còn để mở | Người phối hợp theo phân công |
-|---|---|---|---|
-| Miền dữ liệu | Chọn một miền như nội thất/game props, thử 200 asset | Chọn miền cụ thể theo khảo sát dữ liệu | Huyền + Chi |
-| Model cuối | CLIP baseline; thử SigLIP 2, E5 + RRF nếu cải thiện | Chọn cấu hình theo chất lượng và tốc độ đo được | Chi + Khuê |
-| Cấu hình retrieval | Top 50 mỗi luồng, trả top 10 là cấu hình thử | Điều chỉnh trên validation | Chi + Khuê |
-| Latency và dung lượng | Đo p50/p95; quy mô 200 rồi 1.000-3.000 asset | Chưa có ngưỡng giây, dung lượng GB/GiB hoặc cấu hình máy cố định | Quỳnh Anh + Chi + Khuê |
-| Giới hạn ảnh upload | Tuần 4 có kiểm tra kích thước/định dạng | Chưa có kích thước tối đa hoặc danh sách định dạng cụ thể | Quỳnh Anh + Duy |
-| API/schema chung | Tuần 1 thống nhất asset schema và API contract | Chi tiết request/response được làm trong đầu việc riêng | Quỳnh Anh phối hợp Huyền, Chi, Duy và Khuê theo module |
-| Mở rộng | Viewer GLB, nhiều góc hoặc caption tự động ngoài MVP; tuần 9-10 chọn một mở rộng nếu có thời gian | Không cam kết triển khai trong MVP | Cả nhóm |
+## 9. Bàn giao tài liệu #172
 
-Ví dụ: PDF yêu cầu đo latency p50/p95 nhưng chưa nói p95 phải dưới bao nhiêu giây. SRS ghi đúng yêu cầu đo và trạng thái chưa có ngưỡng, không tự thêm con số.
-
-## 9. Tiêu chí hoàn thành đầu việc tài liệu
-
-- [ ] Phạm vi/MVP/mở rộng rõ, phù hợp PDF kế hoạch nhóm.
-- [ ] FR có ID và tiêu chí nghiệm thu; NFR ghi rõ những ngưỡng chưa được PDF quy định.
-- [ ] UC-01 đến UC-04 đủ tác nhân, tiền điều kiện, kích hoạt, luồng chính, ngoại lệ và hậu điều kiện.
-- [ ] Có liên kết yêu cầu/use case/kiểm chứng; detail và ingestion status không bị bỏ sót.
-- [ ] Nhóm review tài liệu; nội dung còn để mở được ghi đúng trạng thái, không bắt buộc hoàn thành các đầu việc triển khai để bàn giao SRS.
-- [ ] Lưu tại docs/srs.md; kiểm tra Markdown và diff; push nhánh nhiệm vụ, PR về develop theo quy trình nhóm.
-
-Tài liệu có thể hoàn thành review tuần 1 trong khi chức năng tương ứng được triển khai ở các tuần sau. Không đánh dấu toàn bộ milestone tuần 1 hoàn thành chỉ vì đã có SRS.
+Bản này và [kiến trúc](architecture/system-overview.md) cập nhật trực tiếp yêu
+cầu/luồng, liên kết code/contract/evidence; không thêm tính năng hoặc đổi schema.
+[Báo cáo rà soát #172](evidence/issue172-srs-architecture-review.md) ghi kiểm tra
+local và phần review còn chờ. Duy review UI, Huyền review ingestion khi liên quan,
+Chi review model/index và Khuê review phạm vi số đo; không ghi họ đã xác nhận
+nếu chưa có review thực tế. PR vào develop cần checks và reviewer khác tác giả.
+Không tự đóng #172 hoặc đánh dấu M7/release hoàn thành từ tài liệu này.
