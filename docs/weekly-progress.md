@@ -353,3 +353,14 @@ trên candidate `b0e17b0`, còn release/main theo #174/#170. Walkthrough ngày
 không gán thành lượt chạy của Quỳnh Anh/Huyền/Khuê hoặc bằng chứng main/tag.
 Môi trường local tại `http://127.0.0.1:18535/docs` được để chạy để Quỳnh Anh
 thực hành. Không đánh dấu #173 hoặc toàn M7 hoàn tất từ lượt tự động này.
+
+### Bổ sung thao tác demo trực tiếp — 08/12/2026
+
+Quỳnh Anh báo đã chạy các bước Swagger/SQL thành công và gửi output hai events
+text/image, bốn feedback true/false. Codex đối chiếu đúng các IDs bằng kết nối
+PostgreSQL mới READ ONLY, khớp query/filters/result IDs/versions/asset/relevance.
+[Bản ghi](evidence/issue173-api-db-demo.md), [JSON thao tác](evidence/issue173-manual-demo.json)
+đã bổ sung; phần thao tác của Quỳnh Anh có bằng chứng, không nhận là lượt
+Codex chạy thay hoặc lượt E2E mới. Chưa ghi nhận người xem/người nhận xác nhận;
+review tiếp nhận demo, các xác nhận của nhóm và PR/CI/tích hợp vẫn theo dõi
+riêng tại #173. Những câu còn chờ ở mục chuẩn bị phía trên giữ thời điểm cũ.

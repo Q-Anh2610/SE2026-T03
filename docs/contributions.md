@@ -185,3 +185,18 @@ Các mục cũ giữ trạng thái tại lúc ghi: [Quỳnh Anh đã tiếp nh�
 candidate #169](https://github.com/Q-Anh2610/SE2026-T03/issues/169#issuecomment-7483640989)
 trên `b0e17b0`. Review đó và lượt kỹ thuật mới này không thay phần trực tiếp
 trình bày của từng thành viên hoặc kiểm chứng main/phát hành.
+
+## Bổ sung Quỳnh Anh trực tiếp thao tác demo #173 — 08/12/2026
+
+Quỳnh Anh báo đã thực hiện các bước Swagger/SQL theo kịch bản và đều đạt;
+gửi output PostgreSQL cho **hai events text/image và bốn feedback true/false**.
+Codex đối chiếu lại đúng các IDs qua kết nối mới READ ONLY: query, filters,
+trang ba result IDs, versions, asset và relevance đều khớp. [Bản ghi thao tác](evidence/issue173-api-db-demo.md#bổ-sung-thao-tác-trực-tiếp-của-quỳnh-anh--08122026),
+[JSON](evidence/issue173-manual-demo.json) phân biệt lời user báo cáo, output
+SQL và phạm vi kiểm độc lập. Các feedback lưu lúc 13:58–14:01 Asia/Bangkok.
+
+Đã có bằng chứng Quỳnh Anh trực tiếp thao tác phần API/DB, khác lượt Codex
+chuẩn bị/kiểm tự động ở trên. Chưa ghi người xem hoặc người nhận xác nhận demo;
+cần reviewer tiếp nhận bản ghi và hoàn tất các xác nhận đóng góp còn lại trước
+khi đóng #173. Không cộng số kiểm chứng này vào suite 19 HTTP checks hoặc
+20/20 E2E của #169; không phát sinh benchmark/main/release mới.

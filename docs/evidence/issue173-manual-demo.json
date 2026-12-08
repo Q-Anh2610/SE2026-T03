@@ -1,0 +1,90 @@
+{
+  "issue": 173,
+  "status": "user_reported_manual_walkthrough_with_independent_db_confirmation",
+  "operator": "Vũ Nguyễn Quỳnh Anh",
+  "assistance": "Codex prepared environment and instructions; user reports executing all Swagger/SQL steps successfully",
+  "presentation_witness": "not recorded; no claim of witnessed presentation or receiver acceptance",
+  "api_runtime_source_commit": "b0e17b0b5ab25b135fd44497057da05d3f5d29e9",
+  "documentation_preparation_commit": "dcbbfd5690a78bf271ecfeea0029cdd17bb8b9e1",
+  "recorded_utc": "2026-12-08T07:10:33.381948+00:00",
+  "user_evidence": "Pasted psql output for two events/four feedbacks and COMMIT; user reports all guided steps passed",
+  "verified_by": "Codex, new physical PostgreSQL connection, NullPool, READ ONLY; no search/feedback requests or model/E2E rerun",
+  "events_verified": 2,
+  "feedbacks_verified": 4,
+  "events": [
+    {
+      "search_event_id": "8a8b3eb5-e3ca-4f10-8dfe-8682999e9b6f",
+      "query_type": "text",
+      "query_text": "wooden chair",
+      "query_image_ref": null,
+      "filters": {},
+      "result_asset_ids": [
+        "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+        "objaverse_a562af9c76a346faaad36773554c4c28",
+        "objaverse_ab65da1fdec04cfcb583391ae883f6b0"
+      ],
+      "versions": {
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "issue173-demo-e720ddf8eb7d",
+        "config_version": "clip-text-exact-all-filtered-v1-k200",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+      },
+      "created_at": "2026-12-08T06:50:00.705406+00:00"
+    },
+    {
+      "search_event_id": "425e2b91-0c29-46ed-925b-0a454689f5f5",
+      "query_type": "image",
+      "query_text": null,
+      "query_image_ref": "sha256:12d077e8c0225aff385a113eec7723491f4d516d37e6ef71d5f777b934aea46b",
+      "filters": {},
+      "result_asset_ids": [
+        "objaverse_2ba64b0c024e4661b4a896de0422e9be",
+        "objaverse_a866914edde64b87acd8f5ea115a433f",
+        "objaverse_16160a192501414dbbe4b7a96979515e"
+      ],
+      "versions": {
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "issue173-demo-e720ddf8eb7d",
+        "config_version": "image-exact-all-filtered-rgb-v1-k200",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+      },
+      "created_at": "2026-12-08T06:55:12.759030+00:00"
+    }
+  ],
+  "feedbacks": [
+    {
+      "feedback_id": "1ae1ef24-809d-4234-ae0d-6f158af334e1",
+      "search_event_id": "8a8b3eb5-e3ca-4f10-8dfe-8682999e9b6f",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": true,
+      "created_at": "2026-12-08T06:58:07.086690+00:00"
+    },
+    {
+      "feedback_id": "eafeac9b-2b14-42c3-a11c-a29d2a468bf7",
+      "search_event_id": "8a8b3eb5-e3ca-4f10-8dfe-8682999e9b6f",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": false,
+      "created_at": "2026-12-08T06:59:02.584872+00:00"
+    },
+    {
+      "feedback_id": "85babaf5-8a42-455b-8c85-c533b7bf8f37",
+      "search_event_id": "425e2b91-0c29-46ed-925b-0a454689f5f5",
+      "asset_id": "objaverse_2ba64b0c024e4661b4a896de0422e9be",
+      "relevance": true,
+      "created_at": "2026-12-08T07:00:36.119041+00:00"
+    },
+    {
+      "feedback_id": "dfd0c665-ee2d-4b58-b0b8-3005e7c4f377",
+      "search_event_id": "425e2b91-0c29-46ed-925b-0a454689f5f5",
+      "asset_id": "objaverse_2ba64b0c024e4661b4a896de0422e9be",
+      "relevance": false,
+      "created_at": "2026-12-08T07:01:01.104863+00:00"
+    }
+  ],
+  "limits": [
+    "Swagger actions/health/filter/validation success are user-reported, not a newly observed automated run",
+    "Only the two submitted events and four receipts independently re-read; not a full DB audit",
+    "Receiver review and remaining group contribution confirmations pending",
+    "No claim of main/release/tag or benchmark acceptance"
+  ]
+}
