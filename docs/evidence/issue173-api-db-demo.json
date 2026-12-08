@@ -1,0 +1,239 @@
+{
+  "issue": 173,
+  "status": "automated_api_db_walkthrough_passed",
+  "recorded_utc": "2026-12-08T06:31:13.404226+00:00",
+  "source_commit": "b0e17b0b5ab25b135fd44497057da05d3f5d29e9",
+  "working_tree_dirty": false,
+  "operator": "Codex",
+  "human_presentation": "pending; not observed",
+  "http_checks": [
+    {
+      "case": "health",
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200
+    },
+    {
+      "case": "runtime_openapi",
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200
+    },
+    {
+      "case": "assets_database",
+      "method": "GET",
+      "path": "/api/v1/assets",
+      "status": 200
+    },
+    {
+      "case": "text_search",
+      "method": "POST",
+      "path": "/api/v1/search/text",
+      "status": 200
+    },
+    {
+      "case": "detail_matches_search",
+      "method": "GET",
+      "path": "/api/v1/assets/objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "status": 200
+    },
+    {
+      "case": "text_page2",
+      "method": "POST",
+      "path": "/api/v1/search/text",
+      "status": 200
+    },
+    {
+      "case": "text_AND_filters",
+      "method": "POST",
+      "path": "/api/v1/search/text",
+      "status": 200
+    },
+    {
+      "case": "text_empty",
+      "method": "POST",
+      "path": "/api/v1/search/text",
+      "status": 200
+    },
+    {
+      "case": "image_search",
+      "method": "POST",
+      "path": "/api/v1/search/image",
+      "status": 200
+    },
+    {
+      "case": "image_AND_filters",
+      "method": "POST",
+      "path": "/api/v1/search/image",
+      "status": 200
+    },
+    {
+      "case": "image_empty",
+      "method": "POST",
+      "path": "/api/v1/search/image",
+      "status": 200
+    },
+    {
+      "case": "text_feedback_true",
+      "method": "POST",
+      "path": "/api/v1/feedback",
+      "status": 201
+    },
+    {
+      "case": "text_feedback_false",
+      "method": "POST",
+      "path": "/api/v1/feedback",
+      "status": 201
+    },
+    {
+      "case": "image_feedback_true",
+      "method": "POST",
+      "path": "/api/v1/feedback",
+      "status": 201
+    },
+    {
+      "case": "image_feedback_false",
+      "method": "POST",
+      "path": "/api/v1/feedback",
+      "status": 201
+    },
+    {
+      "case": "invalid_limit",
+      "method": "POST",
+      "path": "/api/v1/search/text",
+      "status": 400
+    },
+    {
+      "case": "corrupt_image",
+      "method": "POST",
+      "path": "/api/v1/search/image",
+      "status": 400
+    },
+    {
+      "case": "feedback_asset_mismatch",
+      "method": "POST",
+      "path": "/api/v1/feedback",
+      "status": 400
+    },
+    {
+      "case": "missing_asset_detail",
+      "method": "GET",
+      "path": "/api/v1/assets/__issue173_missing__",
+      "status": 404
+    }
+  ],
+  "search_events_verified": 7,
+  "feedbacks_verified": 4,
+  "read_only": true,
+  "fresh_physical_connection": true,
+  "database_counts": {
+    "assets": 200,
+    "search_events": 7,
+    "feedbacks": 4
+  },
+  "migration": "0004",
+  "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "source_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+  "ready_sha256": "0293c2dd4929f7b202225dbaf70ec52c800b8042b33cc2ef5352fefd99cf23da",
+  "original_ready_sha256": "48e3a2019883e5980dfc7b9bf8f40e14c09dc5b98a8e969fedbd2ef804e2ae33",
+  "text_versions": {
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue173-demo-e720ddf8eb7d",
+    "config_version": "clip-text-exact-all-filtered-v1-k200",
+    "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+  },
+  "image_versions": {
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue173-demo-e720ddf8eb7d",
+    "config_version": "image-exact-all-filtered-rgb-v1-k200",
+    "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+  },
+  "separate_collection": "issue173_6df98133ad734c2b9fddf56bd3b6105d",
+  "qdrant_count": 200,
+  "payload_versions_verified": true,
+  "original_202_files_unchanged": true,
+  "project": "issue173-demo-20261208",
+  "ports": {
+    "postgres": 18532,
+    "qdrant": 18533,
+    "api": 18535
+  },
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "Pillow": "13.0.0",
+    "qdrant-client": "1.15.1"
+  },
+  "image_query": "indexed preview; functional diagnostic only",
+  "full_ui_e2e_run": false,
+  "benchmark_run": false,
+  "blockers": [],
+  "raw_sha256": {
+    "preparation.json": "0bf60c9d35287dff7dbdb9620acc13d65283167d6b60af05862894ff663dc85e",
+    "http-observations.json": "632cb3be6f3e21ecc18f3a5bf3332b7989c05b29bbf89d2ae16e8e6361a9b60f",
+    "database-readonly-snapshot.json": "992b18a3f88abc69b66e9d94c85bf0a0ef2d822aba57247e60ef53712cab7ce1"
+  },
+  "example_text_event": "2e1fe03c-5cf1-4f9d-9baa-b66c058fa859",
+  "example_image_event": "6e947719-c738-462f-80b7-3a161406ccef",
+  "example_feedbacks": [
+    {
+      "feedback_id": "a929a9f4-aa80-44a0-84f8-972d7eb06a82",
+      "search_event_id": "2e1fe03c-5cf1-4f9d-9baa-b66c058fa859",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": true,
+      "created_at": "2026-12-08T06:31:11.707991Z",
+      "storage": "postgresql",
+      "mock": false
+    },
+    {
+      "feedback_id": "5f05cb12-fa05-4494-80c3-7a3fac226418",
+      "search_event_id": "2e1fe03c-5cf1-4f9d-9baa-b66c058fa859",
+      "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+      "relevance": false,
+      "created_at": "2026-12-08T06:31:11.726892Z",
+      "storage": "postgresql",
+      "mock": false
+    },
+    {
+      "feedback_id": "5e6c351f-1892-4df9-9a98-a6755c2534da",
+      "search_event_id": "6e947719-c738-462f-80b7-3a161406ccef",
+      "asset_id": "objaverse_2ba64b0c024e4661b4a896de0422e9be",
+      "relevance": true,
+      "created_at": "2026-12-08T06:31:11.736844Z",
+      "storage": "postgresql",
+      "mock": false
+    },
+    {
+      "feedback_id": "d2966add-46fa-4be0-a9da-63763f6f471d",
+      "search_event_id": "6e947719-c738-462f-80b7-3a161406ccef",
+      "asset_id": "objaverse_2ba64b0c024e4661b4a896de0422e9be",
+      "relevance": false,
+      "created_at": "2026-12-08T06:31:11.747335Z",
+      "storage": "postgresql",
+      "mock": false
+    }
+  ],
+  "raw_local_directory": "data/processed/issue173/demo-20261208",
+  "limits": [
+    "Codex ran HTTP probes; human presentation remains pending",
+    "New demo collection and derived ready receipt, not #169 runtime binding",
+    "Host Uvicorn + Docker PostgreSQL/Qdrant, no frontend/nginx or UI E2E",
+    "No benchmark, SLA, main or release verification"
+  ],
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.7",
+    "docker_engine": "29.8.2",
+    "compose": "5.6.0",
+    "backend": "host Uvicorn, not Docker image",
+    "postgres_image": "postgres:17",
+    "qdrant_image": "qdrant/qdrant:v1.15.1"
+  },
+  "runtime_modes": {
+    "mock_api_enabled": false,
+    "asset_list_source": "database",
+    "text_search_source": "service",
+    "image_search_source": "service",
+    "feedback_source": "database"
+  }
+}

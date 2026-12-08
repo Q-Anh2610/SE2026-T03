@@ -339,3 +339,28 @@ Phần cần gửi Khuê để tiếp tục #169: SHA develop đầy đủ đư�
 đã tích hợp/phần ngoài phạm vi và CI đúng source/checkout. Bản #174 hiện mới
 chuẩn bị hồ sơ; không tự coi candidate/main/tag đã nghiệm thu. Chi tiết kiểm
 tra local và CI đối chiếu tại [readiness #174](release/w8-candidate-handoff.md).
+
+## Bổ sung chuẩn bị demo API/DB W8 — 08/12/2026
+
+| Phần việc | Kết quả mới | Còn chờ |
+|---|---|---|
+| Quỳnh Anh — #173 | Codex chuẩn bị môi trường riêng trên source `b0e17b0`; CLIP offline encode 200/200. [Walkthrough API/DB](evidence/issue173-api-db-demo.md) đạt 19 HTTP checks, 7 events/4 feedback khớp qua kết nối PostgreSQL READ ONLY mới; [evidence](evidence/issue173-api-db-demo.json). Không dùng fixture retrieval hoặc chạy benchmark/UI E2E | Quỳnh Anh trực tiếp thao tác/trình bày và ghi nhận bàn giao; tiếp nhận đủ xác nhận đóng góp của nhóm. Bổ sung tài liệu còn local, chưa có PR/CI/review/merge |
+
+Giữ lịch sử phía trên; [readiness #169 đã được Quỳnh Anh tiếp nhận
+READY](https://github.com/Q-Anh2610/SE2026-T03/issues/169#issuecomment-7483640989)
+trên candidate `b0e17b0`, còn release/main theo #174/#170. Walkthrough ngày
+08/12 là lượt API/DB mới do Codex thực hiện, index demo và ready receipt riêng;
+không gán thành lượt chạy của Quỳnh Anh/Huyền/Khuê hoặc bằng chứng main/tag.
+Môi trường local tại `http://127.0.0.1:18535/docs` được để chạy để Quỳnh Anh
+thực hành. Không đánh dấu #173 hoặc toàn M7 hoàn tất từ lượt tự động này.
+
+### Bổ sung thao tác demo trực tiếp — 08/12/2026
+
+Quỳnh Anh báo đã chạy các bước Swagger/SQL thành công và gửi output hai events
+text/image, bốn feedback true/false. Codex đối chiếu đúng các IDs bằng kết nối
+PostgreSQL mới READ ONLY, khớp query/filters/result IDs/versions/asset/relevance.
+[Bản ghi](evidence/issue173-api-db-demo.md), [JSON thao tác](evidence/issue173-manual-demo.json)
+đã bổ sung; phần thao tác của Quỳnh Anh có bằng chứng, không nhận là lượt
+Codex chạy thay hoặc lượt E2E mới. Chưa ghi nhận người xem/người nhận xác nhận;
+review tiếp nhận demo, các xác nhận của nhóm và PR/CI/tích hợp vẫn theo dõi
+riêng tại #173. Những câu còn chờ ở mục chuẩn bị phía trên giữ thời điểm cũ.

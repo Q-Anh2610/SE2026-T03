@@ -22,5 +22,7 @@
 - [CI release W8 — #168](guides/release-ci-w8.md): bảng kiểm PR/release/main,
   required checks quan sát trên GitHub và cách chạy lại, xác minh đúng SHA.
 - `STRUCTURE.md`: cấu trúc repository.
+- [Chuẩn bị demo API/DB W8 — #173](evidence/issue173-api-db-demo.md): walkthrough
+  CLIP/PostgreSQL thật, kết quả kỹ thuật và kịch bản trực tiếp trình bày còn chờ.
 
 Benchmark `home-interior-text-v2` đã khóa 70 query tiếng Anh và 14.000 qrels trên snapshot `home-interior-clear-200-v3`. Phép đo keyword cũ là diagnostic. Validation W5 28 query và held-out W6 42 query có báo cáo riêng; [tổng hợp W8](evaluation/issue167-w8-evaluation-report.md) dẫn raw/provenance và phân biệt các lượt, không gộp thành một phép đo đủ 70 query hoặc gán kết quả RRF cho API CLIP baseline.

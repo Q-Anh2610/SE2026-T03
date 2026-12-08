@@ -162,3 +162,41 @@ Hai request đầu sau restart riêng trả 200; giữ cả lỗi giả định 
 Nhánh bàn giao `test/169-rc-acceptance`; PR, CI và trạng thái review được theo dõi tại #169.
 Còn review/tích hợp sửa harness, thành viên khác tác giả hướng dẫn dựng/smoke
 độc lập và owner tiếp nhận readiness; không ghi #169/#170/M7 hoặc release đã hoàn tất.
+
+## Bổ sung chuẩn bị demo API/DB #173 — 08/12/2026
+
+Trên source `b0e17b0`, nhánh `docs/173-api-db-demo`, Codex hỗ trợ Quỳnh Anh
+chuẩn bị và chạy walkthrough HTTP với FastAPI/CLIP thật, PostgreSQL/Qdrant riêng.
+[Report và kịch bản](evidence/issue173-api-db-demo.md),
+[evidence](evidence/issue173-api-db-demo.json): **19 HTTP checks đạt**, encode
+200/200 previews offline, migration 0004; 7 search events và 4 feedback được
+đối chiếu qua kết nối PostgreSQL mới READ ONLY. Text/image, filters AND,
+pagination/detail/empty, true/false feedback và validation được kiểm; 202 file
+source/ready/preview cũ giữ nguyên. Không chạy lại UI E2E hoặc benchmark.
+
+Đây là hoạt động chuẩn bị/kiểm chứng kỹ thuật **do Codex chạy**, chưa là buổi
+Quỳnh Anh trực tiếp trình bày W8. Môi trường Swagger và câu SQL đã sẵn sàng
+cho thao tác/trình bày tiếp; còn bổ sung người thao tác/người nhận, kết quả và
+bằng chứng thực tế tại #173. Xác nhận của các thành viên vẫn theo phạm vi đã
+ghi, không tự suy Khuê hoặc cả nhóm đã xác nhận toàn bảng. PR/CI/review/merge
+của bổ sung này chưa xảy ra tại lúc ghi; không đóng #173/M7 từ report tự động.
+
+Các mục cũ giữ trạng thái tại lúc ghi: [Quỳnh Anh đã tiếp nhận READY cho
+candidate #169](https://github.com/Q-Anh2610/SE2026-T03/issues/169#issuecomment-7483640989)
+trên `b0e17b0`. Review đó và lượt kỹ thuật mới này không thay phần trực tiếp
+trình bày của từng thành viên hoặc kiểm chứng main/phát hành.
+
+## Bổ sung Quỳnh Anh trực tiếp thao tác demo #173 — 08/12/2026
+
+Quỳnh Anh báo đã thực hiện các bước Swagger/SQL theo kịch bản và đều đạt;
+gửi output PostgreSQL cho **hai events text/image và bốn feedback true/false**.
+Codex đối chiếu lại đúng các IDs qua kết nối mới READ ONLY: query, filters,
+trang ba result IDs, versions, asset và relevance đều khớp. [Bản ghi thao tác](evidence/issue173-api-db-demo.md#bổ-sung-thao-tác-trực-tiếp-của-quỳnh-anh--08122026),
+[JSON](evidence/issue173-manual-demo.json) phân biệt lời user báo cáo, output
+SQL và phạm vi kiểm độc lập. Các feedback lưu lúc 13:58–14:01 Asia/Bangkok.
+
+Đã có bằng chứng Quỳnh Anh trực tiếp thao tác phần API/DB, khác lượt Codex
+chuẩn bị/kiểm tự động ở trên. Chưa ghi người xem hoặc người nhận xác nhận demo;
+cần reviewer tiếp nhận bản ghi và hoàn tất các xác nhận đóng góp còn lại trước
+khi đóng #173. Không cộng số kiểm chứng này vào suite 19 HTTP checks hoặc
+20/20 E2E của #169; không phát sinh benchmark/main/release mới.
