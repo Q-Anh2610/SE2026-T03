@@ -16,6 +16,7 @@ from app.api.examples import response_example
 from app.core.errors import api_error
 from app.core.request_logging import log_request_error
 from app.core.search_timing import search_phase
+from app.core.search_diagnostics import record_search_failure
 from app.db.dependencies import get_db_session
 from app.schemas.image_search import LiveImageSearchRequest, LiveImageSearchResponse
 from app.schemas.text_search import TextSearchCandidates, TextSearchFilters
@@ -68,6 +69,7 @@ def image_candidates(
 ) -> TextSearchCandidates:
     service = request.app.state.image_search_service
     if service is None:
+        record_search_failure()
         raise unavailable()
     try:
         result = service.search_image(image.content, image.value.filters.model_copy(deep=True), candidate_limit=200)
@@ -82,9 +84,11 @@ def image_candidates(
         if exc.code in messages:
             raise api_error(400, exc.code, messages[exc.code]) from None
         raise api_error(500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau.") from None
-    except SearchUnavailable:
+    except SearchUnavailable as exc:
+        record_search_failure(exc)
         raise unavailable() from None
-    except Exception:
+    except Exception as exc:
+        record_search_failure(exc)
         log_request_error(logger, "Image retrieval failed", stage="image_retrieval")
         raise api_error(500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau.") from None
 

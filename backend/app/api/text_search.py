@@ -11,6 +11,7 @@ from app.api.examples import ASSET_EXAMPLE, PAGINATION_EXAMPLE, response_example
 from app.core.errors import api_error
 from app.core.request_logging import log_request_error
 from app.core.search_timing import search_phase
+from app.core.search_diagnostics import record_search_failure
 from app.db.dependencies import get_db_session
 from app.schemas.api import ErrorResponse
 from app.schemas.text_search import LiveTextSearchRequest, LiveTextSearchResponse, TEXT_CANDIDATE_LIMIT, TextSearchCandidates
@@ -49,14 +50,17 @@ def text_parameters(value: LiveTextSearchRequest) -> LiveTextSearchRequest:
 def retrieve_candidates(request: Request, value: Annotated[LiveTextSearchRequest, Depends(text_parameters)]) -> TextSearchCandidates:
     service = request.app.state.text_search_service
     if service is None:
+        record_search_failure()
         raise unavailable()
     try:
         result = service.search_text(value.query, value.filters.model_copy(deep=True), candidate_limit=TEXT_CANDIDATE_LIMIT)
         # Revalidate even a mutated/constructed Pydantic object from an adapter.
         return TextSearchCandidates.model_validate(result.model_dump() if isinstance(result, TextSearchCandidates) else result)
-    except SearchUnavailable:
+    except SearchUnavailable as exc:
+        record_search_failure(exc)
         raise unavailable() from None
-    except Exception:
+    except Exception as exc:
+        record_search_failure(exc)
         log_request_error(logger, "Text retrieval failed", stage="text_retrieval")
         raise api_error(500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau.") from None
 

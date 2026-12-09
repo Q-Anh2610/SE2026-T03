@@ -27,6 +27,7 @@ class RequestTrace:
     stage: str | None = None
     search_phases_ms: dict[str, float] = field(default_factory=dict)
     search_failed_phases: list[str] = field(default_factory=list)
+    search_failure: dict[str, str] | None = None
 
 
 current_trace: ContextVar[RequestTrace | None] = ContextVar("request_trace", default=None)
@@ -137,6 +138,8 @@ class RequestLoggingMiddleware:
                     payload['search_phases_ms'] = dict(trace.search_phases_ms)
                     payload['search_failed_phases'] = list(trace.search_failed_phases)
                 payload.update(retrieval_timings.log_fields())
+                if trace.search_failure is not None:
+                    payload["search_failure"] = dict(trace.search_failure)
                 payload["outcome"] = ("aborted" if not completed else
                                       "failed" if failed or (trace.status or 0) >= 500 else "completed")
                 _emit(self.logger, level, payload)

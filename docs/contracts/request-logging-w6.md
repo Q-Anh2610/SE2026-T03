@@ -9,6 +9,11 @@ Timing retrieval chi tiết của Chi thêm `retrieval_phases_ms`,
 [boundary, call count và spans lồng nhau](../guides/retrieval-phase-timing-147.md).
 Hai bộ fields chỉ ở log, không cộng với nhau thành tổng latency và không đổi HTTP contract.
 
+Bổ sung W8 #170: tại biên lỗi retrieval, `request.completed` có thể có
+`search_failure.category` và `search_failure.phase` theo allowlist cố định;
+[schema, privacy và phối hợp retrieval/Qdrant](../guides/search-failure-diagnostics-w8.md).
+Không đưa exception text hoặc thông tin chẩn đoán nội bộ vào HTTP response.
+
 Contract triển khai local để bàn giao Duy/Khuê review. Response body, error
 envelope, search events và idempotency reindex giữ nguyên.
 
