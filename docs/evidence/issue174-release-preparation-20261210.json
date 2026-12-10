@@ -1,0 +1,288 @@
+{
+  "issue": 174,
+  "status": "draft_release_notes_waiting_for_issue170_and_group_demo_acceptance",
+  "metadata_snapshot_utc": "2026-12-10T16:12:43.134154+00:00",
+  "prepared_on": "2026-12-10",
+  "source": {
+    "develop_sha": "56fd6fd14568255a05f24081dbc20d3f748ff36e",
+    "main_sha": "393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+    "develop_tree": "518e2caa67c95eb917c6623d38f3e6b6b6b69efd",
+    "main_tree": "9b4e67d8c35945c7905f7887c5133bce78c6ead6",
+    "main_is_ancestor_of_develop": false
+  },
+  "pull_requests": [
+    {
+      "number": 171,
+      "title": "ci(release): verify release PRs and main commits",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/171",
+      "merged": true,
+      "merge_commit_sha": "f0b9962e9288bb6762d96522fbfba8d9cb183d29",
+      "head_sha": "764b5d104f93481ff0f83fd1d916ae8c6fe0cadc",
+      "base": "develop"
+    },
+    {
+      "number": 175,
+      "title": "docs: W8 hoàn thiện SRS và tài liệu kiến trúc bản nộp",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/175",
+      "merged": true,
+      "merge_commit_sha": "de7a7f356825f5a8e58a7b1bd7a1c66bf2d92f34",
+      "head_sha": "b591a39c88ee368a51f0d442ac613f1dbf45d242",
+      "base": "develop"
+    },
+    {
+      "number": 176,
+      "title": "docs(evaluation): W8 chốt báo cáo đánh giá và hướng dẫn tái lập",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/176",
+      "merged": true,
+      "merge_commit_sha": "d8947c0032f3945029552cb7d72eea5415ad8976",
+      "head_sha": "8b891ba0811c2d692ab5fb85ee3d3e211af93128",
+      "base": "develop"
+    },
+    {
+      "number": 178,
+      "title": "docs: W8 tổng hợp đóng góp và tiến độ bản nộp",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/178",
+      "merged": true,
+      "merge_commit_sha": "71718432c682b42d8381f96ca555785102c7ab3b",
+      "head_sha": "33e90add48f9f1d37e00549ee46b68f5e88dcdfb",
+      "base": "develop"
+    },
+    {
+      "number": 179,
+      "title": "docs(ingestion): W8 chốt dataset card và hướng dẫn demo pipeline",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/179",
+      "merged": true,
+      "merge_commit_sha": "72a86f01ce9d0ebaff2424648fd09b55c3abd64c",
+      "head_sha": "cb3f3aa11f29c59a76b1d2f6f34dc4da1f7ff6bb",
+      "base": "develop"
+    },
+    {
+      "number": 181,
+      "title": "feat(frontend): W8 chốt UI bản nộp và demo tìm kiếm/filter/feedback",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/181",
+      "merged": true,
+      "merge_commit_sha": "fa2c4598a52d72cd345e766815badcd8cc1ab8ca",
+      "head_sha": "d2975c6a605d5ad3feaf069c5433d61cbff35bde",
+      "base": "develop"
+    },
+    {
+      "number": 182,
+      "title": "Docs/174 candidate readiness",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/182",
+      "merged": true,
+      "merge_commit_sha": "2c245aeed6706d57806f8b5522b34fffa5568d73",
+      "head_sha": "68304979b46478b2a4e9a9e88902cf6cf85a0732",
+      "base": "develop"
+    },
+    {
+      "number": 183,
+      "title": "test(e2e): W8 nghiệm thu candidate và sửa selector bộ lọc",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/183",
+      "merged": true,
+      "merge_commit_sha": "b0e17b0b5ab25b135fd44497057da05d3f5d29e9",
+      "head_sha": "f7d603f20b9ee51cad667a84dfe5634c0c8b2cb8",
+      "base": "develop"
+    },
+    {
+      "number": 184,
+      "title": "release: integrate W8 candidate for v1.0.0",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/184",
+      "merged": true,
+      "merge_commit_sha": "393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "head_sha": "81c6f7b69feca42e78effd2f6e429459f9da98d8",
+      "base": "main"
+    },
+    {
+      "number": 185,
+      "title": "docs(api): record W8 API and database demo preparation",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/185",
+      "merged": true,
+      "merge_commit_sha": "81c6f7b69feca42e78effd2f6e429459f9da98d8",
+      "head_sha": "930d96a0a78a6c46f251eba632909f10ce809411",
+      "base": "develop"
+    },
+    {
+      "number": 186,
+      "title": "chore(release): sync main ancestry into develop",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/186",
+      "merged": true,
+      "merge_commit_sha": "a5724a50d5c1bc4815b6d01634191819597ce434",
+      "head_sha": "0e6f778d84ddc9bd181503d5a9859c5825235d91",
+      "base": "develop"
+    },
+    {
+      "number": 187,
+      "title": "Fix/170 api search diagnostics",
+      "url": "https://github.com/Q-Anh2610/SE2026-T03/pull/187",
+      "merged": true,
+      "merge_commit_sha": "56fd6fd14568255a05f24081dbc20d3f748ff36e",
+      "head_sha": "4babb936f776df09f15adcb3aafd0ff4ace5bf3e",
+      "base": "develop"
+    }
+  ],
+  "diagnostics_ci_runs": [
+    {
+      "id": 48585417988,
+      "name": "Branch policy",
+      "display_title": "Fix/170 api search diagnostics",
+      "event": "pull_request",
+      "head_sha": "4babb936f776df09f15adcb3aafd0ff4ace5bf3e",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48585417988",
+      "jobs": [
+        {
+          "name": "branch-policy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48360330301,
+      "name": "Docker stack smoke · pull_request · 187/merge · 74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+      "display_title": "Docker stack smoke · pull_request · 187/merge · 74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+      "event": "pull_request",
+      "head_sha": "4babb936f776df09f15adcb3aafd0ff4ace5bf3e",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48360330301",
+      "jobs": [
+        {
+          "name": "Clean Docker infrastructure and repeat startup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48360330454,
+      "name": "CI · pull_request · 187/merge · 74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+      "display_title": "CI · pull_request · 187/merge · 74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+      "event": "pull_request",
+      "head_sha": "4babb936f776df09f15adcb3aafd0ff4ace5bf3e",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48360330454",
+      "jobs": [
+        {
+          "name": "Backend tests and health smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Frontend checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48360331160,
+      "name": "Frontend and API contract · pull_request · 187/merge · 74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+      "display_title": "Frontend and API contract · pull_request · 187/merge · 74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+      "event": "pull_request",
+      "head_sha": "4babb936f776df09f15adcb3aafd0ff4ace5bf3e",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48360331160",
+      "jobs": [
+        {
+          "name": "api-contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "main_ci_runs": [
+    {
+      "id": 48071945481,
+      "name": "CI · push · main · 393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "display_title": "CI · push · main · 393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "event": "push",
+      "head_sha": "393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48071945481",
+      "jobs": [
+        {
+          "name": "Backend tests and health smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Frontend checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48071946064,
+      "name": "Frontend and API contract · push · main · 393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "display_title": "Frontend and API contract · push · main · 393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "event": "push",
+      "head_sha": "393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48071946064",
+      "jobs": [
+        {
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "api-contract",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 48071945645,
+      "name": "Docker stack smoke · push · main · 393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "display_title": "Docker stack smoke · push · main · 393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "event": "push",
+      "head_sha": "393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48071945645",
+      "jobs": [
+        {
+          "name": "Clean Docker infrastructure and repeat startup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "observed_tags": [],
+  "observed_releases": [],
+  "pending": {
+    "Chi": "Root-cause investigation or evidence-backed disposition of original 503 in issue 170; compatibility review is already complete.",
+    "Khue": "Real-stack validation on announced integrated SHA and post-integration main validation, preserving original failure and rerun evidence.",
+    "Quynh_Anh": "Accept blocker disposition, consolidate five-member demo evidence in issue 173, verify next release PR/source/CI/review and approved main SHA before tag/release."
+  },
+  "limits": [
+    "Metadata was read from GitHub; local tests or reports are attributed separately in the Markdown evidence ledger.",
+    "No Docker, model inference, pytest, benchmark or semantic E2E was run during this documentation task.",
+    "PR CI is not a push-main run; passing fixture tests does not establish a root-cause fix.",
+    "No push, pull request, tag or release was created by this documentation task."
+  ],
+  "documentation_checks": {
+    "json_parse": "passed",
+    "existing_local_markdown_targets": 47,
+    "external_urls_and_fragments": "not validated by the local link check",
+    "historical_handoff_prefix_preserved": true,
+    "pr187_ci_merge_checkout": "74ded0792fc98506e6ce1ec88ee507fb9b043b41",
+    "pr187_ci_tree_matches_develop": true,
+    "git_diff_check": "passed"
+  }
+}

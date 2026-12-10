@@ -1,5 +1,10 @@
 # Tài liệu dự án
 
+- [Release notes v1.0.0 — bản nháp](release/v1.0.0-draft.md): phạm vi, hướng dẫn chạy
+  và phần còn chờ Chi/Khuê; chưa phát hành/tag. [Tổng hợp release #174 ngày 10/12](release/w8-candidate-handoff.md#6-tổng-hợp-hiện-hành-ngày-10122026)
+  ghi SHA/PR/CI và phân biệt bằng chứng lịch sử với trạng thái hiện tại;
+  các mục readiness/demo bên dưới liên kết tới hồ sơ gốc theo ngày của từng lượt.
+
 - [SRS bản đối chiếu W8](srs.md): phạm vi, yêu cầu, use cases và bằng chứng; `requirements/` dành cho tài liệu yêu cầu bổ sung.
 - [Kiến trúc hệ thống W8](architecture/system-overview.md): thành phần, luồng search/feedback/ingestion/reindex, persistence và giới hạn.
 - [Rà soát tài liệu #172](evidence/issue172-srs-architecture-review.md): source đối chiếu, kiểm tra và các bàn giao/review còn chờ.
