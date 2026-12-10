@@ -1,0 +1,64 @@
+{
+  "issue": 170,
+  "application_commit": "160f51d12673dab8dfd334563f792537c66b130a",
+  "test_source": "application commit plus newly added integration test in local diff; publication commit follows",
+  "date": "2026-12-09",
+  "project": "issue170-api-db-20261209",
+  "database": "test_issue170_api_diagnostics",
+  "postgres_port": 18542,
+  "postgres_image": "postgres:17",
+  "docker_engine": "29.8.2",
+  "test_schemas": "per-case program-generated UUID; fixture migrates and drops only its own schema",
+  "runs": [
+    {
+      "label": "DB suite before test module rename",
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 22.126,
+      "exit_code": 0,
+      "junit_sha256": "d5fae427e41033a34853ff48e13116f2f7fa6299faa251fd3a621b13a40596d8"
+    },
+    {
+      "label": "unit and DB collection after test module rename",
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.111,
+      "exit_code": 0,
+      "junit_sha256": "2b9bb6fb0d8577f41584ec6ef991826a6e2b953830511853c5d532ba8856e2ec"
+    }
+  ],
+  "counts_overlap": true,
+  "new_integration_cases": 6,
+  "real_components": [
+    "PostgreSQL transactions",
+    "migrations through 0004",
+    "FastAPI request/response",
+    "existing vector retrieval code and adapters"
+  ],
+  "fixture_components": [
+    "encoder vectors",
+    "Qdrant count failure/recovery"
+  ],
+  "checks": [
+    "503 unchanged and failure group/phase/request ID correlated",
+    "READ ONLY confirms zero events and feedback after injected failure",
+    "pool released",
+    "same app recovers with exactly one durable event and no feedback",
+    "successful log does not inherit failed request diagnostics",
+    "no secret or request content in diagnostic logs"
+  ],
+  "semantic_e2e_executed": false,
+  "real_model_executed": false,
+  "real_qdrant_server_executed": false,
+  "original_503_root_cause_resolved": false,
+  "release_gate": "open",
+  "raw_directory": "data/processed/issue170/api-diagnostics/db-20261209",
+  "raw_sha256": {
+    "combined.log": "eb72b177981aeee5d5fea36a35c0a77078fcae5c6f279c7ae40fa8863a9e59e5",
+    "pytest.log": "6a703b9e3c0ea702b16ce06ac959ca58523d50fcd66f9b3620031aa1d9dc25ee"
+  }
+}
