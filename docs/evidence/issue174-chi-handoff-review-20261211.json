@@ -1,0 +1,48 @@
+{
+  "issue": 174,
+  "reviewed_utc": "2026-12-10T17:06:34.366465+00:00",
+  "source_comment": "https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7593134675",
+  "source_sha": "56fd6fd14568255a05f24081dbc20d3f748ff36e",
+  "zip_bytes": 140980,
+  "zip_sha256": "e926646ba5204f89c0692da125b27f5340d0e6c38a061176afcbd5a83e5ccc1c",
+  "inner_checksums_verified": 33,
+  "git_tree_entries_verified": 687,
+  "checkout_hashes_reconstructed_from_git_bytes": 687,
+  "byte_policies": {
+    "LF_projection": 537,
+    "raw": 150
+  },
+  "e2e_stats": {
+    "startTime": "2026-12-10T16:28:21.294Z",
+    "duration": 70632.72499999999,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "audit_summary": {
+    "status": "persistence_verified",
+    "observed_search_events_verified": 26,
+    "feedback_receipts_verified": 10,
+    "ui_negative_receipts_verified": 4,
+    "database_counts": {
+      "assets": 200,
+      "search_events": 28,
+      "feedbacks": 10
+    },
+    "read_only": true,
+    "qdrant": {
+      "collection": "issue149_20dc821240d94e05b31e67e84a01d4d1",
+      "point_count": 200,
+      "payload_versions_verified": true
+    }
+  },
+  "api_db_review": "Report, hashes, Git tree, manifests, versions, unique receipt IDs and aggregate audit consistency verified; no new live connection to Chi database.",
+  "original_ready_binding_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+  "verdict": "Evidence internally consistent in reviewed API/DB/source scope; original 503 root cause/disposition and release gates remain open.",
+  "limits": [
+    "Does not replace Khue independent review/acceptance or post-integration main verification.",
+    "No assertion of per-response request-ID/event correlation; standard HTTP attachments omit response headers.",
+    "No claim of reexecuting Chi stack or independently reading Chi PostgreSQL rows."
+  ]
+}

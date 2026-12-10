@@ -192,3 +192,43 @@ cần checks/review của PR riêng. CI thành công không thay kết luận #1
 
 Lượt 10/12 chỉ fetch/pull, đối chiếu Git, metadata GitHub, liên kết và JSON;
 không khởi động Docker hoặc chạy lại pytest/model/benchmark/E2E.
+
+## 7. Bổ sung kiểm chứng local — hoàn tất 11/12/2026
+
+Đoạn cuối mục 6 mô tả **lượt soạn tài liệu ban đầu**. Theo yêu cầu tiếp theo,
+đã chạy stack thật và regression; [report](../evidence/issue174-local-verification-20261211.md)
+và [JSON](../evidence/issue174-local-verification-20261211.json) ghi đầy đủ
+source e966385, kết quả cuối đạt, các lần thử lỗi và giới hạn binding.
+
+Backend 1499/1499 và evaluation 34/34 đạt trên checkout LF sạch; frontend
+616 tests/coverage, typecheck/lint/build đạt. Fixture E2E 52/52 và semantic E2E
+20/20 được ghi riêng. Audit READ ONLY kiểm 26 events/10 receipts, đủ 4 UI âm;
+walkthrough riêng kiểm 19 HTTP checks và 7 events/4 feedbacks. Chưa có 503 trong
+43 POST search quan sát ở lượt stack bổ sung này; không suy lỗi cũ đã sửa.
+
+Gói local giữ cùng source200/previews/model/config nhưng ready/index/collection
+mới, khác binding #170. Khuê cần review phạm vi kế thừa hoặc kiểm lại binding
+đã chấp thuận nếu cần; Chi vẫn cần phối hợp kết luận/disposition 503. Đã dừng project test và giữ
+bằng chứng; chưa phát hành/tag hoặc tự nhận main mới đã được kiểm.
+
+Bổ sung mới nhất: [Chi đã bàn giao lượt trên 56fd6fd](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7593134675)
+với ready hash gốc 050ebe41…, 20/20 và audit 26 events/10 receipts. Đã
+[review API/DB/source và ZIP 33/33 checksums](../evidence/issue174-chi-handoff-review-20261211.json),
+đối chiếu 687 Git tree entries/hash checkout. **Subcheck Chi chạy stack/bàn giao
+đã hoàn thành**; không yêu cầu làm lại. Đây là review archive, không phải kết
+nối mới tới DB Chi. Khuê còn review/tiếp nhận; Quỳnh Anh chốt disposition lỗi
+gốc và theo dõi main/tag. Hai lượt pass chưa được gọi là root cause đã sửa.
+
+### Tổng hợp nguồn demo của cả 5 thành viên
+
+| Người | Bằng chứng đã có để đưa vào hồ sơ | Giới hạn / tiếp nhận |
+|---|---|---|
+| Quỳnh Anh | [API/DB và thao tác Swagger/SQL #173](../evidence/issue173-api-db-demo.md), [đối chiếu 2 events/4 feedbacks](../evidence/issue173-manual-demo.json) | Thao tác do người dùng báo cáo, SQL được kiểm độc lập; người nhận xác nhận demo còn theo dõi ở #173 |
+| Huyền | [Bàn giao ingestion #177, mục 6–8](../reports/issue177/ingestion-handoff-w8.md): PostgreSQL 8 tests; demo tự động retry 5 ca/pipeline 3 ca | Các ca demo nằm trong 222 unit; preview/network/sleep giả lập, không nhận là tải dữ liệu mới hoặc buổi trình bày trực tiếp |
+| Chi | [Demo HTTP #161](../guides/issue161-search-demo.md): 3 ca text/image/empty và audit; [xác nhận W1–W8](https://github.com/Q-Anh2610/SE2026-T03/pull/178#issuecomment-7371267056) | Giữ source 281f50b và giới hạn ảnh self-match, không chuyển thành UI/main mới |
+| Duy | [Demo UI #180](../guides/frontend-w8-demo.md), [xác nhận dòng W8 tại #173](https://github.com/Q-Anh2610/SE2026-T03/issues/173#issuecomment-7590844058) | Backend local đã chuẩn bị; không thay candidate/main verification |
+| Khuê | [Evaluation/reproducibility #167](../guides/evaluation-reproducibility-w8.md), [kiểm main #170](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7542005768) kèm demo số học/archive | Metric demo không chạy retrieval mới; semantic stack có lỗi gốc được giữ riêng; chưa tự nhận Khuê đã xác nhận toàn bảng #173 |
+
+Đã tập hợp các nguồn demo theo từng người. Việc tiếp nhận hồ sơ nhóm, kết luận
+blocker #170, CI/review cho các thay đổi tiếp theo và tag/release vẫn là các mục
+riêng; không tích M7 chỉ vì đã có bảng tổng hợp hoặc lượt local đạt.
