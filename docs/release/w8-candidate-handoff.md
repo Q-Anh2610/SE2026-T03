@@ -232,3 +232,30 @@ gốc và theo dõi main/tag. Hai lượt pass chưa được gọi là root cau
 Đã tập hợp các nguồn demo theo từng người. Việc tiếp nhận hồ sơ nhóm, kết luận
 blocker #170, CI/review cho các thay đổi tiếp theo và tag/release vẫn là các mục
 riêng; không tích M7 chỉ vì đã có bảng tổng hợp hoặc lượt local đạt.
+
+## 8. Quyết định 503 và điều kiện phát hành
+
+Các mục 1–7 giữ hồ sơ theo thời điểm ghi. Trạng thái hiện hành ngày 11/12/2026
+được chốt tại [bản ghi known issue 503](issue170-503-known-issue.md):
+
+- Chi đã bàn giao đúng 10 request ảnh tuần tự trên develop 56fd6fd: 10 HTTP 200,
+  0 HTTP 5xx, retries=0; đủ request-ID/completion log và 10 event được audit READ ONLY.
+  DB 200/28/10 → 200/38/10; không feedback mới. Giữ stack/binding develop trước,
+  không recreate/rebuild/reset; không phải collection lịch sử của lỗi main.
+- [Khuê đã tiếp nhận gói mới](https://github.com/Q-Anh2610/SE2026-T03/pull/188#issuecomment-7618428945):
+  ZIP 66493 bytes, SHA-256 8355c8e1…06d3ca, 45/45 checksum, response–log
+  extract–audit/binding nhất quán theo phạm vi review archive. Không kết nối lại
+  DB máy Chi hoặc thu lại raw độc lập.
+- [Quỳnh Anh đã chốt chấp nhận tồn đọng có điều kiện](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7618557164)
+  trong baseline 200. Nguyên nhân/tần suất 503 vẫn chưa biết; giữ ảnh hưởng
+  có thể gián đoạn tìm ảnh. Chi retrieval/Qdrant, Quỳnh Anh API/logging/release,
+  Khuê kiểm main; đánh giá lại trên SHA main sau tích hợp diagnostics trước tag.
+  Nếu 5xx tái hiện: giữ raw/request-ID/category/phase và dừng nghiệm thu để đánh giá,
+  không rerun lấy pass hoặc kéo dài budget.
+
+Đã hoàn tất bàn giao protocol, tiếp nhận và quyết định 503; không còn yêu cầu
+Chi/Khuê xác nhận lại các phần đó. PR #188 chỉ cần review chính thức, checks trên
+commit mới nhất và merge theo quy trình; có thể chuyển Ready for review.
+Kiểm main/CI, hồ sơ demo #173 và tag/release thuộc phần phát hành sau tích hợp,
+không phải điều kiện phải hoàn thành trước khi merge PR tài liệu #188.
+Giữ nguyên các số liệu/provenance của từng lượt; chưa đánh dấu #170/#174 hoặc M7 xong.

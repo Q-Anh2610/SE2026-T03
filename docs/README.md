@@ -1,7 +1,8 @@
 # Tài liệu dự án
 
 - [Release notes v1.0.0 — bản nháp](release/v1.0.0-draft.md): phạm vi, hướng dẫn chạy
-  và phần còn chờ Chi/Khuê; chưa phát hành/tag. [Tổng hợp release #174 ngày 10/12](release/w8-candidate-handoff.md#6-tổng-hợp-hiện-hành-ngày-10122026)
+  và [known issue 503 đã chấp nhận có điều kiện](release/issue170-503-known-issue.md);
+  chưa phát hành/tag. [Trạng thái release #174 sau quyết định 503](release/w8-candidate-handoff.md#8-quyết-định-503-và-điều-kiện-phát-hành)
   ghi SHA/PR/CI và phân biệt bằng chứng lịch sử với trạng thái hiện tại;
   các mục readiness/demo bên dưới liên kết tới hồ sơ gốc theo ngày của từng lượt.
 - [Kiểm chứng local bổ sung #174 — 10–11/12](evidence/issue174-local-verification-20261211.md):

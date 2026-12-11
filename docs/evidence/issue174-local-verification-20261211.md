@@ -5,6 +5,11 @@
 người dùng trực tiếp trình bày. [Evidence JSON](issue174-local-verification-20261211.json)
 ghi counts, versions, SHA-256 của raw và các lần thử chưa đạt.
 
+Các kết luận bàn giao bên dưới giữ thời điểm lượt kiểm này. Trạng thái hiện
+hành: [Chi đã bàn giao 10 request, Khuê đã tiếp nhận và Quỳnh Anh đã chấp nhận
+tồn đọng 503 có điều kiện](../release/issue170-503-known-issue.md).
+Đây là cập nhật hồ sơ, không phải một lượt runtime mới.
+
 ## Source và môi trường
 
 - Code kiểm: `e966385d3a0f683a520861ded43bba49400f7a98`, nhánh
