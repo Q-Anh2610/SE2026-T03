@@ -1,0 +1,381 @@
+{
+  "issue": 174,
+  "status": "local_verification_passed_release_gates_open",
+  "recorded_utc": "2026-12-10T17:02:45.429305+00:00",
+  "period_local": "10–11/12/2026 Asia/Bangkok",
+  "operator": "Codex theo yêu cầu Quỳnh Anh; không xác nhận người dùng trực tiếp trình bày lượt này",
+  "source": {
+    "commit": "e966385d3a0f683a520861ded43bba49400f7a98",
+    "dirty": false,
+    "develop": "56fd6fd14568255a05f24081dbc20d3f748ff36e",
+    "main": "393c54e147fc0e2e0ab2314e2307cb640bea3e1f",
+    "scope": "functional verification on a new isolated index; not original issue170 bindings",
+    "expected_issue170_ready_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+    "observed_ready_sha256": "0293c2dd4929f7b202225dbaf70ec52c800b8042b33cc2ef5352fefd99cf23da",
+    "project": "issue174-demo-20261210"
+  },
+  "host": {
+    "recorded_utc": "2026-12-10T16:52:16.618337+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.7",
+    "machine": "AMD64",
+    "packages": {
+      "torch": "2.8.0",
+      "transformers": "4.57.1",
+      "qdrant-client": "1.15.1",
+      "Pillow": "13.0.0",
+      "pytest": "9.1.1",
+      "SQLAlchemy": "2.1.5",
+      "psycopg": "3.3.6"
+    },
+    "node": "v24.19.0",
+    "physical_host": "same user computer; new project/databases/collection, reused dependency/model/image caches"
+  },
+  "container": {
+    "packages": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.1",
+      "qdrant-client": "1.15.1",
+      "Pillow": "13.0.0"
+    },
+    "source_sha256": {
+      "app/api/text_search.py": "7506c5d6e4e51a3a9692285ecdf1f510a96299ce8b26bd6b9083a3b4753ceddb",
+      "app/api/image_search.py": "0c77a5001ad8abab09f61d197f74f7ada354f1725ad7e2293969095aff0797dc",
+      "app/core/request_logging.py": "714025f41adfd00184ed675feaf59e7db5b21232bcef817842ea921a428d41fb",
+      "app/core/search_diagnostics.py": "982cf8e83595fe39b7be8568518defb4d78f19f7491a1974ac75afc50caaabc6"
+    }
+  },
+  "container_api_sources_match_clean_lf_checkout": true,
+  "project": "issue174-demo-20261210",
+  "ports": {
+    "postgres": 18552,
+    "qdrant": 18553,
+    "api": 18555,
+    "frontend": 18556
+  },
+  "data": {
+    "source_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "ready_sha256": "0293c2dd4929f7b202225dbaf70ec52c800b8042b33cc2ef5352fefd99cf23da",
+    "original_local_ready_sha256": "48e3a2019883e5980dfc7b9bf8f40e14c09dc5b98a8e969fedbd2ef804e2ae33",
+    "issue170_ready_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+    "original_issue87_handoff_available": false,
+    "embedding": {
+      "embedded": 200,
+      "failed": 0,
+      "skipped": 0
+    },
+    "collection": "issue174_39741786d15f4f82af96d5d3be4d8515",
+    "text_versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue174-demo-af6b734087de",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+    },
+    "image_versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue174-demo-af6b734087de",
+      "config_version": "image-exact-all-filtered-rgb-v1-k200",
+      "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+    },
+    "configured_container_omp_mkl_threads": 4,
+    "reference_after": {
+      "files": 202,
+      "unchanged": true
+    }
+  },
+  "checks": {
+    "backend_clean_lf": {
+      "tests": 1499,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 302.425
+    },
+    "evaluation_clean_lf": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 9.026
+    },
+    "frontend_typecheck_exit": 0,
+    "frontend_lint_exit": 0,
+    "frontend_coverage": {
+      "tests_passed": 616,
+      "exit_code": 0,
+      "statements_percent": 99.45,
+      "branches_percent": 98.17,
+      "functions_percent": 99.63,
+      "lines_percent": 100
+    },
+    "frontend_build_exit": 0,
+    "fixture_e2e": {
+      "startTime": "2026-12-10T16:57:44.925Z",
+      "duration": 80295.169,
+      "expected": 52,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "semantic_e2e": {
+      "startTime": "2026-12-10T16:59:06.794Z",
+      "duration": 51457.933,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "infrastructure": {
+      "status": "infrastructure_verified",
+      "checks": {
+        "postgres": "running_healthy",
+        "qdrant": "running_healthy",
+        "backend": "running_healthy",
+        "frontend": "running_healthy",
+        "migration_container": "exited_0",
+        "database_revision": "0004",
+        "ui_html": "http_200_react_root",
+        "backend_and_proxy_liveness": "http_200_status_ok",
+        "ui_proxy_runtime_openapi": "http_200_json_matches_backend",
+        "ui_spa_fallback": "http_200_react_root",
+        "ui_proxy_postgres_assets": "http_200_mock_false",
+        "qdrant_ready": "http_200",
+        "qdrant_collection_count": 1
+      },
+      "powershell": "7.6.9",
+      "docker_server_version": "29.8.2",
+      "compose_version": "5.6.0",
+      "image_ids": [
+        "4e568b0a7bcd609ce5cc4b375f38b37aa10fe8a39a948f65fcef9d332c3856bc",
+        "82e35f3b537ca3404b73acb26757b9729a39e8ef70533135d7d1b0aaa9733b38",
+        "b994732fcf33f73776c65d3a5bf1f80c00120ba5007e8ab90307b1a743c1fc16",
+        "c5c34d7d5297af513f763340fa2f1e267c2f1fd36ff5f3efc5b70ef063958b40",
+        "d122138f76868edba68d36cb0833139c1d1761f00f09e48e61f8314196e6a4c6"
+      ]
+    },
+    "api_walkthrough": {
+      "http_checks": 19,
+      "events_verified": 7,
+      "feedbacks_verified": 4,
+      "read_only": true
+    },
+    "cold_first_after_separate_restart": {
+      "image": {
+        "status": 200,
+        "elapsed_ms": 541.117,
+        "request_id": "055e5df4-7f8a-4404-810b-d4fb1925e116"
+      },
+      "text": {
+        "status": 200,
+        "elapsed_ms": 365.256,
+        "request_id": "24e8c63f-3167-45d5-9159-0e8b8fdbc755"
+      }
+    },
+    "persistence": {
+      "status": "persistence_verified",
+      "observed_search_events_verified": 26,
+      "feedback_receipts_verified": 10,
+      "database_counts": {
+        "assets": 200,
+        "search_events": 37,
+        "feedbacks": 14
+      },
+      "read_only": true,
+      "ui_negative_receipts_verified": 4,
+      "qdrant": {
+        "collection": "issue174_39741786d15f4f82af96d5d3be4d8515",
+        "point_count": 200,
+        "payload_versions_verified": true
+      }
+    },
+    "search_log_statuses": {
+      "200": 37,
+      "400": 6
+    },
+    "search_failure_fields_observed": 0,
+    "frozen_config": {
+      "status": "frozen_config_verified",
+      "artifact_sha256": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5",
+      "local_inputs_verified": false
+    },
+    "evaluation_archive": {
+      "status": "passed",
+      "protected_file_count": 66,
+      "total_calls": 178,
+      "protected_raw_bytes_unchanged": true
+    },
+    "stop_own_project_exit": 0
+  },
+  "initial_attempts_retained": [
+    {
+      "stage": "backend inherited live-service environment",
+      "exit_code": 3221225477,
+      "reason": "Windows access violation while unintended real CLIP load; regression environment separated from service stack"
+    },
+    {
+      "stage": "backend Windows checkout",
+      "result": {
+        "tests": 1499,
+        "failures": 8,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 339.771
+      },
+      "reason": "8 failures from CRLF raw benchmark hashes/byte counts; rerun from clean LF checkout, protected inputs not rewritten"
+    },
+    {
+      "stage": "frontend first coverage",
+      "exit_code": 1,
+      "passed_tests": 480,
+      "unhandled_worker_start_errors": 8,
+      "reason": "Fork workers did not respond; full sequential rerun passed with unchanged thresholds"
+    },
+    {
+      "stage": "first Docker build",
+      "exit_code": 1,
+      "reason": "esbuild ETXTBSY during npm ci; sequential build from clean LF checkout passed"
+    },
+    {
+      "stage": "Windows PowerShell 5.1 infrastructure wrapper",
+      "wrapper_exit_code": 0,
+      "report_status": "failed",
+      "reason": "Get-FileHash command resolution failed; original verifier rerun with PowerShell 7.6.9 and terminating errors"
+    }
+  ],
+  "remaining_gates": [
+    "Chi completed the announced develop 56fd6fd stack run and handoff. Original 503 investigation/disposition remains for Quynh Anh/Chi; passing reruns do not establish a fix.",
+    "Khue: review/accept Chi handoff and the additional functional run, determine necessary rechecks by source/binding, and verify the approved main SHA after integration. Do not require a full rerun merely to acknowledge reading the report.",
+    "Quynh Anh: accept blocker disposition, consolidate/receive five-member demo evidence in issue173, and follow release PR/checks/review/main/tag gates."
+  ],
+  "limitations": [
+    "New functional index/collection and derived ready receipt; same source200/previews/model/config, not byte-identical issue87/170 bindings.",
+    "Valid image queries are indexed previews; no quality benchmark, new-model comparison or SLA claim.",
+    "37 total stored events are not all independently audited: API walkthrough audits 7; E2E audit covers 26 observed events/10 receipts.",
+    "Local results are not GitHub CI, main acceptance, reviewer approval or a release.",
+    "No application code, timeout, retry, assertion, coverage threshold, dependency or migration changed in this verification task."
+  ],
+  "local_raw_directory": "data/processed/issue174/verification-20261210",
+  "artifacts": {
+    "backend-tests.log": {
+      "bytes": 8468,
+      "sha256": "fdca797aea5fdef3680d1dd9bf842888da56d1486537e527a4db58f81016860c"
+    },
+    "backend-clean-junit.xml": {
+      "bytes": 233280,
+      "sha256": "eee9b88a06f15b7359049fb59bc3530f26b5e6f6625b289e50c2c1f05bd181b9"
+    },
+    "backend-lf-junit.xml": {
+      "bytes": 223860,
+      "sha256": "f0f977275b354277baf7bff44814e9d405ea5e0178bc792891f7fc353eb55866"
+    },
+    "evaluation-lf-junit.xml": {
+      "bytes": 4502,
+      "sha256": "b50e1821cebf20040f8cc86e0135bac19f348246d1a75fbe3ed841bb8fc2f5ce"
+    },
+    "compose-build-start.log": {
+      "bytes": 9180,
+      "sha256": "82e8e41cbd81f9cb572518ceed2a4ec765b7a746c21faa1699fe91e5b7a96432"
+    },
+    "frontend-test-coverage.log": {
+      "bytes": 11832,
+      "sha256": "0b7e926db800e9c1d0e78ae384e7080824f8feadacb75bd02e548ca00cdc90d9"
+    },
+    "frontend-coverage-sequential.log": {
+      "bytes": 2047,
+      "sha256": "09a9c8a24328f0a8bd5e5f624ed0e81af0d6dd073b6a2a340d77d0d31dc43889"
+    },
+    "frontend-docker-build-sequential.log": {
+      "bytes": 3330,
+      "sha256": "c007829e75f66f415963bc786074df66001fab327ea0b60987736ebe6b82fd4f"
+    },
+    "backend-docker-build-sequential.log": {
+      "bytes": 3585,
+      "sha256": "c7fa0ec3ba9ee11e8c03119149354855d464f5af615d92bdd1d8fd318374a154"
+    },
+    "infrastructure.json": {
+      "bytes": 550,
+      "sha256": "f88ef3dd84ca41a42aecb1acbf8463c4a8674dfa2789c5f6e27f8897e7b1f953"
+    },
+    "infrastructure-smoke.log": {
+      "bytes": 1482,
+      "sha256": "94d0e9af52615fbc84ea3a34250a73a1fdfefe7a94460b06e56650bc797eba34"
+    },
+    "infrastructure-pwsh.json": {
+      "bytes": 2635,
+      "sha256": "e533a99acc8dd29fa6d38c7fc845a0d3ee6ae0da2474b924b7628b3d2a8cb4ab"
+    },
+    "api-db-walkthrough.log": {
+      "bytes": 108,
+      "sha256": "b11e3489674f1e83254e729e10429cc81d0fc93ce4ed5a353283fe583121a53a"
+    },
+    "preparation.json": {
+      "bytes": 1801,
+      "sha256": "2bfaeed7715b71ca17c5c36c53a3588aee70c41155c1c237a45ad33584eaa20d"
+    },
+    "inputs/ready.json": {
+      "bytes": 248673,
+      "sha256": "0293c2dd4929f7b202225dbaf70ec52c800b8042b33cc2ef5352fefd99cf23da"
+    },
+    "text-index-manifest.json": {
+      "bytes": 2305,
+      "sha256": "e17ea18b3477fdc7cceeabbaa603c8727e34ec3e2d9655d5175df3f7bf6e4d41"
+    },
+    "image-index-manifest.json": {
+      "bytes": 3138,
+      "sha256": "d7150a0e50a83c2cf68e9f97233c87099ca931790bb01fc7fad52d8e9c72dae6"
+    },
+    "inputs/suite-input.json": {
+      "bytes": 1105,
+      "sha256": "054bfde2be90747be823ab16447a96c68d61333faca925a3a79590778406f473"
+    },
+    "demo-evidence.json": {
+      "bytes": 6590,
+      "sha256": "a6164e0ff2c5a3ef1845eb99e1c8d583d751f1233e002b8605cddbee09fc189b"
+    },
+    "database-readonly-snapshot.json": {
+      "bytes": 7020,
+      "sha256": "637d17510be0cf44d28a5fa833c8e510f37459e15fe4e2645ab73c0b74bc85f5"
+    },
+    "cold-image.json": {
+      "bytes": 5553,
+      "sha256": "c68ab237d58a3258e21ed692e734c4dc2f76606b0432b26d24413e88656c2158"
+    },
+    "cold-text.json": {
+      "bytes": 4451,
+      "sha256": "bff34ea6b24a81e7c878cd4814b4a897268b4f39166589faecf1c0e9b4e6b9a5"
+    },
+    "fixture-e2e-output/e2e.json": {
+      "bytes": 63327,
+      "sha256": "8cc9f1141f738e10850138a7ae704ebc9a319387bb26360e04080838021a8d59"
+    },
+    "semantic-e2e-output/stack-report.json": {
+      "bytes": 361243,
+      "sha256": "d1a68fb1397232d50fc788f1c9859ea3ac517d1d2f944237f90f7fd1b4af7db4"
+    },
+    "persistence-audit.json": {
+      "bytes": 10621,
+      "sha256": "54109cc609d8d15ad62bb1cf0fa0557646c4dc512c8d413be2b81610c015adf8"
+    },
+    "evaluation-archive-audit.json": {
+      "bytes": 2609,
+      "sha256": "324c858e859d20899d546a1a330a3abbbd047117ccbe72154bc16a84934bfb93"
+    },
+    "container-source.log": {
+      "bytes": 519,
+      "sha256": "f0cfe74e51a7fff87e405f8a2075b758f54b99a29825f9bff5d0e65e1e046fa2"
+    },
+    "stack-logs.log": {
+      "bytes": 116140,
+      "sha256": "d4e5a76866833e977b2cb5def53f7660cd7e8fd0329146fa2cef1db2f45dc084"
+    },
+    "stack-resource-snapshot-complete.log": {
+      "bytes": 983,
+      "sha256": "d11da30408da5ca04528a0ffc33725b06dc09ae08c140233b59582cbe7cade27"
+    },
+    "reference-after.json": {
+      "bytes": 44,
+      "sha256": "f8cd73d9d9f6a8eb314af689ba23ef72d9fab2311bf7ed99ff6ba0f825340700"
+    }
+  },
+  "chi_handoff_review": "issue174-chi-handoff-review-20261211.json"
+}

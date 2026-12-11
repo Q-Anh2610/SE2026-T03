@@ -120,3 +120,142 @@ phân biệt head, merge candidate và main sau merge.
 Nhánh local này **chưa được đẩy, chưa là candidate đã công bố tại #169** và
 không đóng #169/#174. Comment/handoff cuối phải thay bằng SHA thực tế sau PR,
 không copy base dự kiến như thể đã có cả bản sửa đang nằm trên feature branch.
+
+## 6. Tổng hợp hiện hành ngày 10/12/2026
+
+Mục 1–5 giữ nguyên hồ sơ **05/12**, không phải trạng thái release hiện tại.
+Phần này tổng hợp Git/GitHub và bằng chứng owner; không chạy lại ứng dụng.
+[Release notes nháp](v1.0.0-draft.md) và
+[snapshot metadata](../evidence/issue174-release-preparation-20261210.json)
+ghi phạm vi hiện hành. Chưa có tag/release v1.0.0 tại lần kiểm này.
+
+### Các mốc đã tích hợp
+
+| Mốc | Kết quả và source |
+|---|---|
+| Bàn giao W8 | #171 CI; #175 SRS/kiến trúc; #176 evaluation; #178 đóng góp; #179 ingestion; #181 UI — đã merge, SHA/URL trong snapshot |
+| Candidate | [#182](https://github.com/Q-Anh2610/SE2026-T03/pull/182) chuẩn bị; [#183](https://github.com/Q-Anh2610/SE2026-T03/pull/183) nghiệm thu/sửa selector harness; #186 đồng bộ ancestry; #185 bằng chứng demo API/DB |
+| Tiếp nhận candidate | [Quỳnh Anh READY](https://github.com/Q-Anh2610/SE2026-T03/issues/174#issuecomment-7517008322) trên `81c6f7b69feca42e78effd2f6e429459f9da98d8`, cho release PR #184; không phải quyết định tạo tag |
+| Release PR | [#184](https://github.com/Q-Anh2610/SE2026-T03/pull/184) đã merge vào main `393c54e147fc0e2e0ab2314e2307cb640bea3e1f`; tree `9b4e67d8c35945c7905f7887c5133bce78c6ead6` trùng candidate 81c6f7b |
+| Diagnostics sau kiểm main | [#187](https://github.com/Q-Anh2610/SE2026-T03/pull/187) đã merge vào develop `56fd6fd14568255a05f24081dbc20d3f748ff36e`; tree `518e2caa67c95eb917c6623d38f3e6b6b6b69efd` |
+
+Main hiện tại chưa chứa diagnostics. So main → develop có 10 file +697/-4,
+đúng phạm vi #187; không thêm migration/dependency. `main` hiện **chưa là tổ tiên
+của develop** sau merge #184; đây là kiểm Git tại snapshot, không phải khẳng định
+PR mới đang bị GitHub chặn. Trước release PR tiếp theo cần kiểm lại ancestry/
+up-to-date và đồng bộ qua PR nếu cần, giữ merge ancestry theo quy trình nhóm.
+Lượt chuẩn bị tài liệu này không thực hiện đồng bộ hay tạo release PR.
+
+### Bảng bằng chứng và phạm vi áp dụng
+
+| Nguồn | Đã có | Giới hạn / còn chờ |
+|---|---|---|
+| [#169 readiness](issue169-candidate-readiness.md), [tiếp nhận #174](https://github.com/Q-Anh2610/SE2026-T03/issues/174#issuecomment-7517008322) | Candidate đã được nghiệm thu/tiếp nhận, gồm các thay đổi docs/ancestry được đối chiếu | Không thay kiểm main và thay đổi diagnostics sau đó |
+| [Khuê kiểm main #170](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7542005768) | Main 393c54e: đầu 19/20; subset 4/4; full xác nhận 20/20, retries=0; audit READ ONLY 26 events/10 receipts, 200 points; 216 file input không đổi | Cùng máy vật lý/cache; không phải máy mới. Image search 503 lần đầu chưa có kết luận nguyên nhân |
+| [Demo API/DB](../evidence/issue173-manual-demo.json), PR #185 | Swagger do Quỳnh Anh báo đã chạy; PostgreSQL được đọc độc lập xác nhận 2 events/4 feedbacks | Runtime b0e17b0, không phải 56fd6fd; không tự xác nhận trình bày của 5 thành viên |
+| [Diagnostics tác giả](../evidence/issue170-api-diagnostics.md), [DB evidence](../evidence/issue170-api-diagnostics-db.json) | 167 unit; 35 PostgreSQL integration; 34 ca kiểm lại có giao nhau — không cộng thành tổng độc lập | Retrieval/encoder/Qdrant lỗi giả lập; chưa kiểm semantic stack thật trên patch |
+| [Chi review #187](https://github.com/Q-Anh2610/SE2026-T03/pull/187#issuecomment-7559985836) | Tương thích interface/timing, 28 unit đạt với fixtures | Chưa kết luận nguyên nhân gốc 503 |
+| [Khuê review #187](https://github.com/Q-Anh2610/SE2026-T03/pull/187#issuecomment-7560432092) | 167 tests độc lập đạt; đọc CI backend 1499 passed, gồm 6 PostgreSQL diagnostics cases; kiểm allowlist/privacy/context | Không gọi tests fixtures hoặc Docker health smoke là nghiệm thu CLIP semantic thật |
+| [Duy #173](https://github.com/Q-Anh2610/SE2026-T03/issues/173#issuecomment-7590844058) | Xác nhận hàng W8/UI và bàn giao #181; không có UI blocker trong phạm vi review | Không phải lượt UI rerun trên diagnostics/main mới; các xác nhận demo còn lại tiếp tục ở #173 |
+
+Báo cáo #170 giữ lỗi gốc request ID `be5694f1-c506-4379-9dbf-d638755fb475`,
+`2026-12-09T05:29:58.097391Z`, `SEARCH_UNAVAILABLE`, `qdrant_count` 7361.502 ms.
+Thời gian này không tự chứng minh loại timeout/transport hay nguyên nhân gốc.
+ZIP 47 checksums được Khuê bàn giao tại comment #170, SHA-256
+`2670f9e3360e13137eb75a599a9985081b6da1a8d206b8c5b8ac6d6b2acb2a60`.
+Giữ report đầu và các lượt sau; không đổi timeout/retries hoặc nới assertions để đạt.
+
+### CI đã kiểm, phân biệt head và checkout
+
+| Source | Runs thành công | Ý nghĩa |
+|---|---|---|
+| Push main `393c54e147fc0e2e0ab2314e2307cb640bea3e1f` | [CI 48071945481](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48071945481), [Frontend/API 48071946064](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48071946064), [Docker 48071945645](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48071945645) | 3 workflows / 5 jobs, đúng main sau #184; chưa chứa #187 |
+| PR #187 head `4babb936f776df09f15adcb3aafd0ff4ace5bf3e` | [CI 48360330454](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48360330454), [Frontend/API 48360331160](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48360331160), [Docker 48360330301](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48360330301), [branch-policy 48585417988](https://github.com/Q-Anh2610/SE2026-T03/actions/runs/48585417988) | 6 job contexts đạt; ba workflow kiểm thử checkout PR merge `74ded0792fc98506e6ce1ec88ee507fb9b043b41`, tree trùng develop 56fd6fd |
+
+Không đổi các run PR thành run push develop/main; tài liệu mới trên nhánh #174
+cần checks/review của PR riêng. CI thành công không thay kết luận #170.
+
+### Phần cần bổ sung sau
+
+1. **Chi — #170:** điều tra nguyên nhân 503 hoặc bàn giao phương án/tồn đọng có
+   bằng chứng, owner và ảnh hưởng. Review compatibility #187 đã hoàn thành;
+   không yêu cầu làm lại review đó như thể còn thiếu.
+2. **Khuê — #170:** tiếp nhận [SHA develop 56fd6fd đã công bố](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7591980160),
+   kiểm stack thật/UI/API/DB với inputs/bindings cố định; ghi SHA, versions,
+   kết quả và diagnostics nếu lỗi. Sau tích hợp bổ sung vào main, kiểm đúng
+   SHA main và CI tương ứng. Lượt sau không lỗi không tự kết luận đã sửa root cause.
+3. **Quỳnh Anh — #174:** tiếp nhận kết luận/đề xuất của Chi/Khuê và ghi quyết
+   định blocker; đối chiếu diff/hashes/CI khi candidate đổi. Hoàn thiện release
+   notes, bàn giao/review PR tiếp theo và tổng hợp demo cả 5 người tại #173.
+4. Chỉ khi gate main/blocker/demo được chấp thuận mới chốt ngày/SHA, tạo
+   tag/release v1.0.0. Chưa tích hoàn tất #174 hoặc M7 từ bản nháp này.
+
+Lượt 10/12 chỉ fetch/pull, đối chiếu Git, metadata GitHub, liên kết và JSON;
+không khởi động Docker hoặc chạy lại pytest/model/benchmark/E2E.
+
+## 7. Bổ sung kiểm chứng local — hoàn tất 11/12/2026
+
+Đoạn cuối mục 6 mô tả **lượt soạn tài liệu ban đầu**. Theo yêu cầu tiếp theo,
+đã chạy stack thật và regression; [report](../evidence/issue174-local-verification-20261211.md)
+và [JSON](../evidence/issue174-local-verification-20261211.json) ghi đầy đủ
+source e966385, kết quả cuối đạt, các lần thử lỗi và giới hạn binding.
+
+Backend 1499/1499 và evaluation 34/34 đạt trên checkout LF sạch; frontend
+616 tests/coverage, typecheck/lint/build đạt. Fixture E2E 52/52 và semantic E2E
+20/20 được ghi riêng. Audit READ ONLY kiểm 26 events/10 receipts, đủ 4 UI âm;
+walkthrough riêng kiểm 19 HTTP checks và 7 events/4 feedbacks. Chưa có 503 trong
+43 POST search quan sát ở lượt stack bổ sung này; không suy lỗi cũ đã sửa.
+
+Gói local giữ cùng source200/previews/model/config nhưng ready/index/collection
+mới, khác binding #170. Khuê cần review phạm vi kế thừa hoặc kiểm lại binding
+đã chấp thuận nếu cần; Chi vẫn cần phối hợp kết luận/disposition 503. Đã dừng project test và giữ
+bằng chứng; chưa phát hành/tag hoặc tự nhận main mới đã được kiểm.
+
+Bổ sung mới nhất: [Chi đã bàn giao lượt trên 56fd6fd](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7593134675)
+với ready hash gốc 050ebe41…, 20/20 và audit 26 events/10 receipts. Đã
+[review API/DB/source và ZIP 33/33 checksums](../evidence/issue174-chi-handoff-review-20261211.json),
+đối chiếu 687 Git tree entries/hash checkout. **Subcheck Chi chạy stack/bàn giao
+đã hoàn thành**; không yêu cầu làm lại. Đây là review archive, không phải kết
+nối mới tới DB Chi. Khuê còn review/tiếp nhận; Quỳnh Anh chốt disposition lỗi
+gốc và theo dõi main/tag. Hai lượt pass chưa được gọi là root cause đã sửa.
+
+### Tổng hợp nguồn demo của cả 5 thành viên
+
+| Người | Bằng chứng đã có để đưa vào hồ sơ | Giới hạn / tiếp nhận |
+|---|---|---|
+| Quỳnh Anh | [API/DB và thao tác Swagger/SQL #173](../evidence/issue173-api-db-demo.md), [đối chiếu 2 events/4 feedbacks](../evidence/issue173-manual-demo.json) | Thao tác do người dùng báo cáo, SQL được kiểm độc lập; người nhận xác nhận demo còn theo dõi ở #173 |
+| Huyền | [Bàn giao ingestion #177, mục 6–8](../reports/issue177/ingestion-handoff-w8.md): PostgreSQL 8 tests; demo tự động retry 5 ca/pipeline 3 ca | Các ca demo nằm trong 222 unit; preview/network/sleep giả lập, không nhận là tải dữ liệu mới hoặc buổi trình bày trực tiếp |
+| Chi | [Demo HTTP #161](../guides/issue161-search-demo.md): 3 ca text/image/empty và audit; [xác nhận W1–W8](https://github.com/Q-Anh2610/SE2026-T03/pull/178#issuecomment-7371267056) | Giữ source 281f50b và giới hạn ảnh self-match, không chuyển thành UI/main mới |
+| Duy | [Demo UI #180](../guides/frontend-w8-demo.md), [xác nhận dòng W8 tại #173](https://github.com/Q-Anh2610/SE2026-T03/issues/173#issuecomment-7590844058) | Backend local đã chuẩn bị; không thay candidate/main verification |
+| Khuê | [Evaluation/reproducibility #167](../guides/evaluation-reproducibility-w8.md), [kiểm main #170](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7542005768) kèm demo số học/archive | Metric demo không chạy retrieval mới; semantic stack có lỗi gốc được giữ riêng; chưa tự nhận Khuê đã xác nhận toàn bảng #173 |
+
+Đã tập hợp các nguồn demo theo từng người. Việc tiếp nhận hồ sơ nhóm, kết luận
+blocker #170, CI/review cho các thay đổi tiếp theo và tag/release vẫn là các mục
+riêng; không tích M7 chỉ vì đã có bảng tổng hợp hoặc lượt local đạt.
+
+## 8. Quyết định 503 và điều kiện phát hành
+
+Các mục 1–7 giữ hồ sơ theo thời điểm ghi. Trạng thái hiện hành ngày 11/12/2026
+được chốt tại [bản ghi known issue 503](issue170-503-known-issue.md):
+
+- Chi đã bàn giao đúng 10 request ảnh tuần tự trên develop 56fd6fd: 10 HTTP 200,
+  0 HTTP 5xx, retries=0; đủ request-ID/completion log và 10 event được audit READ ONLY.
+  DB 200/28/10 → 200/38/10; không feedback mới. Giữ stack/binding develop trước,
+  không recreate/rebuild/reset; không phải collection lịch sử của lỗi main.
+- [Khuê đã tiếp nhận gói mới](https://github.com/Q-Anh2610/SE2026-T03/pull/188#issuecomment-7618428945):
+  ZIP 66493 bytes, SHA-256 8355c8e1…06d3ca, 45/45 checksum, response–log
+  extract–audit/binding nhất quán theo phạm vi review archive. Không kết nối lại
+  DB máy Chi hoặc thu lại raw độc lập.
+- [Quỳnh Anh đã chốt chấp nhận tồn đọng có điều kiện](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7618557164)
+  trong baseline 200. Nguyên nhân/tần suất 503 vẫn chưa biết; giữ ảnh hưởng
+  có thể gián đoạn tìm ảnh. Chi retrieval/Qdrant, Quỳnh Anh API/logging/release,
+  Khuê kiểm main; đánh giá lại trên SHA main sau tích hợp diagnostics trước tag.
+  Nếu 5xx tái hiện: giữ raw/request-ID/category/phase và dừng nghiệm thu để đánh giá,
+  không rerun lấy pass hoặc kéo dài budget.
+
+Đã hoàn tất bàn giao protocol, tiếp nhận và quyết định 503; không còn yêu cầu
+Chi/Khuê xác nhận lại các phần đó. PR #188 chỉ cần review chính thức, checks trên
+commit mới nhất và merge theo quy trình; có thể chuyển Ready for review.
+Kiểm main/CI, hồ sơ demo #173 và tag/release thuộc phần phát hành sau tích hợp,
+không phải điều kiện phải hoàn thành trước khi merge PR tài liệu #188.
+Giữ nguyên các số liệu/provenance của từng lượt; chưa đánh dấu #170/#174 hoặc M7 xong.
