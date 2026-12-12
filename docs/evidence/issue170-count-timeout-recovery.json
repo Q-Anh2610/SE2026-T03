@@ -1,0 +1,130 @@
+{
+  "issue": 170,
+  "date": "2026-12-12",
+  "status": "bounded_count_read_timeout_recovery_implemented_and_locally_verified",
+  "baseline": {
+    "source_sha": "68383925165f819d5f6a8233d3aab9406e11c5b4",
+    "observer_only": true,
+    "attempts": 3,
+    "http_200": 2,
+    "http_503": 1,
+    "request_id": "e71c8796-9a8c-4bd9-b933-244976cf9658",
+    "operation": "qdrant_count",
+    "exception_types": [
+      "httpx.ReadTimeout",
+      "httpcore.ReadTimeout",
+      "builtins.TimeoutError"
+    ],
+    "transport_duration_ms": 5002.523,
+    "server_observation": {
+      "status": 200,
+      "completion_utc": "2026-12-12T06:44:57.894535Z",
+      "handler_seconds": 0.644864
+    },
+    "root_cause_statement": "ReadTimeout directly caused this 503; underlying transport/host scheduling delay remains undetermined; historical 09-Dec exception unavailable"
+  },
+  "recovery_policy": {
+    "operation": "count_only",
+    "max_attempts": 2,
+    "retry_only": "ResponseHandlingException.source is httpx.ReadTimeout",
+    "per_attempt_timeout_seconds": 5,
+    "no_timeout_increase": true,
+    "no_encoder_retry": true,
+    "no_write_retry": true,
+    "final_failure_status": 503,
+    "retry_log_fields": [
+      "qdrant_count_retries",
+      "qdrant_count_retry_reason"
+    ]
+  },
+  "checks": {
+    "unit_lf": {
+      "tests": 1361,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "postgres_integration": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "http_loopback_timeout_regression": "included in unit; fixture transport, not natural fault",
+    "candidate_source": {
+      "source_sha": "ecad6494cf0f5840748e0414117a19eda840ce2a",
+      "backend_files": 86,
+      "all_hashes_match": true
+    },
+    "candidate_images": {
+      "attempts": 24,
+      "http_200": 24,
+      "http_5xx": 0,
+      "request_log_matches": 24,
+      "audited_events": 24
+    },
+    "e2e_stats": {
+      "startTime": "2026-12-12T07:21:20.906Z",
+      "duration": 49762.075,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "e2e_persistence": {
+      "status": "persistence_verified",
+      "observed_search_events_verified": 26,
+      "feedback_receipts_verified": 10,
+      "read_only": true,
+      "ui_negative_receipts_verified": 4,
+      "qdrant": {
+        "collection": "issue174_39741786d15f4f82af96d5d3be4d8515",
+        "point_count": 200,
+        "payload_versions_verified": true
+      }
+    },
+    "naturally_observed_retried_requests": [],
+    "recovery_branch_exercised_by": "deterministic HTTP loopback and PostgreSQL/API fixture failures; no natural count timeout in candidate probe/E2E",
+    "inputs_unchanged": {
+      "files": 205,
+      "unchanged": true
+    },
+    "pip_check": "No broken requirements found",
+    "image_build": {
+      "mode": "app source overlay on existing migration image from same Dockerfile/dependency locks",
+      "receipt": {
+        "base_image": "sha256:68d164f89216dd30673a707330f10f62677126c85e0b92b97dbad04d50061ad1",
+        "base_tag": "issue174-demo-20261210-migrate",
+        "source_commit": "ecad6494cf0f5840748e0414117a19eda840ce2a",
+        "dependencies_reinstalled": false
+      }
+    }
+  },
+  "cleanup": {
+    "containers_stopped": true,
+    "volumes_and_raw_evidence_preserved": true
+  },
+  "limits": [
+    "Different private functional index/ready binding from historical failure; same canonical source200/query image/model/retrieval config",
+    "Baseline failure retained; no claim all historical 503 causes fixed or underlying network/OS delay removed",
+    "One repeated read is deliberate product recovery, not a test harness retry; persistent errors still return503/no event",
+    "Root CRLF regression interrupted, not passed; full LF regression passed without changing data/pins",
+    "Local verification only; not GitHub CI/review or a new release; v1.0.0 unchanged"
+  ],
+  "local_raw_sha256": {
+    "baseline": {
+      "result.json": "d49f69f3a27e7a73a519530db8e314357360d63fd9d28325119e4192e7d25550",
+      "request-03.json": "3d022d56703a34237e473f1a528a1a39144a535d09ab2f3545234d32ec3905a4",
+      "request-log-correlation.json": "8d356a2588ad59358209f8f643c319c19efdcfd480030721e3149c2af07be021",
+      "qdrant-logs.log": "94734eb146d91bbc82dc207d0902d43f653754185e0dc3e154c90cee5d874da1"
+    },
+    "candidate": {
+      "result.json": "ae7dbc42488f8838ad2d72ea3173515f5391e53d670225f8030e79e6787efae1",
+      "request-log-correlation.json": "1c3661825dc125ede60b3b22e3579ef913beb68299e3572c05a5dd74cfcfd985",
+      "database-audit.json": "127b9ffe9aada21649c7e8417fe536aadc3d94ad7269a2042b567c6d6554dea0",
+      "stack-report.json": "935662fa547497d061aeed714256b3a0bb12b8384013d19b280a9b99efada550",
+      "e2e-audit.json": "b5db9db7f760cddd1a4577c514a44e58f02a4f898278c4ac78358610735585e5",
+      "source-verification.json": "6a77819769dfcf4edb7af05bc1f2ab25f2e6ac9845cabd710693d1fa6fdaddf7"
+    }
+  }
+}
