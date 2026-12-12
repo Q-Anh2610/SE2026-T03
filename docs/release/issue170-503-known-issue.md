@@ -75,3 +75,16 @@ theo dõi khi tái hiện không phải một nhiệm vụ hiện tại phải c
 - Kiểm main mới/CI, tiếp nhận hồ sơ demo #173 và tạo tag/release trên SHA main
   được nghiệm thu vẫn thuộc phần phát hành #174. Chưa đánh dấu các bước đó đạt,
   chưa đóng #170/#174 hoặc M7 từ bản ghi này.
+
+## Điều tra bổ sung — 12/12/2026
+
+Đã tái hiện HTTP 503 tại qdrant_count trên runtime main 6838392 với observer
+transport tạm: xác nhận `httpx.ReadTimeout` ở mốc 5 giây. Qdrant ghi count
+HTTP 200 sau mốc client timeout. [Bằng chứng và bản sửa phục hồi](../evidence/issue170-count-timeout-recovery.md)
+phân biệt nguyên nhân trực tiếp của lần mới với nguyên nhân hạ tầng còn chưa rõ.
+
+Bản sửa thử thêm một lần đọc count chỉ khi gặp đúng ReadTimeout, có ghi nhận
+retry; lỗi kéo dài vẫn trả 503 và không ghi event. Đây là thay đổi có chủ đích
+của sản phẩm, không phải chạy lại baseline để che lỗi. Các báo cáo ngày 09–11/12
+giữ nguyên lịch sử. v1.0.0 chưa chứa bản sửa; không thay tag hoặc tự coi đã
+sửa toàn bộ nguyên nhân 503 từ lần kiểm này.

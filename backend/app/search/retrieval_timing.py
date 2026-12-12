@@ -22,20 +22,33 @@ class RetrievalTimings:
     milliseconds: dict[str, float] = field(default_factory=dict)
     calls: dict[str, int] = field(default_factory=dict)
     failed: list[str] = field(default_factory=list)
+    count_read_retries: int = 0
 
     def log_fields(self):
         if not self.milliseconds:
             return {}
-        return {
+        fields = {
             'retrieval_phases_ms': {k: round(v, 3) for k, v in self.milliseconds.items()},
             'retrieval_phase_calls': dict(self.calls),
             'retrieval_failed_phases': list(self.failed),
         }
+        if self.count_read_retries:
+            fields['qdrant_count_retries'] = self.count_read_retries
+            fields['qdrant_count_retry_reason'] = 'read_timeout'
+        return fields
 
 
 current_retrieval_timings: ContextVar[RetrievalTimings | None] = ContextVar(
     'retrieval_timings', default=None,
 )
+
+
+def record_count_read_retry():
+    """Fixed diagnostic only; never retain exceptions or request inputs."""
+    timings = current_retrieval_timings.get()
+    if (timings is not None and timings.scope.get('method') == 'POST'
+            and getattr(timings.scope.get('route'), 'path', None) in SEARCH_ROUTES):
+        timings.count_read_retries += 1
 
 
 @contextmanager

@@ -5,6 +5,7 @@ from math import isclose, isfinite, sqrt
 from collections.abc import Callable
 
 from grpc import RpcError
+from httpx import ReadTimeout
 from pydantic import ValidationError
 from qdrant_client import models
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
@@ -17,7 +18,7 @@ from app.schemas.text_search import (
 )
 from app.search.filters import build_qdrant_filter
 from app.search.qdrant_store import QdrantStore
-from app.search.retrieval_timing import retrieval_phase
+from app.search.retrieval_timing import record_count_read_retry, retrieval_phase
 
 _INDEX_ERRORS = (
     UnexpectedResponse, ResponseHandlingException, RpcError,
@@ -31,6 +32,31 @@ class SearchUnavailableError(RuntimeError):
     def __init__(self, reason: str) -> None:
         self.reason = reason
         super().__init__("Dịch vụ tìm kiếm chưa sẵn sàng.")
+
+
+def _count_points(store, query_filter):
+    """One extra read after a timed-out response; never retry writes or bad data.
+
+    Qdrant can finish count after the client read deadline. Repeating this
+    side-effect-free read once uses a fresh transport connection, while keeping
+    each attempt's existing timeout. A second failure follows the existing 503
+    path. Metadata/event persistence has not started at this point.
+    """
+    try:
+        return store.client.count(
+            collection_name=store.collection_name,
+            count_filter=query_filter,
+            exact=True,
+        ).count
+    except ResponseHandlingException as error:
+        if not isinstance(error.source, ReadTimeout):
+            raise
+        record_count_read_retry()
+        return store.client.count(
+            collection_name=store.collection_name,
+            count_filter=query_filter,
+            exact=True,
+        ).count
 
 
 def search_by_vector(encoder, store: QdrantStore, encode_query: Callable[[], list[float]],
@@ -92,11 +118,7 @@ def search_by_vector(encoder, store: QdrantStore, encode_query: Callable[[], lis
 
     try:
         with retrieval_phase("qdrant_count"):
-            point_count = store.client.count(
-                collection_name=store.collection_name,
-                count_filter=query_filter,
-                exact=True,
-            ).count
+            point_count = _count_points(store, query_filter)
         points = []
         if point_count:
             with retrieval_phase("qdrant_query"):
