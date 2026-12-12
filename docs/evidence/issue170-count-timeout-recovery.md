@@ -82,8 +82,30 @@ có raw responses/logs và checksum input riêng.
   benchmark/checksum, không gọi lượt bị dừng là passed; lượt LF trên cùng bản
   sửa chạy trọn vẹn và đạt. 130 tests nhắm mục tiêu là tập có giao với full
   unit, không cộng thành một tổng coverage mới.
-- Kết quả stack sau sửa sẽ ghi riêng trên commit ứng viên. Không suy local
-  thành CI/review hoặc phát hành mới.
+- Stack trên commit code `ecad6494cf0f5840748e0414117a19eda840ce2a`:
+  **24/24 request ảnh có khoảng nghỉ trả HTTP 200**, không 5xx; ghép đủ 24
+  request ID và audit 24 search events qua kết nối PostgreSQL mới READ ONLY.
+- Sau đó **20/20 semantic E2E**, desktop/mobile, một worker, harness retries=0,
+  không skip/flaky; 49,762 giây. CLIP/Qdrant/PostgreSQL thật, feedback dương/âm.
+  Audit READ ONLY kiểm 26 events/10 receipts, đủ 8 UI receipts/4 UI âm;
+  Qdrant 200 points, payload versions khớp. Không nhận toàn bộ events tích lũy
+  trong DB là đã audit.
+- Hai lượt runtime sau sửa **không có count timeout tự nhiên** và không cần
+  dùng nhánh retry. Nhánh phục hồi được kiểm qua HTTP loopback và API/DB với
+  lỗi fixture xác định; không gọi đó là một lần lỗi tự nhiên đã phục hồi.
+- Đã đối chiếu 86 source files backend của container với checkout commit code;
+  giữ nguyên 205 file input. Image kiểm được dựng bằng source overlay trên
+  dependency image migrate đã có từ cùng Dockerfile/lockfile; `pip check` đạt.
+  Không gọi đây là một lượt build sạch dependencies. Lượt build dependencies
+  trước đó đã bị hủy để giảm tải máy, log được giữ riêng.
+- Config E2E chỉ đổi đường dẫn import/test/output để không ghi đè output cũ;
+  giữ assertions, viewport, timeout, một worker và retries=0.
+- Đã stop đúng project và bỏ entrypoint/bind observer tạm, trả container về
+  Uvicorn thông thường ở trạng thái stopped; giữ volumes/raw evidence.
+
+[JSON tổng hợp và SHA-256 raw evidence](issue170-count-timeout-recovery.json)
+phân biệt baseline lỗi, unit/PG fixtures và runtime sau sửa. Không suy local
+thành CI/review hoặc phát hành mới.
 
 Không sửa tag v1.0.0. Bản sửa cần PR vào develop và review retrieval của Chi,
 diagnostics/persistence của Quỳnh Anh, kiểm chứng của Khuê.

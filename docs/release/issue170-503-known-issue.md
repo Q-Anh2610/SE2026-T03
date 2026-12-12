@@ -88,3 +88,9 @@ retry; lỗi kéo dài vẫn trả 503 và không ghi event. Đây là thay đ�
 của sản phẩm, không phải chạy lại baseline để che lỗi. Các báo cáo ngày 09–11/12
 giữ nguyên lịch sử. v1.0.0 chưa chứa bản sửa; không thay tag hoặc tự coi đã
 sửa toàn bộ nguyên nhân 503 từ lần kiểm này.
+
+Kiểm local bản sửa: 1361 unit tests và 8 PostgreSQL integration tests đạt;
+stack trên code ecad649 đạt 24 request ảnh có khoảng nghỉ và 20/20 semantic
+E2E, kèm persistence audit. Chưa có CI/review/merge/phát hành cho bản sửa.
+Độ trễ hạ tầng bên dưới vẫn chưa được xác định; count retry được kiểm có kiểm
+soát, còn hai lượt runtime sau sửa không phát sinh timeout cần retry.
