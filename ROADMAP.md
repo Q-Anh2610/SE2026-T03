@@ -283,6 +283,8 @@ Phân công dưới đây là đề xuất cho giai đoạn hoàn thiện. Mỗi
 
 **Thứ tự bàn giao:** dữ liệu mới → DB và index song song → đối chiếu → đánh giá; RRF → API → UI nếu cần; quyết định ngưỡng → API → UI nếu cần. Việc đóng hồ sơ W8 và tổng hợp tài liệu có thể làm ngay, không cần chờ các mở rộng này.
 
+AI hỗ trợ các thành viên áp dụng [quy tắc hoàn thành công việc và tránh bàn giao vòng lặp](AGENTS.md#11-hoàn-thành-công-việc-và-tránh-bàn-giao-vòng-lặp): tự xử lý hết phần được giao, chỉ rõ đầu vào thực sự còn thiếu và dùng lại xác nhận còn phù hợp. Khi đủ tiêu chí thì chốt phần việc; đề xuất nâng cấp được theo dõi riêng theo phạm vi nhóm chọn.
+
 ## 11. Tài liệu nguồn
 
 - CLIP: https://github.com/openai/CLIP
