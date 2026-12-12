@@ -232,6 +232,8 @@ Không đánh dấu milestone hoàn thành nếu chưa có code/test/demo. Codex
 
 Trạng thái dưới đây ghi phần đã triển khai và giới hạn còn lại. Kết quả kiểm ở các tuần sau bổ sung bằng chứng cho chức năng hiện tại; ngày hoàn thành lịch sử vẫn theo [tiến độ tuần](docs/weekly-progress.md) và các PR gốc.
 
+Mốc source đối chiếu của lần cập nhật này là develop `64e8958ad0c289113937354b98998104696201c6` và main `7b5e5d6c7b3f0b0c245715c73b28476bbdc52528`. Commit cập nhật ROADMAP/hướng dẫn AI chỉ thay tài liệu; các kết quả runtime được dẫn theo đúng SHA trong report gốc.
+
 | Milestone | Tuần | Trạng thái thực tế | Bằng chứng và phần còn lại |
 |---|---|---|---|
 | M0 Prototype/contracts | 1 | Nền tảng đã tích hợp | [Tổng kết W1](docs/weekly-progress.md), [SRS](docs/srs.md), [contract API](docs/contracts/api-v1.md). Bản tổng kết giữ ghi chú về quy mô manifest/PoC ở thời điểm W1; dữ liệu và retrieval thật được kiểm ở các mốc sau. |
