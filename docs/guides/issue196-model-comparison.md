@@ -86,3 +86,112 @@ Chỉ dùng bản sao làm việc và kiểm fingerprints nguồn trước/sau.
 
 Model Card và báo cáo so sánh phải phân biệt implementation/unit tests,
 preflight, benchmark thật, CI và review; ghi thiếu dữ liệu nếu chưa đo.
+
+## Runner/protocol C2
+
+Protocol ở `evaluation/configs/issue196-model-comparison-v1.json`, SHA-256
+`e6cd0750d93492aad63c210998769c0aaaf799cacfb7872ff42c4526eb8d3c54`.
+Runner không gọi Git. Source SHA được người chạy cung cấp sau khi kiểm checkout;
+runtime ghi riêng hashes của source thực sự đọc, không coi nhãn SHA là tự xác minh
+checkout/approval. Xem [Model Card](../model-card.md) cho phạm vi và giới hạn.
+
+Preflight từ repo root trong Git Bash, không nạp model hoặc mở Qdrant:
+
+```bash
+backend/.venv/Scripts/python.exe -B scripts/run_issue196_model_comparison.py preflight
+```
+
+Preflight kiểm raw hashes của protocol/frozen config, manifests, queries/qrels,
+200 previews, query images, local index manifests và sự có mặt của cache files;
+kiểm split/group/qrels coverage và dependency versions. Không gọi API sản phẩm,
+PostgreSQL hoặc Docker. Exit 0 khi inputs/cache sẵn sàng, exit 2 khi blocked.
+Trường `models_loaded=false` không chứng minh weights/index đã được nạp/audit.
+
+Kiểm C2 runner, metrics/timing helpers và worker orchestration bằng fixtures:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini -p no:cacheprovider evaluation/tests/test_model_comparison.py evaluation/tests/test_performance.py evaluation/tests/test_keyword_baseline_metrics.py evaluation/tests/test_ranking_metrics.py backend/tests/unit/test_issue196_worker.py
+```
+
+Ca worker dùng encoder fixture, ảnh JPEG fixture và index test 200 vector;
+không nạp weights/model thật, không dùng index tham chiếu của Chi. Các ca kiểm
+parent/timeout/partial cũng dùng worker giả, không phải benchmark model.
+
+### Thứ tự chạy thật sau khi chốt phạm vi
+
+1. Chuẩn bị đủ ảnh/query hashes và cache đúng revision; chạy preflight đạt.
+2. Dùng subcommand `run --split validation`. Cần source SHA đầy đủ 40 ký tự,
+   `--protocol-sha` đúng hash trên, `--acknowledge-model-run` và output mới.
+3. Dùng `select --report` trỏ report validation, `--output` là decision JSON mới.
+   Helper kiểm worker hashes và tính lại quality từ raw samples/qrels trước
+   khi áp dụng quy tắc chọn đã ghi trong protocol.
+4. Dùng `run --split test` với cùng protocol/executable hashes, thêm
+   `--validation-decision` trỏ decision đã lưu. Không dùng test để chọn lại model.
+
+Các cờ acknowledge chỉ ghi nhận ý định CLI; không xác thực review/approval
+GitHub. Lượt model thật chỉ bắt đầu sau khi chủ Issue chốt phạm vi/tài nguyên.
+Lệnh có source SHA/output thực tế được ghi trong bàn giao của từng lượt.
+
+Runner pin CPU FP32, 4 threads/4 interop threads, seed 0, không retry. Mỗi model
+chạy ở một process riêng, tuần tự CLIP rồi SigLIP 2. Mỗi loại query có một
+`first_call`, 5 warm-up calls và 3 repetitions/query với thứ tự shuffle có seed.
+First call không phải cold-process/cold-cache độc lập; model đã nạp trước đó,
+và loại query ảnh chạy sau phần text trong cùng model worker. First text của
+SigLIP 2 bao gồm nạp tokenizer lazy; warm samples không bao gồm chi phí đó.
+
+Validation có 240 service calls cho cả hai model (2 x (2 first + 10 warm-up +
+36 x 3 đo)); test có 348 calls (2 x (2 first + 10 warm-up + 54 x 3 đo)).
+Timeout mỗi model worker là 1.800 giây. Đây là giới hạn thực thi, không phải SLA.
+Nếu có lỗi/thiếu samples/ranking top10 không ổn định, report không được ghi
+complete hoặc dùng làm quyết định validation đầy đủ.
+
+### Timer, quality và bảo toàn artifacts
+
+Warm latency chỉ bao gồm product service call: encode query, kiểm versions/
+payload, count/query Qdrant local, sort/dedup. Ảnh bytes được đọc trước timer;
+decode trong service được tính. Model load, cache hashing, copy/open/audit
+index, kiểm response ngoài service, metrics và serialize được ghi/tách riêng.
+Tài nguyên là CPU process seconds và OS peak working set/RSS của worker,
+bao gồm interpreter/imports/model/index; không phải VRAM hoặc memory riêng model.
+
+Quality dùng repetition đầu mỗi query, Recall@5/10 và binary nDCG@10; các lượt
+lặp dùng đo latency/kiểm ổn định, không nhân sample size chất lượng lên ba lần.
+Recall loại no-positive khỏi mẫu số; nDCG tính 0 và giữ trong mẫu số. Không báo
+Hit@K same-ID cho 20 image similarity queries. Không gộp text/ảnh thành một
+sample denominator; điểm chọn validation là trung bình hai nDCG theo protocol.
+
+Output mới phải nằm dưới `data/processed/issue196/`; file/output đã có bị từ chối.
+Runner copy hai reference stores vào `index-copies/` trong output, chỉ mở copies,
+audit IDs/payload/vector fingerprint trước query và audit lại sau query. Qdrant
+local có thể thay số vector do normalize khi query; không yêu cầu fingerprint
+copy sau query bằng trước, nhưng kiểm hash bytes source stores trước/sau.
+Không rebuild/upsert/delete reference stores, không tạo hoặc dọn Docker resources.
+Các copies/raw/logs được giữ lại, không tự dọn.
+
+Artifacts gồm `preflight.json`, `protocol.json`, hai `*-worker.json`/logs,
+`storage-source-hashes-before.json` và `report.json`; decision có hash report
+validation và source hashes. Error/timeout giữ report partial và logs có sẵn.
+Exit run: 0 complete, 1 partial, 2 blocked trước khi bắt đầu hoặc input lỗi.
+Source SHA trong report là đầu vào do người chạy cung cấp; executable hashes
+và protected-file checks là bằng chứng byte-level riêng.
+
+### Readiness local khi chuẩn bị runner
+
+Preflight ngày 13/12/2026 xác minh 200 candidate previews, queries/qrels/split,
+local index manifests và dependencies; exit 2, `models_loaded=false` vì:
+
+- Thiếu 20 query image files theo `image_queries_v1.csv`. Chỉ khôi phục đúng
+  nguồn/checksum trong `image_query_sources_v1.csv`, không thay bằng ảnh index.
+- Thiếu ba files `tokenizer.json`, `tokenizer_config.json`,
+  `special_tokens_map.json` của SigLIP 2 tại revision đã pin. Metadata upstream
+  ghi tổng 34.410.839 byte cho ba files; weights 1,5 GB đã có local, không cần
+  tải lại weights để bổ sung tokenizer fast.
+
+Đây chưa phải lỗi retrieval hoặc kết quả so sánh chất lượng. Cần khôi phục
+inputs/cache, chốt lượt chạy rồi đo; không đánh dấu C2 hoàn tất từ fixture tests.
+
+Kiểm chứng khối runner/protocol ngày 13/12/2026: lệnh fixture ở mục này đạt
+**56 passed in 17.88s**, exit 0. Bao gồm kiểm raw validation/qrels, decision
+và test gate, kết quả partial/timeout, cùng ca worker qua hai product services
+với encoder fixture và index test 200 vector. Không nạp weights hoặc đo model
+thật. Đây là kết quả local, chưa phải CI/review/approval.
