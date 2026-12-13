@@ -12,8 +12,8 @@ score không phải xác suất phù hợp hoặc phần trăm chính xác.
 HTTP/UI hiện phục vụ CLIP. Cấu hình evaluation W6 đã đóng băng dùng CLIP+E5/RRF
 cho text và CLIP cho ảnh; đó là thí nghiệm khác với phép so CLIP/SigLIP 2 C2.
 Adapter SigLIP 2 và preflight ảnh đã có từ trước; C2 bổ sung encode text và
-runner so sánh cùng điều kiện. Chưa có kết quả benchmark C2 để đề xuất đổi
-model web. Không huấn luyện/fine-tune hoặc tự kích hoạt SigLIP 2 trên HTTP.
+runner so sánh cùng điều kiện. Kết quả C2 chọn SigLIP 2 trên validation, với
+đánh đổi latency cao hơn; HTTP/UI vẫn phục vụ CLIP, chưa tích hợp đổi model. Không huấn luyện/fine-tune hoặc tự kích hoạt SigLIP 2 trên HTTP.
 
 ## Checkpoints và preprocessing
 
@@ -76,10 +76,41 @@ pin model, inputs, dependencies, cách đo và quy tắc chọn trước khi ch�
 - Test cần quyết định validation có hash; runner kiểm lại raw metrics,
   qrels, worker hashes và executable source hashes trước khi cho chạy.
 
-**Trạng thái C2: chưa đo model thật.** Chưa công bố Recall@5/10, nDCG@10,
-p50/p95 hoặc tài nguyên đo được của C2. Unit/fixture tests và preflight
-không thay thế kết quả chất lượng. Bảng so sánh và lệnh tái lập lượt đo thật
-sẽ được bổ sung từ report/raw outputs có source/config/input hashes.
+**C2 đã đo validation/test trên source `567aa6ec2d6290a2fa7d67153660bd2d54a4d0f1`**, CPU FP32,
+4 threads/4 interop, cùng 200 asset. Quyết định validation đã lưu trước test:
+nDCG@10 trung bình text/ảnh CLIP **0,547660**, SigLIP 2 **0,715226**;
+chọn SigLIP 2 theo quy tắc chất lượng đã chốt, không tự đổi HTTP.
+
+Kết quả test (nDCG binary; latency warm service trên máy Chi):
+
+| Split | Model | Query | N / N Recall | Recall@5 | Recall@10 | nDCG@10 | p50 ms | p95 ms |
+|---|---|---|---|---|---|---|---|---|
+| test | CLIP | text | 42 / 38 | 0.394618 | 0.581198 | 0.672967 | 76.137 | 84.808 |
+| test | CLIP | image | 12 / 12 | 0.484568 | 0.593526 | 0.664639 | 416.144 | 509.562 |
+| test | SigLIP 2 | text | 42 / 38 | 0.417369 | 0.622232 | 0.736038 | 348.805 | 364.048 |
+| test | SigLIP 2 | image | 12 / 12 | 0.585751 | 0.675074 | 0.829010 | 869.482 | 921.169 |
+
+N Recall text 38/42 do bốn queries không có positive; ảnh 12/12. nDCG giữ
+mọi query trong mẫu số. Mỗi query có 3 warm latency samples, quality chỉ lấy
+repetition đầu. Không báo Hit@K same-ID cho image similarity.
+
+Toàn workflow có **588 service calls, 0 lỗi**, gồm 240 validation/348 test;
+8 first calls, 40 warm-up, 540 measured warm. Bytes source index/frozen inputs
+giữ nguyên. Audit lại raw quality/latency/decision và 235 local input files đạt;
+đây chưa phải CI hoặc review độc lập.
+
+Peak process working set/RSS: CLIP **1,003/0,985 GiB** validation/test;
+SigLIP 2 **1,144/1,131 GiB**. Số parameters CLIP **151.277.313**, SigLIP 2
+**375.187.970**; weights trên đĩa **605.247.071/1.500.800.904 bytes** tương ứng.
+Model-load và first-call được tách trong raw; first text SigLIP 2 bao gồm
+tokenizer lazy. Không dùng riêng model-load hoặc working set để suy tổng
+memory/VRAM hay lợi thế khởi động.
+
+Máy đo: Windows 11 10.0.26300, Python 3.13.7, Intel64 Family 6 Model 140,
+8 logical CPUs, RAM tổng 7,74 GiB/available khoảng 2,07 GiB trước validation.
+Các con số latency có giới hạn từ cache/nền tải và một phiên đo, không là SLA.
+Xem [báo cáo C2](evaluation/issue196-clip-siglip2-comparison.md) cho toàn bộ
+validation, tài nguyên, source/revisions/hashes, lệnh tái lập và giới hạn.
 
 Xem [runbook C2](guides/issue196-model-comparison.md). Các raw outputs C2 ở
 `data/processed/issue196/`, tách khỏi frozen artifacts và reports lịch sử.

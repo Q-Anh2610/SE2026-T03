@@ -65,3 +65,7 @@ docs/guides/issue196-model-comparison.md text eol=lf
 data/benchmark/image_query_sources_v1.csv text eol=crlf
 backend/tests/unit/test_issue196_worker.py text eol=lf
 docs/model-card.md text eol=lf
+
+# #196: preserve published result/audit bytes.
+docs/evaluation/issue196-clip-siglip2-comparison.md text eol=lf
+docs/evidence/issue196-c2-audit.json text eol=lf

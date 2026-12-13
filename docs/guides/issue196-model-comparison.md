@@ -195,3 +195,24 @@ Kiểm chứng khối runner/protocol ngày 13/12/2026: lệnh fixture ở mục
 và test gate, kết quả partial/timeout, cùng ca worker qua hai product services
 với encoder fixture và index test 200 vector. Không nạp weights hoặc đo model
 thật. Đây là kết quả local, chưa phải CI/review/approval.
+
+## Kết quả lượt C2 đã được giao - 13/12/2026
+
+Mốc thiếu inputs ở phần chuẩn bị phía trên là lịch sử. Sau khi chủ Issue đồng ý
+khôi phục inputs và chạy đúng protocol, 20/20 ảnh và 3/3 tokenizer files đã qua
+kiểm chứng; preflight READY. Không tải lại weights; giữ receipt lỗi tải một ảnh
+và receipt khôi phục thành công, không sửa raw lịch sử.
+
+Source đo: `567aa6ec2d6290a2fa7d67153660bd2d54a4d0f1`, user xác nhận working tree sạch trước khi chạy.
+Validation hoàn tất tại `data/processed/issue196/validation-20261213t1443`; decision chọn SigLIP 2 lưu tại
+`data/processed/issue196/decision-20261213t1446.json` trước test; test hoàn tất tại `data/processed/issue196/test-20261213t1448`.
+Hai reports complete, `protected_files_unchanged=true`; 588 calls/0 lỗi,
+35 source files và 235 inputs giữ đúng hashes, source stores giữ byte hashes.
+Helper audit độc lập về số học trong gói evidence tính lại raw @5/@10,
+nearest-rank latency, accounting và decision; không chạy lại model hoặc Git.
+
+[Báo cáo và lệnh tái lập](../evaluation/issue196-clip-siglip2-comparison.md),
+[audit JSON](../evidence/issue196-c2-audit.json) và [Model Card](../model-card.md)
+ghi đủ validation/test, latency và tài nguyên. Đề xuất SigLIP 2 chỉ trong phạm
+vi quality C2; HTTP vẫn CLIP, không thay frozen E5/RRF hoặc phát hành mới.
+Còn CI/review/PR/tích hợp riêng; không dùng local benchmark thay approval.

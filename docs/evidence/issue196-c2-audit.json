@@ -1,0 +1,252 @@
+{
+  "status": "passed",
+  "source_sha": "567aa6ec2d6290a2fa7d67153660bd2d54a4d0f1",
+  "protocol_sha256": "e6cd0750d93492aad63c210998769c0aaaf799cacfb7872ff42c4526eb8d3c54",
+  "service_calls": 588,
+  "phase_counts": {
+    "first_call": 8,
+    "warmup": 40,
+    "warm": 540
+  },
+  "errors": 0,
+  "selected_model": "siglip2",
+  "validation_selection_scores": {
+    "clip": {
+      "ndcg@10": 0.5476604301619454,
+      "recall@10": 0.4517363235433888
+    },
+    "siglip2": {
+      "ndcg@10": 0.7152256480861567,
+      "recall@10": 0.6330940953223562
+    }
+  },
+  "source_file_count": 35,
+  "input_file_count": 235,
+  "live_inputs_verified": true,
+  "live_reference_bytes_verified": true,
+  "runs": {
+    "validation": {
+      "report_sha256": "b26455b4128327fa01d5912366fcedd5ea358b3813618d1bec9fa5eddb022508",
+      "models": {
+        "clip": {
+          "kinds": {
+            "text": {
+              "query_count": 28,
+              "warm_samples": 84,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.3294725949229055,
+                  "denominator": 21
+                },
+                "recall@10": {
+                  "macro_average": 0.4929962147353452,
+                  "denominator": 21
+                },
+                "ndcg@10": {
+                  "macro_average": 0.4698243219995933,
+                  "denominator": 28
+                }
+              },
+              "latency_ms": {
+                "p50": 78.6076,
+                "p95": 88.2622
+              }
+            },
+            "image": {
+              "query_count": 8,
+              "warm_samples": 24,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.3117707461457461,
+                  "denominator": 8
+                },
+                "recall@10": {
+                  "macro_average": 0.41047643235143233,
+                  "denominator": 8
+                },
+                "ndcg@10": {
+                  "macro_average": 0.6254965383242975,
+                  "denominator": 8
+                }
+              },
+              "latency_ms": {
+                "p50": 425.0421,
+                "p95": 601.669
+              }
+            }
+          },
+          "peak_process_bytes": 1077329920,
+          "cpu_process_seconds": 99.296875,
+          "parameter_count": 151277313
+        },
+        "siglip2": {
+          "kinds": {
+            "text": {
+              "query_count": 28,
+              "warm_samples": 84,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.4470555152232171,
+                  "denominator": 21
+                },
+                "recall@10": {
+                  "macro_average": 0.6338775958341175,
+                  "denominator": 21
+                },
+                "ndcg@10": {
+                  "macro_average": 0.5996053195369812,
+                  "denominator": 28
+                }
+              },
+              "latency_ms": {
+                "p50": 351.8771,
+                "p95": 371.3868
+              }
+            },
+            "image": {
+              "query_count": 8,
+              "warm_samples": 24,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.45904222466722466,
+                  "denominator": 8
+                },
+                "recall@10": {
+                  "macro_average": 0.6323105948105948,
+                  "denominator": 8
+                },
+                "ndcg@10": {
+                  "macro_average": 0.8308459766353322,
+                  "denominator": 8
+                }
+              },
+              "latency_ms": {
+                "p50": 880.6569,
+                "p95": 1038.9809
+              }
+            }
+          },
+          "peak_process_bytes": 1228046336,
+          "cpu_process_seconds": 256.984375,
+          "parameter_count": 375187970
+        }
+      },
+      "started_at_utc": "2026-12-13T14:42:46.508353+00:00",
+      "finished_at_utc": "2026-12-13T14:44:57.756910+00:00"
+    },
+    "test": {
+      "report_sha256": "5b87c0da0983bcb4afb67f7bf8d7f18d9194f9a24b34c6b6ac1d4513c2348d1b",
+      "models": {
+        "clip": {
+          "kinds": {
+            "text": {
+              "query_count": 42,
+              "warm_samples": 126,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.39461785277507183,
+                  "denominator": 38
+                },
+                "recall@10": {
+                  "macro_average": 0.5811980478733831,
+                  "denominator": 38
+                },
+                "ndcg@10": {
+                  "macro_average": 0.6729673046256401,
+                  "denominator": 42
+                }
+              },
+              "latency_ms": {
+                "p50": 76.137,
+                "p95": 84.8081
+              }
+            },
+            "image": {
+              "query_count": 12,
+              "warm_samples": 36,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.4845683595683596,
+                  "denominator": 12
+                },
+                "recall@10": {
+                  "macro_average": 0.5935262185262186,
+                  "denominator": 12
+                },
+                "ndcg@10": {
+                  "macro_average": 0.6646393163022554,
+                  "denominator": 12
+                }
+              },
+              "latency_ms": {
+                "p50": 416.1437,
+                "p95": 509.5625
+              }
+            }
+          },
+          "peak_process_bytes": 1057812480,
+          "cpu_process_seconds": 130.765625,
+          "parameter_count": 151277313
+        },
+        "siglip2": {
+          "kinds": {
+            "text": {
+              "query_count": 42,
+              "warm_samples": 126,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.4173694432898203,
+                  "denominator": 38
+                },
+                "recall@10": {
+                  "macro_average": 0.6222317690541631,
+                  "denominator": 38
+                },
+                "ndcg@10": {
+                  "macro_average": 0.7360379934506115,
+                  "denominator": 42
+                }
+              },
+              "latency_ms": {
+                "p50": 348.805,
+                "p95": 364.0484
+              }
+            },
+            "image": {
+              "query_count": 12,
+              "warm_samples": 36,
+              "quality": {
+                "recall@5": {
+                  "macro_average": 0.5857512045012044,
+                  "denominator": 12
+                },
+                "recall@10": {
+                  "macro_average": 0.6750738375738375,
+                  "denominator": 12
+                },
+                "ndcg@10": {
+                  "macro_average": 0.8290097596553526,
+                  "denominator": 12
+                }
+              },
+              "latency_ms": {
+                "p50": 869.4821,
+                "p95": 921.1692
+              }
+            }
+          },
+          "peak_process_bytes": 1214590976,
+          "cpu_process_seconds": 347.9375,
+          "parameter_count": 375187970
+        }
+      },
+      "started_at_utc": "2026-12-13T14:45:48.990088+00:00",
+      "finished_at_utc": "2026-12-13T14:48:32.793738+00:00"
+    }
+  },
+  "limits": [
+    "No model inference or database/client opened by auditor.",
+    "Raw stores top10 plus full-ranking hash; lower 190 ranks are not reconstructed.",
+    "This artifact audit does not replace independent human review or CI."
+  ]
+}
