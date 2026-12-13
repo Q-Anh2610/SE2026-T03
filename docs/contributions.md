@@ -200,3 +200,24 @@ chuẩn bị/kiểm tự động ở trên. Chưa ghi người xem hoặc ngư�
 cần reviewer tiếp nhận bản ghi và hoàn tất các xác nhận đóng góp còn lại trước
 khi đóng #173. Không cộng số kiểm chứng này vào suite 19 HTTP checks hoặc
 20/20 E2E của #169; không phát sinh benchmark/main/release mới.
+
+## C2 - so sánh CLIP/SigLIP 2 của Chi - 13/12/2026
+
+Lê Thị Linh Chi (@LLC536) thực hiện [#196](https://github.com/Q-Anh2610/SE2026-T03/issues/196),
+Codex hỗ trợ triển khai và chạy theo phạm vi user đã chốt. Nhánh
+`test/196-clip-siglip2-comparison`, commits code `7bdfe22`/`567aa6e`; source đo
+`567aa6ec2d6290a2fa7d67153660bd2d54a4d0f1`, working tree sạch do user cung cấp.
+
+Bổ sung SigLIP 2 text adapter, runner/protocol và [Model Card](model-card.md).
+77 adapter tests và 56 runner/metrics/worker fixture tests đạt ở hai khối riêng;
+không cộng thành suite. Sau khôi phục đúng hashes của 20 ảnh/3 tokenizer files,
+chạy một workflow validation -> decision -> test trên cùng 200 candidates:
+588 service calls, 0 lỗi. [Báo cáo](evaluation/issue196-clip-siglip2-comparison.md)
+và [audit](evidence/issue196-c2-audit.json) phân biệt model benchmark, local tests,
+CI và review. SigLIP 2 được chọn trên validation, có đánh đổi latency cao hơn;
+HTTP/UI vẫn CLIP. Frozen artifacts/source stores giữ nguyên.
+
+Đây là lượt kỹ thuật Codex thực thi theo giao việc, không ghi thành Chi trực tiếp
+demo/witness hoặc review của Khuê. Tài liệu/kết quả bổ sung còn local tại mốc ghi;
+PR vào develop, required checks, review độc lập và merge chưa được xác minh.
+Không tự đóng #196, thay model web hoặc phát hành từ kết quả benchmark này.
