@@ -16,6 +16,16 @@ Thực hiện **Issue/milestone được giao**, không tự xây cả dự án 
 
 Giao tiếp, báo cáo và tài liệu người dùng bằng tiếng Việt; tên mã/identifier bằng tiếng Anh. Không tự điều phối thêm agent hay sửa module của người khác ngoài phạm vi cần thiết. Nếu cần mở rộng phạm vi, nêu lý do và ảnh hưởng.
 
+### 1.1. Hoàn thành công việc và tránh bàn giao vòng lặp
+
+- Khi được giao một đầu việc, làm đến đầu ra có thể kiểm tra và bàn giao. Tự đọc code, tài liệu, Issue/PR và comment mới để tìm thông tin đã có; không yêu cầu thành viên cung cấp lại dữ liệu hoặc xác nhận đã công bố.
+- Làm hết phần có thể thực hiện trong phạm vi được giao trước khi báo chờ người khác. Nếu vướng lỗi có thể tự sửa, xử lý và kiểm tra tiếp. Chỉ dừng phần phụ thuộc khi thực sự thiếu đầu vào, quyền thực hiện hoặc quyết định ảnh hưởng phạm vi/contract.
+- Khi cần bàn giao, nêu trong một lần: phần đã xong, đúng đầu vào hoặc quyết định còn thiếu, người phụ trách, link/file/SHA liên quan và điều kiện để làm tiếp. Gom câu hỏi liên quan; không lần lượt phát sinh thêm yêu cầu xác nhận cho cùng một đầu ra đã đủ thông tin.
+- Dùng lại bằng chứng và xác nhận còn phù hợp với source/phạm vi hiện tại. Chỉ yêu cầu kiểm lại khi có thay đổi liên quan, lỗi mới, bằng chứng thiếu hoặc mâu thuẫn cụ thể; giải thích phần nào cần kiểm. Không yêu cầu chạy lại toàn bộ hoặc xác nhận lại chỉ vì chuyển giữa Issue, PR và báo cáo.
+- Phản hồi review phải kết luận rõ trong phần đã rà: còn điểm chặn nào cần sửa, hoặc không còn điểm chặn. Khi đủ tiêu chí, hoàn tất code/tài liệu/checklist thuộc trách nhiệm và bàn giao để chốt; không tự thêm điều kiện nghiệm thu hoặc người xác nhận ngoài yêu cầu đã thống nhất.
+- Phân biệt sửa lỗi bắt buộc với đề xuất nâng cấp. Ghi cải tiến ngoài phạm vi thành việc tùy chọn riêng, không dùng để kéo dài Issue hiện tại hoặc tự mở rộng nhiệm vụ của thành viên khác.
+- Vẫn giữ review/CI/quyền merge theo quy trình repo và kết quả kiểm thử trung thực. Quy tắc này không cho phép ký thay người khác, tự nhận đã demo hoặc bỏ qua bước kiểm chứng thực sự cần thiết. Không tự gửi comment/tin nhắn cho thành viên khác nếu chưa được giao.
+
 ## 2. Kiểm tra trước khi bắt đầu
 
 1. Đọc `git status --short`, nhánh hiện tại và diff liên quan. Tôn trọng thay đổi chưa commit của người khác.

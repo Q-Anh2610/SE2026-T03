@@ -1,0 +1,163 @@
+{
+  "schema_version": "issue196-model-comparison-v1",
+  "scope": "CLIP versus SigLIP 2; product services; CPU; local index copies",
+  "snapshot": "home-interior-clear-200-v3",
+  "candidate_count": 200,
+  "filters": {},
+  "splits": {
+    "validation": {
+      "text": 28,
+      "image": 8
+    },
+    "test": {
+      "text": 42,
+      "image": 12
+    }
+  },
+  "input_root": "data/processed/issue89/inputs-1d75f15977be",
+  "ready_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+  "frozen_config": {
+    "path": "evaluation/configs/issue114-w6-retrieval.frozen.json",
+    "sha256": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5"
+  },
+  "files": {
+    "queries": {
+      "path": "data/benchmark/queries.csv",
+      "sha256": "e202a0dc62406826ec29a2946d489c359a222133e6c530a9954832760d965470"
+    },
+    "qrels": {
+      "path": "data/benchmark/qrels.csv",
+      "sha256": "cc1d42f6e3f41f92fab1b842c7a70ca68be4341cdd30e4262e13989f99019df5"
+    },
+    "candidate_metadata": {
+      "path": "data/manifests/objaverse_200.json",
+      "sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+    },
+    "benchmark_manifest": {
+      "path": "data/benchmark/manifest.yaml",
+      "sha256": "2821bd0161580adfc796592b8c30684f5b95d95efef16d470baea6d8903ddaa3"
+    },
+    "image_benchmark_manifest": {
+      "path": "data/benchmark/image_benchmark_v1.yaml",
+      "sha256": "22f65c4f2257bd834ceb5af6ac7b05137664eafe44f08ae358eb225e16ac53e8"
+    },
+    "image_queries": {
+      "path": "data/benchmark/image_queries_v1.csv",
+      "sha256": "24a706ea4bdb5b2e4b61fc127fa73d50c0464e37bf2685ed625e1536b489fc09"
+    },
+    "image_qrels": {
+      "path": "data/benchmark/image_qrels_v1.csv",
+      "sha256": "964b6d46e65c360c6a174bbe5af919069755b46554951b959a5bab9c45b9c109"
+    },
+    "clip_index_manifest": {
+      "path": "docs/evidence/issue89-clip-image-index-manifest.json",
+      "sha256": "7ebba709c46fec69dc4485cd0b358e82ca48c60ce568b3a03111ac943b882528"
+    },
+    "siglip2_index_manifest": {
+      "path": "docs/evidence/issue89-siglip2-image-index-manifest.json",
+      "sha256": "821617e5f6a69a57698f0e4f705f5004a98607d3098a7a77b473be9d0e59c4cd"
+    },
+    "image_sources": {
+      "path": "data/benchmark/image_query_sources_v1.csv",
+      "sha256": "e7466e23e84f18c3b5ef9dc12c752324f7064fd94336b69cfa58b48e612f4210"
+    }
+  },
+  "models": {
+    "clip": {
+      "index_root": "data/processed/issue89/clip-preflight-76d5d2c095b6",
+      "manifest": "clip_index_manifest",
+      "index_config": {
+        "model_id": "openai/clip-vit-base-patch32",
+        "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "dimension": 512,
+        "preprocessing_version": "clip-slow-processor-rgb-l2-v1",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+        "index_version": "issue89-clip-preflight-76d5d2c095b6"
+      },
+      "collection": "issue89_image_previews",
+      "vector_name": "clip_bdd84b49a263010b",
+      "reference_fingerprint": "5db69a3156a6b1a428d1f0c1f7d2d891c9ec99266d55ebc7d93a7926fb2093e9",
+      "cache_files": [
+        "config.json",
+        "preprocessor_config.json",
+        "pytorch_model.bin",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json"
+      ]
+    },
+    "siglip2": {
+      "index_root": "data/processed/issue89/siglip2-preflight-8a07361d2081",
+      "manifest": "siglip2_index_manifest",
+      "index_config": {
+        "model_id": "google/siglip2-base-patch16-224",
+        "model_revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "dimension": 768,
+        "preprocessing_version": "siglip2-fixres-slow-processor-rgb-l2-v1",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+        "index_version": "issue89-siglip2-preflight-8a07361d2081"
+      },
+      "collection": "issue89_image_previews",
+      "vector_name": "siglip2_2904b74938a2f4e1",
+      "reference_fingerprint": "6a7d1a5e3092f5f862fff07193e58e49f48e98ba67389225c1e69ac49a2bdd2c",
+      "cache_files": [
+        "config.json",
+        "preprocessor_config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "special_tokens_map.json"
+      ]
+    }
+  },
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "qdrant-client": "1.15.1",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0"
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "torch_threads": 4,
+  "torch_interop_threads": 4,
+  "seed": 0,
+  "warmup_calls_per_kind": 5,
+  "repetitions_per_query": 3,
+  "workers": 1,
+  "retries": 0,
+  "worker_timeout_seconds": 1800,
+  "candidate_limit": 200,
+  "percentile": "nearest_rank",
+  "latency_scope": "warm product service call; query encode and exact local retrieval; image bytes preloaded, decode included; excludes model/tokenizer first use, index copy/open, audits, metrics and serialization",
+  "resource_scope": "separate model worker: CPU process seconds and OS peak process resident/working-set bytes; includes Python/imports/model/index; not isolated model memory",
+  "quality": {
+    "positive_relevance_threshold": 1,
+    "gain": "binary",
+    "cutoffs": [
+      5,
+      10
+    ],
+    "recall_denominator": "queries with positive qrels",
+    "ndcg_denominator": "all queries; no-positive gets zero",
+    "image_task": "similarity",
+    "image_same_id_queries": 0,
+    "quality_record": "first measured repetition per query; full split required",
+    "repeat_score_abs_tolerance": 1e-06
+  },
+  "selection": {
+    "split": "validation",
+    "primary": "equal_weight_mean_text_image_ndcg@10",
+    "tie_break": [
+      "equal_weight_mean_recall@10",
+      "operational_cost_clip_first"
+    ],
+    "minimum_improvement": null,
+    "uncertainty": "descriptive comparison; no significance or universal superiority claim"
+  },
+  "network_downloads_enabled": false,
+  "shared_runtime_activation": false,
+  "http_or_database_latency_measured": false
+}

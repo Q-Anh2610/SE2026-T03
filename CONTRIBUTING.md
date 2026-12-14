@@ -21,6 +21,8 @@
 
 Không push trực tiếp vào `main` hoặc `develop`. Xem [quy trình đầy đủ](docs/BRANCHING.md).
 
+Khi dùng AI hỗ trợ, áp dụng [quy tắc hoàn thành công việc và tránh bàn giao vòng lặp](AGENTS.md#11-hoàn-thành-công-việc-và-tránh-bàn-giao-vòng-lặp). Bàn giao rõ phần còn thiếu và dùng lại xác nhận phù hợp đã có để chốt công việc.
+
 ## Checklist Issue và PR
 
 Mọi PR sử dụng [mẫu chung](.github/PULL_REQUEST_TEMPLATE.md). Quy định nguồn nằm tại [AGENTS.md, mục 8.4](AGENTS.md#84-checklist-issue-và-pull-request), áp dụng cho thành viên, Codex và Claude.
