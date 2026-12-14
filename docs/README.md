@@ -1,5 +1,9 @@
 # Tài liệu dự án
 
+- [Service text CLIP+E5/RRF C3 - #198](guides/issue198-text-rrf-service.md):
+  factory/pins W6, lifecycle, output/errors và interface bàn giao A3;
+  chưa kích hoạt HTTP hoặc đổi default.
+
 - [Release notes v1.0.0 — bản nháp](release/v1.0.0-draft.md): phạm vi, hướng dẫn chạy
   và [known issue 503 đã chấp nhận có điều kiện](release/issue170-503-known-issue.md);
   chưa phát hành/tag. [Trạng thái release #174 sau quyết định 503](release/w8-candidate-handoff.md#8-quyết-định-503-và-điều-kiện-phát-hành)
