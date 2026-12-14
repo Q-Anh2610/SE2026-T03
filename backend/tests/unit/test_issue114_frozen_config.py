@@ -82,6 +82,21 @@ def test_selected_config_calls_existing_rrf_with_unique_ids_and_deterministic_ti
     assert config.filters == {}
 
 
+def test_runtime_source_bindings_retain_reviewed_pins(case):
+    config = load(case)
+    doc = case[2]
+    for binding, prefix in zip(config.source_bindings, ("clip", "e5"), strict=True):
+        assert binding.index_manifest_sha256 == doc["files"][f"{prefix}_index_manifest"]["sha256"]
+        assert binding.source_manifest_sha256 == doc["files"]["candidate_metadata"]["sha256"]
+        for name in ("model_id", "model_revision", "index_version", "config_version",
+                     "dataset_snapshot", "collection", "vector_name"):
+            assert getattr(binding, name) == doc["sources"][binding.source][name]
+    e5 = config.source_bindings[1]
+    assert e5.corpus_sha256 == doc["sources"][e5.source]["corpus_sha256"]
+    assert len(config.candidate_asset_ids) == 200
+    assert config.candidate_asset_ids == tuple(sorted(set(config.candidate_asset_ids)))
+
+
 def test_changed_artifact_cannot_rebind_itself_with_an_updated_sidecar(case):
     root, path, doc = case
     reviewed = sha256(path.read_bytes()).hexdigest()

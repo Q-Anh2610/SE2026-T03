@@ -221,3 +221,21 @@ HTTP/UI vẫn CLIP. Frozen artifacts/source stores giữ nguyên.
 demo/witness hoặc review của Khuê. Tài liệu/kết quả bổ sung còn local tại mốc ghi;
 PR vào develop, required checks, review độc lập và merge chưa được xác minh.
 Không tự đóng #196, thay model web hoặc phát hành từ kết quả benchmark này.
+
+## C3 - service text CLIP+E5/RRF của Chi - 14/12/2026
+
+Lê Thị Linh Chi (@LLC536) thực hiện [#198](https://github.com/Q-Anh2610/SE2026-T03/issues/198),
+Codex hỗ trợ code/tests/tài liệu trên nhánh `feat/198-text-rrf-service` từ develop
+`6550813` (user cung cấp output Git). Tái sử dụng fusion/RRF #91 và frozen loader
+#114; bổ sung source binding theo pins W6, factory có dependencies tường minh,
+lock request/post-audit và [interface/runbook A3](guides/issue198-text-rrf-service.md).
+
+Suite bốn file đạt **188 pytest tests**, encoder fixtures/Qdrant tạm; byte checker
+xác nhận frozen/local inputs đúng hashes, không nạp model/mở reference Qdrant.
+[Bằng chứng và giới hạn](evidence/issue198-c3-local-checks.md) tách fixture tests,
+readiness thật, latency lịch sử và các bước còn chờ. Không chạy benchmark hoặc
+HTTP/E2E mới, không đổi default/image search, frozen artifacts hay reference index.
+
+Code/tài liệu còn local, chưa commit tại mốc ghi. Chờ Quỳnh Anh tiếp nhận interface
+và PR vào develop, CI/review/merge theo quy trình; không ghi thay các bước đó hoặc
+coi hoạt động Codex là Chi đã trực tiếp demo/model benchmark.
