@@ -1,5 +1,8 @@
 # Đóng góp thực tế
 
+Xem [chốt hồ sơ W8 và cập nhật sau v1.0.0 ngày 16/12/2026](#chốt-hồ-sơ-w8-và-cập-nhật-sau-v100--16122026)
+để đọc trạng thái hiện hành. Các dòng local/chưa merge/chờ tiếp nhận trong bảng cũ giữ đúng thời điểm ghi.
+
 > Bảng ngay dưới là ghi nhận lịch sử trước Issue #173. Các trạng thái chờ
 > CI/review/merge tại lúc ghi được giữ nguyên; xem phần đối chiếu ngày 03/12 bên dưới
 > để đọc trạng thái cập nhật. Không coi bảng lịch sử là trạng thái hiện tại.
@@ -239,3 +242,27 @@ HTTP/E2E mới, không đổi default/image search, frozen artifacts hay referen
 Code/tài liệu còn local, chưa commit tại mốc ghi. Chờ Quỳnh Anh tiếp nhận interface
 và PR vào develop, CI/review/merge theo quy trình; không ghi thay các bước đó hoặc
 coi hoạt động Codex là Chi đã trực tiếp demo/model benchmark.
+
+## Chốt hồ sơ W8 và cập nhật sau v1.0.0 — 16/12/2026
+
+Lượt đối chiếu A2 #207 dựa vào Git/GitHub và báo cáo đã có, không chạy thêm
+tests hoặc xác nhận thay người thực hiện. Các ghi nhận dưới đây bổ sung
+trạng thái, giữ nguyên provenance của bảng lịch sử.
+
+| Thành viên | Công việc và kết quả | Review/bàn giao và giới hạn |
+|---|---|---|
+| Quỳnh Anh | Điều phối #174 và release v1.0.0 tại 6838392, tổng hợp #173. Sau phát hành thực hiện A1 qua #191/#192, rà API/DB và tiếp nhận main có bản vá. | [Release](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0), [READY API/persistence](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654370559), [tiếp nhận C3](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7703744468). Giữ review sau tag là bổ sung sau phát hành. |
+| Huyền | #177/#179 chốt dataset card, ingestion tests và demo retry/idempotency. 222 unit/8 PostgreSQL trên baseline f0b9962; 4 retry cases mới tại 55825f1. | [Comment tổng kết](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686903866), được Quỳnh Anh/Khuê nghiệm thu giải thích bằng văn bản. Không nhận đã trình bày trực tiếp hoặc DB đã được chạy lại ở comment mới. |
+| Chi | #161 chốt retrieval W8, review A1; C2 #196/#197 đã merge ở 6550813, C3 #198/#202 đã merge ở fd999b2. | [C2](evaluation/issue196-clip-siglip2-comparison.md), [C3 bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7699728580), [Quỳnh Anh tiếp nhận A3](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7703744468). Các dòng “chưa commit/merge” trong mục C2/C3 phía trên là mốc local lịch sử. C3 có 188 tests fixtures, không nhận là HTTP/model/E2E mới. |
+| Duy | #180/#181 chốt UI và hướng dẫn demo, đã merge tại fa2c459. Đã review UI candidate và bàn giao đóng góp W8. | [Xác nhận tại #173](https://github.com/Q-Anh2610/SE2026-T03/issues/173#issuecomment-7590844058), [guide UI](guides/frontend-w8-demo.md). #180 đóng, D2 chưa được ghi hoàn thành từ C3. |
+| Khuê | Hoàn tất #167/#168/#169/#170, kiểm main 7b5e5d6 sau bản vá với 63 focused tests, 20/20 E2E và audit 26 events/10 receipts. Tiếp nhận ingestion và giải thích #177. | [Chốt kiểm main](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654837892), [đối chiếu #177](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686637932). Không cộng tests Chi chạy riêng hoặc nhóm demo vốn thuộc suite gốc. |
+
+**A2 đang làm local tại #207.** Quỳnh Anh giao Codex đồng bộ release notes,
+ROADMAP, hồ sơ bàn giao, tiến độ/đóng góp và hướng dẫn demo offline. Kiểm tài
+liệu và Git được ghi trong bản bàn giao commit, chưa nhận CI/review/merge PR.
+Không có thay đổi API/schema/model/index hoặc lần chạy mới benchmark/E2E trong A2.
+
+Lượt diễn tập laptop trước đó được ghi riêng ở [summary offline](evidence/issue207-offline-v1-demo.md).
+Codex chạy source v1.0.0 trên dữ liệu sao chép riêng, bổ sung cấu hình phục vụ
+preview local và các nút mở/tắt ngoài Git. Không ghi thành người dùng trực tiếp
+demo, một deploy máy chủ hoặc chức năng mới đã có trong tag.
