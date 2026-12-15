@@ -2,6 +2,11 @@
 
 Semantic Search cho thư viện 3D assets: tìm bằng văn bản/ảnh, sử dụng React + TypeScript, FastAPI, PostgreSQL và Qdrant.
 
+Bản [v1.0.0](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0) đã phát hành ngày 11/12/2026.
+Xem [release notes và các cập nhật sau phát hành](docs/release/v1.0.0.md),
+[hướng dẫn demo offline trên laptop](docs/guides/offline-demo-v1.md).
+GitHub Release lưu source theo tag, không phải website đã deploy.
+
 ## Thành viên nhóm
 
 | STT | Họ và tên |
