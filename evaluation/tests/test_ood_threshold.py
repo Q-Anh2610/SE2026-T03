@@ -266,3 +266,44 @@ def test_offline_cli_writes_bound_report_and_preserves_existing_output(locked_in
     raw_path.write_text(json.dumps({"protocol_sha256": "0" * 64, "queries_sha256": file_hash(queries),
                                     "profiles": {"clip": rows, "rrf": rrf}}), encoding="utf-8")
     assert main(args) == 2
+
+
+@pytest.mark.parametrize("changes", [
+    {"min_id": True}, {"min_ood": 0}, {"min_id": 1.0},
+    {"max_id_false_rejection": -0.1}, {"max_ood_false_acceptance": 1.1},
+    {"max_ndcg10_loss": float("nan")}, {"min_ood_acceptance_drop": False},
+])
+def test_lock_rejects_invalid_criteria_before_runtime(locked_inputs, changes):
+    path, queries, candidates, document = locked_inputs
+    document["criteria"].update(changes)
+    path.write_text(json.dumps(document), encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid_selection_criteria"):
+        check_lock(path, queries, candidates, expected_protocol_sha256=file_hash(path))
+
+
+@pytest.mark.parametrize("criteria_value", [None, {}, [], "missing"])
+def test_lock_requires_complete_criteria(locked_inputs, criteria_value):
+    path, queries, candidates, document = locked_inputs
+    document["criteria"] = criteria_value
+    path.write_text(json.dumps(document), encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid_selection_criteria"):
+        check_lock(path, queries, candidates, expected_protocol_sha256=file_hash(path))
+
+
+@pytest.mark.parametrize("minimum", ["min_id", "min_ood"])
+def test_preflight_rejects_insufficient_labels_before_budget_or_backend(
+        locked_inputs, monkeypatch, minimum):
+    from evaluation import ood_run
+
+    path, queries, candidates, document = locked_inputs
+    document["criteria"][minimum] = 16
+    path.write_text(json.dumps(document), encoding="utf-8")
+    # preflight resolves this exact candidate path; all files remain synthetic.
+    root = path.parent
+    target = root / "data/manifests/objaverse_200.json"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(candidates.read_bytes())
+    monkeypatch.setattr(ood_run, "budget_for", lambda *a: pytest.fail("runtime gate reached"))
+    monkeypatch.setattr(ood_run, "cache_inventory", lambda *a: pytest.fail("cache touched"))
+    with pytest.raises(ValueError, match="insufficient_reviewed_labels_before_run"):
+        ood_run.preflight(root, path, queries, file_hash(path), root / "unused-cache")

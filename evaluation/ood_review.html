@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>C4 · Rà nhãn validation</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:#17232c;background:#f3f6f8}*{box-sizing:border-box}body{margin:0}header{background:#12363d;color:white;padding:18px 24px}h1{font-size:23px;margin:0 0 6px}header p{margin:0;color:#d5e7e8}main{display:grid;grid-template-columns:340px 1fr;gap:18px;padding:18px}aside{position:sticky;top:12px;align-self:start;background:white;padding:18px;border-radius:10px;max-height:95vh;overflow:auto}h2{font-size:19px;margin:14px 0 10px}label{display:block;margin:12px 0 5px}input[type=text],textarea,select{width:100%;font:inherit;padding:9px;border:1px solid #aebdc4;border-radius:5px}textarea{min-height:90px}button{font:inherit;border:0;border-radius:5px;padding:10px 13px;background:#096b70;color:white;cursor:pointer;margin:8px 4px 0 0}button.secondary{background:#e5edf0;color:#183941}button:disabled{opacity:.45;cursor:default}.check{display:flex;gap:8px;align-items:flex-start;line-height:1.5}small,.muted{color:#526773}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}.card{background:white;padding:12px;border-radius:8px;border:1px solid #dbe3e7}.card:has(input:checked){border:2px solid #096b70;padding:11px}.card img{width:100%;height:155px;object-fit:contain;background:#f7f8fa}.asset-id{font-size:11px;overflow-wrap:anywhere;color:#61737d}.card strong{display:block;margin:8px 0}.card details{font-size:13px;line-height:1.4;overflow-wrap:anywhere}.banner{background:#fff5cf;padding:11px;border-radius:5px;line-height:1.5}#message{white-space:pre-wrap;line-height:1.5;color:#096b70}#progress{font-weight:600;margin:8px 0}.query{font-size:20px;line-height:1.4;font-weight:600}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}#broken{color:#a42929}footer{padding:15px 24px;color:#526773;font-size:13px}@media(max-width:850px){main{grid-template-columns:1fr}aside{position:static;max-height:none}}
+</style>
+<header><h1>C4 · Rà nhãn validation</h1><p>Rà theo metadata và preview gốc. Trang offline không gọi model hoặc gửi dữ liệu ra mạng.</p></header>
+<main><aside>
+<div class="banner">Các nhãn gợi ý của bản nháp được ẩn. Chỉ người thực sự rà mới xác nhận tên, thời gian và độ phủ. Checkbox là xác nhận thủ công, không chứng minh tự động rằng bạn đã xem hết ảnh.</div>
+<p id="progress"></p><label for="querySelect">Câu hỏi</label><select id="querySelect"></select>
+<p id="queryText" class="query"></p><p id="queryId" class="muted"></p>
+<label for="reviewer">Người rà thực tế</label><input id="reviewer" type="text" autocomplete="name" placeholder="Họ tên / GitHub handle">
+<label for="label">Nhãn</label><select id="label"><option value="">Chưa xác định</option><option value="id">ID · Có asset phù hợp</option><option value="ood">OOD · Thật sự ngoài miền</option><option value="snapshot_missing">Trong miền · Snapshot không có asset</option><option value="ambiguous">Mơ hồ · Chưa thể kết luận</option></select>
+<label for="group">Nhóm gần trùng</label><input id="group" type="text">
+<label for="rationale">Lý do / giới hạn nhãn</label><textarea id="rationale"></textarea>
+<label class="check"><input id="coverage" type="checkbox"><span>Tôi đã rà đủ metadata và preview của toàn bộ <span class="assetCount"></span> assets cho câu này.</span></label>
+<label class="check"><input id="duplicates" type="checkbox"><span>Tôi đã rà các câu gần trùng và cập nhật group ID. Không dùng nhãn/điểm held-out để tune.</span></label>
+<p id="positiveCount"></p><p id="previewCount"></p><p id="broken"></p>
+<button id="complete">Ghi nhận câu đã rà</button><button id="next" class="secondary">Câu tiếp</button>
+<hr><button id="export">Xuất tiến độ JSONL</button><label for="restore">Khôi phục từ JSONL đã xuất</label><input id="restore" type="file" accept=".jsonl,.txt">
+<p id="message" role="status"></p><details><summary>Đối chiếu toàn bộ câu / nhóm gần trùng</summary><ol id="queryList"></ol></details><small>Xuất JSONL thường xuyên. Không commit HTML có preview hoặc tiến độ chưa kiểm tra. Chưa đủ review thì runner sẽ từ chối.</small>
+</aside><section><div class="toolbar"><h2>Candidate snapshot · <span class="assetCount"></span> assets</h2><span class="muted">Đánh dấu mọi asset phù hợp nếu chọn ID; các nhóm còn lại không có positive.</span></div><div id="gallery" class="grid"></div></section></main>
+<footer id="hashes"></footer>
+<script id="packet" type="application/json">__C4_PACKET__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent);
+const original=structuredClone(packet.queries), assets=packet.assets;
+const allowed=new Set(assets.map(a=>a.metadata.asset_id));
+const storeKey='c4-review-v1:'+packet.queries_sha256+':'+packet.candidate_sha256;
+let rows=structuredClone(original), current=0, broken=new Set(), loaded=new Set();
+const $=id=>document.getElementById(id);
+const note=text=>{$('message').textContent=text};
+function validImport(candidate){
+  if(!Array.isArray(candidate)||candidate.length!==original.length)throw Error('Số câu không khớp gói rà.');
+  const mapped=new Map(candidate.map(q=>[q.query_id,q]));
+  if(mapped.size!==original.length)throw Error('Query ID bị trùng.');
+  return original.map(base=>{
+    const q=mapped.get(base.query_id);
+    if(!q||q.query!==base.query||q.language!==base.language||q.split!==base.split||q.provenance!==base.provenance||!Array.isArray(q.relevant_asset_ids)||q.relevant_asset_ids.some(id=>!allowed.has(id))||!q.review)throw Error('Query, provenance hoặc positive IDs không khớp gói rà.');
+    if(q.label!==null&&!['id','ood','snapshot_missing','ambiguous'].includes(q.label))throw Error('Nhãn không hợp lệ.');
+    return {...structuredClone(base),query_group_id:q.query_group_id,label:q.label,relevant_asset_ids:[...new Set(q.relevant_asset_ids)],review:structuredClone(q.review),near_duplicate_review:q.near_duplicate_review||base.near_duplicate_review};
+  });
+}
+try{const saved=localStorage.getItem(storeKey);if(saved)rows=validImport(JSON.parse(saved))}catch(error){note('Không khôi phục tự động: '+error.message)}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify(rows))}catch(error){note('Không lưu được vào trình duyệt; hãy xuất JSONL ngay.')}}
+function progress(){
+  const done=rows.filter(q=>q.review.status==='reviewed').length;
+  $('progress').textContent=done+'/'+rows.length+' câu đã được ghi nhận rà';
+  [...$('querySelect').options].forEach((o,i)=>{o.textContent=(rows[i].review.status==='reviewed'?'✓ ':'○ ')+(i+1)+'. '+rows[i].query_id});
+}
+function capture(){
+  const q=rows[current];
+  q.label=$('label').value||null;q.query_group_id=$('group').value.trim();
+  q.relevant_asset_ids=[...document.querySelectorAll('.positive:checked')].map(c=>c.value);
+  q.review={status:'pending',reviewer:null,reviewed_at:null,rationale:$('rationale').value,
+    candidate_coverage:$('coverage').checked?'all_200_metadata_and_previews':null,
+    near_duplicate_groups_checked:$('duplicates').checked};
+  $('positiveCount').textContent=q.relevant_asset_ids.length+' positive IDs';persist();progress();
+}
+function render(){
+  const q=rows[current];$('querySelect').value=String(current);$('queryText').textContent=q.query;$('queryId').textContent=q.query_id;
+  $('label').value=q.label||'';$('group').value=q.query_group_id;$('rationale').value=q.review.rationale||'';
+  $('coverage').checked=q.review.candidate_coverage==='all_200_metadata_and_previews';$('duplicates').checked=q.review.near_duplicate_groups_checked===true;
+  if(q.review.reviewer)$('reviewer').value=q.review.reviewer;
+  document.querySelectorAll('.positive').forEach(c=>{c.checked=q.relevant_asset_ids.includes(c.value)});
+  $('positiveCount').textContent=q.relevant_asset_ids.length+' positive IDs';progress();
+}
+assets.forEach(asset=>{
+  const m=asset.metadata,card=document.createElement('article');card.className='card';
+  const img=document.createElement('img');img.src=asset.preview;img.alt=m.name||m.asset_id;
+  img.addEventListener('load',()=>{loaded.add(m.asset_id);$('previewCount').textContent=loaded.size+'/'+assets.length+' preview đã nạp'});
+  img.addEventListener('error',()=>{broken.add(m.asset_id);$('broken').textContent=broken.size+' preview lỗi; chưa thể xác nhận đủ ảnh.'});
+  const title=document.createElement('strong');title.textContent=m.name||m.asset_id;
+  const id=document.createElement('div');id.className='asset-id';id.textContent=m.asset_id;
+  const check=document.createElement('label');check.className='check';const box=document.createElement('input');box.type='checkbox';box.className='positive';box.value=m.asset_id;box.addEventListener('change',capture);check.append(box,document.createTextNode('Phù hợp với câu hiện tại'));
+  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Metadata nguồn';
+  const content=document.createElement('pre');content.style.whiteSpace='pre-wrap';content.textContent=JSON.stringify(m,null,2);details.append(summary,content);
+  card.append(img,title,id,check,details);$('gallery').append(card);
+});
+rows.forEach((q,i)=>{const o=document.createElement('option');o.value=String(i);$('querySelect').append(o);const li=document.createElement('li');li.textContent=q.query_id+': '+q.query;$('queryList').append(li)});
+document.querySelectorAll('.assetCount').forEach(e=>{e.textContent=String(assets.length)});
+$('querySelect').addEventListener('change',()=>{current=Number($('querySelect').value);render();note('')});
+['label','group','rationale','coverage','duplicates','reviewer'].forEach(id=>$(id).addEventListener('change',capture));
+$('complete').addEventListener('click',()=>{
+  capture();const q=rows[current],reviewer=$('reviewer').value.trim();
+  if(!reviewer||!q.label||!q.query_group_id||!q.review.rationale.trim())return note('Cần người rà, nhãn, group ID và lý do.');
+  if(!$('coverage').checked||!$('duplicates').checked||broken.size||loaded.size!==assets.length)return note('Cần nạp và rà đủ metadata/previews, kiểm nhóm gần trùng và xử lý ảnh lỗi trước.');
+  if((q.label==='id')!==Boolean(q.relevant_asset_ids.length))return note('ID cần positive IDs; OOD/snapshot_missing/ambiguous không có positive IDs.');
+  q.review={...q.review,status:'reviewed',reviewer,reviewed_at:new Date().toISOString()};q.near_duplicate_review='reviewed; group recorded by '+reviewer;persist();progress();note('Đã ghi nhận câu này theo xác nhận của bạn.');
+});
+$('next').addEventListener('click',()=>{current=(current+1)%rows.length;render();note('')});
+$('export').addEventListener('click',()=>{
+  const content=rows.map(q=>JSON.stringify(q)).join('\n')+'\n',blob=new Blob([content],{type:'application/x-ndjson;charset=utf-8'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='issue209-queries.review-progress.jsonl';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  note('Đã xuất tiến độ. File có thể còn câu pending; chưa phải protocol locked hoặc quyền chạy model.');
+});
+$('restore').addEventListener('change',async()=>{try{const file=$('restore').files[0];if(!file)return;rows=validImport((await file.text()).trim().split(/\r?\n/).map(JSON.parse));persist();render();note('Đã khôi phục tiến độ; không tự xác nhận thêm nhãn.')}catch(error){note('Không nhập được: '+error.message)}});
+$('hashes').textContent='Queries SHA-256: '+packet.queries_sha256+' · Candidate SHA-256: '+packet.candidate_sha256;
+render();
+</script></html>
