@@ -78,3 +78,9 @@ data/benchmark/issue209-queries.draft.jsonl text eol=lf
 backend/tests/unit/test_issue209_result_adapter.py text eol=lf
 scripts/evaluate_issue209_thresholds.py text eol=lf
 docs/guides/issue209-ood-threshold.md text eol=lf
+
+# #204: keep the frozen protocol, query manifest and raw evidence byte-identical.
+evaluation/configs/issue204-image-same-id-v1.json text eol=lf
+data/benchmark/issue204-image-same-id-v1.json text eol=lf
+scripts/render_issue204_views.cjs text eol=lf
+evaluation/results/issue204-image-same-id-v1/raw-results.json text eol=lf
