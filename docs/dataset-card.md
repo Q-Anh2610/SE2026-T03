@@ -74,9 +74,33 @@ Generator chạy offline chỉ xuất metadata/provenance/attribution/checksum; 
 
 Hướng dẫn: [dataset-sample-142.md](guides/dataset-sample-142.md).
 
+### home-interior-1000-v1
+
+- Công việc: #199.
+- Trạng thái: danh sách kỹ thuật đã kiểm chứng, chờ bàn giao/nghiệm thu.
+- Số lượng: 1.000 asset, gồm 354 baseline giữ nguyên và 646 bổ sung.
+- Phạm vi sử dụng: nội bộ học tập/nghiên cứu, phi thương mại.
+- Selection recipe: `archive-cc-internal-research-representatives-v1`.
+- Artifact: `assets.json`, `candidate-ids.txt` và `snapshot-manifest.json` trong gói bàn giao.
+- SHA-256 của assets.json: `7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73`.
+- License nguồn: by=850, by-nc=114, by-sa=22, by-nc-sa=12, cc0=2.
+- Reviewer: AI assistant; không ghi nhận human review hoặc nghiệm thu thành viên.
+
+Đã kiểm 1.000 record hợp lệ theo SourceAdapter, 1.000 asset IDs và 1.000 cặp source/source_id duy nhất. Đủ 1.000 preview local đạt kiểm SHA-256, verify và decode. Hai lần build khớp từng byte; kết quả không phụ thuộc thứ tự input.
+
+Danh sách được chọn từ pool 1.006 record. School_Bench đang trả HTTP 404 và năm ID gần giống/biến thể được bỏ khỏi phiên bản này. Lý do và mapping tới ID đại diện được lưu trong exclusions.csv; không loại vĩnh viễn hoặc kết luận các mesh đồng nhất.
+
+20 cảnh báo license được xử lý cho phạm vi nội bộ đã xác nhận bằng bằng chứng archive đúng revision. Token license nguồn và các cảnh báo API lịch sử được giữ nguyên. Attribution, license URL, điều kiện sử dụng và giới hạn được ghi trong attribution.csv và SOURCE_NOTICE.md của gói bàn giao. Kết quả này không được suy rộng sang material phiên bản mới hoặc xác nhận quyền phân phối rộng.
+
+Frozen manifest 200/354 và manifest provisional 1.006 giữ nguyên hash. Snapshot mới không tự thay thế candidate 200, corpus E5, index hoặc cấu hình benchmark hiện hành. Xuất manifest không chứng minh PostgreSQL hoặc index đã được cập nhật.
+
+Gói bàn giao đang được chuẩn bị; chưa ghi nhận bên nhận đã kiểm checksum hoặc tái lập độc lập.
+
+Contract: [interior-snapshot-1000-199.md](contracts/interior-snapshot-1000-199.md).
+
 ### Quy tắc sử dụng
 
-Hai snapshot không thay thế nhau trong cùng một phép đánh giá.
+Các snapshot không tự thay thế nhau trong cùng một phép đánh giá.
 Không dùng index 354 để báo kết quả benchmark có candidate universe 200.
 
 Không ghi đè snapshot đã bàn giao. Nếu thay đổi thành phần hoặc nội dung

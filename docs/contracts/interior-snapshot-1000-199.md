@@ -4,9 +4,13 @@
 
 Tạo snapshot mới có ít nhất 1.000 asset nội thất/đồ gia dụng hợp lệ, có thể truy nguồn và tái lập.
 
-Trạng thái hiện tại: đã hình thành pool dự kiến 1.006 record, gồm 354 record baseline và 652 candidate keep sơ bộ. Chưa nghiệm thu snapshot; đang rà nguồn/license, attribution, phạm vi và trùng lặp toàn bộ pool.
+Trạng thái hiện tại: đã chuẩn bị danh sách kỹ thuật `home-interior-1000-v1` gồm đúng 1.000 asset, giữ nguyên 354 record baseline và bổ sung 646 record mới. Danh sách được chọn từ pool 1.006 record; bỏ School_Bench đang trả HTTP 404 và năm ID gần giống/biến thể khỏi phiên bản này. Các trường hợp bị bỏ vẫn được lưu cùng lý do, không bị loại vĩnh viễn.
 
-Tên snapshot dự kiến: `home-interior-1000-v1`. Manifest phải ghi số lượng thực tế nếu vượt 1.000.
+Phạm vi sử dụng đã được người phụ trách xác nhận: nội bộ học tập/nghiên cứu, phi thương mại. Danh sách kỹ thuật đã kiểm chứng; chưa ghi nhận nghiệm thu của thành viên hoặc hoàn thành nạp PostgreSQL, build index và benchmark.
+
+Reviewer của lượt rà hiện tại: AI assistant; không ghi nhận human review.
+
+SHA-256 của `assets.json`: `7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73`.
 
 Snapshot mới không tự thay thế candidate 200, corpus E5, index hoặc cấu hình benchmark hiện hành.
 
@@ -46,7 +50,7 @@ Kiểm chứng preview baseline bổ sung cho #199:
 - Asset ID và cặp source/source_id duy nhất trong snapshot.
 - Giữ nguyên định danh của asset đã tồn tại; xung đột phải được báo cáo.
 - Có nguồn truy vết và thông tin license theo nguồn; không tự suy diễn license hoặc quyền phân phối.
-- Preview tải được, đúng giới hạn định dạng/kích thước của downloader hiện có, kiểm checksum và decode thành công.
+- Có preview local truy vết được tới annotation nguồn, đạt giới hạn định dạng/kích thước, kiểm SHA-256, verify và decode thành công. Ghi rõ preview được tái sử dụng từ archive hay tải mới; kiểm chứng offline không được ghi thành lượt tải mới.
 - Có attribution tương ứng; trường thiếu hoặc chưa xác minh phải được ghi rõ.
 - Asset bị loại hoặc chờ xử lý không được tính vào tổng asset hợp lệ.
 
@@ -65,6 +69,8 @@ Asset dạng bộ có nhiều đồ vật nhận diện rõ và thuộc phạm v
 - Ghi rõ review thủ công hay hỗ trợ bằng AI; không gọi kết quả AI là human review.
 - Checksum preview trùng là tín hiệu rà soát; không suy diễn hình thức tương tự đồng nghĩa mesh trùng.
 - Nếu metadata của asset cũ thay đổi, ghi trường thay đổi, nguồn và lý do trong changelog.
+
+CSV rà nguồn lịch sử giữ nguyên các trường API và `decision=pending`. Lựa chọn cho snapshot mới được ghi riêng tại `snapshot_selection_status`, gồm `selected_internal_research` và `omitted_current_version`. Không dùng trạng thái lựa chọn này để suy ra nghiệm thu thành viên.
 
 ## 5. Đầu ra
 
@@ -85,6 +91,21 @@ Preview, ZIP và dữ liệu lớn được lưu ngoài Git. Không đưa creden
 - Kiểm tính tái lập của nội dung manifest khi đầu vào và quy tắc không đổi.
 - Tách kết quả tests offline khỏi kiểm chứng tải preview thật.
 - Báo số lượng đạt, loại và pending thực tế; không ghi hoàn thành nếu còn thiếu.
+
+### Kết quả kiểm chứng danh sách kỹ thuật
+
+- 1.000 record hợp lệ theo SourceAdapter; 1.000 asset IDs và 1.000 cặp source/source_id duy nhất.
+- Giữ nguyên toàn bộ 354 baseline, bao gồm 200 record đã đóng băng; bổ sung 646 record mới.
+- 1.000 preview local đạt kiểm SHA-256, verify và decode.
+- Hai lần build tạo assets.json, candidate-ids.txt và snapshot-manifest.json giống nhau từng byte; thay thứ tự input không làm đổi output.
+- License nguồn: by=850, by-nc=114, by-sa=22, by-nc-sa=12, cc0=2.
+- 20 cảnh báo license được xử lý cho phạm vi nội bộ đã xác nhận bằng bằng chứng CC archive đúng revision; giữ nguyên mismatch/missing của API lịch sử và token license nguồn.
+- School_Bench vẫn HTTP 404 khi kiểm tra lại; bỏ khỏi phiên bản hiện tại.
+- Bốn nhóm preview gần giống giữ một ID đại diện mỗi nhóm, bỏ năm ID còn lại; không kết luận các mesh đồng nhất.
+- Frozen manifest 200/354 và manifest provisional 1.006 giữ nguyên hash.
+- Chưa ghi nhận nghiệm thu thành viên; không suy ra quyền phân phối rộng hoặc quyền đối với material phiên bản mới từ kết quả này.
+
+Bằng chứng local: `work/issue199-source-license-MqBp1k/snapshot-selection-001/` và `work/issue199-source-license-MqBp1k/license-resolution-002/`. Đường dẫn work chỉ dùng trên máy chuẩn bị; gói bàn giao cần kèm bằng chứng tương ứng và checksum.
 
 ## 7. Phối hợp bàn giao
 
