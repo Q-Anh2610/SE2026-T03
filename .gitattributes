@@ -69,3 +69,12 @@ docs/model-card.md text eol=lf
 # #196: preserve published result/audit bytes.
 docs/evaluation/issue196-clip-siglip2-comparison.md text eol=lf
 docs/evidence/issue196-c2-audit.json text eol=lf
+
+# #209: stable draft protocol/query and offline policy bytes.
+evaluation/ood_threshold.py text eol=lf
+evaluation/tests/test_ood_threshold.py text eol=lf
+evaluation/configs/issue209-ood-threshold.draft.json text eol=lf
+data/benchmark/issue209-queries.draft.jsonl text eol=lf
+backend/tests/unit/test_issue209_result_adapter.py text eol=lf
+scripts/evaluate_issue209_thresholds.py text eol=lf
+docs/guides/issue209-ood-threshold.md text eol=lf

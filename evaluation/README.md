@@ -161,3 +161,9 @@ Phần [đính chính query artifact #91](../docs/evaluation/query-artifact-erra
 ghi blob/raw-byte policy, các hashes được bảo toàn và giới hạn provenance
 baseline lịch sử. Review/merge erratum trước khi tạo config confirmed; không
 chạy lại entrypoint baseline cũ để sửa report/provenance lịch sử.
+
+## C4 - chuẩn bị đánh giá ngưỡng text (#209)
+
+Xem [protocol, dữ liệu dự thảo và policy offline](../docs/guides/issue209-ood-threshold.md).
+Các đầu vào đang ở trạng thái draft, chưa có nhãn người rà hoặc quyền chạy model;
+fixture pass không phải bằng chứng threshold hoạt động trên model thật.
