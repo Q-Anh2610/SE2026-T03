@@ -266,3 +266,13 @@ Lượt diễn tập laptop trước đó được ghi riêng ở [summary offli
 Codex chạy source v1.0.0 trên dữ liệu sao chép riêng, bổ sung cấu hình phục vụ
 preview local và các nút mở/tắt ngoài Git. Không ghi thành người dùng trực tiếp
 demo, một deploy máy chủ hoặc chức năng mới đã có trong tag.
+
+## K1 — Test Plan và bàn giao setup bản 200 asset
+
+Codex tổng hợp tài liệu cho [Issue #203](https://github.com/Q-Anh2610/SE2026-T03/issues/203),
+do Đoàn Thị Minh Khuê chủ trì. [Test Plan](evaluation/issue203-test-plan.md)
+dẫn các lượt kiểm theo đúng source và người chạy. [Runbook](guides/issue203-setup-handoff.md)
+ghi pins, cách nhận và xác minh đầu vào cùng giới hạn tái lập. Lượt này kiểm
+liên kết tài liệu và SHA-256 của hai ZIP #114, source manifest, frozen config
+và protocol #150. Kết quả runtime trong ma trận lấy từ bằng chứng hiện có.
+Đầu ra local chờ review và tích hợp theo quy trình repo.
