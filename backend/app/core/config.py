@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     mock_api_enabled: bool = True
     asset_list_source: Literal["database", "fixture"] = "database"
     text_search_source: Literal["mock", "service"] = "mock"
+    text_search_mode: Literal["clip", "rrf"] = "clip"
+    text_rrf_repo_root: Path = Path(__file__).resolve().parents[3]
+    text_rrf_frozen_config: Path = Path(__file__).resolve().parents[3] / "evaluation/configs/issue114-w6-retrieval.frozen.json"
+    text_rrf_clip_storage: Path | None = None
+    text_rrf_e5_storage: Path | None = None
     text_index_manifest: Path | None = None
     text_index_root: Path | None = None
     text_qdrant_url: str = "http://127.0.0.1:6333"

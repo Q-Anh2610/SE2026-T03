@@ -71,6 +71,9 @@ def build_text_search_service(settings: Settings):
     Không tự tải weights, tạo collection, upsert hoặc ghi PostgreSQL. Muốn retry
     bootstrap sau khi bổ sung cấu hình/cache/index cần restart app.
     """
+    if settings.text_search_mode == "rrf":
+        from app.services.rrf_text_search_runtime import build_rrf_service
+        return build_rrf_service(settings)
     if settings.text_index_manifest is None and settings.text_index_root is None:
         return None
     client = None
