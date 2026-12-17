@@ -285,3 +285,16 @@ candidate200 và đo CLIP thật trên bản sao index #89. Test 9 query đạt
 Hit@1 3/9, Hit@5 6/9 và Hit@10 7/9. Kiểm thử local đạt 125 evaluation
 tests và 77 unit tests backend liên quan. [Report](evaluation/issue204-image-same-id.md)
 dẫn SHA chạy, raw ranking, ZIP ảnh và phạm vi kết quả. Commit local chờ review.
+
+## A3 — API text CLIP+E5/RRF (#215), 17/12/2026
+
+Quỳnh Anh giao Codex tích hợp service C3 vào HTTP trên nhánh
+`feat/215-text-rrf-api`. Code `79aca01` thêm mode RRF opt-in, DTO/contributions,
+mapping/phân trang, provenance hai nguồn và migration0005; giữ CLIP mặc định
+cho service và image API. [Runbook/bàn giao D2](guides/issue215-text-rrf-api.md)
+và [bằng chứng](evidence/issue215-text-rrf-api.md) dẫn tests PostgreSQL, smoke
+HTTP với CLIP/E5 thật: 20 mẫu, 26 events, kiểm rollback/503 và reference hashes
+không đổi. Đây là kiểm chứng do Codex chạy local, chưa nhận là demo của người
+dùng, CI hoặc approval/merge. Chưa push/PR ở thời điểm ghi.
+Regression backend cuối đạt 1583 tests; file RRF mới nhất đạt 9 tests sau bổ sung
+kiểm shutdown chờ request đang chạy. Không cộng các lượt trùng nhau thành tổng.

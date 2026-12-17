@@ -38,6 +38,7 @@ class SearchEvent(Base):
     config_version: Mapped[str] = mapped_column(Text)
     dataset_snapshot: Mapped[str | None] = mapped_column(Text)
     result_asset_ids: Mapped[list[str] | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
+    retrieval_provenance: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
 
     feedbacks: Mapped[list["Feedback"]] = relationship(back_populates="search_event", passive_deletes="all")

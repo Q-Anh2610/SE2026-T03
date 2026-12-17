@@ -85,6 +85,8 @@ def create_app(settings: Settings | None = None, *, text_search_service: TextSea
                      "Danh sách và chi tiết asset đọc PostgreSQL. Search/feedback hiện là mock phục vụ phát triển; chưa semantic search."),
         lifespan=lifespan,
     )
+    if settings.text_search_source == "service" and settings.text_search_mode == "rrf":
+        application.description = "Text search CLIP+E5/RRF opt-in; provenance hai nguồn và event PostgreSQL durable. Image search giữ contract CLIP cosine; không fallback khi nguồn lỗi."
     application.state.settings = settings
     application.state.db_engine = None
     application.state.db_engine_lock = Lock()
@@ -103,7 +105,9 @@ def create_app(settings: Settings | None = None, *, text_search_service: TextSea
         and settings.feedback_source != "database"
     ) else assets_router
     application.include_router(list_router)
-    selected_text_router = text_search_router if settings.text_search_source == "service" else (
+    from app.api.rrf_text_search import router as rrf_text_router
+    live_text_router = rrf_text_router if settings.text_search_mode == "rrf" else text_search_router
+    selected_text_router = live_text_router if settings.text_search_source == "service" else (
         mock_text_router if mocks_enabled else None
     )
     if selected_text_router is not None:
