@@ -129,7 +129,7 @@ def test_http_filters_missing_metadata_and_db_rollback(database):
         assert db.engine.pool.checkedout() == 0
 
 
-def test_adapter_closes_once_waits_and_translates_dependency_errors():
+def test_adapter_closes_once_and_translates_dependency_errors():
     from app.services.rrf_text_search_runtime import RRFTextSearchAdapter
     from app.search.vector_search import SearchUnavailableError
     class Resource:
@@ -148,6 +148,38 @@ def test_adapter_closes_once_waits_and_translates_dependency_errors():
     assert resource.count == 1
     with pytest.raises(SearchUnavailable):
         adapter.search_text('chair', {})
+
+
+def test_shutdown_waits_for_inflight_request_before_closing_clients():
+    from threading import Event, Thread
+    from app.services.rrf_text_search_runtime import RRFTextSearchAdapter
+    entered, release, closed = Event(), Event(), Event()
+    class Service:
+        def search_text(self, query, filters):
+            entered.set()
+            if not release.wait(5):
+                raise RuntimeError('test request timed out')
+            assert not closed.is_set()
+            return 'completed'
+    class Resource:
+        def close(self):
+            closed.set()
+    adapter = RRFTextSearchAdapter(Service(), Resource())
+    results = []
+    worker = Thread(target=lambda: results.append(adapter.search_text('chair', {})))
+    closer = Thread(target=adapter.close)
+    worker.start()
+    try:
+        assert entered.wait(5)
+        closer.start()
+        assert not closed.wait(0.05)
+    finally:
+        release.set()
+        worker.join(5)
+        if closer.ident is not None:
+            closer.join(5)
+    assert results == ['completed'] and closed.is_set()
+    assert not worker.is_alive() and not closer.is_alive()
 
 
 def test_bootstrap_closes_both_clients_on_encoder_failure(monkeypatch):

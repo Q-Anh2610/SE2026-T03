@@ -1,5 +1,9 @@
 # Tài liệu dự án
 
+- [API CLIP+E5/RRF A3 — #215](guides/issue215-text-rrf-api.md): contract,
+  config opt-in, migration provenance, OpenAPI và bàn giao D2;
+  [smoke HTTP/DB thật](evidence/issue215-text-rrf-api.md).
+
 - [Service text CLIP+E5/RRF C3 - #198](guides/issue198-text-rrf-service.md):
   factory/pins W6, lifecycle, output/errors và interface bàn giao A3;
   chưa kích hoạt HTTP hoặc đổi default.
