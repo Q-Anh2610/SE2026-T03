@@ -98,3 +98,9 @@ docs/guides/issue209-relevance-adjudication.md text eol=lf
 docs/guides/issue209-run-plan.md text eol=lf
 docs/evidence/issue209-protocol-lock-20261217.md text eol=lf
 docs/evidence/issue209-adjudication-checks-20261217.md text eol=lf
+
+# #204: keep the frozen protocol, query manifest and raw evidence byte-identical.
+evaluation/configs/issue204-image-same-id-v1.json text eol=lf
+data/benchmark/issue204-image-same-id-v1.json text eol=lf
+scripts/render_issue204_views.cjs text eol=lf
+evaluation/results/issue204-image-same-id-v1/raw-results.json text eol=lf
