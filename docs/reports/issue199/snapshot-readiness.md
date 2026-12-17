@@ -1,5 +1,7 @@
 # Tiến độ snapshot nội thất 1.000 asset — Issue #199
 
+> Báo cáo lịch sử của giai đoạn pool provisional, trước khi hoàn tất rà nguồn và đóng gói snapshot 1.000 asset. Các số pending/hold và “việc tiếp theo” bên dưới phản ánh thời điểm ghi nhận, không phải trạng thái hiện tại. Xem [báo cáo bàn giao mới](snapshot-1000-handoff.md) và [guide nhận gói](../../guides/interior-snapshot-1000-199.md) để biết kết quả và xác nhận tiếp nhận mới nhất.
+
 Ngày ghi nhận: 16/12/2026. Trạng thái: pool dự kiến, chưa nghiệm thu hoặc đóng băng `home-interior-1000-v1`.
 
 Source baseline: `6550813eeebf4dbf3f3bd18a673a45c3170512d1`. Reviewer cho các lượt AI được mô tả bên dưới: `AI assistant`; không ghi nhận human review hoặc xác nhận tiếp nhận của thành viên khác.
