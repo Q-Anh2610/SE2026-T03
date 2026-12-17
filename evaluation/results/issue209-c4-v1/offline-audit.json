@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "scope": "Offline independent arithmetic audit; zero model calls",
+  "source_sha": "d25629a30e77043b256526e16481f12748a2be73",
+  "protocol_sha256": "f6f008c3a659e06c9fc6ccd15fdbb178a2ffceb9715d9c39a5cab7563531e4e9",
+  "queries_sha256": "4e7d5766fa14ed77cfccd2cbe6c2785e6ad64696f79c18b13fc10bb3ec3e43a8",
+  "raw_results_sha256": "fc4ea57bdc99b63e2c49343a91a4f66d30d6cf96bbade126b7557e49a3f7f5d6",
+  "report_sha256": "ac6d07f654ecefd54d26703921d2cb34df11a88cf9ad2117fccaf129d3a5948f",
+  "journal_events": 160,
+  "unique_attempts_per_profile": 40,
+  "successful_observations_per_profile": 40,
+  "all_rankings_and_identities_valid": true,
+  "independently_recomputed_operating_points": 54,
+  "independent_decisions": {
+    "clip": {
+      "eligible_thresholds": [
+        0.24,
+        0.26,
+        0.28
+      ],
+      "selected_threshold": 0.26,
+      "decision": "use_within_evaluated_scope",
+      "operating_points_verified": 32
+    },
+    "rrf": {
+      "eligible_thresholds": [],
+      "selected_threshold": null,
+      "decision": "do_not_use",
+      "operating_points_verified": 22
+    }
+  },
+  "source_and_reference_audits_passed": true,
+  "preserved_pins": {
+    "data/manifests/objaverse_200.json": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "evaluation/configs/issue114-w6-retrieval.frozen.json": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5",
+    "evaluation/configs/issue209-ood-threshold.locked.json": "1591a07ee6d79be33654e921c324edcd03bda7da8092b495ea2cf2af3ff6af5b",
+    "data/benchmark/issue209-queries.reviewed.jsonl": "4e7d5766fa14ed77cfccd2cbe6c2785e6ad64696f79c18b13fc10bb3ec3e43a8"
+  },
+  "git_executed": false,
+  "additional_model_calls": 0,
+  "limitations": "Audit verifies arithmetic and artifact bindings, not independent semantic ground truth or generalization."
+}

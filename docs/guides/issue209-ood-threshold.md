@@ -1,6 +1,18 @@
 # C4 #209 - chuẩn bị đánh giá ngưỡng text
 
-## Trạng thái và phạm vi
+## Kết quả lượt được giao ngày17/12/2026
+
+Runner đã merge qua PR214. Chi giao preflight và một lượt C4; đã hoàn tất đúng ngân sách,
+không có lỗi và audits bảo toàn đạt. Xem [report và decision](../evaluation/issue209-ood-threshold-results.md)
+và [handoff A4/D3](issue209-threshold-handoff.md). CLIP chọn0.26 trong scope validation đã kiểm;
+không dùng top1 RRF threshold. Chưa bật API/UI/default.
+
+Bản locked trong repo vẫn giữ run_authorization=null làm bằng chứng trước lượt chạy;
+bản authorized riêng và external hash được lưu trong evidence. Các đoạn chuẩn bị dưới đây
+là trạng thái lịch sử trước run, không thay quyền thực thi hoặc kết quả mới.
+
+## Trạng thái và phạm vi (hồ sơ chuẩn bị)
+
 
 Phần chuẩn bị đã merge qua #210; runner local tiếp tục trên
 `test/209-ood-validation-runner` (theo output Git do Chi cung cấp).

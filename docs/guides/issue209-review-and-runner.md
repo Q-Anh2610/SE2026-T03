@@ -1,6 +1,14 @@
 # C4 #209 - rà nhãn và bộ chạy có giới hạn
 
-## Trạng thái
+## Lượt đã thực hiện ngày17/12/2026
+
+Chi đã giao preflight và một collector run;80/80 service observations thành công,
+encodes CLIP80/E540 và audits bảo toàn đạt. Xem [report](../evaluation/issue209-ood-threshold-results.md)
+và [evidence](../evidence/issue209-c4-run-20261217.md). Không có retry/download/rebuild;
+authorization một lượt đã được sử dụng, không tự chạy lại từ gói evidence.
+
+## Trạng thái (hồ sơ chuẩn bị trước run)
+
 
 Phần chuẩn bị đầu tiên đã merge qua [PR #210](https://github.com/Q-Anh2610/SE2026-T03/pull/210),
 develop `92e63068da19d3382ea4281ba16272792626d109`. Phần tiếp theo trên

@@ -1,0 +1,81 @@
+profile,query_id,query,label,top1_asset_id,top1_asset_name,top1_score,returned_candidates,elapsed_ms,selected_threshold,selected_policy_state
+clip,c4-id-01,a freestanding bathtub for a home bathroom,id,objaverse_a866914edde64b87acd8f5ea115a433f,Pure bath - Rock Design,0.34336505758114844,200,694.9036000005435,0.26,accepted
+clip,c4-id-02,an upholstered sofa for seating visitors,id,objaverse_7b7b09d3e15348f4bc32db9afdccb41c,Sofa,0.3281175024014353,200,466.0569000116084,0.26,accepted
+clip,c4-id-03,a wooden chair for an apartment dining area,id,objaverse_6eab2a2fc38c437f843076d8155a69b3,dining table,0.31502055209924573,200,516.3386999920476,0.26,accepted
+clip,c4-id-04,a desk for a desktop computer workstation,id,objaverse_e8d10d0d23564af590b879853be27782,Office desk,0.3320140120333893,200,423.8859000033699,0.26,accepted
+clip,c4-id-05,a bed frame for a bedroom,id,objaverse_2ef0c41e12504884b9dd681c9be9ded9,Brass Bed,0.32143847058172076,200,435.9972999955062,0.26,accepted
+clip,c4-id-06,a storage cabinet with drawers for household items,id,objaverse_1a0cb6ce3e1d4e27b7f684f4d4e946c1,Dresser,0.31611809467171553,200,588.0142000096384,0.26,accepted
+clip,c4-id-07,open shelving for books in a home,id,objaverse_2b808687faa541dcb5a1987cea250c73,Bookshelf,0.30337574937575834,200,566.9506999838632,0.26,accepted
+clip,c4-id-08,a small table beside a bed,id,objaverse_009de5b694dd4aac9c5a760d544046d1,Bed,0.32967905309423673,200,486.89339999691583,0.26,accepted
+clip,c4-id-09,a hanging light fixture above a table,id,objaverse_018cff2beb324e609446af6f64d059e2,Ceiling lamp flower style,0.33318545481112305,200,411.98040000745095,0.26,accepted
+clip,c4-id-10,a mirror for checking a full length outfit,id,objaverse_2f7213b2075c41d58fd247078b92c582,Mirror 170x100 Type-3 (Dream Land),0.2876326501974983,200,463.66999999736436,0.26,accepted
+clip,c4-id-11,a toilet with a seat for a bathroom,id,objaverse_94e8a30e011a49a7a13910139d8daf8f,Versailles WC With Seat,0.32907984786658295,200,417.94889999437146,0.26,accepted
+clip,c4-id-12,a fan for circulating room air,id,objaverse_15500b2788c2476a80567a9576369ce0,Table fan,0.3466451899227222,200,417.8023000131361,0.26,accepted
+clip,c4-id-13,a cooktop for preparing meals at home,id,objaverse_0a9441fbe4bd47b990e17dab99267d40,Gas Stove No.1,0.3498044799011548,200,436.01000000489876,0.26,accepted
+clip,c4-id-14,a basin for washing hands in a bathroom,id,objaverse_94e8a30e011a49a7a13910139d8daf8f,Versailles WC With Seat,0.30994148226780993,200,406.3591999874916,0.26,accepted
+clip,c4-id-15,a breakfast toaster for a kitchen counter,id,objaverse_97deb26f29cf4ed79b7b0ce84b4f4794,Stove,0.3256919466913758,200,416.55330001958646,0.26,accepted
+clip,c4-id-16,an extending table for family meals,id,objaverse_6eab2a2fc38c437f843076d8155a69b3,dining table,0.31560477645974777,200,439.7274999937508,0.26,accepted
+clip,c4-ood-01,a passenger airplane with jet engines,ood,objaverse_2dc339164cc14ff5bd6f906387ca29ff,Electric Fan,0.22200160986772935,200,419.97299998183735,0.26,rejected_by_threshold
+clip,c4-ood-02,a deep sea submarine with a periscope,ood,objaverse_26354cd6800744289bc1754cab8dbd4b,Upright Dyson Vacuum Cleaner,0.2566849486110858,200,404.09729999373667,0.26,rejected_by_threshold
+clip,c4-ood-03,a wild elephant walking on the savanna,ood,objaverse_43b3e67b31894d84a063fc73376c895a,Wide Books Shelf,0.19899966379322587,200,443.226000003051,0.26,rejected_by_threshold
+clip,c4-ood-04,a coral reef ecosystem underwater,ood,objaverse_43b3e67b31894d84a063fc73376c895a,Wide Books Shelf,0.2259394914011734,200,401.24530001776293,0.26,rejected_by_threshold
+clip,c4-ood-05,a mountain glacier surrounded by snow,ood,objaverse_65ed94d550294ac5b0e503eab1316fb1,dresser,0.18380419423045213,200,402.1216999972239,0.26,rejected_by_threshold
+clip,c4-ood-06,a satellite orbiting a distant planet,ood,objaverse_2a725ae04a33493fad2ee6dad98a85af,Washbasin 523,0.23278667675104453,200,430.5995999893639,0.26,rejected_by_threshold
+clip,c4-ood-07,a chemical structure of a caffeine molecule,ood,objaverse_3013e3e0e67f427289cdd4f559af3d72,Persuade Lever Toilet With Lid Down,0.23515128222925813,200,399.26080001168884,0.26,rejected_by_threshold
+clip,c4-ood-08,a detailed human cardiovascular system,ood,objaverse_43b3e67b31894d84a063fc73376c895a,Wide Books Shelf,0.21716191222433145,200,414.4034000055399,0.26,rejected_by_threshold
+clip,c4-ood-09,a steam locomotive pulling freight wagons,ood,objaverse_327cbbd3e459444fb13a4815f53c44fc,Vetro Cabinet,0.17860561910092623,200,423.4561999910511,0.26,rejected_by_threshold
+clip,c4-ood-10,a racing motorcycle on a track,ood,objaverse_2a725ae04a33493fad2ee6dad98a85af,Washbasin 523,0.18669730149587124,200,417.90600001695566,0.26,rejected_by_threshold
+clip,c4-ood-11,a medieval knight wearing a suit of armor,ood,objaverse_43b3e67b31894d84a063fc73376c895a,Wide Books Shelf,0.18281147512555482,200,447.2439000091981,0.26,rejected_by_threshold
+clip,c4-ood-12,a dinosaur skeleton in an excavation,ood,objaverse_2a725ae04a33493fad2ee6dad98a85af,Washbasin 523,0.2091320775853223,200,412.81209999579005,0.26,rejected_by_threshold
+clip,c4-ood-13,a volcanic crater filled with flowing lava,ood,objaverse_2a725ae04a33493fad2ee6dad98a85af,Washbasin 523,0.19187475029912654,200,412.5952000031248,0.26,rejected_by_threshold
+clip,c4-ood-14,a combine harvester in a wheat field,ood,objaverse_43b3e67b31894d84a063fc73376c895a,Wide Books Shelf,0.18706352227907125,200,432.40840002545156,0.26,rejected_by_threshold
+clip,c4-ood-15,a soccer player kicking a ball on a pitch,ood,objaverse_0971e0ffe40146f0b966c849746abce6,"Jenkins Table Lamp, Yellow",0.1839358524653566,200,415.8175000047777,0.26,rejected_by_threshold
+clip,c4-ood-16,a microscopic bacterium with flagella,ood,objaverse_26354cd6800744289bc1754cab8dbd4b,Upright Dyson Vacuum Cleaner,0.2360330300949341,200,426.9332999829203,0.26,rejected_by_threshold
+clip,c4-snapshot_missing-01,an acoustic grand piano for a music room,snapshot_missing,objaverse_5361819dc022443fb60888937578d9c9,School Desk,0.2808859096663131,200,439.55469998763874,0.26,accepted
+clip,c4-snapshot_missing-02,a spiral staircase connecting two floors,snapshot_missing,objaverse_b02c7301b23d40fb926f7c3c6b32cb9f,Simple Wooden Shelf,0.2602466789001845,200,424.3484000035096,0.26,accepted
+clip,c4-snapshot_missing-03,a wall mounted fire sprinkler for a hallway,snapshot_missing,objaverse_94e8a30e011a49a7a13910139d8daf8f,Versailles WC With Seat,0.25824728905573496,200,438.2523999956902,0.26,rejected_by_threshold
+clip,c4-snapshot_missing-04,a home elevator with sliding doors,snapshot_missing,objaverse_4c72b167c87f4fcd8d75b835a02b6e9c,Fridge with Icecubemaker,0.30909256860772677,200,413.97319998941384,0.26,accepted
+clip,c4-ambiguous-01,something comfortable for a quiet evening,ambiguous,objaverse_7b7b09d3e15348f4bc32db9afdccb41c,Sofa,0.2713224507092308,200,427.1294000209309,0.26,accepted
+clip,c4-ambiguous-02,a bright object for the corner of a room,ambiguous,objaverse_1374e96e6e4043cf96dbb4481a2bdf82,Chair Charles Eames,0.309589609160841,200,440.53550000535324,0.26,accepted
+clip,c4-ambiguous-03,a compact unit for a small studio,ambiguous,objaverse_0cbed499cebb4c889738c20ea1ed52d5,Bedside Table,0.2794550127569919,200,414.39280001213774,0.26,accepted
+clip,c4-ambiguous-04,a modern piece with an unusual shape,ambiguous,objaverse_bde4cde7c6474e9e9e27fed55671478c,Modern Chair,0.2938048032663245,200,425.4406999971252,0.26,accepted
+rrf,c4-id-01,a freestanding bathtub for a home bathroom,id,objaverse_3d4824436000452f9d31f5a77fa43e0b,Sink cabinet A,0.08893280632411067,200,1210.0590000045486,,no_threshold_recommended
+rrf,c4-id-02,an upholstered sofa for seating visitors,id,objaverse_7b7b09d3e15348f4bc32db9afdccb41c,Sofa,0.08608058608058608,200,1049.0943000186235,,no_threshold_recommended
+rrf,c4-id-03,a wooden chair for an apartment dining area,id,objaverse_a562af9c76a346faaad36773554c4c28,wooden chair,0.08051529790660225,200,1058.9101999939885,,no_threshold_recommended
+rrf,c4-id-04,a desk for a desktop computer workstation,id,objaverse_4c85eb3df8674e2597b96c761c94bd51,Desk,0.09090909090909091,200,1058.060999988811,,no_threshold_recommended
+rrf,c4-id-05,a bed frame for a bedroom,id,objaverse_2ef0c41e12504884b9dd681c9be9ded9,Brass Bed,0.09109730848861283,200,1152.7240999857895,,no_threshold_recommended
+rrf,c4-id-06,a storage cabinet with drawers for household items,id,objaverse_4bde08ecf8c34561acd7d0ff0bd71376,Wood drawer cabinet,0.08608058608058608,200,1090.9819999942556,,no_threshold_recommended
+rrf,c4-id-07,open shelving for books in a home,id,objaverse_2b808687faa541dcb5a1987cea250c73,Bookshelf,0.09307359307359307,200,1465.8675000246149,,no_threshold_recommended
+rrf,c4-id-08,a small table beside a bed,id,objaverse_529451fd0d9d460b889be26bad712fbb,Bed,0.08514492753623189,200,999.2240999999922,,no_threshold_recommended
+rrf,c4-id-09,a hanging light fixture above a table,id,objaverse_0cbed499cebb4c889738c20ea1ed52d5,Bedside Table,0.07792207792207792,200,1046.7937999928836,,no_threshold_recommended
+rrf,c4-id-10,a mirror for checking a full length outfit,id,objaverse_181c197a71534f028f8aa65646587107,Espejo Cuerpo Entero -  Full Length Mirror,0.09307359307359307,200,1004.4946999987587,,no_threshold_recommended
+rrf,c4-id-11,a toilet with a seat for a bathroom,id,objaverse_94e8a30e011a49a7a13910139d8daf8f,Versailles WC With Seat,0.09307359307359307,200,995.8130999875721,,no_threshold_recommended
+rrf,c4-id-12,a fan for circulating room air,id,objaverse_15500b2788c2476a80567a9576369ce0,Table fan,0.09523809523809523,200,1029.3266999942716,,no_threshold_recommended
+rrf,c4-id-13,a cooktop for preparing meals at home,id,objaverse_4ae15c384cb1446f86f0e0b3c019b443,Cooktop Eletrolux,0.09307359307359307,200,1153.5681000095792,,no_threshold_recommended
+rrf,c4-id-14,a basin for washing hands in a bathroom,id,objaverse_7220663114be44fe8cbc2118426964de,LAVAMANOS CABINET BASIN GRIFOX,0.08761904761904762,200,985.9539000026416,,no_threshold_recommended
+rrf,c4-id-15,a breakfast toaster for a kitchen counter,id,objaverse_1e439c8c11a3416aa5e997a8e24dfe84,[XYZ HW] Detail_1(toaster),0.08893280632411067,200,989.6441000164486,,no_threshold_recommended
+rrf,c4-id-16,an extending table for family meals,id,objaverse_3c00e672e2624f859f95b66fe63197fd,"Betty Extending Dining Table, White",0.09090909090909091,200,955.858100001933,,no_threshold_recommended
+rrf,c4-ood-01,a passenger airplane with jet engines,ood,objaverse_9ceedf3d039447628de6f498ec095468,CELLING FAN Animation,0.09109730848861283,200,1002.5897000159603,,no_threshold_recommended
+rrf,c4-ood-02,a deep sea submarine with a periscope,ood,objaverse_529451fd0d9d460b889be26bad712fbb,Bed,0.07571428571428572,200,992.9740999941714,,no_threshold_recommended
+rrf,c4-ood-03,a wild elephant walking on the savanna,ood,objaverse_14fa34e16090452f88098c29e1ceca32,Wc,0.08928571428571429,200,982.8817000088748,,no_threshold_recommended
+rrf,c4-ood-04,a coral reef ecosystem underwater,ood,objaverse_7fb1f6404d8f410885fb0e6daa3582d1,bathroom sink,0.07703081232492998,200,970.3027000068687,,no_threshold_recommended
+rrf,c4-ood-05,a mountain glacier surrounded by snow,ood,objaverse_3f33bacd9f504d999be1cf35a78e089a,bookshelf,0.07539682539682539,200,992.7631999889854,,no_threshold_recommended
+rrf,c4-ood-06,a satellite orbiting a distant planet,ood,objaverse_2a725ae04a33493fad2ee6dad98a85af,Washbasin 523,0.09307359307359307,200,972.1293000038713,,no_threshold_recommended
+rrf,c4-ood-07,a chemical structure of a caffeine molecule,ood,objaverse_9ccda2fddba846e6ba97eb774b8a09c6,Coffee maker,0.08893280632411067,200,968.8515999878291,,no_threshold_recommended
+rrf,c4-ood-08,a detailed human cardiovascular system,ood,objaverse_dc4dc27ae6dc42dd8bd68e765f7a8a14,Microwave Oven,0.08514492753623189,200,1004.2745999817271,,no_threshold_recommended
+rrf,c4-ood-09,a steam locomotive pulling freight wagons,ood,objaverse_401a4f488c514e418de467ba3b516871,Stove,0.0686936936936937,200,1006.4126999932341,,no_threshold_recommended
+rrf,c4-ood-10,a racing motorcycle on a track,ood,objaverse_e8d10d0d23564af590b879853be27782,Office desk,0.07333333333333333,200,999.4594000163488,,no_threshold_recommended
+rrf,c4-ood-11,a medieval knight wearing a suit of armor,ood,objaverse_327cbbd3e459444fb13a4815f53c44fc,Vetro Cabinet,0.0686936936936937,200,966.969600005541,,no_threshold_recommended
+rrf,c4-ood-12,a dinosaur skeleton in an excavation,ood,objaverse_e8d10d0d23564af590b879853be27782,Office desk,0.067816091954023,200,955.1955999922939,,no_threshold_recommended
+rrf,c4-ood-13,a volcanic crater filled with flowing lava,ood,objaverse_14fa34e16090452f88098c29e1ceca32,Wc,0.0633116883116883,200,1027.2505000175443,,no_threshold_recommended
+rrf,c4-ood-14,a combine harvester in a wheat field,ood,objaverse_327cbbd3e459444fb13a4815f53c44fc,Vetro Cabinet,0.07125603864734299,200,978.0137999914587,,no_threshold_recommended
+rrf,c4-ood-15,a soccer player kicking a ball on a pitch,ood,objaverse_14fa34e16090452f88098c29e1ceca32,Wc,0.08095238095238096,200,988.0695000174455,,no_threshold_recommended
+rrf,c4-ood-16,a microscopic bacterium with flagella,ood,objaverse_26354cd6800744289bc1754cab8dbd4b,Upright Dyson Vacuum Cleaner,0.06889564336372847,200,996.7716000101063,,no_threshold_recommended
+rrf,c4-snapshot_missing-01,an acoustic grand piano for a music room,snapshot_missing,objaverse_327cbbd3e459444fb13a4815f53c44fc,Vetro Cabinet,0.08051529790660225,200,996.2823999812827,,no_threshold_recommended
+rrf,c4-snapshot_missing-02,a spiral staircase connecting two floors,snapshot_missing,objaverse_3f33bacd9f504d999be1cf35a78e089a,bookshelf,0.07919254658385093,200,1030.663600016851,,no_threshold_recommended
+rrf,c4-snapshot_missing-03,a wall mounted fire sprinkler for a hallway,snapshot_missing,objaverse_01a013a027ee4e6aa324b648ab046ce6,Shower Stand,0.07417582417582418,200,1010.8158999937586,,no_threshold_recommended
+rrf,c4-snapshot_missing-04,a home elevator with sliding doors,snapshot_missing,objaverse_137c924ea6b244a39b92bfaafede15ba,Nightstand 2,0.06631578947368422,200,1012.824500008719,,no_threshold_recommended
+rrf,c4-ambiguous-01,something comfortable for a quiet evening,ambiguous,objaverse_1cdf0efe87ea4e9b8dacc0dc17935b47,"Jonah 3 Seater Sofa, Ketchup Red",0.06734006734006734,200,977.9333999904338,,no_threshold_recommended
+rrf,c4-ambiguous-02,a bright object for the corner of a room,ambiguous,objaverse_339bc8f961c4479d9569e0754e35d5ae,"Heik Table Lamp Short, Concrete",0.07692307692307693,200,1009.7120999998879,,no_threshold_recommended
+rrf,c4-ambiguous-03,a compact unit for a small studio,ambiguous,objaverse_e8d10d0d23564af590b879853be27782,Office desk,0.07393483709273183,200,1116.6223000036553,,no_threshold_recommended
+rrf,c4-ambiguous-04,a modern piece with an unusual shape,ambiguous,objaverse_bde4cde7c6474e9e9e27fed55671478c,Modern Chair,0.08210180623973727,200,1006.2406999932136,,no_threshold_recommended

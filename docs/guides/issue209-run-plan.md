@@ -1,5 +1,15 @@
 # C4 #209 — kế hoạch thực thi sau khóa protocol
 
+## Lượt đã thực hiện theo giao việc của Chi
+
+Ngày17/12/2026: source d25629a30e77043b256526e16481f12748a2be73, cùng tree merge PR214,
+đã preflight đạt và chạy một lượt đúng ngân sách. Xem [report](../evaluation/issue209-ood-threshold-results.md)
+và [evidence](../evidence/issue209-c4-run-20261217.md). Kế hoạch/bản locked dưới đây được giữ
+làm lịch sử; lượt mới cần giao việc riêng, không tự sử dụng lại authorization đã tiêu thụ.
+
+## Hồ sơ kế hoạch trước lượt chạy
+
+
 Ngày 17/12/2026, Chi đã khóa nhãn/scope/profiles/grid/criteria/ngân sách và
 kế hoạch. Xem [xác nhận cùng external hash](../evidence/issue209-protocol-lock-20261217.md),
 [protocol locked](../../evaluation/configs/issue209-ood-threshold.locked.json),
