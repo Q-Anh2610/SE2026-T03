@@ -1,0 +1,88 @@
+# Kịch bản latency và E2E K3 — Issue #205
+
+Dự thảo cho `home-interior-1000-v1`. Chạy kiểm fixture được ngay. Chỉ chạy
+latency hoặc browser E2E trên stack thật sau khi PostgreSQL, Qdrant và
+biên bản đối chiếu đã bàn giao trên cùng snapshot. [Protocol và các đầu vào
+còn chờ](../evaluation/issue205-candidate1000-protocol.md).
+
+## Kiểm binding một lần trước khi đo
+
+- Ghi source SHA, sạch hay dirty, máy/OS/CPU/RAM, Docker images, Node/
+  Playwright, Python và dependency versions của runner. Ghi cache model,
+  cách warm-up và phiên bản preprocessing, cùng hash gói data và candidate
+  list đã tiếp nhận.
+- Đối chiếu DB test, revision, collection/manifest Qdrant, versions model/
+  index/config của các nguồn và biên bản Huyền. Xác minh tập ID của manifest,
+  DB và các collection phục vụ trùng nhau. Giữ hash candidate list theo
+  thứ tự công bố ở #199. Đối chiếu trên stack test cô lập với DB và index
+  dùng cho candidate200.
+- Chốt endpoint/profile, timeout client, filters, limit, page, order của
+  request, điều kiện hợp lệ và unique output path. Kiểm health/OpenAPI
+  qua origin chạy UI. Một search sentinel hợp lệ phải trả `mock=false`,
+  đúng versions đã nhận và chỉ có ID thuộc snapshot. Ghi sentinel như
+  kiểm setup. Khởi động lại app riêng cho từng mẫu cold.
+- Thiếu bàn giao hoặc lệch binding thì ghi blocker kèm bằng chứng, owner
+  và artifact cần bổ sung. Fixture tests vẫn được phép chạy offline.
+
+## Latency qua HTTP
+
+Đo từng profile và modality riêng qua cùng origin của stack test. Timer
+monotonic tính từ khi gửi request đến khi nhận hết response body. Phạm vi
+gồm upload multipart với ảnh, HTTP qua proxy, retrieval, metadata và lưu
+search event. Browser rendering nếu cần là một phép đo riêng. Dùng
+[`measure_call` và `summarize`](../../evaluation/performance.py) để ghi raw và
+tính thống kê, giữ validation response ngoài timer.
+
+| Pha | Kịch bản dự thảo | Bằng chứng |
+| --- | --- | --- |
+| Cold app | Mỗi profile/modal có 5 lần khởi động app mới. Dùng cùng DB/index/cache đã bàn giao. Chờ health, gửi đúng request đầu tiên trong danh sách cold đã chốt và không pre-warm bằng search. | Tách thời gian start→health, startup warm-up nếu có và latency request đầu. Ghi cả 5 mẫu. Nearest-rank p95 của 5 mẫu bằng max. |
+| Warm-up | 5 request đại diện mỗi profile/modal, 1 client tuần tự. Khóa query IDs, thứ tự, payload ảnh và timeout trước lượt chạy. | Lưu mẫu warm-up với nhãn riêng. Lỗi warm-up hoặc sai binding cần xử lý trước lượt đo. |
+| Warm measured | Đề xuất 20 query hợp lệ × 5 lượt tuần tự mỗi profile/modal, mục tiêu 100 lần thử. Thứ tự được khóa bằng seed 205. Giữ page 1, limit 12, filters rỗng ở phép đo chính. Nếu đo filters, mở phép đo riêng với payload cố định. | Raw có ID/phase/pass, HTTP status, latency, versions, result count và search event ID hoặc error category. Client retries = 0. Ghi retry phía service nếu có quan sát. |
+| Tổng hợp | Tính p50/p95 nearest-rank trên response đúng contract, ghi số lần thử, số thành công/lỗi/timeout và số empty hợp lệ. Tính throughput từ successes / toàn wall window của pha warm. | Giữ latency từng ca lỗi trong raw và ghi mẫu số theo pha. Báo cold/warm riêng và mô tả giới hạn máy/cache. |
+
+Bản nháp 5/5/100 là ngân sách **đề xuất trước chạy**. Nếu số query hợp lệ hoặc
+tài nguyên khác dự kiến, chốt lại ngân sách và sample IDs trước khi đo. Để
+so với W7, ghi rõ khác biệt giữa đo service và đo HTTP. Runner
+[`run_issue150_performance.py`](../../scripts/run_issue150_performance.py)
+gắn với cấu hình W6 đã khóa. Tái sử dụng phương pháp tổng hợp của
+[#150](performance-w7.md) cho K3.
+
+## E2E trên desktop và mobile
+
+Dùng Test Plan #203 và [stack spec #149](../../frontend/tests/stack/search.spec.ts)
+làm mẫu assertions. Trước chạy, tạo đầu vào E2E riêng từ manifest/preview
+mapping và versions đã bàn giao. Chọn ID có trong manifest, filter thực
+sự phân biệt được giữa các asset và case zero-result có bằng chứng. Preview
+fixture từ chính asset được phép dùng để kiểm đường upload, audit và UI.
+Quality ảnh dùng tập query riêng theo protocol.
+
+| Ca | Thao tác | Kết quả phải kiểm |
+| --- | --- | --- |
+| E2E-01 Binding và danh sách | Qua origin UI, tải health/OpenAPI, list asset, đi đầu/cuối và mở detail. | List không filter có 1.000 asset, IDs duy nhất và thuộc gói #199. Detail khớp metadata DB. |
+| E2E-02 Text và filters | Tìm text hợp lệ, áp filter, chuyển trang rồi mở detail/back. | HTTP 200, đúng profile/versions, IDs thuộc snapshot, khớp filter và không trùng qua trang. Dùng cửa sổ search của contract đang chạy. Contract hiện tại giới hạn 200 candidate. |
+| E2E-03 Ảnh và upload | Tìm từ preview fixture đã kiểm checksum, áp filter và chuyển trang. | HTTP 200, đúng profile ảnh/versions, multipart payload hợp lệ, trang và detail nhất quán với response. |
+| E2E-04 Empty và validation | Tìm với filter có tổ hợp rỗng đã kiểm, gửi ảnh hỏng và giá trị page/limit sai. | Empty hợp lệ trả 200 theo contract và UI hiển thị trạng thái rỗng. Input sai trả 400 và UI hiển thị lỗi. Tách hai nhóm kết quả. |
+| E2E-05 Feedback và audit | Gửi Phù hợp/Không phù hợp cho hit text và ảnh. Thử gửi ID ngoài trang trả về bằng API trên stack test. | Feedback hợp lệ trả 201, storage PostgreSQL. Audit bằng kết nối đọc mới đối chiếu search event, ID của trang trả về, versions và feedback receipts. Gửi ID ngoài trang bị từ chối theo contract. |
+| E2E-06 Dependency/error | Kiểm 503 và request ID trong kịch bản fixture hoặc môi trường test được cô lập cho ca lỗi. | UI hiển thị lỗi dependency thay vì empty thành công. Evidence ghi phase/status/request ID và phạm vi fixture. |
+
+Khi stack thật sẵn sàng, dùng một worker và retries=0. Ghi case ID, browser/
+viewport, source SHA, versions, command và exit code. Lưu report Playwright,
+HTTP receipts, audit PostgreSQL/Qdrant chỉ đọc và trace lỗi trong thư mục
+run riêng. Diff/report dùng IDs, counts và hashes phục vụ đối chiếu. Giữ
+credentials, preview bulk và storage ngoài Git.
+
+[`prepare_w7_e2e.py`](../../scripts/prepare_w7_e2e.py) chuẩn bị đúng candidate200
+và tạo dữ liệu/index thử nghiệm. K3 dùng đầu vào đã được bàn giao. Chỉ định
+cách bind E2E vào DB/index thật sau khi nhận contract receipt. Kiểm OpenAPI
+runtime theo [API contract](../contracts/api-v1.md), rồi dùng
+[E2E #149](e2e-search-w7.md) làm mẫu run/bằng chứng.
+
+## Kiểm thử có thể chạy trước bàn giao
+
+~~~powershell
+rtk proxy backend/.venv/Scripts/python.exe -B -m pytest -c evaluation/pytest.ini evaluation/tests/test_issue205_label_coverage.py evaluation/tests/test_performance.py evaluation/tests/test_ranking_metrics.py -q -p no:cacheprovider
+~~~
+
+Các ca này xác minh đếm nhãn, tổng hợp latency và công thức ranking bằng
+fixture. Run receipt thật sau này cần thêm hash query/split/qrels, lỗi,
+thời lượng, input/output hashes và phạm vi model/cache.
