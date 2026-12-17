@@ -267,8 +267,8 @@ Phân công dưới đây là đề xuất cho giai đoạn hoàn thiện. Mỗi
 | Chốt #177 — đã xong | Huyền | [Đã đóng](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686903866), có giải thích bằng văn bản và nghiệm thu của Quỳnh Anh/Khuê, không ghi thành demo trực tiếp/video. |
 | A2 hồ sơ phát hành — đang thực hiện #207 | Quỳnh Anh | Hoàn thiện [release notes](docs/release/v1.0.0.md), hồ sơ bàn giao, tiến độ và đóng góp trên nhánh tài liệu. Review/CI/merge A2 vẫn là bước riêng. |
 | C2 Model Card và so sánh SigLIP 2 — đã xong #196/#197 | Chi | Có [Model Card](docs/model-card.md), [báo cáo C2](docs/evaluation/issue196-clip-siglip2-comparison.md), không tự đổi model web. |
-| Test Plan và bàn giao setup — #203 còn mở | Khuê | Gom các ca kiểm, điều kiện đạt, kết quả và hướng dẫn nhận artifacts ngoài Git cùng hash. Ghi rõ bằng chứng máy sạch, người chạy và cache được dùng lại. |
-| Benchmark ảnh same-ID — #204 còn mở | Khuê | Tạo nhóm có ID đích, nguồn ảnh và split riêng; báo Hit@K, giữ tách khỏi 20 truy vấn similarity. Ghi rõ nếu thiếu ảnh độc lập. |
+| Test Plan và bàn giao setup — #203 còn mở | Khuê | [Ma trận ca kiểm](docs/evaluation/issue203-test-plan.md) và [runbook bàn giao](docs/guides/issue203-setup-handoff.md) tổng hợp kết quả, pins và giới hạn tái lập của bản 200 asset. Review #203 theo quy trình repo. |
+| Benchmark ảnh same-ID — #204 chờ review | Khuê | [Report K2](docs/evaluation/issue204-image-same-id.md) có 15 ảnh render khác preview trên candidate200, split 6/9 và Hit@1/5/10. Kết quả riêng với 20 truy vấn similarity W8. |
 | Duyệt preview thủ công — đề xuất | Huyền | Rà 200 ID và ghi người duyệt thực tế, lỗi ảnh/trùng/sai đối tượng, số đạt và danh sách cần xử lý. Không coi rà AI là xác nhận người đã duyệt hết. |
 | Mở rộng snapshot lên 1.000 asset — #199 còn mở | Huyền | Manifest và dataset card mới, license, checksum và lý do loại; giữ nguyên snapshot 200 để tái lập. Đây là bước đầu của chuỗi mở rộng bên dưới. |
 | A5 nạp DB cho snapshot mới — #201 để làm sau | Quỳnh Anh | Sau manifest mới của Huyền, kiểm số bản ghi, metadata, chạy lại và API; bàn giao nguồn DB/phiên bản để đối chiếu. |
@@ -283,7 +283,7 @@ Phân công dưới đây là đề xuất cho giai đoạn hoàn thiện. Mỗi
 | UI không có kết quả đủ ngưỡng — tùy chọn | Duy | Sau API, tái sử dụng trạng thái rỗng và gợi ý thay query/filter. Chỉ tạo issue nếu cần thay giao diện. |
 | Benchmark tiếng Việt — tùy chọn #206 còn mở | Khuê | Tập câu, nhãn, split và metric riêng; nêu rõ cấu hình CLIP hay RRF, không suy chất lượng từ tên model multilingual. |
 
-**Số liệu tham chiếu:** 200 asset trong candidate chính; 70 text tiếng Anh + 20 image similarity = **90 truy vấn**, gồm 36 validation/54 test. [Báo cáo W8](docs/evaluation/issue167-w8-evaluation-report.md) giữ giới hạn nhãn, môi trường và phạm vi. Chưa có benchmark same-ID, tiếng Việt hoặc nghiệm thu quy mô 1.000–3.000. Tag v0.1.0/v0.5.0 chưa có; ghi nhận thiếu sót quy trình thay vì tạo lại lịch sử.
+**Số liệu tham chiếu:** 200 asset trong candidate chính; 70 text tiếng Anh + 20 image similarity = **90 truy vấn**, gồm 36 validation/54 test. [Báo cáo W8](docs/evaluation/issue167-w8-evaluation-report.md) giữ giới hạn nhãn, môi trường và phạm vi. [Benchmark same-ID K2](docs/evaluation/issue204-image-same-id.md) là phép đo riêng trên 15 ảnh render. Benchmark tiếng Việt và nghiệm thu quy mô 1.000–3.000 thuộc phần việc tiếp theo. Tag v0.1.0/v0.5.0 chưa có; ghi nhận thiếu sót quy trình thay vì tạo lại lịch sử.
 
 **Thứ tự bàn giao:** dữ liệu mới → DB và index song song → đối chiếu → đánh giá; RRF → API → UI nếu cần; quyết định ngưỡng → API → UI nếu cần. Việc đóng hồ sơ W8 và tổng hợp tài liệu có thể làm ngay, không cần chờ các mở rộng này.
 
