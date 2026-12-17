@@ -68,6 +68,17 @@ def validate_queries(queries, candidate_ids, *, reviewed=True):
     return Counter(row["label"] for row in queries)
 
 
+def validate_criteria(criteria):
+    """Share preregistered criteria validation between lock gate and reporter."""
+    minimums = ("min_id", "min_ood")
+    rates = ("max_id_false_rejection", "max_ood_false_acceptance",
+             "min_ood_acceptance_drop", "max_ndcg10_loss")
+    if (not isinstance(criteria, dict)
+            or any(type(criteria.get(k)) is not int or criteria[k] < 1 for k in minimums)
+            or any(not _number(criteria.get(k)) or not 0 <= criteria[k] <= 1 for k in rates)):
+        raise ValueError("invalid_selection_criteria")
+
+
 def check_lock(protocol, queries_path, candidate_path, *, expected_protocol_sha256):
     """Fail closed before scoring; the expected hash must come from the run agreement."""
     if (len(expected_protocol_sha256) != 64
@@ -94,6 +105,10 @@ def check_lock(protocol, queries_path, candidate_path, *, expected_protocol_sha2
     counts = validate_queries(queries, candidates)
     if dict(counts) != document["label_counts"]:
         raise ValueError("label_counts_mismatch")
+    validate_criteria(document.get("criteria"))
+    if (counts["id"] < document["criteria"]["min_id"]
+            or counts["ood"] < document["criteria"]["min_ood"]):
+        raise ValueError("insufficient_reviewed_labels_before_run")
     for profile in document["profiles"].values():
         if profile["signal_version"] != SIGNAL_VERSION or profile["identity"]["filters"] != {}:
             raise ValueError("signal_or_filter_scope_mismatch")
@@ -227,11 +242,7 @@ def operating_point(queries, observations, profile, threshold, candidate_ids):
 
 def evaluate(queries, observations, profile, candidate_ids, criteria):
     """Fixed candidates + fixed criteria; no tuning on historical held-out queries."""
-    if (any(type(criteria[k]) is not int or criteria[k] < 1 for k in ("min_id", "min_ood"))
-            or any(not _number(criteria[k]) or not 0 <= criteria[k] <= 1 for k in (
-                "max_id_false_rejection", "max_ood_false_acceptance",
-                "min_ood_acceptance_drop", "max_ndcg10_loss"))):
-        raise ValueError("invalid_selection_criteria")
+    validate_criteria(criteria)
     points = [operating_point(queries, observations, profile, t, candidate_ids)
               for t in [None, *profile["threshold_candidates"]]]
     baseline = points[0]

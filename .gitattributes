@@ -79,6 +79,26 @@ backend/tests/unit/test_issue209_result_adapter.py text eol=lf
 scripts/evaluate_issue209_thresholds.py text eol=lf
 docs/guides/issue209-ood-threshold.md text eol=lf
 
+# #209: offline human review and guarded runner.
+evaluation/ood_review.py text eol=lf
+evaluation/ood_review.html text eol=lf
+evaluation/ood_run.py text eol=lf
+evaluation/tests/test_ood_review_run.py text eol=lf
+backend/tests/unit/test_issue209_runner.py text eol=lf
+scripts/prepare_issue209_review.py text eol=lf
+scripts/run_issue209_thresholds.py text eol=lf
+docs/guides/issue209-review-and-runner.md text eol=lf
+docs/evidence/issue209-review-runner-checks.md text eol=lf
+
+# #209: reviewed labels and locked protocol, without execution authorization.
+data/benchmark/issue209-queries.reviewed.jsonl text eol=lf
+evaluation/configs/issue209-ood-threshold.locked.json text eol=lf
+evaluation/configs/issue209-ood-threshold.locked.sha256 text eol=lf
+docs/guides/issue209-relevance-adjudication.md text eol=lf
+docs/guides/issue209-run-plan.md text eol=lf
+docs/evidence/issue209-protocol-lock-20261217.md text eol=lf
+docs/evidence/issue209-adjudication-checks-20261217.md text eol=lf
+
 # #204: keep the frozen protocol, query manifest and raw evidence byte-identical.
 evaluation/configs/issue204-image-same-id-v1.json text eol=lf
 data/benchmark/issue204-image-same-id-v1.json text eol=lf

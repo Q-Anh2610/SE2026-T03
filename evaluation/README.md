@@ -165,5 +165,12 @@ chạy lại entrypoint baseline cũ để sửa report/provenance lịch sử.
 ## C4 - chuẩn bị đánh giá ngưỡng text (#209)
 
 Xem [protocol, dữ liệu dự thảo và policy offline](../docs/guides/issue209-ood-threshold.md).
-Các đầu vào đang ở trạng thái draft, chưa có nhãn người rà hoặc quyền chạy model;
-fixture pass không phải bằng chứng threshold hoạt động trên model thật.
+Draft đã merge được giữ nguyên. Chi đã ghi nhận 40/40 câu và chốt các ca
+bổ sung ngày 17/12/2026; xem [quyết định nhãn](../docs/guides/issue209-relevance-adjudication.md).
+Protocol đã khóa theo [xác nhận ngày17/12](../docs/evidence/issue209-protocol-lock-20261217.md),
+run_authorization vẫn null. [Kế hoạch thực thi](../docs/guides/issue209-run-plan.md)
+đã chuẩn bị; chưa được giao chạy preflight/model. Fixture pass không là
+bằng chứng threshold hoạt động trên model thật.
+
+Phần tiếp theo: [công cụ rà nhãn offline và bộ chạy có giới hạn](../docs/guides/issue209-review-and-runner.md).
+Exporter đọc preview local; runner vẫn chặn khi chưa có nhãn, protocol locked và ngân sách được chốt.

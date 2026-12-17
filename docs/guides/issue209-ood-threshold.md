@@ -2,12 +2,15 @@
 
 ## Trạng thái và phạm vi
 
-Đây là phần chuẩn bị trên `test/209-ood-threshold-evaluation`, từ develop
-`8984fa1`. **Chưa chạy model/benchmark, chưa có nhãn người rà, chưa chốt ngân
-sách, chưa có quyết định threshold cho sản phẩm.** Không dùng trạng thái nháp
+Phần chuẩn bị đã merge qua #210; runner local tiếp tục trên
+`test/209-ood-validation-runner` (theo output Git do Chi cung cấp).
+Ngày 17/12/2026 đã có bản rà 40/40 và quyết định bổ sung qrels; xem
+[quyết định nhãn](issue209-relevance-adjudication.md). Chi đã khóa protocol; xem
+[xác nhận và external hash](../evidence/issue209-protocol-lock-20261217.md). **Chưa cấp
+quyền/chạy preflight, model hoặc benchmark; chưa có quyết định threshold cho sản phẩm.** Không dùng trạng thái chuẩn bị
 để tích các tiêu chí nghiệm thu còn thiếu của [#209](https://github.com/Q-Anh2610/SE2026-T03/issues/209).
 
-Phạm vi đề xuất: tiếng Anh, validation mới, `home-interior-clear-200-v3`,
+Phạm vi đã khóa: tiếng Anh, validation mới, `home-interior-clear-200-v3`,
 200 asset, filters `{}`. CLIP-only dùng `CLIPTextSource.search_text` với
 `candidate_limit=200`; nguồn này gọi `TextSearchService` hiện có và giữ audit.
 RRF dùng `create_frozen_text_search_service(...).search_text`, theo runbook
@@ -25,9 +28,10 @@ version C3 suy ra từ recipe hiện có là `frozen-text-v1-82638ac20e74a9b2`.
 
 `data/benchmark/issue209-queries.draft.jsonl` gồm 40 câu do AI soạn mới, không
 lấy câu/điểm/qrels held-out để thiết kế ngưỡng. `proposed_label` chỉ là gợi ý:
-16 ID, 16 OOD, 4 thiếu asset trong snapshot, 4 mơ hồ. Tất cả `label=null`,
+16 ID, 16 OOD, 4 thiếu asset trong snapshot, 4 mơ hồ. Riêng file draft vẫn có `label=null`,
 positive IDs rỗng, reviewer/thời gian/lý do còn null. Chưa được gọi đây là
-ground truth, dữ liệu đã duyệt hoặc 40 câu chạy đã được giao.
+ground truth hoặc dữ liệu đã duyệt. Bản rà và adjudicated là các artifact riêng;
+không suy quyền chạy từ việc đã rà/chốt nhãn.
 
 Chi rà hoặc phối hợp Khuê rà thực tế, ghi đúng người thực hiện. Người rà xem
 metadata và preview của toàn bộ 200 candidates cho mỗi câu, không nhìn điểm
@@ -58,14 +62,14 @@ lấy hash vừa tính ở runtime làm bằng chứng phê duyệt. Nếu nhãn
 hoặc OOD dưới 16, dừng trước model: sửa/chốt dữ liệu và counts trước khi chạy.
 `check_lock` từ chối draft, sai hashes, thiếu review/coverage hoặc sai counts.
 
-## Signal và tiêu chí đề xuất, chưa phê duyệt
+## Signal và tiêu chí đã chốt ngày 17/12/2026
 
 Signal `query-top1-full-precision-ge-v1`: xét score của hit đầu trên ranking
 đầy đủ, không làm tròn khi so. `< threshold` từ chối toàn query;
 `>= threshold` chấp nhận toàn ranking, giữ cả các hit thấp hơn ngưỡng.
 `threshold=null` là baseline không ngưỡng, không phải giá trị số 0.
 
-| Profile | Score | Grid đề xuất |
+| Profile | Score | Grid đã khóa |
 |---|---|---|
 | CLIP | cosine | 0.00..0.60, bước 0.02 (31 điểm) |
 | C3 | RRF rank constant 20, weights 1/1, windows/limits/cutoff 200 | 0.000..0.095, bước 0.005 và 2/21 (21 điểm) |
@@ -74,14 +78,14 @@ RRF chỉ giữ rank; điểm tối đa 2/21 không phải xác suất hoặc co
 không được đổi sau khi nhìn score. Không chọn threshold ngoài grid. Không
 đổi model/k/weights/corpus/candidate để cải thiện kết quả.
 
-Ngân sách lỗi đề xuất riêng mỗi cấu hình: ít nhất 16 ID và 16 OOD đã rà;
+Tiêu chí đã khóa riêng mỗi cấu hình: ít nhất 16 ID và 16 OOD đã rà;
 false rejection ID <=6.25% (tối đa 1/16), false acceptance OOD <=25%
 (tối đa 4/16), giảm false acceptance ít nhất **0.50 điểm tỷ lệ tuyệt đối**
 so với baseline (50 điểm phần trăm), giảm binary nDCG@10 ID <=0.05 tuyệt đối.
 Không có execution error nào để chọn dùng. Thứ tự chọn giữa các điểm đạt:
 false acceptance tăng dần, false rejection tăng dần, nDCG giảm dần,
 threshold tăng dần. Không có điểm đạt: `do_not_use`; thiếu nhãn hoặc có lỗi:
-`insufficient_evidence`. Cần thống nhất tiêu chí này trước lượt chạy.
+`insufficient_evidence`. Chi đã chốt tiêu chí này khi khóa protocol; chưa cấp quyền chạy.
 
 Đây là phép đo mô tả với mẫu nhỏ, chưa phải cam kết SLA/chất lượng tổng quát.
 Nếu có điểm đạt, `use_within_evaluated_scope` chỉ là kết luận evaluation;
@@ -128,7 +132,7 @@ backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini backend/test
 Đây là fixtures số học và các kiểu kết quả thật chứa giá trị synthetic,
 không phải model smoke, benchmark hoặc CI. Tests không mở reference stores.
 
-## Lượt model đề xuất để chốt sau chuẩn bị
+## Lượt model đã lập kế hoạch, chưa cấp quyền
 
 Một lượt tuần tự CPU, torch threads 4, 40 queries x 2 profiles = **80 calls
 service**, tối đa 80 CLIP query encodes + 40 E5 query encodes. Không retry,
@@ -137,9 +141,10 @@ model cho mỗi threshold. Encoders nạp một lần, local_files_only; 0 downl
 0 rebuild. Cache chỉ kiểm bytes/đúng revision trước, chưa khẳng định weights
 hiện tại đầy đủ. Nếu cache thiếu hoặc startup/pins sai, dừng và báo.
 
-Chưa có collector entrypoint tự nạp model trong phần chuẩn bị này. Sau khi
-chốt đầu vào và ngân sách, hoàn thiện orchestration dùng service đã nêu,
-fixture kiểm số calls/errors rồi mới chạy đúng phạm vi. Không mở rộng calls
+Collector `scripts/run_issue209_thresholds.py` đã có local cùng fixture;
+xem [guide runner](issue209-review-and-runner.md). Gate kiểm tiêu chí hợp lệ
+và số ID/OOD tối thiểu trước runtime; chưa preflight/run bằng protocol thật.
+Chỉ chạy sau khi khóa đầu vào và có quyền chạy cụ thể. Không mở rộng calls
 ngầm khi sửa lỗi hoặc tự chạy lại một lượt đã thất bại.
 
 Reference CLIP/E5 được giữ nguyên: kiểm không có writer hoặc hot SQLite
