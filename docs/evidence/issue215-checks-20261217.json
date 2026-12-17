@@ -1,0 +1,29 @@
+{
+  "issue": 215,
+  "runtime_commit": "79aca014b72c2e5172916255132e77e3ef0a60f3",
+  "regression": {
+    "command": "python -m pytest tests/unit tests/integration -q --maxfail=1",
+    "passed": 1583,
+    "skipped": 0,
+    "duration_seconds": 312.94,
+    "environment": "TEST_DATABASE_URL set to isolated test_* PostgreSQL; DATABASE_URL unset"
+  },
+  "latest_focused": {
+    "command": "python -m pytest tests/unit/test_rrf_api.py -q",
+    "passed": 9,
+    "skipped": 0,
+    "duration_seconds": 11.39,
+    "note": "Includes additional inflight shutdown test added after wide suite collection; do not sum overlapping runs."
+  },
+  "source_sha256": {
+    "backend/app/api/rrf_text_search.py": "c227d8a69fef9d5b4e48545ccf1488936ed68ec6eb0661f4d7eedfb27d708c94",
+    "backend/app/schemas/rrf_search.py": "90851cb4687fbb9ac5c037f8fa4979c1a12ad7d95cd30329cd319416767dbc25",
+    "backend/app/services/rrf_text_search.py": "d1b8de71356b708eee2e63e4d335e52695b77f2e4a4b475138e4c9f543dd1eab",
+    "backend/app/services/rrf_text_search_runtime.py": "5b66be3f467a5f20d5b0e330556b9204a2ae19ce7b9a6788543f687e3da18eea",
+    "backend/tests/unit/test_rrf_api.py": "5f8e9ce28145043449dc821465d2f400de49e84d5f048fbf0b7b1a6f3a59b5bf",
+    "scripts/prepare_rrf_api_inputs.py": "d617596d0ced855f3f104be11734c260e2e7135dd844b1141fc9a58aa4879d48",
+    "scripts/verify_rrf_api.py": "dfd12afc00e44ac2d32a0cfcf0c8834ec6d5718d2632f775383159fe279691fd"
+  },
+  "ci_observed": false,
+  "pushed": false
+}
