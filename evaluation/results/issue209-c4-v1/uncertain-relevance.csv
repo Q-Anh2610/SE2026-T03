@@ -1,0 +1,11 @@
+profile,query_id,asset_id,asset_name,rank,in_top10,relevance,reason
+clip,c4-id-02,objaverse_447a958614524af09826c60303e445b3,Sofa Kenni_Pawsome,33,False,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+clip,c4-id-03,objaverse_81605d8deacc425e9c8ea7adabeb2a0c,Chair - Basic - Free,4,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+clip,c4-id-06,objaverse_7220663114be44fe8cbc2118426964de,LAVAMANOS CABINET BASIN GRIFOX,47,False,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+clip,c4-id-11,objaverse_00b360de1846428eb5c23464824c5fc8,KOHLER K-3754-0 Kelston Comfort Height Toilet,5,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+clip,c4-id-11,objaverse_7b1c177d4292480b85311a196e5080b0,Archer Close Coupled Toilet,6,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+rrf,c4-id-02,objaverse_447a958614524af09826c60303e445b3,Sofa Kenni_Pawsome,9,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+rrf,c4-id-03,objaverse_81605d8deacc425e9c8ea7adabeb2a0c,Chair - Basic - Free,10,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+rrf,c4-id-06,objaverse_7220663114be44fe8cbc2118426964de,LAVAMANOS CABINET BASIN GRIFOX,19,False,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+rrf,c4-id-11,objaverse_00b360de1846428eb5c23464824c5fc8,KOHLER K-3754-0 Kelston Comfort Height Toilet,5,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.
+rrf,c4-id-11,objaverse_7b1c177d4292480b85311a196e5080b0,Archer Close Coupled Toilet,7,True,0,Insufficient evidence under preregistered adjudication policy; not proof of absent real-world attributes.

@@ -1,0 +1,75 @@
+{
+  "schema_version": "issue209-evidence-manifest-v1",
+  "source_sha": "d25629a30e77043b256526e16481f12748a2be73",
+  "merge_sha": "acd7caafca72e2909da3323da0c13abea6beb1e1",
+  "run_status": "complete",
+  "archive": {
+    "filename": "issue209-c4-validation-evidence-20261217.zip",
+    "sha256": "a7367f512dad5e7fdf0246ee9ebf4aa8a47bd7b5278d3edba8126baa5c933965",
+    "bytes": 3496613,
+    "distribution_status": "published_by_user_and_download_verified",
+    "url": "https://github.com/user-attachments/files/36480145/issue209-c4-validation-evidence-20261217.zip",
+    "member_count": 26,
+    "issue_comment_url": "https://github.com/Q-Anh2610/SE2026-T03/issues/209#issuecomment-7795529117",
+    "downloaded_copy_sha256": "a7367f512dad5e7fdf0246ee9ebf4aa8a47bd7b5278d3edba8126baa5c933965"
+  },
+  "runtime_file_sha256": {
+    "observations.jsonl": "a0adeba2b6fafe405aee8b47b6dd918162c7ad1c5d20e0cb3f31e2b387e59069",
+    "preflight.json": "9a5c6a07fd4c24afa06ebf141f724053c84e0ee993f26d0deec409c0d75e8b28",
+    "protocol.json": "f6f008c3a659e06c9fc6ccd15fdbb178a2ffceb9715d9c39a5cab7563531e4e9",
+    "queries.jsonl": "4e7d5766fa14ed77cfccd2cbe6c2785e6ad64696f79c18b13fc10bb3ec3e43a8",
+    "raw-results.json": "fc4ea57bdc99b63e2c49343a91a4f66d30d6cf96bbade126b7557e49a3f7f5d6",
+    "run-summary.json": "3ea7134929a8eb17f9f3c477c0b53fce678cbe355644c32de3d6286fcdf29371",
+    "tradeoff-report.json": "ac6d07f654ecefd54d26703921d2cb34df11a88cf9ad2117fccaf129d3a5948f"
+  },
+  "checksums_in_archive": "SHA256SUMS",
+  "archive_checksum_members_verified": 25,
+  "offline_replay": {
+    "status": "passed_byte_identical",
+    "command": [
+      "C:\\Users\\lelin\\SE2026-T03\\backend\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/evaluate_issue209_thresholds.py",
+      "--protocol",
+      "C:\\Users\\lelin\\Documents\\Codex\\2026-12-16\\https-github-com-q-anh2610-se2026\\work\\c4-evidence-replay-20261217\\runtime\\protocol.json",
+      "--expected-protocol-sha256",
+      "f6f008c3a659e06c9fc6ccd15fdbb178a2ffceb9715d9c39a5cab7563531e4e9",
+      "--queries",
+      "C:\\Users\\lelin\\Documents\\Codex\\2026-12-16\\https-github-com-q-anh2610-se2026\\work\\c4-evidence-replay-20261217\\runtime\\queries.jsonl",
+      "--candidates",
+      "C:\\Users\\lelin\\Documents\\Codex\\2026-12-16\\https-github-com-q-anh2610-se2026\\work\\c4-evidence-replay-20261217\\inputs\\candidate-metadata.json",
+      "--observations",
+      "C:\\Users\\lelin\\Documents\\Codex\\2026-12-16\\https-github-com-q-anh2610-se2026\\work\\c4-evidence-replay-20261217\\runtime\\raw-results.json",
+      "--output",
+      "C:\\Users\\lelin\\Documents\\Codex\\2026-12-16\\https-github-com-q-anh2610-se2026\\work\\c4-evidence-replay-20261217\\tradeoff-replayed.json"
+    ],
+    "returncode": 0,
+    "report_sha256": "ac6d07f654ecefd54d26703921d2cb34df11a88cf9ad2117fccaf129d3a5948f",
+    "model_calls": 0
+  },
+  "budget_actual": {
+    "service_calls": {
+      "clip": 40,
+      "rrf": 40
+    },
+    "query_encode_calls": {
+      "clip": 80,
+      "e5": 40
+    }
+  },
+  "audits": {
+    "reference_preserved": true,
+    "sources_preserved": true,
+    "locked_inputs_preserved": true
+  },
+  "authorization_use_status": "consumed_by_one_completed_collector_run",
+  "not_in_archive": [
+    "model weights",
+    "private Qdrant copies",
+    "preview images",
+    "meshes",
+    "secrets",
+    ".git"
+  ],
+  "published_archive_checksum_members_verified": 25
+}

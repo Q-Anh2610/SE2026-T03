@@ -1,0 +1,438 @@
+{
+  "version": "issue204-image-same-id-v1",
+  "policy_sha256": "151edaaed06bd099bc66546c649b70ccb92de99123f04d0f0ce43ded7809d6ab",
+  "render": {
+    "three": "0.170.0",
+    "playwright": "1.64.0",
+    "chrome": "158.0.8127.109",
+    "node": "v24.18.1",
+    "renderer_sha256": "6baec4d9507f8545eb249cc79b534dee01be469298c4408d3d1c065afb0359c4"
+  },
+  "intake": {
+    "eligible": 129,
+    "reviewed_candidates": [
+      {
+        "order": 1,
+        "asset_id": "objaverse_47800b1a5add43d980fc38aa595fb379",
+        "disposition": "selected"
+      },
+      {
+        "order": 2,
+        "asset_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+        "disposition": "selected"
+      },
+      {
+        "order": 3,
+        "asset_id": "objaverse_c55d1fbcc0aa4538b31d1acf43cb0825",
+        "disposition": "selected"
+      },
+      {
+        "order": 4,
+        "asset_id": "objaverse_1417a4fccb9d4a728105b3a3a45f6bb1",
+        "disposition": "selected"
+      },
+      {
+        "order": 5,
+        "asset_id": "objaverse_0a5c822aa06b4b4e819eca2a5053eaac",
+        "disposition": "selected"
+      },
+      {
+        "order": 6,
+        "asset_id": "objaverse_26354cd6800744289bc1754cab8dbd4b",
+        "disposition": "selected"
+      },
+      {
+        "order": 7,
+        "asset_id": "objaverse_690c8fdb9c3548b89b5226a90637d41b",
+        "disposition": "selected"
+      },
+      {
+        "order": 8,
+        "asset_id": "objaverse_adea612a1f474f84a9c246c280c6230f",
+        "disposition": "side_view_without_distinguishing_features"
+      },
+      {
+        "order": 9,
+        "asset_id": "objaverse_05353724b7884bfb81211c7033a57fd4",
+        "disposition": "selected"
+      },
+      {
+        "order": 10,
+        "asset_id": "objaverse_d4ecb9dce4724ec98f5237e395591d41",
+        "disposition": "selected"
+      },
+      {
+        "order": 11,
+        "asset_id": "objaverse_2dc339164cc14ff5bd6f906387ca29ff",
+        "disposition": "selected"
+      },
+      {
+        "order": 12,
+        "asset_id": "objaverse_7115685c28d141ffa65fecc3ee1838b1",
+        "disposition": "selected"
+      },
+      {
+        "order": 13,
+        "asset_id": "objaverse_59c1fd83b17842bbb7000a1267da4f23",
+        "disposition": "selected"
+      },
+      {
+        "order": 14,
+        "asset_id": "objaverse_1e04941f796e4198a5b7a250087b591c",
+        "disposition": "selected"
+      },
+      {
+        "order": 15,
+        "asset_id": "objaverse_a0cd37a98ff74f1eb1b12bce0b7da868",
+        "disposition": "selected"
+      },
+      {
+        "order": 16,
+        "asset_id": "objaverse_453b6edfa71b47ef99e688c383dbb646",
+        "disposition": "selected"
+      },
+      {
+        "order": 17,
+        "asset_id": "objaverse_64cfb7f1704148718a24b142645fe97d",
+        "disposition": "dark_render_obscures_object_details"
+      },
+      {
+        "order": 18,
+        "asset_id": "objaverse_e80439dbb3b543c78ddb17d63368a283",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 19,
+        "asset_id": "objaverse_afb8c3e4e147422581184c74f47c9b88",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 20,
+        "asset_id": "objaverse_401a4f488c514e418de467ba3b516871",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 21,
+        "asset_id": "objaverse_14aa14d64588435d97b85efbcbef81b7",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 22,
+        "asset_id": "objaverse_0628b3ca2be14ddcbccb237bc969e67e",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 23,
+        "asset_id": "objaverse_4b01f9be8636450d99687152e945d1f0",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 24,
+        "asset_id": "objaverse_9f31fb46d588417db5238a748131edd7",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 25,
+        "asset_id": "objaverse_4c72b167c87f4fcd8d75b835a02b6e9c",
+        "disposition": "rear_view_without_distinguishing_features"
+      },
+      {
+        "order": 26,
+        "asset_id": "objaverse_0a9441fbe4bd47b990e17dab99267d40",
+        "disposition": "dark_render_obscures_object_details"
+      },
+      {
+        "order": 27,
+        "asset_id": "objaverse_5361819dc022443fb60888937578d9c9",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 28,
+        "asset_id": "objaverse_e560e55bd23a4197a256192e9f8f52f1",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 29,
+        "asset_id": "objaverse_4ae15c384cb1446f86f0e0b3c019b443",
+        "disposition": "quota_satisfied"
+      },
+      {
+        "order": 30,
+        "asset_id": "objaverse_63e64f2dcc98476d8f758b646d341b56",
+        "disposition": "quota_satisfied"
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "sid-47800b1a5add43d980fc38aa595fb379",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_47800b1a5add43d980fc38aa595fb379",
+      "target_asset_id": "objaverse_47800b1a5add43d980fc38aa595fb379",
+      "source_id": "47800b1a5add43d980fc38aa595fb379",
+      "asset_source_url": "https://sketchfab.com/3d-models/47800b1a5add43d980fc38aa595fb379",
+      "author": "Oldfarmer",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-011/47800b1a5add43d980fc38aa595fb379.glb",
+      "mesh_sha256": "ff345f02d218da2bd4c5cff033e0e16844c0602ebc5d1f0ab3bd9f553e604a89",
+      "query_sha256": "a2340b97de1007617c26a7b61f7013a5eec57337ac015f9cf67301d57e472552",
+      "indexed_preview_sha256": "38d51891d62b47d38b7232676067d3f8b432806927ff2687a6ae9964e91d08a9",
+      "azimuth_deg": 253,
+      "minimum_indexed_dhash_distance": 15,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-49dd685a2bb34989afda9ca4471cf905",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+      "target_asset_id": "objaverse_49dd685a2bb34989afda9ca4471cf905",
+      "source_id": "49dd685a2bb34989afda9ca4471cf905",
+      "asset_source_url": "https://sketchfab.com/3d-models/49dd685a2bb34989afda9ca4471cf905",
+      "author": "3d.baumeister",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-005/49dd685a2bb34989afda9ca4471cf905.glb",
+      "mesh_sha256": "b579cc14c992aecd6523d69bd6425d06d94c87148699ce9f8b4f1e4610327c77",
+      "query_sha256": "3b3f1224427a776ca4fc3734b80ad4cbe4e5d85c53e3a7608e0c3469574a4aae",
+      "indexed_preview_sha256": "8312d282ee3485c34b4438eef11a1aef80023bac687c75d4e9cece855521cd5f",
+      "azimuth_deg": 56,
+      "minimum_indexed_dhash_distance": 18,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-c55d1fbcc0aa4538b31d1acf43cb0825",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_c55d1fbcc0aa4538b31d1acf43cb0825",
+      "target_asset_id": "objaverse_c55d1fbcc0aa4538b31d1acf43cb0825",
+      "source_id": "c55d1fbcc0aa4538b31d1acf43cb0825",
+      "asset_source_url": "https://sketchfab.com/3d-models/c55d1fbcc0aa4538b31d1acf43cb0825",
+      "author": "Alain Pierre",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-009/c55d1fbcc0aa4538b31d1acf43cb0825.glb",
+      "mesh_sha256": "07b726c94e7d9225470e3b40934f7836b7bcc499b92bb3f3bd494992e3b3d63f",
+      "query_sha256": "f426bf1f4157e369d3fc241918cdb3094ac0c5421ab73cbbec92dd25665d215e",
+      "indexed_preview_sha256": "04b25d14b7d665ce9e4435491c41199c8f6a618f72b900479b05bc86e962702c",
+      "azimuth_deg": 349,
+      "minimum_indexed_dhash_distance": 11,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-1417a4fccb9d4a728105b3a3a45f6bb1",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_1417a4fccb9d4a728105b3a3a45f6bb1",
+      "target_asset_id": "objaverse_1417a4fccb9d4a728105b3a3a45f6bb1",
+      "source_id": "1417a4fccb9d4a728105b3a3a45f6bb1",
+      "asset_source_url": "https://sketchfab.com/3d-models/1417a4fccb9d4a728105b3a3a45f6bb1",
+      "author": "mihiri23",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-008/1417a4fccb9d4a728105b3a3a45f6bb1.glb",
+      "mesh_sha256": "8466630da2508b23c8f3edd3bcc4e1e0100e2ae125c6762b43a8b6e5017f066f",
+      "query_sha256": "2417e5ad3bf6a63063bcc066d490b47c4229e3d7c5d8d2f31b10a31bba46a137",
+      "indexed_preview_sha256": "607a6b844779c41e91f462fa04b1df2ef198c9a472ac8f30796443662ed3f09a",
+      "azimuth_deg": 166,
+      "minimum_indexed_dhash_distance": 14,
+      "split": "validation"
+    },
+    {
+      "query_id": "sid-0a5c822aa06b4b4e819eca2a5053eaac",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_0a5c822aa06b4b4e819eca2a5053eaac",
+      "target_asset_id": "objaverse_0a5c822aa06b4b4e819eca2a5053eaac",
+      "source_id": "0a5c822aa06b4b4e819eca2a5053eaac",
+      "asset_source_url": "https://sketchfab.com/3d-models/0a5c822aa06b4b4e819eca2a5053eaac",
+      "author": "Yudhers99",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-007/0a5c822aa06b4b4e819eca2a5053eaac.glb",
+      "mesh_sha256": "3cf38275f42d2b61fc93360b32132e361c3874810802370453baa8e224ec0909",
+      "query_sha256": "12d00f2bfcea4f78b071347cf2615f2b9bd217539727de37a51e1b542ac7ee7d",
+      "indexed_preview_sha256": "72c9c798c585e0689e66663a871bab25139be19cdaff19979068e5b92ffe99b8",
+      "azimuth_deg": 157,
+      "minimum_indexed_dhash_distance": 20,
+      "split": "validation"
+    },
+    {
+      "query_id": "sid-26354cd6800744289bc1754cab8dbd4b",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_26354cd6800744289bc1754cab8dbd4b",
+      "target_asset_id": "objaverse_26354cd6800744289bc1754cab8dbd4b",
+      "source_id": "26354cd6800744289bc1754cab8dbd4b",
+      "asset_source_url": "https://sketchfab.com/3d-models/26354cd6800744289bc1754cab8dbd4b",
+      "author": "rhcreations",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-005/26354cd6800744289bc1754cab8dbd4b.glb",
+      "mesh_sha256": "f18fa3a98b1e4c6f91a23e597a590671e61399e135bbee3d1a670664e9ab4de5",
+      "query_sha256": "4841834a7f36a3ce54076a65debbb11da02be6c72b4da73057393698899b1348",
+      "indexed_preview_sha256": "d0be7def4adf30f210d778bbecfd64e3ffc5ebe3986f2861b2890c644e930cd8",
+      "azimuth_deg": 126,
+      "minimum_indexed_dhash_distance": 11,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-690c8fdb9c3548b89b5226a90637d41b",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_690c8fdb9c3548b89b5226a90637d41b",
+      "target_asset_id": "objaverse_690c8fdb9c3548b89b5226a90637d41b",
+      "source_id": "690c8fdb9c3548b89b5226a90637d41b",
+      "asset_source_url": "https://sketchfab.com/3d-models/690c8fdb9c3548b89b5226a90637d41b",
+      "author": "allenbranch",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-013/690c8fdb9c3548b89b5226a90637d41b.glb",
+      "mesh_sha256": "4ad0a1cf98cbef89b4e59fe38a7b73d168dc24eb742d945e25eaf1c7bee405e2",
+      "query_sha256": "727bc2414834864f4f7bca15c811b5256f3c1d51297c740594584f18b9de71ce",
+      "indexed_preview_sha256": "fcd15d04568434350037d9a11857e5b759fbbddaed922413601ab2aace7890ab",
+      "azimuth_deg": 29,
+      "minimum_indexed_dhash_distance": 18,
+      "split": "validation"
+    },
+    {
+      "query_id": "sid-05353724b7884bfb81211c7033a57fd4",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_05353724b7884bfb81211c7033a57fd4",
+      "target_asset_id": "objaverse_05353724b7884bfb81211c7033a57fd4",
+      "source_id": "05353724b7884bfb81211c7033a57fd4",
+      "asset_source_url": "https://sketchfab.com/3d-models/05353724b7884bfb81211c7033a57fd4",
+      "author": "felixawani",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-008/05353724b7884bfb81211c7033a57fd4.glb",
+      "mesh_sha256": "d9a413bf0dc4610c3804e7765c755a06a177d457355fbae62ddaf275e1e1eeba",
+      "query_sha256": "727727350fcc03d9c832962d889f5de971fa83c77599d74c077e8b3868f73901",
+      "indexed_preview_sha256": "f076e57f5f4f0c654711f2fb11f8aa5224b9855c04a75011dc1d052c3e4f014d",
+      "azimuth_deg": 207,
+      "minimum_indexed_dhash_distance": 20,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-d4ecb9dce4724ec98f5237e395591d41",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_d4ecb9dce4724ec98f5237e395591d41",
+      "target_asset_id": "objaverse_d4ecb9dce4724ec98f5237e395591d41",
+      "source_id": "d4ecb9dce4724ec98f5237e395591d41",
+      "asset_source_url": "https://sketchfab.com/3d-models/d4ecb9dce4724ec98f5237e395591d41",
+      "author": "SaySaen",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-003/d4ecb9dce4724ec98f5237e395591d41.glb",
+      "mesh_sha256": "c060dc8ab1d6431ed4ff8756a7c3c32edfd3e119466f1cf9be8f5b875a006d92",
+      "query_sha256": "91adcdfa2a4a728ab8fb294db27d44ef6b7f7f521194fd13c75fdc53aacb8a2f",
+      "indexed_preview_sha256": "7b99432529a5137f90c2578dbae3889877b6e34667c410af3cc7282dc02724f6",
+      "azimuth_deg": 313,
+      "minimum_indexed_dhash_distance": 20,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-2dc339164cc14ff5bd6f906387ca29ff",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_2dc339164cc14ff5bd6f906387ca29ff",
+      "target_asset_id": "objaverse_2dc339164cc14ff5bd6f906387ca29ff",
+      "source_id": "2dc339164cc14ff5bd6f906387ca29ff",
+      "asset_source_url": "https://sketchfab.com/3d-models/2dc339164cc14ff5bd6f906387ca29ff",
+      "author": "balm sukong",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-011/2dc339164cc14ff5bd6f906387ca29ff.glb",
+      "mesh_sha256": "5eefd36a0b64eedd7f427aeeeabd92e63c41625b711a2f34ae149e081a555ca5",
+      "query_sha256": "eb81ec5baab395c31169cfd7ea79d18972c6b37bc519949d6bea23b59aa6da68",
+      "indexed_preview_sha256": "4d9077db51c59aee1e5ab807564ffaee32a0fb9444eb3fb134aaab2470f99beb",
+      "azimuth_deg": 235,
+      "minimum_indexed_dhash_distance": 17,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-7115685c28d141ffa65fecc3ee1838b1",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_7115685c28d141ffa65fecc3ee1838b1",
+      "target_asset_id": "objaverse_7115685c28d141ffa65fecc3ee1838b1",
+      "source_id": "7115685c28d141ffa65fecc3ee1838b1",
+      "asset_source_url": "https://sketchfab.com/3d-models/7115685c28d141ffa65fecc3ee1838b1",
+      "author": "anurag.anand",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-000/7115685c28d141ffa65fecc3ee1838b1.glb",
+      "mesh_sha256": "0e4479d64f5636097550dcc70033bca9aa1880a6fb96fbdd8d12965be725feed",
+      "query_sha256": "d9bf48bc1a33f6cfc97cc8a0d1cd05f14049e3c3910ecf797c0b7bd4c7be6acd",
+      "indexed_preview_sha256": "9ac2e08ac217a47bb3ea37a7c6668710f4c3422951bef897e41bd98accda8c0e",
+      "azimuth_deg": 117,
+      "minimum_indexed_dhash_distance": 13,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-59c1fd83b17842bbb7000a1267da4f23",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_59c1fd83b17842bbb7000a1267da4f23",
+      "target_asset_id": "objaverse_59c1fd83b17842bbb7000a1267da4f23",
+      "source_id": "59c1fd83b17842bbb7000a1267da4f23",
+      "asset_source_url": "https://sketchfab.com/3d-models/59c1fd83b17842bbb7000a1267da4f23",
+      "author": "jkvarel",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-010/59c1fd83b17842bbb7000a1267da4f23.glb",
+      "mesh_sha256": "23b3400a0c6c89e967cb7c664fca0102dc8b1f0b4e0c1ff4bd665d6441515af9",
+      "query_sha256": "9ae4d98aabd1f640c9c4084303edb8a84d7ff2dd5d3038841eea60002106d51e",
+      "indexed_preview_sha256": "da6a871bf1b5f85bdea3e7894d8616521f8de319f33857ff523f8e28d3d7bea9",
+      "azimuth_deg": 16,
+      "minimum_indexed_dhash_distance": 19,
+      "split": "test"
+    },
+    {
+      "query_id": "sid-1e04941f796e4198a5b7a250087b591c",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_1e04941f796e4198a5b7a250087b591c",
+      "target_asset_id": "objaverse_1e04941f796e4198a5b7a250087b591c",
+      "source_id": "1e04941f796e4198a5b7a250087b591c",
+      "asset_source_url": "https://sketchfab.com/3d-models/1e04941f796e4198a5b7a250087b591c",
+      "author": "jucabal1984",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-011/1e04941f796e4198a5b7a250087b591c.glb",
+      "mesh_sha256": "a3c44b264b0034ede9e4fe788a332a2c45d3a6a693796ccbe885eff3ad1b9395",
+      "query_sha256": "bd7c75c30a84031f80a7d1a6370f432ff2dec65e02bcb2c6d09079bbd42f03ff",
+      "indexed_preview_sha256": "562164e67bcaaae1928e68dec69a37d6c785a2b6f244af4319995c3b45abb8e4",
+      "azimuth_deg": 278,
+      "minimum_indexed_dhash_distance": 14,
+      "split": "validation"
+    },
+    {
+      "query_id": "sid-a0cd37a98ff74f1eb1b12bce0b7da868",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_a0cd37a98ff74f1eb1b12bce0b7da868",
+      "target_asset_id": "objaverse_a0cd37a98ff74f1eb1b12bce0b7da868",
+      "source_id": "a0cd37a98ff74f1eb1b12bce0b7da868",
+      "asset_source_url": "https://sketchfab.com/3d-models/a0cd37a98ff74f1eb1b12bce0b7da868",
+      "author": "Nelesh_surve",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-010/a0cd37a98ff74f1eb1b12bce0b7da868.glb",
+      "mesh_sha256": "1192d12fa4f4d8ddfea7707a2dda64143c899d849fe117fa5b3c62668e79f917",
+      "query_sha256": "4cd9e4a6dced0c1861f5579c2eb3b25c813b6a3310783af849458aa9ed5e07b9",
+      "indexed_preview_sha256": "7002636538d5877f19e863b7cb8bbae7852065d550f6d154e0d7d6f5041bfd5b",
+      "azimuth_deg": 282,
+      "minimum_indexed_dhash_distance": 20,
+      "split": "validation"
+    },
+    {
+      "query_id": "sid-453b6edfa71b47ef99e688c383dbb646",
+      "query_type": "same_id",
+      "query_group_id": "objaverse_453b6edfa71b47ef99e688c383dbb646",
+      "target_asset_id": "objaverse_453b6edfa71b47ef99e688c383dbb646",
+      "source_id": "453b6edfa71b47ef99e688c383dbb646",
+      "asset_source_url": "https://sketchfab.com/3d-models/453b6edfa71b47ef99e688c383dbb646",
+      "author": "Shedmon",
+      "license": "by",
+      "relevance": 2,
+      "mesh_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/glbs/000-006/453b6edfa71b47ef99e688c383dbb646.glb",
+      "mesh_sha256": "f28f183ba4cf8684a98ce1125386352d36f91645c106da4bde9c2b0061b2698e",
+      "query_sha256": "e523a699a80fbb3ff37446c3beb36c3efa00addab72d35b1799f453085ff0b63",
+      "indexed_preview_sha256": "1bf0c321a3e9259f4ed97af94573572e508c3d6f3be50b7d8ce733a8bc1599f0",
+      "azimuth_deg": 297,
+      "minimum_indexed_dhash_distance": 18,
+      "split": "validation"
+    }
+  ]
+}

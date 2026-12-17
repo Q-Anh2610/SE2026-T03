@@ -70,6 +70,25 @@ def _bound_file(root, binding):
 
 
 @dataclass(frozen=True)
+class FrozenSourceBinding:
+    """Pins từ artifact đã kiểm hash, độc lập với đường dẫn bản sao runtime."""
+
+    source: str
+    model_id: str
+    model_revision: str
+    index_version: str
+    config_version: str
+    dataset_snapshot: str
+    source_manifest_sha256: str
+    index_manifest_sha256: str
+    collection: str
+    vector_name: str
+    corpus_sha256: str | None = None
+    recipe_version: str | None = None
+    corpus_manifest_sha256: str | None = None
+
+
+@dataclass(frozen=True)
 class FrozenRetrievalConfig:
     config_version: str
     artifact_sha256: str
@@ -80,6 +99,8 @@ class FrozenRetrievalConfig:
     image_index_root: Path
     image_candidate_limit: int
     local_inputs_verified: bool
+    source_bindings: tuple[FrozenSourceBinding, ...]
+    candidate_asset_ids: tuple[str, ...]
 
     @property
     def filters(self):
@@ -222,6 +243,16 @@ def _load(path, *, expected_sha256, repo_root, verify_local_inputs):
         _member(root, binding["path"])
         if verify_local_inputs:
             _bound_file(root, binding)
+    bindings = tuple(FrozenSourceBinding(
+        source=source,
+        **{name: sources[source][name] for name in (
+            "model_id", "model_revision", "index_version", "config_version",
+            "dataset_snapshot", "collection", "vector_name")},
+        source_manifest_sha256=files["candidate_metadata"]["sha256"],
+        index_manifest_sha256=files[f"{prefix}_index_manifest"]["sha256"],
+        **{name: sources[source].get(name) for name in (
+            "corpus_sha256", "recipe_version", "corpus_manifest_sha256")},
+    ) for source, prefix in zip(_SOURCES, ("clip", "e5"), strict=True))
     return FrozenRetrievalConfig(VERSION, expected_sha256, RRFConfig(20, 200, 200, 200),
         roots["clip_index_root"], roots["clip_input_root"], roots["e5_index_root"], roots["clip_index_root"], 200,
-        verify_local_inputs)
+        verify_local_inputs, bindings, tuple(_json(contents["e5_corpus_manifest"])["asset_ids"]))

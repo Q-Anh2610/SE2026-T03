@@ -1,0 +1,72 @@
+{
+  "status": "ready_for_explicit_run",
+  "models_loaded": false,
+  "reference_qdrant_opened": false,
+  "benchmark_executed": false,
+  "protocol_sha256": "f6f008c3a659e06c9fc6ccd15fdbb178a2ffceb9715d9c39a5cab7563531e4e9",
+  "queries_sha256": "4e7d5766fa14ed77cfccd2cbe6c2785e6ad64696f79c18b13fc10bb3ec3e43a8",
+  "budget": {
+    "clip_service_calls": 40,
+    "c3_service_calls": 40,
+    "max_clip_query_encodes": 80,
+    "max_e5_query_encodes": 40,
+    "retries": 0,
+    "extra_warmup_queries": 0,
+    "rebuilds": 0,
+    "model_or_dataset_downloads": 0,
+    "device": "cpu",
+    "torch_threads": 4,
+    "torch_interop_threads": 4,
+    "seed": 0
+  },
+  "cache": {
+    "clip": {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "missing": [],
+      "files": {
+        "config.json": 4186,
+        "tokenizer_config.json": 592,
+        "special_tokens_map.json": 389,
+        "preprocessor_config.json": 316,
+        "vocab.json": 862328,
+        "merges.txt": 524657,
+        "pytorch_model.bin": 605247071
+      },
+      "snapshot": "C:\\Users\\lelin\\.cache\\huggingface\\hub\\models--openai--clip-vit-base-patch32\\snapshots\\3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    },
+    "e5": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "missing": [],
+      "files": {
+        "config.json": 655,
+        "tokenizer_config.json": 443,
+        "special_tokens_map.json": 167,
+        "tokenizer.json": 17082730,
+        "model.safetensors": 470641600
+      },
+      "snapshot": "C:\\Users\\lelin\\.cache\\huggingface\\hub\\models--intfloat--multilingual-e5-small\\snapshots\\614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    }
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "pydantic": "2.14.1",
+    "qdrant-client": "1.15.1",
+    "torch": "2.8.0",
+    "transformers": "4.57.1"
+  },
+  "package_mismatches": {},
+  "reference_storage_hashes": {
+    "clip": {
+      "collection/issue89_image_previews/storage.sqlite": "a03e10dec77dd34e317a1843deba85933dd94041d11bc33f6d6e5dcd0bbed8ca",
+      "meta.json": "501a8a30698552f9cafcac899f08115d3c51051c35f51641fc5e6458bb8c7b6d"
+    },
+    "e5": {
+      "collection/issue91_e5_metadata/storage.sqlite": "3d84d988d1a8cf769419e805c2246c6cc283af3589aea3bd453a1d3308e67367",
+      "meta.json": "50ca5a8e1272644ab12a1cd771f4c8a8e98331b2044969ab0f70887667fb0234"
+    }
+  },
+  "reference_lock_files_present": true,
+  "writer_lock_check": "deferred_until_explicit_run; presence alone does not prove quiescence"
+}

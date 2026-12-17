@@ -1,5 +1,24 @@
 # Known issue 503: chấp nhận tồn đọng có điều kiện — #170/#174
 
+## Trạng thái hiện hành — 16/12/2026
+
+[v1.0.0 đã phát hành](v1.0.0.md) ngày 11/12 tại `6838392` và vẫn giữ giới hạn
+503 của bản gốc. Sau phát hành, #191/#192 đưa bản vá count retry lên main
+`7b5e5d6`. Khuê đã [kiểm main mới](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7651037795),
+Quỳnh Anh [READY API/persistence](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654370559),
+Chi [READY retrieval/model/index](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654526559).
+[Khuê đã chốt #170](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654837892).
+#174 cũng đã đóng. Không còn chờ tiếp nhận các lượt này.
+
+Main sau #200 là `0d18ab6`, kế thừa bản vá. Tag v1.0.0 không chứa bản vá và
+không bị di chuyển. Chưa có release v1.0.1 tại ngày đối chiếu.
+
+Giữ phân biệt giữa nguyên nhân trực tiếp ReadTimeout đã tái hiện và nguyên
+nhân hạ tầng gây chậm chưa được xác định. Một lần đọc lại count có giới hạn
+không bảo đảm mọi lỗi 503 đã hết. Nếu xuất hiện lỗi mới, lưu bằng chứng và xử
+lý đúng phần bị ảnh hưởng. Các mục bên dưới giữ quá trình điều tra theo ngày,
+các câu chờ review/merge/phát hành tại mốc cũ không thay trạng thái hiện hành.
+
 Trạng thái ngày **11/12/2026**: Quỳnh Anh đã
 [chốt chấp nhận tồn đọng có điều kiện tại #170](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7618557164)
 trong phạm vi bản nộp **baseline 200 đã kiểm**. Protocol hữu hạn đã kết thúc;
@@ -91,6 +110,8 @@ sửa toàn bộ nguyên nhân 503 từ lần kiểm này.
 
 Kiểm local bản sửa: 1361 unit tests và 8 PostgreSQL integration tests đạt;
 stack trên code ecad649 đạt 24 request ảnh có khoảng nghỉ và 20/20 semantic
-E2E, kèm persistence audit. Chưa có CI/review/merge/phát hành cho bản sửa.
+E2E, kèm persistence audit. Ở mốc kiểm local trước PR #191, bản sửa chưa có
+CI/review/merge/phát hành. CI/review/merge và tiếp nhận main sau đó đã hoàn tất
+như mục trạng thái hiện hành, còn tag/release v1.0.0 giữ nguyên.
 Độ trễ hạ tầng bên dưới vẫn chưa được xác định; count retry được kiểm có kiểm
 soát, còn hai lượt runtime sau sửa không phát sinh timeout cần retry.
