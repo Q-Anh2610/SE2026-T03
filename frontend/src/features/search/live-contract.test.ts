@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseResponse } from './contract'
-import { makeLiveResponse, makeRequest, makeResponse } from '../../test/fixtures'
+import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse } from '../../test/fixtures'
 
 describe('live text search W3 response invariants (#63)', () => {
   it('preserves mock:false, dataset snapshot and IDs from the API', () => {
@@ -17,10 +17,41 @@ describe('live text search W3 response invariants (#63)', () => {
   })
 
   it.each([
-    ['cosine', null], ['cosine', -1.01], ['cosine', 1.01], ['rrf', 0.25], [null, 0.25],
+    ['cosine', null], ['cosine', -1.01], ['cosine', 1.01], ['rrf', 0.25], [null, 0.25], ['mock', 0.25],
   ])('rejects inconsistent score metadata %s, %s', (scoreType, score) => {
     const response = makeLiveResponse()
     Object.assign(response.results[0], { score_type: scoreType, score })
+    expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('accepts RRF results with per-source contributions that sum to the score', () => {
+    const response = makeRrfResponse()
+    expect(parseResponse(response, makeRequest()).results[0]).toMatchObject({ score_type: 'rrf' })
+  })
+
+  it.each([
+    ['no contributions', (r: Record<string, unknown>) => { delete r.contributions }],
+    ['empty contributions', (r: Record<string, unknown>) => { r.contributions = [] }],
+    ['a non-positive score', (r: Record<string, unknown>) => { r.score = 0 }],
+    ['a null score', (r: Record<string, unknown>) => { r.score = null }],
+    ['a score that is not the contribution sum', (r: Record<string, unknown>) => { r.score = 0.5 }],
+    ['a malformed contribution', (r: Record<string, unknown>) => { r.contributions = [{ source: 'clip_text_to_preview', rank: 0, contribution: 0.05 }] }],
+  ])('rejects an RRF result with %s', (_name, mutate) => {
+    const response = makeRrfResponse()
+    mutate(response.results[0] as unknown as Record<string, unknown>)
+    expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('rejects contributions on a result that is not RRF', () => {
+    const response = makeLiveResponse()
+    Object.assign(response.results[0]!, { score_type: 'cosine', score: 0.2, contributions: [{ source: 'clip_text_to_preview', rank: 1, contribution: 0.2 }] })
+    expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('rejects an RRF score in a mock payload', () => {
+    const response = makeResponse()
+    const rrf = makeRrfResponse().results[0]!
+    Object.assign(response.results[0]!, { score_type: rrf.score_type, score: rrf.score, contributions: rrf.contributions })
     expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
   })
 

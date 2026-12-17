@@ -148,6 +148,23 @@ function isValidPagination(pagination: unknown, page: number, limit: number, ite
   return pagination.pages === pages && pagination.has_next === (page < pages) && itemCount === expectedCount
 }
 
+/** score_type/score/contributions phải khớp nhau; RRF chỉ hợp lệ ở response live (contract A3). */
+function isConsistentScore(result: Record<string, unknown>, mock: boolean): boolean {
+  const { score, score_type: scoreType, contributions } = result
+  if (scoreType === undefined) return contributions === undefined
+  if (mock || typeof score !== 'number') return false
+  if (scoreType === 'cosine') return contributions === undefined && score >= -1 && score <= 1
+  if (scoreType !== 'rrf' || score <= 0 || !Array.isArray(contributions) || contributions.length === 0) return false
+  let total = 0
+  for (const item of contributions) {
+    if (!isRecord(item) || typeof item.source !== 'string' || !item.source
+      || !Number.isInteger(item.rank) || (item.rank as number) < 1
+      || typeof item.contribution !== 'number' || !(item.contribution > 0)) return false
+    total += item.contribution
+  }
+  return Math.abs(total - score) < 1e-6
+}
+
 export function parseResponse(value: unknown, request: SearchRequest): SearchResponse {
   const invalid = () => new Error('Dữ liệu trả về không đúng contract nháp. Hãy thử lại hoặc kiểm tra API.')
   if (!isRecord(value) || typeof value.mock !== 'boolean'
@@ -176,8 +193,7 @@ export function parseResponse(value: unknown, request: SearchRequest): SearchRes
     if (!isRecord(result) || result.rank !== position + 1 || !isAsset(result.asset)
       || !isStringArray(result.retrieval_sources) || typeof result.explanation !== 'string'
       || (result.score !== null && (typeof result.score !== 'number' || !Number.isFinite(result.score)))
-      || (result.score_type !== undefined && (result.score_type !== 'cosine'
-        || value.mock || typeof result.score !== 'number' || result.score < -1 || result.score > 1))
+      || !isConsistentScore(result, value.mock)
       || identifiers.has(result.asset.asset_id)) {
       throw invalid()
     }

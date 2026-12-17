@@ -14,10 +14,11 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
   const asset = (result ? result.asset : item)!
   const [imageFailed, setImageFailed] = useState(false)
   const thumbnailUrl = !imageFailed ? asset.thumbnail_url : undefined
-  const scoreName = result?.score_type === 'cosine' ? 'Cosine CLIP' : 'Điểm API'
+  const scoreName = result?.score_type === 'cosine' ? 'Cosine CLIP' : result?.score_type === 'rrf' ? 'Điểm RRF' : 'Điểm API'
+  const digits = result?.score_type === 'rrf' ? 4 : 3 // điểm RRF nhỏ (~0,09), 3 chữ số dễ gây hòa giả
   const scoreLabel = result?.score === null || result?.score === undefined
     ? null
-    : result.score.toLocaleString('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
+    : result.score.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 
   return (
     <li className="asset-card asset-gallery-card">
@@ -58,6 +59,15 @@ export function AssetCard({ result, asset: item, onOpenDetail, feedback }: Asset
                 )}
                 </div>
                 <p className="retrieval-note">{result.explanation.trim() || 'API chưa cung cấp giải thích cho kết quả này.'}</p>
+                {result.contributions && (
+                  <ul className="asset-contributions" aria-label="Đóng góp của từng nguồn vào điểm RRF">
+                    {result.contributions.map((item) => (
+                      <li key={item.source}>
+                        {contributionName(item.source)} · hạng {item.rank} (+{item.contribution.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })})
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </details>
           )}
@@ -96,8 +106,17 @@ function formatRetrievalSource(source: string) {
   switch (source) {
     case 'clip_text_to_preview': return 'Văn bản → ảnh xem trước'
     case 'clip_image_to_preview': return 'Ảnh → ảnh xem trước'
+    case 'e5_text_to_metadata': return 'Văn bản → metadata (E5)'
     case 'mock_metadata': return 'Metadata · mock'
     case 'mock_preview_fixture': return 'Ảnh xem trước · mock'
+    default: return source
+  }
+}
+
+function contributionName(source: string) {
+  switch (source) {
+    case 'clip_text_to_preview': return 'CLIP'
+    case 'e5_text_to_metadata': return 'E5'
     default: return source
   }
 }
