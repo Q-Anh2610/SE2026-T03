@@ -4,7 +4,7 @@
 
 Đã chuẩn bị, kiểm chứng kỹ thuật và bàn giao gói `home-interior-1000-v1`, gồm đúng 1.000 asset.
 
-Lê Thị Linh Chi (@LLC536) và Vũ Nguyễn Quỳnh Anh (@Q-Anh2610) đã kiểm gói và xác nhận tiếp nhận đầu vào kỹ thuật theo phạm vi riêng. Đang chờ phản hồi của Đoàn Thị Minh Khuê (@doanminhkhue25) và hoàn tất review PR #213.
+Lê Thị Linh Chi (@LLC536), Vũ Nguyễn Quỳnh Anh (@Q-Anh2610) và Đoàn Thị Minh Khuê (@doanminhkhue25) đã xác nhận tiếp nhận đầu vào kỹ thuật theo phạm vi riêng. Các xác nhận và giới hạn được ghi tại mục 7. PR #213 tiếp tục được review; chưa ghi nhận nghiệm thu tổng thể hoặc hoàn thành các bước DB/index/đánh giá.
 
 Phạm vi sử dụng đã được người phụ trách xác nhận: nội bộ học tập/nghiên cứu, phi thương mại.
 
@@ -185,12 +185,26 @@ Không còn điểm chặn tiếp nhận đầu vào API/DB trong phạm vi đã
 
 ### Đánh giá
 
-Đang chờ Đoàn Thị Minh Khuê (@doanminhkhue25) xác nhận tiếp nhận snapshot version, candidate IDs và hash cho kế hoạch đánh giá.
+Đoàn Thị Minh Khuê (@doanminhkhue25) đã tải gói và đối chiếu PR #213 tại head `5ae6a10021f88594f792f7744efedf635e23bb19`.
+
+Phạm vi kiểm đã ghi nhận:
+
+- ZIP khớp ZIP_SHA256SUMS.txt và hash công bố.
+- Đã tính lại SHA-256 cho 1.041/1.041 file trong CHECKSUMS.sha256; bảng checksum bao phủ toàn bộ file dữ liệu trong gói.
+- Snapshot version là home-interior-1000-v1; hashes của assets.json và candidate-ids.txt khớp PR và snapshot manifest.
+- Đủ 1.000 candidate IDs duy nhất, khớp toàn bộ ID và thứ tự trong assets.json.
+- Manifest có 1.000 record và 1.000 cặp source/source_id duy nhất.
+
+Đã xác nhận tiếp nhận version và danh sách IDs làm đầu vào cho kế hoạch đánh giá #205 trong phạm vi nội bộ học tập/nghiên cứu, phi thương mại.
+
+Lượt đo quality, latency và E2E sẽ bắt đầu sau khi DB, Qdrant/index và biên bản đối chiếu manifest–DB–index được bàn giao trên cùng snapshot. Xác nhận này không ghi nhận các phép đo đã hoàn tất.
+
+[Bằng chứng xác nhận của Đoàn Thị Minh Khuê (@doanminhkhue25)](https://github.com/Q-Anh2610/SE2026-T03/issues/199#issuecomment-7798928842).
 
 ## 8. Giới hạn và phần còn lại
 
-- Kiểm chứng độc lập của hai bên nhận giới hạn ở tính toàn vẹn, schema, định danh, mapping và khả năng đọc ảnh; không ghi nhận duyệt ngữ nghĩa thủ công toàn bộ 1.000 asset hoặc thẩm định quyền sử dụng pháp lý.
-- Hai bên nhận đã đối chiếu các đầu ra có sẵn, chưa chạy lại exporter.
+- Lê Thị Linh Chi (@LLC536) và Vũ Nguyễn Quỳnh Anh (@Q-Anh2610) kiểm tính toàn vẹn, schema, định danh, mapping và khả năng đọc ảnh. Đoàn Thị Minh Khuê (@doanminhkhue25) kiểm tính toàn vẹn, version, hashes và tập IDs cho kế hoạch đánh giá. Không suy ra các bên đã duyệt ngữ nghĩa thủ công toàn bộ asset hoặc thẩm định quyền sử dụng pháp lý.
+- Lê Thị Linh Chi (@LLC536) và Vũ Nguyễn Quỳnh Anh (@Q-Anh2610) đã đối chiếu các đầu ra build có sẵn, chưa chạy lại exporter; phản hồi của Đoàn Thị Minh Khuê (@doanminhkhue25) không ghi nhận chạy lại exporter.
 - build_snapshot.py và selection-rules.json còn tham chiếu đầu vào local lịch sử; chưa ghi nhận quy trình tái xuất độc lập hoàn chỉnh từ ZIP.
 - Snapshot mới chưa tự có benchmark labels; không dùng score candidate200 để mô tả chất lượng bộ 1.000.
 - Báo cáo coverage/phân bố và các giới hạn còn thiếu của #199 cần được hoàn thiện riêng; không suy ra đã hoàn tất từ counts hoặc thống kê license.

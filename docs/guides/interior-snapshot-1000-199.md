@@ -102,7 +102,7 @@ Reviewer của lượt rà là AI assistant; không ghi nhận human review. Cá
 
 - Vũ Nguyễn Quỳnh Anh (@Q-Anh2610) đã tiếp nhận đầu vào kỹ thuật PostgreSQL cho #201. [Xác nhận](https://github.com/Q-Anh2610/SE2026-T03/issues/199#issuecomment-7794188383).
 - Lê Thị Linh Chi (@LLC536) đã tiếp nhận đầu vào kỹ thuật cho index riêng C5. [Xác nhận](https://github.com/Q-Anh2610/SE2026-T03/issues/199#issuecomment-7779230283).
-- Đoàn Thị Minh Khuê (@doanminhkhue25) chưa ghi nhận phản hồi tiếp nhận tại thời điểm cập nhật.
+- Đoàn Thị Minh Khuê (@doanminhkhue25) đã kiểm ZIP, 1.041 mục checksum, snapshot version, hashes và 1.000 IDs; xác nhận tiếp nhận cho kế hoạch đánh giá #205. Quality, latency và E2E được thực hiện sau khi nhận DB, Qdrant/index và biên bản đối chiếu trên cùng snapshot. [Xác nhận](https://github.com/Q-Anh2610/SE2026-T03/issues/199#issuecomment-7798928842).
 - Trịnh Thị Thu Huyền (@TrinhHuyen05) tổng hợp bằng chứng, cập nhật tài liệu và xử lý góp ý PR #213.
 
 Không ghi nhận nạp PostgreSQL, build/activate index hoặc benchmark đã hoàn thành từ việc nhận snapshot. Formal review, CI trên head cuối và merge PR được theo dõi riêng.
