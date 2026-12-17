@@ -174,3 +174,14 @@ bằng chứng threshold hoạt động trên model thật.
 
 Phần tiếp theo: [công cụ rà nhãn offline và bộ chạy có giới hạn](../docs/guides/issue209-review-and-runner.md).
 Exporter đọc preview local; runner vẫn chặn khi chưa có nhãn, protocol locked và ngân sách được chốt.
+
+
+## Kết quả C4 #209 — một lượt ngày17/12/2026
+
+Xem [report](../docs/evaluation/issue209-ood-threshold-results.md),
+[machine decision](results/issue209-c4-v1/decision.json) và
+[handoff A4/D3](../docs/guides/issue209-threshold-handoff.md).
+40 queries ×2 profiles đã thực thi; CLIP0.26 đạt criteria trên validation,
+không có top1 RRF threshold đạt. Raw/replay artifact được mô tả trong manifest;
+bulk raw, journal, private copies và weights không commit. Không bật HTTP/UI/default.
+Các đoạn chuẩn bị trước đó là hồ sơ lịch sử, không phủ nhận lượt đã được giao sau này.

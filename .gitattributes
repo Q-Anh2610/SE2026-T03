@@ -104,3 +104,10 @@ evaluation/configs/issue204-image-same-id-v1.json text eol=lf
 data/benchmark/issue204-image-same-id-v1.json text eol=lf
 scripts/render_issue204_views.cjs text eol=lf
 evaluation/results/issue204-image-same-id-v1/raw-results.json text eol=lf
+
+# #209: preserve published C4 result, decision and audit bytes.
+evaluation/results/issue209-c4-v1/*.json text eol=lf
+evaluation/results/issue209-c4-v1/*.csv text eol=lf
+docs/evaluation/issue209-ood-threshold-results.md text eol=lf
+docs/guides/issue209-threshold-handoff.md text eol=lf
+docs/evidence/issue209-c4-run-20261217.md text eol=lf

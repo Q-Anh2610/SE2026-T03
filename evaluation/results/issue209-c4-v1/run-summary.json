@@ -1,0 +1,122 @@
+{
+  "schema_version": "issue209-run-summary-v1",
+  "status": "complete",
+  "started_at_utc": "2026-12-17T04:14:59.765431+00:00",
+  "protocol_sha256": "f6f008c3a659e06c9fc6ccd15fdbb178a2ffceb9715d9c39a5cab7563531e4e9",
+  "queries_sha256": "4e7d5766fa14ed77cfccd2cbe6c2785e6ad64696f79c18b13fc10bb3ec3e43a8",
+  "source_sha": "d25629a30e77043b256526e16481f12748a2be73",
+  "source_sha_provenance": "user supplied; runner never invokes Git",
+  "source_hashes": {
+    "backend/app/embedding/batch.py": "c9aa719554d99b7ee5b12ea17f5f7e201362c628d391ddc4b5ec9ea3e96fcc95",
+    "backend/app/embedding/clip_encoder.py": "6838eaba9e553797378cba35d71e2ca7823c48a3edd22902f8337996bbd100ec",
+    "backend/app/embedding/clip_poc.py": "0395a33ecb1625218d3a253fc354454eb56aa9e61f8b1cc46d09daf9bf214e02",
+    "backend/app/embedding/e5_encoder.py": "14e29e2c37fd92086cf282b85b2c95fbf06272cdbb2ba89495ec592a9b578552",
+    "backend/app/embedding/image_encoding.py": "266726aa61be23e8c95df39e8d15e40aa8011a7208315179f816730caab6bc18",
+    "backend/app/embedding/siglip2_encoder.py": "accfe5bd5b1a3716c077406428c90ecc8268d3e496c7ac37f5b541a9d1323c93",
+    "backend/app/schemas/__init__.py": "f18bd3a5b766d1d7981b904707f1ee5a2099c0f07968bd55ae4adb302ad6fa03",
+    "backend/app/schemas/api.py": "f3bd1f583c5b1a4a789e2e755c4e51135a9a2f5bd2a252d7ed32e94f67ae4a16",
+    "backend/app/schemas/feedback.py": "411f29c3db63c20413830daa72608e7291a7f5ec85175b385affa18bb48b6400",
+    "backend/app/schemas/image_search.py": "5c9bba8095d181530fc15aedee8daa3260b3b47c34dbc6546c26610a66158463",
+    "backend/app/schemas/jobs.py": "5dc8ab20cebcea9e54fc3100d9a2a0f19cd5e742a175b0a2174c03fe67dbc7a6",
+    "backend/app/schemas/reindex.py": "fdc538b341ba41debcf7fc14299457c662468dc47cf42f448cfe5f3fdac58b23",
+    "backend/app/schemas/text_search.py": "124527b55e350c91ca37631bf875184d8d3c2de88bcb6cbeaab0dd9284bd15ba",
+    "backend/app/search/configurable_search.py": "9a9779c5c6f3f4bdf3a57561baf2bb677b526f3921ed4506b45749620a7b1747",
+    "backend/app/search/e5_index.py": "fdf63b7c92d0fa3206aea0792d9d9d3cd71042f610a2ec04eae87f0717fd7348",
+    "backend/app/search/experimental_text_search.py": "9dbb5ef4d939c974e397c62dddb96729f0b7b6cc77f81be893aba1ed47719bbb",
+    "backend/app/search/filters.py": "358c4cf4822e157c41bab1f2dd5081e41a5087608e7e37318f2a8d8f9f070c72",
+    "backend/app/search/frozen_retrieval_config.py": "f0ff9b2d8d25f71e6ab2de9d6faf203fe5418f7670fe68502d2a42ba88d01a47",
+    "backend/app/search/frozen_text_search.py": "566d89921a4cab48363591b89f1a2e888017c77bbc06c34c377536de4642d5ae",
+    "backend/app/search/image_index_manifest.py": "7a9b449e9a2cb684679b72d578d1823a2c6fec673a03f7dd3a81997383436d8d",
+    "backend/app/search/image_search.py": "fddecb1677c985609c0beed07596872405d64b2124657c770c95fe28fdbb2fdd",
+    "backend/app/search/index_manifest.py": "40c5da3c8344a88ea53dc8f024709e41ec5334618a5b3898bd5f69bdf084abc9",
+    "backend/app/search/keyword.py": "639703a9cf61b3dd177a48ebaa31a698dcf2083494ce88201ea253aa2adc8bf7",
+    "backend/app/search/qdrant_store.py": "124a1a12e79314890c79e7b59d7de45360d161e1fd4ae00a551c4e63961f573f",
+    "backend/app/search/rebuild_audit.py": "775906b0a69012359cb0ac738f9c32969b019d7457c451d5b46d2137ace3993a",
+    "backend/app/search/retrieval_config.py": "ccf4602c51bdf233f77e0cb55c0f5ff822c2709ce93e438fc428aafcee355203",
+    "backend/app/search/retrieval_timing.py": "e48ee3c55ba1ef765714ba4985a6e47be411a911a12a9a768770a85fd7c787a2",
+    "backend/app/search/rrf.py": "1e25edfc74d365fb289bf423d75513dbe36b59ab20adc9df13c7f84d967ee748",
+    "backend/app/search/smoke.py": "eb6f39b2f54f02064dd9695b13e0b161b9de3b6ba926e9997f9264e960c4762d",
+    "backend/app/search/text_search.py": "021fa376a9b86f4bb58d9ae16e07fd67144d196718cc1bda25f0ed640abac809",
+    "backend/app/search/vector_search.py": "3cc8ab869b025bf57c74c24a3140811bdfb6621931294cba52a8f66871c96787",
+    "evaluation/ood_review.py": "ccdc2cf202139ca73011a4ece11e179873025bd756c305dbf70f11d70abefbd3",
+    "evaluation/ood_run.py": "6108e30853d7abab4b723471958c74e3b529929813b35a86eb3a8b5e08794a7f",
+    "evaluation/ood_threshold.py": "5436d5c69e184d11314c4a21853a02648ea4d19d356ac49f7af1a68a02c4b5bb",
+    "scripts/run_issue209_thresholds.py": "590770bd60879f4dda843108ad2311f3080376f0ca54dea87e4229325588fb5c"
+  },
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.4",
+      "pydantic": "2.14.1",
+      "qdrant-client": "1.15.1",
+      "torch": "2.8.0",
+      "transformers": "4.57.1"
+    }
+  },
+  "budget": {
+    "clip_service_calls": 40,
+    "c3_service_calls": 40,
+    "max_clip_query_encodes": 80,
+    "max_e5_query_encodes": 40,
+    "retries": 0,
+    "extra_warmup_queries": 0,
+    "rebuilds": 0,
+    "model_or_dataset_downloads": 0,
+    "device": "cpu",
+    "torch_threads": 4,
+    "torch_interop_threads": 4,
+    "seed": 0
+  },
+  "service_calls": {
+    "clip": 40,
+    "rrf": 40
+  },
+  "query_encode_calls": {
+    "clip": 80,
+    "e5": 40
+  },
+  "reference_before": {
+    "clip": {
+      "collection/issue89_image_previews/storage.sqlite": "a03e10dec77dd34e317a1843deba85933dd94041d11bc33f6d6e5dcd0bbed8ca",
+      "meta.json": "501a8a30698552f9cafcac899f08115d3c51051c35f51641fc5e6458bb8c7b6d"
+    },
+    "e5": {
+      "collection/issue91_e5_metadata/storage.sqlite": "3d84d988d1a8cf769419e805c2246c6cc283af3589aea3bd453a1d3308e67367",
+      "meta.json": "50ca5a8e1272644ab12a1cd771f4c8a8e98331b2044969ab0f70887667fb0234"
+    }
+  },
+  "cache_file_hashes": {
+    "clip": {
+      "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+      "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+      "merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+      "pytorch_model.bin": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f"
+    },
+    "e5": {
+      "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+      "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+    }
+  },
+  "reference_after": {
+    "clip": {
+      "collection/issue89_image_previews/storage.sqlite": "a03e10dec77dd34e317a1843deba85933dd94041d11bc33f6d6e5dcd0bbed8ca",
+      "meta.json": "501a8a30698552f9cafcac899f08115d3c51051c35f51641fc5e6458bb8c7b6d"
+    },
+    "e5": {
+      "collection/issue91_e5_metadata/storage.sqlite": "3d84d988d1a8cf769419e805c2246c6cc283af3589aea3bd453a1d3308e67367",
+      "meta.json": "50ca5a8e1272644ab12a1cd771f4c8a8e98331b2044969ab0f70887667fb0234"
+    }
+  },
+  "reference_preserved": true,
+  "sources_preserved": true,
+  "locked_inputs_preserved": true,
+  "finished_at_utc": "2026-12-17T04:16:31.840898+00:00"
+}
