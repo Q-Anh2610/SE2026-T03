@@ -313,6 +313,11 @@ Khối inputs đã commit tại `6fad23868df67ab2988c42c67ea5142bf8578260`; Chi 
 build/audit C5 riêng và fixtures vectors giả. Chi chạy module mới cùng inputs
 và guards E5/C3 cũ: **118 passed in 138.28s (0:02:18)**. Không cộng lượt33
 trước vào tổng118; đây là local fixtures, không phải inference hoặc CI.
+Module build/audit đã commit `a19a67b`. Khối kế tiếp thêm runner plan/preflight/run,
+guards giao việc và ngân sách, smoke trên copies, receipts/đóng gói cùng
+[runbook C5](guides/issue218-runner.md). Chi chạy nhóm runner/build-audit:
+**36 passed in 13.78s** sau khi Codex sửa thiếu import fixture `package`
+(lượt đầu24 passed/12 lỗi setup). Không cộng36 với118 do có tests trùng.
 Chưa nạp model, build index, smoke hoặc benchmark; config còn draft và chưa có
 lượt C5 được giao thực thi. Code local/unmerged; chưa ghi nhận CI, approval hoặc
 merge. Không đổi DB/API/UI/default hoặc frozen200.

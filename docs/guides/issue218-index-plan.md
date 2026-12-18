@@ -156,15 +156,20 @@ profile đã xong và profile sau lỗi, giữ report partial, không tích đ�
 - [x] Chi chạy fixture tests: 33 passed in 1.49s (hai file theo lệnh ở trên).
 - [x] Kiểm whitespace/stat của khối chuẩn bị trước commit, đúng bốn file.
 - [x] Commit code chuẩn bị, lấy SHA40 rồi xuất ready/corpus/config-draft bằng script mới.
-- [ ] Bổ sung runner; module build/audit C5 riêng đã qua fixtures, chờ commit/review.
+- [x] Runner đã soạn cùng fixture tests và [runbook](issue218-runner.md), nhóm runner/build-audit
+  đạt36 tests trong13.78s; chờ commit và review/CI riêng.
+  Module build/audit đã commit `a19a67b`, 118 tests local đạt; review/CI còn riêng.
 - [x] Tests vector/payload/count mismatch, persistence và idempotency bằng fixture
   và replay vectors trên storage kiểm tra riêng; không dùng lại full encoder.
 - [ ] Chốt runner/source SHA, corpus/config external hashes và dependency/cache pins.
 - [ ] Preflight cuối có máy/RAM/disk/cache hashes, guards output/reference và budget.
 - [ ] Chi giao rõ một lượt build/smoke theo kế hoạch đã khóa, trước model load.
 
-Việc bổ sung runner là phần code tiếp theo, không suy ra quyền run từ commit/PR.
+Runner có ba bước plan/preflight/run, không suy ra quyền run từ commit/PR.
 Config hiện tại cố ý là `draft_not_authorized`, `run_authorization: null`.
+Plan cuối sẽ ghi source SHA mới, cache/dependency/reference hashes và tài nguyên.
+Trần wall/RSS được kiểm ở checkpoints trước/sau load/encode/search/phase, không
+ngắt một lời gọi đang chạy; vượt trần thì dừng trước lời gọi kế tiếp và ghi partial.
 
 Module mới `backend/app/search/snapshot_index.py` load inputs theo external
 config hash, kiểm snapshot/IDs/profile/policy và preview hashes. Helper build

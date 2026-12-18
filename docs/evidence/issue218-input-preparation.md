@@ -63,6 +63,26 @@ E5/C3 giữ các guards candidate200. Đây là local fixtures/regression; khôn
 nhận index1.000 thật, model inference, smoke, chất lượng retrieval hoặc CI.
 Không cộng lượt33 trước vì có tests trùng trong hai lượt.
 
+## Kiểm thử runner C5
+
+Chi chạy lệnh sau cho khối runner mới:
+
+```bash
+backend/.venv/Scripts/python.exe -B -m pytest -q backend/tests/unit/test_snapshot_run.py backend/tests/unit/test_snapshot_index.py
+```
+
+- Lượt đầu:24 passed,12 errors in10.60s;12 lỗi đều ở fixture setup, thiếu fixture
+  `package` trong namespace file test runner. Chưa chạy tới body của12 tests đó.
+- Codex bổ sung import trực tiếp fixture `package`, không đổi runtime code vì lỗi setup.
+- Chạy lại cùng lệnh: **36 passed in 13.78s**.
+
+Tests dùng cache/encoder/authorization giả ghi rõ fixture và Qdrant test riêng;
+có ca complete/partial, exact encode/search counts, smoke valid-empty/error,
+plan/authorization/hash/inventory mismatch, resource guards, single output,
+preservation và ZIP/checksums. Một test đọc RAM/RSS từ hệ điều hành thực tế;
+không nạp model thật. Đây không phải giao việc cho C5 thật hoặc kết quả preflight
+trên bộ cache/protection set thật. Không cộng36 với118 vì có tests trùng.
+
 ## Giới hạn
 
 Config vẫn `draft_not_authorized`, `run_authorization: null`. Chưa nạp encoder,
