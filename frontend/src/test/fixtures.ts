@@ -50,6 +50,26 @@ export function makeLiveResponse(query = 'ghế gỗ'): LiveSearchResponse {
   }
 }
 
+/** RRF payload in the A3 shape (#215); test data, never evidence of real retrieval. */
+export function makeRrfResponse(query = 'ghế gỗ'): LiveSearchResponse {
+  const live = makeLiveResponse(query)
+  return {
+    ...live,
+    results: live.results.map((result, index) => {
+      const contributions = [
+        { source: 'clip_text_to_preview', rank: index + 1, contribution: 1 / (20 + index + 1) },
+        { source: 'e5_text_to_metadata', rank: index + 2, contribution: 1 / (20 + index + 2) },
+      ]
+      return {
+        ...result, score_type: 'rrf' as const, contributions,
+        score: contributions[0]!.contribution + contributions[1]!.contribution,
+        retrieval_sources: contributions.map((item) => item.source),
+        explanation: 'Hợp nhất thứ hạng CLIP và E5 bằng RRF; điểm không phải cosine hay phần trăm.',
+      }
+    }),
+  }
+}
+
 export function deferred<Value>() {
   let resolve!: (value: Value) => void
   let reject!: (reason: unknown) => void

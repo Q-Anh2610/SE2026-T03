@@ -16,6 +16,8 @@
 .asset-retrieval-sources { display: flex; flex-wrap: wrap; gap: 6px; }
 .asset-retrieval-sources span { padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; }
 .retrieval-note { margin: 8px 0 0; }
+.asset-contributions { margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
+.asset-contributions li + li { margin-top: 2px; }
 .asset-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
 .asset-open-detail { min-height: 40px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-size: 13px; font-weight: 600; }
 .asset-open-detail:hover { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--accent-strong); }

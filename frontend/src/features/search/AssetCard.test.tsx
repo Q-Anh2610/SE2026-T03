@@ -2,7 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AssetCard } from './AssetCard'
-import { makeResponse } from '../../test/fixtures'
+import { makeResponse, makeRrfResponse } from '../../test/fixtures'
+import rrfBackendExample from '../../test/rrf-backend-example.json'
+import type { SearchResult } from './types'
 
 describe('asset result card', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -51,6 +53,24 @@ describe('asset result card', () => {
     expect(screen.getByText('Ảnh xem trước · mock')).toBeInTheDocument()
     expect(screen.getByText('API chưa cung cấp giải thích cho kết quả này.')).toBeInTheDocument()
     expect(screen.getByText('Điểm API')).toBeVisible()
+  })
+
+  it('labels an RRF score, its sources and each source contribution without calling it cosine', () => {
+    const result = makeRrfResponse().results[0]!
+    render(<ul><AssetCard result={result} /></ul>)
+    expect(screen.getByText('Điểm RRF')).toBeVisible()
+    expect(screen.queryByText('Cosine CLIP')).not.toBeInTheDocument()
+    expect(screen.getByText('Văn bản → ảnh xem trước')).toBeInTheDocument()
+    expect(screen.getByText('Văn bản → metadata (E5)')).toBeInTheDocument()
+    expect(screen.getByText(/CLIP.*hạng 1/)).toBeInTheDocument()
+    expect(screen.getByText(/E5.*hạng 2/)).toBeInTheDocument()
+  })
+
+  it('renders the backend RRF example with both sources at rank 1', () => {
+    render(<ul><AssetCard result={rrfBackendExample.results[0] as unknown as SearchResult} /></ul>)
+    expect(screen.getByText('Điểm RRF')).toBeVisible()
+    expect(screen.getByText(/CLIP.*hạng 1/)).toBeInTheDocument()
+    expect(screen.getByText(/E5.*hạng 1/)).toBeInTheDocument()
   })
 
   it('renders a provided image and an external source link with safe link attributes', () => {

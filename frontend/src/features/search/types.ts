@@ -28,13 +28,21 @@ export interface AssetMetadata {
   license: string | null
 }
 
+/** Đóng góp 1/(k+hạng) của một nguồn vào điểm RRF (contract A3, #215). */
+export interface SourceContribution {
+  source: string
+  rank: number
+  contribution: number
+}
+
 export interface SearchResult {
   rank: number
   asset: AssetMetadata
   retrieval_sources: string[]
   explanation: string
   score: number | null
-  score_type?: 'cosine'
+  score_type?: 'cosine' | 'rrf'
+  contributions?: SourceContribution[]
 }
 
 export interface Pagination {
