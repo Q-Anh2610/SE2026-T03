@@ -1,6 +1,7 @@
 <div align="center">
 
-<!-- Thay dòng tiêu đề dưới đây bằng banner logo khi nhóm chốt logo. -->
+<img src="docs/images/logo.svg" alt="Logo Semantic Search 3D" width="140">
+
 # Semantic Search 3D
 
 **Tìm asset 3D bằng văn bản hoặc ảnh, không cần biết đúng tên file.**
