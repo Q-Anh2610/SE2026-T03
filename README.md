@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" alt="Logo Semantic Search 3D" width="140">
+<img src="docs/images/logo.svg" alt="Logo Connected" width="140">
 
-# Semantic Search 3D
+# Connected
 
 **Tìm asset 3D bằng văn bản hoặc ảnh, không cần biết đúng tên file.**
 
