@@ -17,8 +17,15 @@ và `search_by_vector`; không viết lại thuật toán retrieval.
 - Plan/preflight và giao việc lượt đầu đã có. `build-01` partial sau1.000 CLIP
   asset encodes, trước E5/smoke, do kiểm idempotency RAM. Bản sửa persisted
   idempotency đạt38 tests trong13.14s. Luồng dùng lại vectors đã qua nhóm tests
-  recovery/build-audit: **46 passed in16.88s**, chờ commit/source và plan recovery.
+  recovery/build-audit: **46 passed in16.88s**, đã commit tại `b1c349b`.
   Xem [bằng chứng partial/recovery](../evidence/issue218-partial-run-recovery.md).
+- Chi đã chạy recovery từ `b1c349b9f66b35cb5002e7dcddb53d26694a5685`, plan SHA-256
+  `1b4d320e19be8ffabf480ab48ae6a66f704b936e6d6428950454a38ddca27ed7`:
+  **complete**, CLIP/E5 đều 1.000 points, 7 smoke observations, mọi preservation
+  flag đạt. Gói ZIP 33.546.883 bytes, SHA-256
+  `a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca`.
+  [Kết quả](../evidence/issue218-c5-index-results.md),
+  [nhận gói/audit copies](issue218-index-handoff.md). CI/review/merge còn riêng.
 - [Kế hoạch cấu hình/ngân sách](issue218-index-plan.md) và
   [bằng chứng inputs/tests](../evidence/issue218-input-preparation.md).
 
@@ -49,7 +56,8 @@ code, plan sẵn sàng hoặc Issue tồn tại. Draft plan giữ nguyên, khôn
 ## CLI chuẩn bị
 
 Các lệnh dưới đây là mẫu; thay SHA/hash bằng giá trị thật sau commit, giao từng
-lệnh một và chờ output. Chưa giao chạy model. Cache root phải chỉ đúng hub local.
+lệnh một và chờ output. Đây là mẫu tái lập, không phải yêu cầu chạy lại lượt đã
+hoàn tất; output/authorization đã dùng được giữ nguyên. Cache root phải đúng hub local.
 
 ```bash
 backend/.venv/Scripts/python.exe -B scripts/run_issue218_indexes.py plan --prepared-root data/processed/issue218/prepared-01 --expected-config-sha256 a636597433df9bd6350c8e7d3b98030c8f046cf761a0bdf5ff1a02364c44da73 --source-sha SOURCE_SHA40 --cache-root "C:/Users/lelin/.cache/huggingface/hub" --run-output data/processed/issue218/build-01 --output data/processed/issue218/plan-01.json
@@ -133,8 +141,10 @@ rồi audit đúng profile/inputs. Đây là interface nội bộ C5; tích hợ
 nếu có là đầu việc tiếp theo, không bỏ guard C3 để sử dụng index mới.
 
 Bàn giao cùng snapshot/hashes cho Huyền đối chiếu #201 và Khuê chuẩn bị #205;
-Chi tự đăng Issue/PR và checklist theo bằng chứng. Chưa tự upload/publish artifacts,
-đổi DB/default hoặc nhận CI/approval/merge từ kết quả fixture.
+Chi tự đăng Issue/PR và checklist theo bằng chứng. Gói đã được Chi công bố tại
+[comment #218](https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658),
+kiểm tải độc lập và ghép lại đúng bytes/hash ZIP gốc. Không đổi DB/default hoặc
+nhận CI/approval/merge từ kết quả fixture.
 
 ## Recovery từ lượt CLIP partial đã pin
 
@@ -145,7 +155,7 @@ toàn bộ origin files/storage ở trạng thái đóng. Nguồn origin phải 
 con trong `data/processed/issue218/`; output mới không được bao quanh/nằm trong
 origin hoặc inputs. Không sửa receipts/lịch sử của lượt đã dừng.
 
-Sau commit source recovery, mẫu tạo plan riêng (chưa giao mẫu này chạy):
+Mẫu tạo plan recovery riêng (lượt thực tế đã chạy, không chạy lại/ghi đè output):
 
 ```bash
 backend/.venv/Scripts/python.exe -B scripts/run_issue218_indexes.py plan --prepared-root data/processed/issue218/prepared-01 --expected-config-sha256 a636597433df9bd6350c8e7d3b98030c8f046cf761a0bdf5ff1a02364c44da73 --source-sha RECOVERY_SOURCE_SHA40 --cache-root "C:/Users/lelin/.cache/huggingface/hub" --reuse-clip-run data/processed/issue218/build-01 --expected-origin-summary-sha256 c4cf5434c9d7a7b47087c405680442a63c934e678d1dc6b7428a00b2042f57d8 --run-output data/processed/issue218/recovery-01 --output data/processed/issue218/recovery-plan-01.json

@@ -85,6 +85,25 @@ aggregate counts, origin bytes giữ nguyên và provenance gốc trong ZIP. Fix
 chỉ dùng vectors/cache/authorization giả và storage test mới. Không cộng46 với38
 hoặc các lượt trước vì có tests trùng.
 
-Chưa thực thi recovery trên1.000 vectors thật; chưa có E5 index, smoke thật hoặc
-gói cuối. Theo yêu cầu của Chi, chỉ soạn comment bàn giao #205 khi C5 đã có đủ
-đầu ra được kiểm chứng; chưa đăng cập nhật bàn giao tạm.
+## Recovery thực tế đã hoàn tất
+
+Sau tests, Chi commit bản sửa tại `b1c349b9f66b35cb5002e7dcddb53d26694a5685`
+và chạy recovery theo plan SHA-256
+`1b4d320e19be8ffabf480ab48ae6a66f704b936e6d6428950454a38ddca27ed7`,
+authorization SHA-256
+`7b1c783d772d684756d00ed53b5150e055abbca3c48b4405dfda2c59268a4a7c`.
+
+Output `recovery-01` có status **complete**: CLIP tái sử dụng 1.000 vectors,
+E5 encode đủ 1.000 passages, 7 query encodes/7 searches; 5 success và
+2 valid_empty đúng kỳ vọng. Cả hai profiles passed/1.000 points; mọi preservation
+flag, gồm `origin_preserved`, đều true. Không encode lại CLIP asset images.
+
+Gói ZIP SHA-256
+`a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca`
+đã kiểm độc lập 2.045 checksum entries, không mismatch. Xem
+[kết quả và ngân sách thực tế](issue218-c5-index-results.md),
+[JSON bằng chứng](issue218-indexes-20261218.json) và
+[hướng dẫn bàn giao](../guides/issue218-index-handoff.md).
+
+Theo yêu cầu của Chi, chỉ chuẩn bị bàn giao #205 sau khi đủ đầu ra đã kiểm chứng;
+không dùng kết quả này thay CI/review/merge hoặc reconciliation DB #224.

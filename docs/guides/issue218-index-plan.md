@@ -7,9 +7,12 @@ Bản chuẩn bị local trên `feat/218-snapshot1000-index`, xuất phát từ
 SHA này là nguồn bắt đầu rà. Khối chuẩn bị inputs đã commit tại
 `6fad23868df67ab2988c42c67ea5142bf8578260`; bộ `prepared-01` đã xuất đủ 1.000
 asset và kiểm 1.009 checksum, không mismatch. Xem [bằng chứng inputs](../evidence/issue218-input-preparation.md).
-Chưa có lượt build/model/smoke C5 được giao. Ngày 18/12/2026, Chi đã chạy
-hai file tests của khối chuẩn bị: **33 passed in 1.49s**, theo output Git Bash
-đã gửi. Đây là kết quả local/fixtures, tách riêng inference, CI/review/merge.
+Ngày 18/12/2026, recovery từ `b1c349b9f66b35cb5002e7dcddb53d26694a5685`
+đã hoàn tất hai index đủ 1.000 points/profile và 7 smoke observations hợp lệ.
+CLIP dùng lại vectors persisted của lượt partial, không encode lại ảnh.
+Xem [kết quả thực tế](../evidence/issue218-c5-index-results.md) và
+[hướng dẫn nhận/audit](issue218-index-handoff.md). Tests chuẩn bị ban đầu
+**33 passed in 1.49s** là fixtures; inference, CI/review/merge được ghi riêng.
 
 [Issue #218](https://github.com/Q-Anh2610/SE2026-T03/issues/218) là đầu việc index.
 PDF kế hoạch cập nhật 12/12/2026 là ngữ cảnh lịch sử; không dùng các trạng thái
@@ -17,10 +20,11 @@ cũ trong PDF thay trạng thái GitHub đã đọc ngày 18/12/2026:
 
 | Phụ thuộc | Trạng thái đã đọc và ảnh hưởng |
 |---|---|
-| [#199](https://github.com/Q-Anh2610/SE2026-T03/issues/199) | Còn mở. Đã có gói và ba xác nhận tiếp nhận kỹ thuật; không cần xin lại khi hashes giữ nguyên. |
-| [PR #213](https://github.com/Q-Anh2610/SE2026-T03/pull/213) | Open, không còn Draft, chưa merge; head `ccfb3969e857678fda8672627c04143863232464`. Tiếp nhận kỹ thuật không thay formal approval. |
+| [#199](https://github.com/Q-Anh2610/SE2026-T03/issues/199) | Đã đóng. Dùng lại gói và xác nhận tiếp nhận kỹ thuật với hashes giữ nguyên. |
+| [PR #213](https://github.com/Q-Anh2610/SE2026-T03/pull/213) | Đã merge; giữ provenance gói dữ liệu đã nhận. |
 | [#201](https://github.com/Q-Anh2610/SE2026-T03/issues/201) | Còn mở; PostgreSQL được chuẩn bị song song, dùng cùng snapshot/hash. Chưa ghi nhận DB đã nạp. |
 | [#205](https://github.com/Q-Anh2610/SE2026-T03/issues/205) | Còn mở, có bản chuẩn bị K3/PR #219; chưa chạy quality/latency/E2E, chờ DB, index #218 và reconciliation của Huyền. |
+| [#224](https://github.com/Q-Anh2610/SE2026-T03/issues/224) | Còn mở; Huyền đối chiếu manifest–PostgreSQL–CLIP–E5 sau bàn giao #201/#218. |
 
 Không chạy lại C2/C3/C4; không áp dụng ngưỡng C4 0.26 cho candidate1000.
 Giữ baseline 200/354, W6, evidence, DB/API/UI/default nguyên trạng.
@@ -115,11 +119,12 @@ dở dang thì giữ để chẩn đoán, chưa được coi là gói hoàn ch�
 | Storage/collection | `data/processed/issue218/build-01/{clip,e5}/qdrant/`; collections `issue218_home_interior_1000_clip_v1`, `issue218_home_interior_1000_e5_v1` |
 | Index versions | `issue218-home-interior-1000-v1-clip-v1`, `issue218-home-interior-1000-v1-e5-v1`; manifest bind input/corpus/config hashes. Đổi pin/policy phải dùng version/output mới. |
 
-Cache được quan sát bằng danh sách file tại `.cache/huggingface/hub` của tài khoản
+Tại mốc lập kế hoạch ban đầu, cache được quan sát bằng danh sách file tại
+`.cache/huggingface/hub` của tài khoản
 chạy: có hai revision đúng ở trên, CLIP có `pytorch_model.bin` 605.247.071 bytes,
 E5 có `model.safetensors` 470.641.600 bytes cùng configs/tokenizers. Đây chỉ là
 inventory, chưa phải xác minh toàn bộ weights hash hoặc inference readiness.
-Chưa nạp model, gọi tokenizer hoặc download. Preflight cuối phải ghi file hashes
+Mốc inventory chưa nạp model, gọi tokenizer hoặc download. Preflight cuối phải ghi file hashes
 và cache root rõ ràng; tuyệt đối không đọc token hoặc `.env`.
 
 Packages được quan sát từ tên dist-info, chưa import model: torch2.8.0,
@@ -128,7 +133,7 @@ pydantic2.14.1, numpy2.5.4, pillow13.0.0, huggingface-hub0.36.2, pytest9.1.1.
 Preflight cuối cần đối chiếu runtime metadata/lockfile và ghi Python/OS/CPU/RAM,
 disk trống, cache hashes; không dùng inventory này thay runtime check.
 
-Ngân sách đề xuất một lượt, cần chốt trước build:
+Ngân sách ban đầu đã chốt trước build (recovery giữ phần còn lại):
 
 - 1.000 CLIP asset images + 1.000 E5 passages. Không encode lại để kiểm idempotency.
 - Smoke 3 text/profile + 1 CLIP image: tối đa 2.007 đối tượng encode và 7 search
@@ -143,40 +148,47 @@ Ngân sách đề xuất một lượt, cần chốt trước build:
 - Từng profile build xong, đóng client, tạo private cold copy để smoke/audit;
   không query artifact gốc. Dùng encoder đã nạp, không load lần hai. Xong profile
   đầu mới chuyển profile sau để hạn chế peak RAM.
-- Dự thảo trần wall60 phút, RSS process8GiB, disk trống ít nhất2GiB. Đây là giới
-  hạn đề xuất, chưa là đo đạc hoặc cam kết thời gian. Chốt theo máy thực tế trước run.
+- Trần wall60 phút, RSS process8GiB, disk trống ít nhất2GiB. Đây là giới
+  hạn thực thi, không phải đo đạc hoặc cam kết thời gian; số liệu thật ở báo cáo kết quả.
 
 Runner phải fail closed trước model load nếu hash/pin/cache/source/output/budget
 sai. Đếm attempts cả khi encoder lỗi, ghi asset IDs và giai đoạn lỗi, dừng profile
 phụ thuộc khi có batch lỗi; không âm thầm retry, đổi batch hoặc download. Nếu một
 profile đã xong và profile sau lỗi, giữ report partial, không tích đủ hai index.
 
-## Việc còn thiếu trước khi có thể giao run
+## Theo dõi thực hiện
 
 - [x] Chi chạy fixture tests: 33 passed in 1.49s (hai file theo lệnh ở trên).
 - [x] Kiểm whitespace/stat của khối chuẩn bị trước commit, đúng bốn file.
 - [x] Commit code chuẩn bị, lấy SHA40 rồi xuất ready/corpus/config-draft bằng script mới.
 - [x] Runner đã soạn cùng fixture tests và [runbook](issue218-runner.md), nhóm runner/build-audit
-  đạt36 tests trong13.78s; chờ commit và review/CI riêng.
+  đạt36 tests trong13.78s; đã commit `24f140a`, review/CI riêng.
   Module build/audit đã commit `a19a67b`, 118 tests local đạt; review/CI còn riêng.
 - [x] Tests vector/payload/count mismatch, persistence và idempotency bằng fixture
   và replay vectors trên storage kiểm tra riêng; không dùng lại full encoder.
 - [x] Lượt đầu khóa source `24f140a`, plan `8924b8ce...`, corpus/config và dependency/cache pins.
 - [x] Preflight lượt đầu đạt, có máy/RAM/disk/cache hashes, guards output/reference và budget.
 - [x] Chi giao lượt đầu; authorization `60e33fad...` được lưu trước model load.
-- [ ] Lượt đầu partial sau1.000 CLIP asset encodes; chuẩn bị recovery plan/source/authorization
-  riêng để dùng lại vectors và chạy phần ngân sách còn lại, chưa có đủ hai indexes/smoke.
+- [x] Giữ lượt đầu partial sau 1.000 CLIP asset encodes; recovery có source/plan/
+  authorization riêng và dùng lại toàn bộ vectors, không encode lại ảnh.
+- [x] Recovery hoàn tất đủ hai index 1.000 points/profile, persistence/idempotency,
+  7 smoke observations, preservation audits và gói ZIP có checksum.
+- [x] Công bố URL gói tại [comment #218](https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658),
+  kiểm tải không đăng nhập và ghép lại đúng bytes/hash ZIP gốc.
+- [ ] Bàn giao liên kết code/hướng dẫn cho #224/#205, PR vào develop, CI/review/merge.
 
 Runner có ba bước plan/preflight/run, không suy ra quyền run từ commit/PR.
 Config hiện tại cố ý là `draft_not_authorized`, `run_authorization: null`.
-Plan cuối sẽ ghi source SHA mới, cache/dependency/reference hashes và tài nguyên.
+Plan thực thi đã ghi source SHA, cache/dependency/reference hashes và tài nguyên.
 Trần wall/RSS được kiểm ở checkpoints trước/sau load/encode/search/phase, không
 ngắt một lời gọi đang chạy; vượt trần thì dừng trước lời gọi kế tiếp và ghi partial.
 
 Lượt thực tế và lỗi idempotency được giữ tại [bằng chứng partial/recovery](../evidence/issue218-partial-run-recovery.md).
 Thay so fingerprint RAM bằng so exact persisted sau mỗi lần replay/đóng/mở;
 bản sửa core đạt38 tests trong13.14s. Nhóm tests adoption/recovery/build-audit
-sau sửa đóng gói đạt46 tests trong16.88s; chưa thực thi recovery thật.
+sau sửa đóng gói đạt46 tests trong16.88s. Recovery thật từ `b1c349b...`
+đã hoàn tất; plan SHA-256
+`1b4d320e19be8ffabf480ab48ae6a66f704b936e6d6428950454a38ddca27ed7`.
 Không encode lại1.000 ảnh CLIP để sửa lỗi audit; ngân sách recovery
 CLIP assets0, E5 passages1.000,7 query encodes và7 searches, trần wall còn3.487s.
 

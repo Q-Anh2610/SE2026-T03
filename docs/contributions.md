@@ -324,9 +324,18 @@ preservation flags đều đạt. Codex sửa false-positive do normalization RA
 float32/add và float64/update, giữ exact persisted comparisons; Chi chạy nhóm
 runner/build-audit: **38 passed in13.14s**. Luồng adoption/recovery dùng lại vectors
 và ngân sách còn lại đã qua nhóm tests recovery/build-audit: **46 passed in16.88s**,
-sau sửa lỗi lọc summary gốc khỏi ZIP (lượt trước45 passed/1 failed). Chưa chạy
-recovery thật; không cộng các lượt tests trùng. Xem
+sau sửa lỗi lọc summary gốc khỏi ZIP (lượt trước45 passed/1 failed).
+Không cộng các lượt tests trùng. Xem
 [bằng chứng partial/recovery](evidence/issue218-partial-run-recovery.md).
-Chưa có đủ hai index được nghiệm thu hoặc gói bàn giao; chưa benchmark. Code
-local/unmerged; chưa ghi nhận CI, approval hoặc merge C5. Giữ DB/API/UI/default,
-frozen200 và output lượt cũ nguyên trạng. Chờ đủ đầu ra mới soạn bàn giao #205.
+Chi commit bản sửa `b1c349b9f66b35cb5002e7dcddb53d26694a5685` và tự chạy
+recovery thành công: CLIP/E5 đều đủ 1.000 points, CLIP asset encodes mới 0,
+E5 passages 1.000, 7 query encodes/7 searches (5 success/2 valid_empty).
+Persistence/idempotency và mọi preservation flag đạt; gói ZIP 33.546.883 bytes,
+SHA-256 `a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca`.
+Codex kiểm độc lập 2.045 checksum entries, không nạp model/mở client. Xem
+[kết quả C5](evidence/issue218-c5-index-results.md) và
+[hướng dẫn nhận gói](guides/issue218-index-handoff.md). Đủ đầu ra kỹ thuật để
+bàn giao #224/#205. Chi đã [công bố gói](https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658);
+Codex tải kiểm không đăng nhập qua URL `?download=1`, hashes hai phần/checksum
+và bytes ZIP ghép lại đều khớp bản local. Còn PR vào develop, CI, approval và merge.
+Không benchmark; giữ DB/API/UI/default, frozen200 và output lượt cũ nguyên trạng.
