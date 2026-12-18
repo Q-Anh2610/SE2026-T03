@@ -8,6 +8,7 @@ from app.core.config import Settings
 from app.export_openapi import contract_app
 from app.main import create_app
 from app.schemas.text_search import LiveTextSearchResponse
+from app.schemas.clip_threshold import CLIPTextSearchResponse
 from app.services.text_search import SearchUnavailable
 
 
@@ -81,8 +82,8 @@ def test_service_openapi_is_exported_examples_validate_and_only_one_text_route()
     assert json.loads(exported.read_text(encoding="utf-8")) == schema
     operation = schema["paths"]["/api/v1/search/text"]["post"]
     assert "422" not in operation["responses"] and "503" in operation["responses"]
-    LiveTextSearchResponse.model_validate(operation["responses"]["200"]["content"]["application/json"]["example"])
-    assert operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"].endswith("/LiveTextSearchResponse")
+    CLIPTextSearchResponse.model_validate(operation["responses"]["200"]["content"]["application/json"]["example"])
+    assert operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"].endswith("/CLIPTextSearchResponse")
     with TestClient(app) as client:
         assert client.post("/api/v1/search/text", json={"query": "chair"}).status_code == 503
     assert "[Mock]" in schema["paths"]["/api/v1/search/image"]["post"]["summary"]

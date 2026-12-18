@@ -15,6 +15,8 @@ from app.core.search_diagnostics import record_search_failure
 from app.db.dependencies import get_db_session
 from app.schemas.api import ErrorResponse
 from app.schemas.text_search import LiveTextSearchRequest, LiveTextSearchResponse, TEXT_CANDIDATE_LIMIT, TextSearchCandidates
+from app.schemas.clip_threshold import CLIPTextSearchRequest, CLIPTextSearchResponse, VerifiedCLIPCandidates
+from app.services.clip_threshold import decide_threshold
 from app.services.text_search import SearchUnavailable, execute_text_search, unavailable
 from app.services.search_explanation import clip_explanation
 
@@ -32,6 +34,8 @@ EXAMPLE = {
     "query_id": "00000000-0000-4000-8000-000000000065",
     "search_event_id": "00000000-0000-4000-8000-000000000065",
     "query": "wooden chair", "mock": False,
+    "threshold_decision": {"state": "not_applied", "reason": "disabled", "query_language": "und",
+        "policy_version": None, "signal_version": None, "threshold": None, "top1_score": None},
     "versions": {"model_version": "example-clip-revision", "index_version": "example-index",
                  "config_version": "example-top200", "dataset_snapshot": "example-snapshot"},
     "pagination": PAGINATION_EXAMPLE,
@@ -46,8 +50,12 @@ def text_parameters(value: LiveTextSearchRequest) -> LiveTextSearchRequest:
     return value
 
 
+def clip_text_parameters(value: CLIPTextSearchRequest) -> CLIPTextSearchRequest:
+    return value
+
+
 @search_phase('retrieval')
-def retrieve_candidates(request: Request, value: Annotated[LiveTextSearchRequest, Depends(text_parameters)]) -> TextSearchCandidates:
+def retrieve_candidates(request: Request, value: Annotated[CLIPTextSearchRequest, Depends(clip_text_parameters)]) -> VerifiedCLIPCandidates:
     service = request.app.state.text_search_service
     if service is None:
         record_search_failure()
@@ -55,7 +63,7 @@ def retrieve_candidates(request: Request, value: Annotated[LiveTextSearchRequest
     try:
         result = service.search_text(value.query, value.filters.model_copy(deep=True), candidate_limit=TEXT_CANDIDATE_LIMIT)
         # Revalidate even a mutated/constructed Pydantic object from an adapter.
-        return TextSearchCandidates.model_validate(result.model_dump() if isinstance(result, TextSearchCandidates) else result)
+        return VerifiedCLIPCandidates.model_validate(result.model_dump() if isinstance(result, TextSearchCandidates) else result)
     except SearchUnavailable as exc:
         record_search_failure(exc)
         raise unavailable() from None
@@ -70,13 +78,15 @@ def text_session(request: Request, candidates: Annotated[TextSearchCandidates, D
     yield from get_db_session(request)
 
 
-@router.post("/search/text", response_model=LiveTextSearchResponse, tags=["search"],
+@router.post("/search/text", response_model=CLIPTextSearchResponse, tags=["search"],
              summary="Tìm kiếm văn bản qua search service",
-             description="CLIP text-to-preview; score_type=cosine trong [-1,1], không phải phần trăm chính xác. Tối đa 200 ứng viên, metadata PostgreSQL và event durable. Ví dụ dùng dữ liệu minh họa. Trả 503 nếu adapter/index chưa sẵn sàng; không fallback mock.",
+             description="CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Response luôn có threshold_decision; rejection không khẳng định chắc chắn không tồn tại asset phù hợp. Lỗi dependency giữ 503, không fallback.",
              responses={200: response_example(EXAMPLE)})
 def search_text(
-    value: Annotated[LiveTextSearchRequest, Depends(text_parameters)],
-    candidates: Annotated[TextSearchCandidates, Depends(retrieve_candidates)],
+    request: Request,
+    value: Annotated[CLIPTextSearchRequest, Depends(clip_text_parameters)],
+    candidates: Annotated[VerifiedCLIPCandidates, Depends(retrieve_candidates)],
     session: Annotated[Session, Depends(text_session)],
 ):
-    return execute_text_search(session, value, candidates)
+    decision = decide_threshold(value, candidates, enabled=request.app.state.settings.text_threshold_enabled)
+    return execute_text_search(session, value, candidates, threshold_decision=decision)

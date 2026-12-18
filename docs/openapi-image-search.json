@@ -876,13 +876,13 @@
           "search"
         ],
         "summary": "Tìm kiếm văn bản qua search service",
-        "description": "CLIP text-to-preview; score_type=cosine trong [-1,1], không phải phần trăm chính xác. Tối đa 200 ứng viên, metadata PostgreSQL và event durable. Ví dụ dùng dữ liệu minh họa. Trả 503 nếu adapter/index chưa sẵn sàng; không fallback mock.",
+        "description": "CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Response luôn có threshold_decision; rejection không khẳng định chắc chắn không tồn tại asset phù hợp. Lỗi dependency giữ 503, không fallback.",
         "operationId": "search_text_api_v1_search_text_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LiveTextSearchRequest"
+                "$ref": "#/components/schemas/CLIPTextSearchRequest"
               }
             }
           },
@@ -894,13 +894,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LiveTextSearchResponse"
+                  "$ref": "#/components/schemas/CLIPTextSearchResponse"
                 },
                 "example": {
                   "query_id": "00000000-0000-4000-8000-000000000065",
                   "search_event_id": "00000000-0000-4000-8000-000000000065",
                   "query": "wooden chair",
                   "mock": false,
+                  "threshold_decision": {
+                    "state": "not_applied",
+                    "reason": "disabled",
+                    "query_language": "und",
+                    "policy_version": null,
+                    "signal_version": null,
+                    "threshold": null,
+                    "top1_score": null
+                  },
                   "versions": {
                     "model_version": "example-clip-revision",
                     "index_version": "example-index",
@@ -1442,6 +1451,106 @@
           "image"
         ],
         "title": "Body_search_image_api_v1_search_image_post"
+      },
+      "CLIPTextSearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Query",
+            "examples": [
+              "ghế gỗ"
+            ]
+          },
+          "filters": {
+            "$ref": "#/components/schemas/TextSearchFilters"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 12
+          },
+          "query_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "vi",
+              "und"
+            ],
+            "title": "Query Language",
+            "description": "Ngôn ngữ do caller khai báo; und=chưa xác định. Không tự nhận diện/dịch. Chỉ en đủ điều kiện ngôn ngữ cho C4.",
+            "default": "und"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "CLIPTextSearchRequest"
+      },
+      "CLIPTextSearchResponse": {
+        "properties": {
+          "query_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Query Id"
+          },
+          "search_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Search Event Id"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/LiveSearchResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/SearchExecutionVersions"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "mock": {
+            "type": "boolean",
+            "const": false,
+            "title": "Mock"
+          },
+          "threshold_decision": {
+            "$ref": "#/components/schemas/ThresholdDecision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query_id",
+          "search_event_id",
+          "query",
+          "results",
+          "versions",
+          "pagination",
+          "mock",
+          "threshold_decision"
+        ],
+        "title": "CLIPTextSearchResponse"
       },
       "ErrorField": {
         "properties": {
@@ -2076,91 +2185,6 @@
         "title": "LiveSearchResult",
         "description": "Kết quả baseline CLIP thật; metadata/score mock vẫn dùng SearchResult riêng."
       },
-      "LiveTextSearchRequest": {
-        "properties": {
-          "query": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 1,
-            "title": "Query",
-            "examples": [
-              "ghế gỗ"
-            ]
-          },
-          "filters": {
-            "$ref": "#/components/schemas/TextSearchFilters"
-          },
-          "page": {
-            "type": "integer",
-            "minimum": 1.0,
-            "title": "Page",
-            "default": 1
-          },
-          "limit": {
-            "type": "integer",
-            "maximum": 50.0,
-            "minimum": 1.0,
-            "title": "Limit",
-            "default": 12
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "query"
-        ],
-        "title": "LiveTextSearchRequest"
-      },
-      "LiveTextSearchResponse": {
-        "properties": {
-          "query_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Query Id"
-          },
-          "search_event_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Search Event Id"
-          },
-          "query": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 1,
-            "title": "Query"
-          },
-          "results": {
-            "items": {
-              "$ref": "#/components/schemas/LiveSearchResult"
-            },
-            "type": "array",
-            "title": "Results"
-          },
-          "versions": {
-            "$ref": "#/components/schemas/SearchExecutionVersions"
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/Pagination"
-          },
-          "mock": {
-            "type": "boolean",
-            "const": false,
-            "title": "Mock"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "query_id",
-          "search_event_id",
-          "query",
-          "results",
-          "versions",
-          "pagination",
-          "mock"
-        ],
-        "title": "LiveTextSearchResponse"
-      },
       "Pagination": {
         "properties": {
           "page": {
@@ -2355,6 +2379,98 @@
         "additionalProperties": false,
         "type": "object",
         "title": "TextSearchFilters"
+      },
+      "ThresholdDecision": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "rejected_by_threshold",
+              "empty_before_threshold",
+              "not_applied"
+            ],
+            "title": "State"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "at_or_above_threshold",
+              "below_threshold",
+              "no_candidates",
+              "disabled",
+              "language_not_declared",
+              "language_outside_scope",
+              "filters_outside_scope",
+              "identity_unverified",
+              "identity_outside_scope"
+            ],
+            "title": "Reason"
+          },
+          "query_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "vi",
+              "und"
+            ],
+            "title": "Query Language"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "signal_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal Version"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "top1_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top1 Score"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "reason",
+          "query_language"
+        ],
+        "title": "ThresholdDecision"
       }
     },
     "securitySchemes": {
