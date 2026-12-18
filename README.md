@@ -88,10 +88,8 @@ cp -n .env.example .env     # rồi đổi POSTGRES_PASSWORD
 docker compose up --build -d --wait --wait-timeout 180
 ```
 
-| Dịch vụ | Địa chỉ |
-|---|---|
-| Giao diện | <http://127.0.0.1:8080> |
-| API docs | <http://127.0.0.1:8000/docs> |
+Cổng của giao diện, API, PostgreSQL và Qdrant đặt trong `.env` (`FRONTEND_PORT`, `BACKEND_PORT`,
+`POSTGRES_PORT`, `QDRANT_HTTP_PORT`); API docs ở đường dẫn `/docs` của backend.
 
 > **Lưu ý:** cấu hình mẫu trả **kết quả tìm kiếm và feedback giả lập**, và database mới có thể rỗng.
 > Tìm kiếm thật cần index Qdrant và model cache khớp phiên bản; chúng không nằm trong Git.
@@ -107,15 +105,15 @@ Backend cần Python 3.13, frontend cần Node ≥ 22.12.
 cd backend
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/python -m uvicorn app.main:app --reload        # http://127.0.0.1:8000
+.venv/bin/python -m uvicorn app.main:app --reload
 
 # Frontend (terminal khác)
 cd frontend
 npm ci
-npm run dev                                              # http://localhost:5173, mặc định dùng mock
+npm run dev                                              # mặc định dùng mock
 ```
 
-Frontend gọi backend thật khi đặt `VITE_SEARCH_MODE=api` và `VITE_API_BASE_URL=http://localhost:8000`.
+Frontend gọi backend thật khi đặt `VITE_SEARCH_MODE=api` và `VITE_API_BASE_URL` trỏ tới backend đang chạy.
 
 ```bash
 cd backend && .venv/bin/python -m pytest                 # kiểm thử backend
