@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseResponse } from './contract'
 import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse } from '../../test/fixtures'
+import rrfBackendExample from '../../test/rrf-backend-example.json'
+import type { SearchResponse } from './types'
 
 describe('live text search W3 response invariants (#63)', () => {
   it('preserves mock:false, dataset snapshot and IDs from the API', () => {
@@ -107,5 +109,17 @@ describe('live text search W3 response invariants (#63)', () => {
     expect(response.mock).toBe(true)
     expect(response.versions).not.toHaveProperty('dataset_snapshot')
     expect(response.query_id).not.toBe(response.search_event_id)
+  })
+})
+
+describe('RRF payload exported from the A3 backend example (#220)', () => {
+  it('parses the real response shape without changing result order or score', () => {
+    const response = rrfBackendExample as unknown as SearchResponse
+    const parsed = parseResponse(response, makeRequest('wooden chair'))
+    const [first] = parsed.results
+    expect(parsed.mock).toBe(false)
+    expect(first).toMatchObject({ score_type: 'rrf', rank: 1, retrieval_sources: ['clip_text_to_preview', 'e5_text_to_metadata'] })
+    expect(first?.contributions?.map((c) => c.source)).toEqual(['clip_text_to_preview', 'e5_text_to_metadata'])
+    expect(first?.score).toBeCloseTo(2 / 21)
   })
 })
