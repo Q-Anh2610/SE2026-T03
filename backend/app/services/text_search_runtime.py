@@ -1,6 +1,7 @@
 """Bootstrap #65: manifest + encoder pin revision + service #60, không build index."""
 
 import logging
+import json
 
 from app.search.retrieval_timing import timed_adapter_lock
 from threading import RLock
@@ -76,6 +77,14 @@ def build_text_search_service(settings: Settings):
         return build_rrf_service(settings)
     if settings.text_index_manifest is None and settings.text_index_root is None:
         return None
+    if settings.text_index_manifest is not None:
+        try:
+            schema = json.loads(settings.text_index_manifest.read_bytes()).get('schema_version')
+        except (OSError, ValueError, AttributeError):
+            schema = None
+        if schema == 'image-index-manifest-v1':
+            from app.services.clip_source_runtime import build_clip_source_service
+            return build_clip_source_service(settings)
     client = None
     try:
         from app.search.index_manifest import load_index_manifest

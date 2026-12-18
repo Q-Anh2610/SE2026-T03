@@ -67,7 +67,7 @@ def test_runtime_selection_and_errors_before_database():
         schema = client.get('/openapi.json').json()
         assert schema['paths']['/api/v1/search/text']['post']['responses']['200']['content']['application/json']['schema']['$ref'].endswith('RRFTextSearchResponse')
     clip = create_app(Settings(_env_file=None, text_search_source='service')).openapi()
-    assert clip['paths']['/api/v1/search/text']['post']['responses']['200']['content']['application/json']['schema']['$ref'].endswith('LiveTextSearchResponse')
+    assert clip['paths']['/api/v1/search/text']['post']['responses']['200']['content']['application/json']['schema']['$ref'].endswith('CLIPTextSearchResponse')
     assert Settings(_env_file=None).text_search_mode == 'clip'
 
 
