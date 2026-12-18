@@ -34,8 +34,6 @@ EXAMPLE = {
     "query_id": "00000000-0000-4000-8000-000000000065",
     "search_event_id": "00000000-0000-4000-8000-000000000065",
     "query": "wooden chair", "mock": False,
-    "threshold_decision": {"state": "not_applied", "reason": "disabled", "query_language": "und",
-        "policy_version": None, "signal_version": None, "threshold": None, "top1_score": None},
     "versions": {"model_version": "example-clip-revision", "index_version": "example-index",
                  "config_version": "example-top200", "dataset_snapshot": "example-snapshot"},
     "pagination": PAGINATION_EXAMPLE,
@@ -43,6 +41,9 @@ EXAMPLE = {
                  "score": 0.25, "score_type": "cosine", "retrieval_sources": ["clip_text_to_preview"],
                  "explanation": clip_explanation("clip_text_to_preview")}],
 }
+CLIP_EXAMPLE = {**EXAMPLE,
+    "threshold_decision": {"state": "not_applied", "reason": "disabled", "query_language": "und",
+        "policy_version": None, "signal_version": None, "threshold": None, "top1_score": None}}
 router = APIRouter(prefix="/api/v1", responses=ERRORS)
 
 
@@ -81,7 +82,7 @@ def text_session(request: Request, candidates: Annotated[TextSearchCandidates, D
 @router.post("/search/text", response_model=CLIPTextSearchResponse, tags=["search"],
              summary="Tìm kiếm văn bản qua search service",
              description="CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Response luôn có threshold_decision; rejection không khẳng định chắc chắn không tồn tại asset phù hợp. Lỗi dependency giữ 503, không fallback.",
-             responses={200: response_example(EXAMPLE)})
+             responses={200: response_example(CLIP_EXAMPLE)})
 def search_text(
     request: Request,
     value: Annotated[CLIPTextSearchRequest, Depends(clip_text_parameters)],

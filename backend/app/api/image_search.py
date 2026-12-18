@@ -26,7 +26,7 @@ from app.services.search_explanation import clip_explanation
 
 logger = logging.getLogger(__name__)
 IMAGE_EXAMPLE = {
-    **{k: v for k, v in EXAMPLE.items() if k != 'threshold_decision'}, "query": "sha256:" + "0" * 64,
+    **EXAMPLE, "query": "sha256:" + "0" * 64,
     "results": [{
         **EXAMPLE["results"][0], "retrieval_sources": ["clip_image_to_preview"],
         "explanation": clip_explanation("clip_image_to_preview"),
