@@ -298,3 +298,16 @@ không đổi. Đây là kiểm chứng do Codex chạy local, chưa nhận là 
 dùng, CI hoặc approval/merge. Chưa push/PR ở thời điểm ghi.
 Regression backend cuối đạt 1583 tests; file RRF mới nhất đạt 9 tests sau bổ sung
 kiểm shutdown chờ request đang chạy. Không cộng các lượt trùng nhau thành tổng.
+
+## A4 — CLIP threshold API (#221), 18/12/2026
+
+Quỳnh Anh giao Codex triển khai C4 decision vào text CLIP trên nhánh
+`feat/221-clip-query-threshold`, core commit `12c412a`. Bổ sung khai báo ngôn ngữ,
+scope/identity guard, bốn trạng thái, phân trang và provenance event; tái sử dụng
+migration0005, không đổi RRF/image hoặc bật default. Smoke HTTP với CLIP thật
+ghi 9 events và kiểm rollback/503/reference hashes; tests tập trung 78 đạt,
+Frontend contract 156 đạt. [Hồ sơ kiểm chứng](evidence/issue221-clip-threshold-api.md)
+và [bàn giao D3](guides/issue221-clip-threshold-api.md) ghi phạm vi cụ thể.
+Đây là kiểm chứng Codex local, chưa nhận CI/approval/merge hoặc demo người dùng.
+Regression backend cuối đạt 1.623 tests, không skip; nhóm explanation/text/image
+sau sửa fixture example đạt 55 tests. Không cộng các lượt overlapping thành tổng.
