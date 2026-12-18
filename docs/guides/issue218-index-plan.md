@@ -161,15 +161,24 @@ profile đã xong và profile sau lỗi, giữ report partial, không tích đ�
   Module build/audit đã commit `a19a67b`, 118 tests local đạt; review/CI còn riêng.
 - [x] Tests vector/payload/count mismatch, persistence và idempotency bằng fixture
   và replay vectors trên storage kiểm tra riêng; không dùng lại full encoder.
-- [ ] Chốt runner/source SHA, corpus/config external hashes và dependency/cache pins.
-- [ ] Preflight cuối có máy/RAM/disk/cache hashes, guards output/reference và budget.
-- [ ] Chi giao rõ một lượt build/smoke theo kế hoạch đã khóa, trước model load.
+- [x] Lượt đầu khóa source `24f140a`, plan `8924b8ce...`, corpus/config và dependency/cache pins.
+- [x] Preflight lượt đầu đạt, có máy/RAM/disk/cache hashes, guards output/reference và budget.
+- [x] Chi giao lượt đầu; authorization `60e33fad...` được lưu trước model load.
+- [ ] Lượt đầu partial sau1.000 CLIP asset encodes; chuẩn bị recovery plan/source/authorization
+  riêng để dùng lại vectors và chạy phần ngân sách còn lại, chưa có đủ hai indexes/smoke.
 
 Runner có ba bước plan/preflight/run, không suy ra quyền run từ commit/PR.
 Config hiện tại cố ý là `draft_not_authorized`, `run_authorization: null`.
 Plan cuối sẽ ghi source SHA mới, cache/dependency/reference hashes và tài nguyên.
 Trần wall/RSS được kiểm ở checkpoints trước/sau load/encode/search/phase, không
 ngắt một lời gọi đang chạy; vượt trần thì dừng trước lời gọi kế tiếp và ghi partial.
+
+Lượt thực tế và lỗi idempotency được giữ tại [bằng chứng partial/recovery](../evidence/issue218-partial-run-recovery.md).
+Thay so fingerprint RAM bằng so exact persisted sau mỗi lần replay/đóng/mở;
+bản sửa core đạt38 tests trong13.14s. Nhóm tests adoption/recovery/build-audit
+sau sửa đóng gói đạt46 tests trong16.88s; chưa thực thi recovery thật.
+Không encode lại1.000 ảnh CLIP để sửa lỗi audit; ngân sách recovery
+CLIP assets0, E5 passages1.000,7 query encodes và7 searches, trần wall còn3.487s.
 
 Module mới `backend/app/search/snapshot_index.py` load inputs theo external
 config hash, kiểm snapshot/IDs/profile/policy và preview hashes. Helper build

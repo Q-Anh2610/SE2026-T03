@@ -3,6 +3,8 @@
 from contextlib import closing
 from dataclasses import asdict
 import json
+from math import sqrt
+from struct import pack, unpack
 from types import SimpleNamespace
 from uuid import NAMESPACE_URL, uuid5
 
@@ -190,3 +192,18 @@ def test_audit_scrolls_multiple_pages(inputs, tmp_path):
                 return client.scroll(collection, **{**kwargs, "limit": 1})
 
         assert index.audit_index(inputs, "e5", PagedClient()) == manifest["audit"]
+
+
+@pytest.mark.parametrize("profile", ["clip", "e5"])
+def test_nontrivial_float32_vectors_replay_exactly_after_reopen(inputs, tmp_path, profile):
+    """Regression: one-hot vectors masked local cosine add/update rounding."""
+    dimension = index.PROFILES[profile][2]
+    value = unpack("f", pack("f", 1 / sqrt(3)))[0]
+    encoder = FixtureEncoder(profile, bad_vector=[value] * 3 + [0.0] * (dimension - 3))
+    output, encoder, _, _ = build(inputs, tmp_path, profile, encoder)
+    replay = json.loads((output / "idempotency-audit.json").read_bytes())
+    assert replay["policy"] == "replay-closed-reopen-exact-submitted-v2"
+    first, second = replay["observations"]
+    assert first["persisted"] == second["persisted"] == replay["expected_submitted"]
+    assert first["in_memory"] != second["in_memory"]
+    assert len(encoder.calls) == 1 and replay["encoder_calls"] == 0

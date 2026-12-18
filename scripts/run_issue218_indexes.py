@@ -19,6 +19,8 @@ def main(argv=None):
     parser.add_argument("--source-sha")
     parser.add_argument("--cache-root", type=Path)
     parser.add_argument("--run-output", type=Path)
+    parser.add_argument("--reuse-clip-run", type=Path)
+    parser.add_argument("--expected-origin-summary-sha256")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--plan", type=Path)
     parser.add_argument("--expected-plan-sha256")
@@ -33,7 +35,9 @@ def main(argv=None):
                 parser.error("plan requires prepared/config/source/cache/run-output/output")
             output = runner.output_path(ROOT, args.output)
             plan = runner.create_plan(ROOT, args.prepared_root, args.expected_config_sha256,
-                                      args.cache_root, args.run_output, args.source_sha)
+                                      args.cache_root, args.run_output, args.source_sha,
+                                      reuse_clip_run=args.reuse_clip_run,
+                                      expected_origin_summary_sha256=args.expected_origin_summary_sha256)
             runner.index.require(not output.is_relative_to(Path(plan["run_output"])), "plan_output_overlaps_run_output")
             output.parent.mkdir(parents=True, exist_ok=True)
             runner.index.write_json(output, plan)
@@ -53,7 +57,7 @@ def main(argv=None):
         if args.action == "run":
             displayed = {name: report.get(name) for name in ("status", "source_sha", "used", "references_preserved",
                           "sources_preserved", "cache_preserved", "inputs_preserved", "agreement_preserved", "handoff_zip_sha256",
-                          "error_type", "error_code")}
+                          "origin_preserved", "aggregate_used", "model_load_attempts", "error_type", "error_code")}
             displayed["profiles"] = {name: {key: value[key] for key in ("status", "asset_count")}
                                      for name, value in report["profiles"].items()}
             displayed["smoke_observations"] = len(report["smoke"])

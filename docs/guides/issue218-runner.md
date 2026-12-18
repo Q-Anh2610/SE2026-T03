@@ -10,11 +10,15 @@ và `search_by_vector`; không viết lại thuật toán retrieval.
 
 - Inputs `prepared-01` đã kiểm đủ1.000 asset/1.009 checksum từ source `6fad238...`.
 - Module build/audit commit `a19a67b`, trước đó nhóm tests C5/E5/C3 đạt118.
-- Runner mới đang chuẩn bị commit; nhóm runner/build-audit tests đạt
+- Runner đã commit tại `24f140a`; nhóm runner/build-audit tests đạt
   **36 passed in 13.78s** theo output Chi gửi. Lượt đầu có24 passed/12 lỗi setup
-  do thiếu import fixture `package`; đã sửa và chạy lại đúng nhóm. Chưa có plan
-  inventory cuối hoặc lượt model/build/smoke C5 được giao. Không cộng118 tests
-  trước vào36 vì có tests trùng; fixture không thay inference/CI/review.
+  do thiếu import fixture `package`; đã sửa và chạy lại đúng nhóm. Không cộng118
+  tests trước vào36 vì có tests trùng; fixture không thay inference/CI/review.
+- Plan/preflight và giao việc lượt đầu đã có. `build-01` partial sau1.000 CLIP
+  asset encodes, trước E5/smoke, do kiểm idempotency RAM. Bản sửa persisted
+  idempotency đạt38 tests trong13.14s. Luồng dùng lại vectors đã qua nhóm tests
+  recovery/build-audit: **46 passed in16.88s**, chờ commit/source và plan recovery.
+  Xem [bằng chứng partial/recovery](../evidence/issue218-partial-run-recovery.md).
 - [Kế hoạch cấu hình/ngân sách](issue218-index-plan.md) và
   [bằng chứng inputs/tests](../evidence/issue218-input-preparation.md).
 
@@ -131,3 +135,40 @@ nếu có là đầu việc tiếp theo, không bỏ guard C3 để sử dụng 
 Bàn giao cùng snapshot/hashes cho Huyền đối chiếu #201 và Khuê chuẩn bị #205;
 Chi tự đăng Issue/PR và checklist theo bằng chứng. Chưa tự upload/publish artifacts,
 đổi DB/default hoặc nhận CI/approval/merge từ kết quả fixture.
+
+## Recovery từ lượt CLIP partial đã pin
+
+Chỉ áp dụng cho lượt partial chính xác có code `idempotency_changed`, encode đủ
+CLIP asset count, E5/query/smoke đều0 và các preservation flags đạt. Plan nhận
+external SHA của summary, kiểm raw agreement, journals và đủ asset IDs; hash
+toàn bộ origin files/storage ở trạng thái đóng. Nguồn origin phải là thư mục
+con trong `data/processed/issue218/`; output mới không được bao quanh/nằm trong
+origin hoặc inputs. Không sửa receipts/lịch sử của lượt đã dừng.
+
+Sau commit source recovery, mẫu tạo plan riêng (chưa giao mẫu này chạy):
+
+```bash
+backend/.venv/Scripts/python.exe -B scripts/run_issue218_indexes.py plan --prepared-root data/processed/issue218/prepared-01 --expected-config-sha256 a636597433df9bd6350c8e7d3b98030c8f046cf761a0bdf5ff1a02364c44da73 --source-sha RECOVERY_SOURCE_SHA40 --cache-root "C:/Users/lelin/.cache/huggingface/hub" --reuse-clip-run data/processed/issue218/build-01 --expected-origin-summary-sha256 c4cf5434c9d7a7b47087c405680442a63c934e678d1dc6b7428a00b2042f57d8 --run-output data/processed/issue218/recovery-01 --output data/processed/issue218/recovery-plan-01.json
+```
+
+Plan recovery để `clip_asset_images=0`, giữ E5/query budgets chưa dùng và trừ
+ceil(elapsed wall) của lượt cũ khỏi trần3.600 giây. Ngân sách tổng không tăng;
+initial authorization đã tiêu thụ không được dùng làm recovery authorization.
+Authorization mới bind recovery plan hash, scope chính xác:
+`one C5 recovery using existing CLIP vectors, E5 build and seven smoke searches`.
+Chi đã giao tiếp tục hoàn tất C5; mọi lượt thực thi vẫn được ghi đúng scope/
+source/budget cụ thể trước khi đưa lệnh cho Chi tự chạy.
+
+Adoption không có tham số encoder: copy cold CLIP storage, audit đủ IDs/payload/
+dimension/finite/L2, đọc vectors persisted và replay idempotency v2 trên storage
+riêng. Mỗi lần upsert đóng/mở lại rồi so exact với submitted vectors. Không yêu
+cầu fingerprints RAM add(float32)/update(float64) giống nhau, không nới tolerance.
+Target CLIP storage byte-identical với origin sau audit và trước smoke copy.
+CLIP model chỉ nạp sau adoption để chạy3 text+1 image smoke; không encode lại assets.
+
+Manifest mới giữ `provenance.vector_origin` của source/plan/summary/storage cũ,
+bên cạnh source recovery mới. Receipt phân biệt0 encodes/upserts mới,1.000 reused
+vectors và1.000 encode attempts gốc. `origin-evidence/` lưu raw receipts/journals/
+agreement cũ để bên nhận đối chiếu. Summary có `used`, `aggregate_used`,
+`model_load_attempts`, `origin_preserved`. Hash origin được kiểm trước/sau run;
+gói chỉ xuất sau hai profiles và toàn bộ smoke/audits đạt.

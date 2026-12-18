@@ -318,6 +318,15 @@ guards giao việc và ngân sách, smoke trên copies, receipts/đóng gói cù
 [runbook C5](guides/issue218-runner.md). Chi chạy nhóm runner/build-audit:
 **36 passed in 13.78s** sau khi Codex sửa thiếu import fixture `package`
 (lượt đầu24 passed/12 lỗi setup). Không cộng36 với118 do có tests trùng.
-Chưa nạp model, build index, smoke hoặc benchmark; config còn draft và chưa có
-lượt C5 được giao thực thi. Code local/unmerged; chưa ghi nhận CI, approval hoặc
-merge. Không đổi DB/API/UI/default hoặc frozen200.
+Runner commit `24f140a`, plan/preflight và giao việc lượt đầu đã có. Chi chạy
+`build-01`: encode1.000 CLIP assets rồi partial ở kiểm idempotency, E5/smoke0;
+preservation flags đều đạt. Codex sửa false-positive do normalization RAM
+float32/add và float64/update, giữ exact persisted comparisons; Chi chạy nhóm
+runner/build-audit: **38 passed in13.14s**. Luồng adoption/recovery dùng lại vectors
+và ngân sách còn lại đã qua nhóm tests recovery/build-audit: **46 passed in16.88s**,
+sau sửa lỗi lọc summary gốc khỏi ZIP (lượt trước45 passed/1 failed). Chưa chạy
+recovery thật; không cộng các lượt tests trùng. Xem
+[bằng chứng partial/recovery](evidence/issue218-partial-run-recovery.md).
+Chưa có đủ hai index được nghiệm thu hoặc gói bàn giao; chưa benchmark. Code
+local/unmerged; chưa ghi nhận CI, approval hoặc merge C5. Giữ DB/API/UI/default,
+frozen200 và output lượt cũ nguyên trạng. Chờ đủ đầu ra mới soạn bàn giao #205.
