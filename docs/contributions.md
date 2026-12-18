@@ -307,6 +307,12 @@ Lê Thị Linh Chi giao Codex hỗ trợ khối chuẩn bị trên nhánh
 recipe metadata, tạo ready/corpus/UUID mapping/checksums/config dự thảo, fixture
 tests và [kế hoạch C5](guides/issue218-index-plan.md). Chi tự chạy hai file tests
 chuẩn bị/corpus trong Git Bash: **33 passed in 1.49s**, theo output đã gửi.
-Chưa thực thi script trên gói 1.000, nạp model, build index, smoke hoặc benchmark;
-config còn draft và chưa có lượt C5 được giao thực thi. Code local/unmerged;
-chưa ghi nhận CI, approval hoặc merge. Không đổi DB/API/UI/default hoặc frozen200.
+Khối inputs đã commit tại `6fad23868df67ab2988c42c67ea5142bf8578260`; Chi xuất
+`prepared-01` đủ 1.000 asset và kiểm **1.009 checksum, 0 mismatch**. Xem
+[bằng chứng inputs](evidence/issue218-input-preparation.md). Codex bổ sung module
+build/audit C5 riêng và fixtures vectors giả. Chi chạy module mới cùng inputs
+và guards E5/C3 cũ: **118 passed in 138.28s (0:02:18)**. Không cộng lượt33
+trước vào tổng118; đây là local fixtures, không phải inference hoặc CI.
+Chưa nạp model, build index, smoke hoặc benchmark; config còn draft và chưa có
+lượt C5 được giao thực thi. Code local/unmerged; chưa ghi nhận CI, approval hoặc
+merge. Không đổi DB/API/UI/default hoặc frozen200.

@@ -4,7 +4,9 @@
 
 Bản chuẩn bị local trên `feat/218-snapshot1000-index`, xuất phát từ
 `dd9ee916e7f757d076e8d3c741d3776a054ee0af` (merge PR #217).
-SHA này là nguồn bắt đầu rà, chưa phải SHA của code C5 sau commit.
+SHA này là nguồn bắt đầu rà. Khối chuẩn bị inputs đã commit tại
+`6fad23868df67ab2988c42c67ea5142bf8578260`; bộ `prepared-01` đã xuất đủ 1.000
+asset và kiểm 1.009 checksum, không mismatch. Xem [bằng chứng inputs](../evidence/issue218-input-preparation.md).
 Chưa có lượt build/model/smoke C5 được giao. Ngày 18/12/2026, Chi đã chạy
 hai file tests của khối chuẩn bị: **33 passed in 1.49s**, theo output Git Bash
 đã gửi. Đây là kết quả local/fixtures, tách riêng inference, CI/review/merge.
@@ -50,7 +52,7 @@ Chỉ dùng `package-preview-map.csv` với đường dẫn tương đối từ 
 | `CLIPEncoder`, `E5Encoder` | Tái sử dụng đúng revision/preprocessing, tạo một lần mỗi profile; luôn `local_files_only=True`. |
 | `IndexConfig`, `QdrantStore`, `index_vector_name` | Tái sử dụng UUID5, version/payload/named vector, L2/Cosine và upsert. |
 | `IndexManifest` CLIP | Counts không khóa 200; có thể tái sử dụng cho C5 với config/index version mới. Cần kiểm thêm image manifest nếu đóng gói cho image service. |
-| `E5IndexManifest`, corpus loader/builder/auditor #91 | Snapshot, source path, counts, collection và schema đang khóa 200. Cần profile/manifest/auditor C5 riêng; không bỏ pins của #91. |
+| `E5IndexManifest`, corpus loader/builder/auditor #91 | Snapshot, source path, counts, collection và schema đang khóa 200. Đã thêm module `snapshot_index.py` cho C5 riêng, qua fixture tests; không bỏ pins của #91. |
 | Factory C3/frozen loader | Cố ý khóa candidate200. Giữ nguyên, không truyền artifact1000 vào factory hoặc đổi hash để ép nhận. |
 | `prepare_text_search_index.py`, corpus/E5 CLI cũ | Có gọi Git bên trong và tên collection cũ; không chạy các CLI đó cho C5. |
 | `embed_assets` | Có fallback re-encode từng ảnh sau lỗi batch. Runner C5 phải chặn fallback nếu ngân sách retry=0, hoặc có ngân sách mới trước khi chạy. |
@@ -91,6 +93,12 @@ và `CHECKSUMS.sha256`. Corpus JSONL sắp asset_id, keys sort, UTF-8 không BOM
 compact và LF cuối file. Metadata source không thay đổi; corpus không chứa
 prefix, encoder thêm `passage: ` đúng một lần. Có module hashes/recipe hash;
 corpus/ready/config hashes chỉ có sau khi xuất thành công.
+
+Bộ `prepared-01` đã xuất theo source `6fad238...` và qua checksum; không chạy lại
+chỉ vì module build mới được thêm. Config hash đã đọc:
+`a636597433df9bd6350c8e7d3b98030c8f046cf761a0bdf5ff1a02364c44da73`;
+corpus hash `0ce74bd0b75d7b83c8e2206e95d2566dc2eb3bc8b6b29d8bf4a0c7e96c7502da`.
+Đây vẫn là config dự thảo, không là quyền build/model/smoke.
 
 CLI chỉ cho ghi thư mục con mới dưới `data/processed/issue218/`, đã được ignore;
 artifact không vào Git. Không ghi đè/resume output. Nếu lỗi ghi file làm output
@@ -146,17 +154,35 @@ profile đã xong và profile sau lỗi, giữ report partial, không tích đ�
 ## Việc còn thiếu trước khi có thể giao run
 
 - [x] Chi chạy fixture tests: 33 passed in 1.49s (hai file theo lệnh ở trên).
-- [ ] Kiểm diff của khối chuẩn bị trước commit.
-- [ ] Commit code chuẩn bị, lấy SHA40 rồi xuất ready/corpus/config-draft bằng script mới.
-- [ ] Bổ sung runner và C5 E5 manifest/auditor riêng, không đổi frozen profile200.
-- [ ] Tests vector/payload/count mismatch, persistence và idempotency bằng fixture
-  hoặc replay vectors trên storage kiểm tra riêng; không dùng lại full encoder.
+- [x] Kiểm whitespace/stat của khối chuẩn bị trước commit, đúng bốn file.
+- [x] Commit code chuẩn bị, lấy SHA40 rồi xuất ready/corpus/config-draft bằng script mới.
+- [ ] Bổ sung runner; module build/audit C5 riêng đã qua fixtures, chờ commit/review.
+- [x] Tests vector/payload/count mismatch, persistence và idempotency bằng fixture
+  và replay vectors trên storage kiểm tra riêng; không dùng lại full encoder.
 - [ ] Chốt runner/source SHA, corpus/config external hashes và dependency/cache pins.
 - [ ] Preflight cuối có máy/RAM/disk/cache hashes, guards output/reference và budget.
 - [ ] Chi giao rõ một lượt build/smoke theo kế hoạch đã khóa, trước model load.
 
 Việc bổ sung runner là phần code tiếp theo, không suy ra quyền run từ commit/PR.
 Config hiện tại cố ý là `draft_not_authorized`, `run_authorization: null`.
+
+Module mới `backend/app/search/snapshot_index.py` load inputs theo external
+config hash, kiểm snapshot/IDs/profile/policy và preview hashes. Helper build
+nhận encoder đã có cùng callback budget trước mỗi batch, không tự nạp model.
+Gọi encoder trực tiếp từng batch để không kích hoạt fallback của `embed_assets`.
+Vector lỗi hoặc batch lỗi dừng ngay, ghi attempts/failure receipt. Tái sử dụng
+QdrantStore; audit exact submitted vectors sau đóng/mở lại, rồi replay cùng
+vectors hai lần trên storage idempotency riêng. Chỉ sau đó ghi manifest C5 mới.
+Không gọi retrieval hoặc benchmark trong helper. `load_index` yêu cầu hash
+manifest được chốt bên ngoài và bind inputs/config/profile/counts.
+
+Fixture tests module mới ở `backend/tests/unit/test_snapshot_index.py` dùng
+vectors giả và Qdrant local mới, không truy cập reference storage. Chi đã chạy
+file mới cùng `test_issue218_inputs.py`, `test_e5_index.py` và
+`test_frozen_text_search.py`: **118 passed in 138.28s (0:02:18)**. Đây là
+lượt local gồm C5 và guards E5/C3 cũ; không cộng 33 tests trước vào tổng này,
+không thay kết quả inference, smoke hoặc CI. Lệnh và phạm vi được ghi trong
+[bằng chứng](../evidence/issue218-input-preparation.md).
 
 ## Kiểm chứng và bàn giao sau build
 
