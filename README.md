@@ -1,14 +1,29 @@
-# Semantic Search cho thư viện 3D assets
+<div align="center">
 
-Tìm asset 3D bằng **văn bản** hoặc **ảnh**, không cần biết đúng tên file. Đồ án nhóm SE2026-T03.
+<!-- Thay dòng tiêu đề dưới đây bằng banner logo khi nhóm chốt logo. -->
+# Semantic Search 3D
 
-[![CI](https://github.com/Q-Anh2610/SE2026-T03/actions/workflows/ci.yml/badge.svg)](https://github.com/Q-Anh2610/SE2026-T03/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Q-Anh2610/SE2026-T03)](https://github.com/Q-Anh2610/SE2026-T03/releases)
-[![License](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-blue)](#giấy-phép)
+**Tìm asset 3D bằng văn bản hoặc ảnh, không cần biết đúng tên file.**
 
-**Công nghệ:** React + TypeScript + Vite · FastAPI · PostgreSQL · Qdrant · CLIP
+---
+
+[![License](https://img.shields.io/badge/LICENSE-MIT%20%7C%20APACHE--2.0-2e7d32?style=for-the-badge)](#giấy-phép)
+[![Python](https://img.shields.io/badge/PYTHON-3.13-3776ab?style=for-the-badge&logo=python&logoColor=white)](backend/README.md)
+[![Node](https://img.shields.io/badge/NODE-%E2%89%A522.12-5fa04e?style=for-the-badge&logo=nodedotjs&logoColor=white)](frontend/README.md)
+[![React](https://img.shields.io/badge/FRONTEND-REACT%20%2B%20TS-087ea4?style=for-the-badge&logo=react&logoColor=white)](frontend/README.md)
+[![FastAPI](https://img.shields.io/badge/API-FASTAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](backend/README.md)
+[![PostgreSQL](https://img.shields.io/badge/DB-POSTGRESQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](docs/guides/database.md)
+[![Qdrant](https://img.shields.io/badge/VECTOR-QDRANT-dc244c?style=for-the-badge)](docs/model-card.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/Q-Anh2610/SE2026-T03/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Q-Anh2610/SE2026-T03/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Q-Anh2610/SE2026-T03?style=for-the-badge)](https://github.com/Q-Anh2610/SE2026-T03/releases)
+
+[Giới thiệu](#giới-thiệu) · [Tính năng](#tính-năng) · [Cài đặt](#cài-đặt) · [Công việc](#công-việc-của-nhóm) · [Tài liệu](#tài-liệu) · [Đóng góp](#đóng-góp) · [Bảo mật](#bảo-mật)
+
+*Đồ án nhóm SE2026-T03. Mô hình dùng trong dự án thuộc các tác giả gốc: CLIP (OpenAI), SigLIP 2 (Google), E5 (Microsoft); dữ liệu asset từ Objaverse.*
 
 ![Trang chủ tìm kiếm](docs/images/demo-home.webp)
+
+</div>
 
 ## Giới thiệu
 
