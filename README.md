@@ -1,104 +1,184 @@
-# SE2026-T03
+<div align="center">
 
-Semantic Search cho thư viện 3D assets: tìm bằng văn bản/ảnh, sử dụng React + TypeScript, FastAPI, PostgreSQL và Qdrant.
+<img src="docs/images/logo.svg" alt="Logo Connected" width="140">
 
-Bản [v1.0.0](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0) đã phát hành ngày 11/12/2026.
-Xem [release notes và các cập nhật sau phát hành](docs/release/v1.0.0.md),
-[hướng dẫn demo offline trên laptop](docs/guides/offline-demo-v1.md).
-GitHub Release lưu source theo tag, không phải website đã deploy.
+# Connected
 
-## Thành viên nhóm
+**Tìm asset 3D bằng văn bản hoặc ảnh, không cần biết đúng tên file.**
 
-| STT | Họ và tên |
+---
+
+[![License](https://img.shields.io/badge/LICENSE-MIT-2e7d32?style=for-the-badge)](#giấy-phép)
+[![Python](https://img.shields.io/badge/PYTHON-3.13-3776ab?style=for-the-badge&logo=python&logoColor=white)](backend/README.md)
+[![Node](https://img.shields.io/badge/NODE-%E2%89%A522.12-5fa04e?style=for-the-badge&logo=nodedotjs&logoColor=white)](frontend/README.md)
+[![React](https://img.shields.io/badge/FRONTEND-REACT%20%2B%20TS-087ea4?style=for-the-badge&logo=react&logoColor=white)](frontend/README.md)
+[![FastAPI](https://img.shields.io/badge/API-FASTAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](backend/README.md)
+[![PostgreSQL](https://img.shields.io/badge/DB-POSTGRESQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](docs/guides/database.md)
+[![Qdrant](https://img.shields.io/badge/VECTOR-QDRANT-dc244c?style=for-the-badge)](docs/model-card.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/Q-Anh2610/SE2026-T03/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Q-Anh2610/SE2026-T03/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Q-Anh2610/SE2026-T03?style=for-the-badge)](https://github.com/Q-Anh2610/SE2026-T03/releases)
+
+[Giới thiệu](#giới-thiệu) · [Tính năng](#tính-năng) · [Cài đặt](#cài-đặt) · [Công việc](#công-việc-của-nhóm) · [Tài liệu](#tài-liệu) · [Đóng góp](#đóng-góp) · [Bảo mật](#bảo-mật)
+
+*Đồ án nhóm SE2026-T03. Mô hình dùng trong dự án thuộc các tác giả gốc: CLIP (OpenAI), SigLIP 2 (Google), E5 (Microsoft); dữ liệu asset từ Objaverse.*
+
+![Trang chủ tìm kiếm](docs/images/demo-home.webp)
+
+</div>
+
+## Giới thiệu
+
+Thư viện 3D có hàng nghìn asset, nhưng tên file thường không nói lên hình dáng. Dự án cho phép mô tả
+bằng lời ("ghế xanh chân gỗ cho góc đọc sách") hoặc đưa một ảnh tham chiếu, rồi trả về các asset gần
+nhất theo **ảnh xem trước** và metadata. Dữ liệu hiện tại là **200 asset nội thất** lấy từ Objaverse.
+
+![Kết quả tìm kiếm văn bản](docs/images/demo-results.webp)
+
+*Truy vấn `a blue chair with wooden legs for a reading corner`, chạy trên backend CLIP thật.
+Ảnh xem trước thuộc tác giả của từng asset trên Sketchfab, license theo từng asset.*
+
+## Tính năng
+
+- **Tìm bằng văn bản:** mô tả hình dáng, vật liệu hoặc không gian.
+- **Tìm bằng ảnh:** kéo thả, dán (`Ctrl+V`) hoặc chọn ảnh JPEG/PNG, tối đa 5 MiB, mỗi chiều tối đa 4096 px.
+- **Bộ lọc:** danh mục, định dạng, license, số mặt.
+- **Chi tiết asset** kèm nguồn, tác giả, license và mục "Vì sao có kết quả?".
+- **Feedback:** đánh giá *Phù hợp* / *Không phù hợp*, lưu cùng search event và phiên bản cấu hình.
+- **Quản trị:** xem trạng thái job và reindex có kiểm soát (cần khóa quản trị).
+
+![Trang tìm bằng ảnh](docs/images/demo-image-search.webp)
+
+## Cách hoạt động
+
+```mermaid
+flowchart LR
+    UI[Web UI<br/>React] -->|HTTP| API[FastAPI]
+    API --> PG[(PostgreSQL<br/>metadata, event, feedback)]
+    API --> CLIP[CLIP encoder]
+    API -.->|tùy chọn| E5[E5 encoder]
+    CLIP --> QD[(Qdrant<br/>vector)]
+    E5 -.-> QD
+    ING[Ingestion<br/>manifest → chuẩn hóa] --> PG
+    ING --> CLIP
+```
+
+Truy vấn được mã hóa thành vector, so khớp trong Qdrant với bộ lọc metadata, gom theo asset
+và phân trang (tối đa 200 ứng viên). Điểm CLIP là cosine; điểm RRF là tổng `1/(20 + hạng)`
+nên chỉ dùng để xếp hạng, không phải xác suất hay phần trăm.
+
+### Trạng thái tìm kiếm
+
+| Cấu hình | Dùng ở đâu |
 |---|---|
-| 1 | Vũ Nguyễn Quỳnh Anh |
-| 2 | Trịnh Thị Thu Huyền |
-| 3 | Lê Thị Linh Chi |
-| 4 | Nguyễn Văn Duy |
-| 5 | Đoàn Thị Minh Khuê |
+| CLIP `openai/clip-vit-base-patch32` | Mặc định cho HTTP API và giao diện |
+| CLIP + E5 / RRF (k=20) | Bật tùy chọn bằng `APP_TEXT_SEARCH_SOURCE=service` và `APP_TEXT_SEARCH_MODE=rrf` |
+| SigLIP 2 | Thí nghiệm so sánh với CLIP, chưa là mặc định của web |
+
+Đánh giá trên 200 asset, 90 truy vấn (70 văn bản + 20 ảnh). Ở bước so sánh C2, nDCG@10 trung
+bình trên validation là 0,5477 (CLIP) và 0,7152 (SigLIP 2). Chi tiết và giới hạn:
+[Model Card](docs/model-card.md) · [Dataset Card](docs/dataset-card.md).
+
+## Cài đặt
+
+### Chạy nhanh bằng Docker
+
+Cần Git, Docker Engine (Linux containers) và Docker Compose v2 có `up --wait`.
+
+```bash
+cp -n .env.example .env     # rồi đổi POSTGRES_PASSWORD
+docker compose up --build -d --wait --wait-timeout 180
+```
+
+Cổng của giao diện, API, PostgreSQL và Qdrant đặt trong `.env` (`FRONTEND_PORT`, `BACKEND_PORT`,
+`POSTGRES_PORT`, `QDRANT_HTTP_PORT`); API docs ở đường dẫn `/docs` của backend.
+
+> **Lưu ý:** cấu hình mẫu trả **kết quả tìm kiếm và feedback giả lập**, và database mới có thể rỗng.
+> Tìm kiếm thật cần index Qdrant và model cache khớp phiên bản; chúng không nằm trong Git.
+> Xem [hướng dẫn dựng từ máy sạch](docs/guides/docker-clean-setup-w7.md) và
+> [demo offline trên laptop](docs/guides/offline-demo-v1.md).
+
+### Chạy để phát triển
+
+Backend cần Python 3.13, frontend cần Node ≥ 22.12.
+
+```bash
+# Backend
+cd backend
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m uvicorn app.main:app --reload
+
+# Frontend (terminal khác)
+cd frontend
+npm ci
+npm run dev                                              # mặc định dùng mock
+```
+
+Frontend gọi backend thật khi đặt `VITE_SEARCH_MODE=api` và `VITE_API_BASE_URL` trỏ tới backend đang chạy.
+
+```bash
+cd backend && .venv/bin/python -m pytest                 # kiểm thử backend
+cd frontend && npm run lint && npm run typecheck && npm test && npm run build
+```
+
+Trên Windows dùng `.venv\Scripts\python.exe`. Chi tiết:
+[Backend](backend/README.md) · [Frontend](frontend/README.md) · [migration và seed](docs/guides/database.md).
+
+## Công việc của nhóm
+
+Quy trình: nhánh nhiệm vụ → `develop` → `main`. Bản [v1.0.0](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0)
+phát hành ngày 11/12/2026. Tiến độ từng tuần: [weekly-progress](docs/weekly-progress.md) · [đóng góp](docs/contributions.md).
+
+| Thành viên | Phụ trách | Đã làm |
+|---|---|---|
+| Vũ Nguyễn Quỳnh Anh | API, database, nghiệp vụ | Contract OpenAPI, PostgreSQL + Alembic, search event, tích hợp CLIP và RRF vào API, điều phối phát hành |
+| Trịnh Thị Thu Huyền | Ingestion, dữ liệu | Pipeline Objaverse có checksum/retry, snapshot 200 asset, manifest và provenance, nhãn benchmark |
+| Lê Thị Linh Chi | Embedding, retrieval | CLIP + Qdrant, service RRF, so sánh SigLIP 2, Model Card, đánh giá ngưỡng ngoài miền |
+| Nguyễn Văn Duy | Giao diện | Tìm văn bản/ảnh, bộ lọc, chi tiết asset, feedback, trang quản trị, hiển thị điểm RRF |
+| Đoàn Thị Minh Khuê | Evaluation, E2E, CI/Docker | Benchmark 90 truy vấn, CI, Docker stack, E2E, test plan, benchmark ảnh |
+
+Việc đang mở: mở rộng dataset lên 1.000 asset, ngưỡng cho truy vấn ngoài miền, benchmark tiếng Việt
+(tùy chọn). Xem [ROADMAP](ROADMAP.md).
+
+## Giới hạn hiện tại
+
+- Dữ liệu chỉ có 200 asset nội thất; kết quả không suy ra cho miền khác.
+- Chưa có benchmark tiếng Việt, nên chưa tuyên bố chất lượng tiếng Việt.
+- Chưa có SLA hay kiểm thử tải đồng thời. Lỗi 503 ở `qdrant_count` khi tìm bằng ảnh chưa rõ nguyên nhân
+  gốc, xem [known issue](docs/release/issue170-503-known-issue.md).
+- Tìm kiếm dựa trên ảnh xem trước và metadata, không phân tích mesh 3D.
 
 ## Cấu trúc repository
 
-| Đường dẫn | Nội dung | Người chủ trì |
-|---|---|---|
-| `frontend/` | Ứng dụng React + TypeScript | Nguyễn Văn Duy |
-| `backend/` | API, nghiệp vụ, ingestion, embedding và search | Vũ Nguyễn Quỳnh Anh, Trịnh Thị Thu Huyền, Lê Thị Linh Chi |
-| `evaluation/` | Benchmark, cấu hình thí nghiệm và kết quả nhỏ | Đoàn Thị Minh Khuê |
-| `data/` | Manifest, mẫu, nhãn benchmark; dữ liệu lớn chỉ lưu local | Trịnh Thị Thu Huyền, phối hợp Đoàn Thị Minh Khuê cho nhãn |
-| `scripts/` | Công cụ dùng chung; script riêng module đặt cạnh module | Theo module |
-| `docs/` | Yêu cầu, kiến trúc, contract, ADR và đóng góp | Cả nhóm |
-| `.github/` | CI và mẫu Issue/PR | Đoàn Thị Minh Khuê |
-| `.env.example` | Mẫu cấu hình local, chỉ có giá trị giả | Vũ Nguyễn Quỳnh Anh, Đoàn Thị Minh Khuê |
-| `.gitignore` | Loại secret, dữ liệu lớn và file sinh tự động | Đoàn Thị Minh Khuê |
-| `README.md` | Giới thiệu và hướng dẫn chạy | Vũ Nguyễn Quỳnh Anh tổng hợp |
+| Đường dẫn | Nội dung |
+|---|---|
+| `frontend/` | Giao diện web |
+| `backend/` | API, ingestion, embedding, search |
+| `evaluation/` | Benchmark và cấu hình thí nghiệm |
+| `data/` | Manifest, nhãn benchmark; dữ liệu lớn không nằm trong Git |
+| `scripts/` | Công cụ dựng index và kiểm chứng |
+| `docs/` | Yêu cầu, kiến trúc, contract, ADR, hướng dẫn |
 
-Xem [sơ đồ thư mục và ranh giới module](docs/STRUCTURE.md), [kế hoạch](ROADMAP.md) và [hướng dẫn Codex](AGENTS.md).
+Xem [sơ đồ thư mục và ranh giới module](docs/STRUCTURE.md).
 
-Backend FastAPI có assets PostgreSQL, text/image search chọn mock hoặc CLIP service,
-feedback chọn RAM/PostgreSQL, jobs/status và reindex quản trị, cùng logging W6.
-Xem [hướng dẫn cài đặt, chạy và kiểm thử backend](backend/README.md).
-Xem [API contract hiện hành và bảng bốn OpenAPI profiles](docs/contracts/api-v1.md),
-[hướng dẫn chạy/kiểm chứng API W7](docs/guides/api-reproducibility-w7.md).
-`docs/openapi.json` là profile mặc định assets DB + search/feedback mock;
-runtime `/openapi.json` trên origin backend phản ánh cấu hình server đang chạy.
-`docker-compose.yml` khởi chạy frontend, backend, PostgreSQL, Qdrant và migration. Xem
-[hướng dẫn ORM, Alembic và seed](docs/guides/database.md).
-List/detail asset mặc định đọc PostgreSQL (Issues #47/#48); cấu hình mẫu giữ
-search/feedback mock phát triển, chế độ service cần input/index/cache riêng.
-Xem [bàn giao asset API](docs/guides/asset-api.md).
-Đã có các module CLIP batch, Qdrant store và keyword baseline
-của Issue #39; Search API có thể chọn service theo cấu hình/guide tương ứng. Xem
-[hướng dẫn baseline W2](docs/guides/search-baseline-w2.md).
-Xem [hướng dẫn frontend](frontend/README.md) cho giao diện hiện có.
+## Tài liệu
 
-## Dựng toàn bộ stack bằng Docker — W7 / Issue #148
+- [SRS](docs/srs.md) · [API contract](docs/contracts/api-v1.md) · [Release notes v1.0.0](docs/release/v1.0.0.md)
+- [Kế hoạch](ROADMAP.md) · [Quy tắc nhánh và release](docs/BRANCHING.md) · [Hướng dẫn cho AI](AGENTS.md)
 
-Cần Git và Docker Engine đang chạy Linux containers, Docker Compose v2 có
-`up --wait`. Không cần cài Python, Node hoặc PostgreSQL trên máy host để chạy stack.
-Lần build đầu cần mạng và dung lượng cho images/dependencies; không tải model/dataset.
-Lệnh kiểm chứng bên dưới dùng PowerShell 5.1/7; Linux/macOS dùng `pwsh` với script tương tự.
+## Đóng góp
 
-Từ gốc checkout mới, tạo cấu hình nếu chưa có (không ghi đè cấu hình đang dùng):
+Đọc [CONTRIBUTING.md](CONTRIBUTING.md) và [quy tắc ứng xử](CODE_OF_CONDUCT.md). Không push trực tiếp `main`
+hoặc `develop`; mỗi Issue dùng một nhánh ngắn và một PR.
 
-```powershell
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-```
+## Bảo mật
 
-Đổi `POSTGRES_PASSWORD` mẫu trong `.env` thành mật khẩu local riêng. Nếu cổng
-đang bận, đổi `FRONTEND_PORT`, `BACKEND_PORT`, `POSTGRES_PORT`, `QDRANT_HTTP_PORT`.
-Không dùng `DATABASE_URL` trỏ `localhost` khi chạy backend trong container.
+Báo lỗ hổng theo [SECURITY.md](SECURITY.md), không đăng chi tiết công khai.
 
-```powershell
-docker compose -p se2026-t03-w7 -f docker-compose.yml config --quiet
-docker compose -p se2026-t03-w7 -f docker-compose.yml up --build -d --wait --wait-timeout 180
-powershell -NoProfile -File scripts/verify_docker_stack.ps1 -ProjectName se2026-t03-w7
-```
+## Giấy phép
 
-Mở UI tại <http://127.0.0.1:8080>, API docs tại <http://127.0.0.1:8000/docs>.
-Compose chạy PostgreSQL → migration `upgrade head` → backend → frontend;
-Qdrant cần ready trước backend. Migration thành công là container `Exited (0)`,
-bốn dịch vụ còn lại cần `healthy`. Dữ liệu dùng volume riêng theo tên project.
-
-**Mặc định search/feedback vẫn là mock phát triển như cấu hình mẫu**; list/detail
-đọc DB thật và DB mới có thể rỗng. UI production gọi HTTP API qua nginx cùng origin.
-Health/smoke này chỉ nghiệm thu hạ tầng, không chứng minh semantic retrieval,
-E2E #149, benchmark #150 hoặc W7 đã hoàn tất. Không tự seed/đổi index/dữ liệu đã khóa.
-
-Xem [runbook máy sạch, chế độ search thật và cách dừng/dọn an toàn](docs/guides/docker-clean-setup-w7.md).
-Kiểm thử UI/API trên stack thật: [E2E search W7 — #149](docs/guides/e2e-search-w7.md),
-kèm [kết quả local và lỗi còn chờ](docs/evidence/issue149-w7-search-e2e.md).
-Nếu Windows chặn verifier bằng Execution Policy, dùng [cách gọi PowerShell cho riêng tiến trình](docs/guides/docker-clean-setup-w7.md#script-powershell-bị-chặn-trên-windows).
-
-## Quy trình Git
-
-Chuẩn bị tích hợp W7/W8: [bàn giao W7, cách tái lập và checklist phát hành](docs/release/w7-integration-readiness.md),
-[bằng chứng từng lượt kiểm chứng #146](docs/evidence/issue146-integration-readiness.md).
-Đây là trạng thái chuẩn bị; không coi smoke hạ tầng/mock là nghiệm thu E2E,
-benchmark hoặc quyết định phát hành.
-
-Quy trình nhóm 5 thành viên: `nhánh nhiệm vụ → develop → main`.
-
-- [Quy tắc nhánh, PR và release](docs/BRANCHING.md)
-- [Hướng dẫn đóng góp](CONTRIBUTING.md)
-
-Chỉ `main` và `develop` tồn tại lâu dài. Mỗi Issue dùng nhánh ngắn 1–3 ngày.
+- **Mã nguồn:** giấy phép [MIT](LICENSE).
+- **3D assets và ảnh xem trước:** giữ license và tác giả theo từng asset, xem [Dataset Card](docs/dataset-card.md).
+  Giấy phép mã nguồn không áp dụng cho dữ liệu này.
+- **Font** Be Vietnam Pro, Google Sans Flex: [SIL OFL 1.1](frontend/public/fonts/).
+- **Model:** theo điều khoản của từng model, xem [Model Card](docs/model-card.md).
