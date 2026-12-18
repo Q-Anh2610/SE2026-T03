@@ -8,7 +8,7 @@
 
 ---
 
-[![License](https://img.shields.io/badge/LICENSE-MIT%20%7C%20APACHE--2.0-2e7d32?style=for-the-badge)](#giấy-phép)
+[![License](https://img.shields.io/badge/LICENSE-MIT-2e7d32?style=for-the-badge)](#giấy-phép)
 [![Python](https://img.shields.io/badge/PYTHON-3.13-3776ab?style=for-the-badge&logo=python&logoColor=white)](backend/README.md)
 [![Node](https://img.shields.io/badge/NODE-%E2%89%A522.12-5fa04e?style=for-the-badge&logo=nodedotjs&logoColor=white)](frontend/README.md)
 [![React](https://img.shields.io/badge/FRONTEND-REACT%20%2B%20TS-087ea4?style=for-the-badge&logo=react&logoColor=white)](frontend/README.md)
@@ -177,7 +177,7 @@ Báo lỗ hổng theo [SECURITY.md](SECURITY.md), không đăng chi tiết công
 
 ## Giấy phép
 
-- **Mã nguồn:** dùng theo [MIT](LICENSE-MIT) hoặc [Apache-2.0](LICENSE-APACHE), tùy bạn chọn.
+- **Mã nguồn:** giấy phép [MIT](LICENSE).
 - **3D assets và ảnh xem trước:** giữ license và tác giả theo từng asset, xem [Dataset Card](docs/dataset-card.md).
   Giấy phép mã nguồn không áp dụng cho dữ liệu này.
 - **Font** Be Vietnam Pro, Google Sans Flex: [SIL OFL 1.1](frontend/public/fonts/).
