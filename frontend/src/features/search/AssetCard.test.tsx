@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AssetCard } from './AssetCard'
 import { makeResponse, makeRrfResponse } from '../../test/fixtures'
+import rrfBackendExample from '../../test/rrf-backend-example.json'
+import type { SearchResult } from './types'
 
 describe('asset result card', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -62,6 +64,13 @@ describe('asset result card', () => {
     expect(screen.getByText('Văn bản → metadata (E5)')).toBeInTheDocument()
     expect(screen.getByText(/CLIP.*hạng 1/)).toBeInTheDocument()
     expect(screen.getByText(/E5.*hạng 2/)).toBeInTheDocument()
+  })
+
+  it('renders the backend RRF example with both sources at rank 1', () => {
+    render(<ul><AssetCard result={rrfBackendExample.results[0] as unknown as SearchResult} /></ul>)
+    expect(screen.getByText('Điểm RRF')).toBeVisible()
+    expect(screen.getByText(/CLIP.*hạng 1/)).toBeInTheDocument()
+    expect(screen.getByText(/E5.*hạng 1/)).toBeInTheDocument()
   })
 
   it('renders a provided image and an external source link with safe link attributes', () => {
