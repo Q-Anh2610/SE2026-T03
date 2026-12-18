@@ -311,3 +311,15 @@ và [bàn giao D3](guides/issue221-clip-threshold-api.md) ghi phạm vi cụ th�
 Đây là kiểm chứng Codex local, chưa nhận CI/approval/merge hoặc demo người dùng.
 Regression backend cuối đạt 1.623 tests, không skip; nhóm explanation/text/image
 sau sửa fixture example đạt 55 tests. Không cộng các lượt overlapping thành tổng.
+
+## A5 — PostgreSQL/API snapshot 1.000 (#201), 18/12/2026
+
+Quỳnh Anh giao Codex chuẩn bị phần DB/API trước trên nhánh
+`feat/201-snapshot1000-postgres`. Tái sử dụng DatabaseWriter/CLI/migrations/API;
+thêm offline cache guard và verifier pinned package #199. DB test riêng nạp đủ
+1.000 records hai lượt, IDs/metadata/protected fields khớp; HTTP 20 pages/1.000
+detail cùng filters/errors đạt. Tests tập trung 277 đạt, có PostgreSQL guard/
+rollback probes riêng. [Report](evidence/issue201-snapshot1000-db.md) và
+[runbook/bàn giao](guides/issue201-snapshot1000-db.md) dẫn bằng chứng thật và
+reader/tái lập test DB. Chưa push/PR/CI/review/merge; C5 #218 và đối chiếu
+manifest–DB–Qdrant còn chờ, chưa đổi default hoặc nhận benchmark 1.000 đã chạy.
