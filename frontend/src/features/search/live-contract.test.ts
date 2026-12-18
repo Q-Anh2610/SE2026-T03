@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseResponse } from './contract'
-import { makeLiveResponse, makeRequest, makeResponse } from '../../test/fixtures'
+import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse } from '../../test/fixtures'
+import rrfBackendExample from '../../test/rrf-backend-example.json'
+import type { SearchResponse } from './types'
 
 describe('live text search W3 response invariants (#63)', () => {
   it('preserves mock:false, dataset snapshot and IDs from the API', () => {
@@ -17,10 +19,41 @@ describe('live text search W3 response invariants (#63)', () => {
   })
 
   it.each([
-    ['cosine', null], ['cosine', -1.01], ['cosine', 1.01], ['rrf', 0.25], [null, 0.25],
+    ['cosine', null], ['cosine', -1.01], ['cosine', 1.01], ['rrf', 0.25], [null, 0.25], ['mock', 0.25],
   ])('rejects inconsistent score metadata %s, %s', (scoreType, score) => {
     const response = makeLiveResponse()
     Object.assign(response.results[0], { score_type: scoreType, score })
+    expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('accepts RRF results with per-source contributions that sum to the score', () => {
+    const response = makeRrfResponse()
+    expect(parseResponse(response, makeRequest()).results[0]).toMatchObject({ score_type: 'rrf' })
+  })
+
+  it.each([
+    ['no contributions', (r: Record<string, unknown>) => { delete r.contributions }],
+    ['empty contributions', (r: Record<string, unknown>) => { r.contributions = [] }],
+    ['a non-positive score', (r: Record<string, unknown>) => { r.score = 0 }],
+    ['a null score', (r: Record<string, unknown>) => { r.score = null }],
+    ['a score that is not the contribution sum', (r: Record<string, unknown>) => { r.score = 0.5 }],
+    ['a malformed contribution', (r: Record<string, unknown>) => { r.contributions = [{ source: 'clip_text_to_preview', rank: 0, contribution: 0.05 }] }],
+  ])('rejects an RRF result with %s', (_name, mutate) => {
+    const response = makeRrfResponse()
+    mutate(response.results[0] as unknown as Record<string, unknown>)
+    expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('rejects contributions on a result that is not RRF', () => {
+    const response = makeLiveResponse()
+    Object.assign(response.results[0]!, { score_type: 'cosine', score: 0.2, contributions: [{ source: 'clip_text_to_preview', rank: 1, contribution: 0.2 }] })
+    expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('rejects an RRF score in a mock payload', () => {
+    const response = makeResponse()
+    const rrf = makeRrfResponse().results[0]!
+    Object.assign(response.results[0]!, { score_type: rrf.score_type, score: rrf.score, contributions: rrf.contributions })
     expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
   })
 
@@ -76,5 +109,17 @@ describe('live text search W3 response invariants (#63)', () => {
     expect(response.mock).toBe(true)
     expect(response.versions).not.toHaveProperty('dataset_snapshot')
     expect(response.query_id).not.toBe(response.search_event_id)
+  })
+})
+
+describe('RRF payload exported from the A3 backend example (#220)', () => {
+  it('parses the real response shape without changing result order or score', () => {
+    const response = rrfBackendExample as unknown as SearchResponse
+    const parsed = parseResponse(response, makeRequest('wooden chair'))
+    const [first] = parsed.results
+    expect(parsed.mock).toBe(false)
+    expect(first).toMatchObject({ score_type: 'rrf', rank: 1, retrieval_sources: ['clip_text_to_preview', 'e5_text_to_metadata'] })
+    expect(first?.contributions?.map((c) => c.source)).toEqual(['clip_text_to_preview', 'e5_text_to_metadata'])
+    expect(first?.score).toBeCloseTo(2 / 21)
   })
 })

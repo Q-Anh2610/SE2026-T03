@@ -339,3 +339,16 @@ bàn giao #224/#205. Chi đã [công bố gói](https://github.com/Q-Anh2610/SE2
 Codex tải kiểm không đăng nhập qua URL `?download=1`, hashes hai phần/checksum
 và bytes ZIP ghép lại đều khớp bản local. Còn PR vào develop, CI, approval và merge.
 Không benchmark; giữ DB/API/UI/default, frozen200 và output lượt cũ nguyên trạng.
+
+## A4 — CLIP threshold API (#221), 18/12/2026
+
+Quỳnh Anh giao Codex triển khai C4 decision vào text CLIP trên nhánh
+`feat/221-clip-query-threshold`, core commit `12c412a`. Bổ sung khai báo ngôn ngữ,
+scope/identity guard, bốn trạng thái, phân trang và provenance event; tái sử dụng
+migration0005, không đổi RRF/image hoặc bật default. Smoke HTTP với CLIP thật
+ghi 9 events và kiểm rollback/503/reference hashes; tests tập trung 78 đạt,
+Frontend contract 156 đạt. [Hồ sơ kiểm chứng](evidence/issue221-clip-threshold-api.md)
+và [bàn giao D3](guides/issue221-clip-threshold-api.md) ghi phạm vi cụ thể.
+Đây là kiểm chứng Codex local, chưa nhận CI/approval/merge hoặc demo người dùng.
+Regression backend cuối đạt 1.623 tests, không skip; nhóm explanation/text/image
+sau sửa fixture example đạt 55 tests. Không cộng các lượt overlapping thành tổng.

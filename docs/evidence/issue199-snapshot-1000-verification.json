@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "count": 1000,
+  "schema_valid": 1000,
+  "schema_invalid": 0,
+  "unique_ids": 1000,
+  "unique_source_pairs": 1000,
+  "baseline_retained": 354,
+  "new_selected": 646,
+  "exclusions": 6,
+  "preview_hash_verify_decode_passed": 1000,
+  "two_builds_equal_by_bytes": true,
+  "input_order_independent": true,
+  "no_bom": true,
+  "lf_only": true,
+  "assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+  "license_counts": {
+    "by": 850,
+    "by-nc": 114,
+    "by-sa": 22,
+    "by-nc-sa": 12,
+    "cc0": 2
+  },
+  "reviewer": "AI assistant",
+  "formal_acceptance_claimed": false
+}

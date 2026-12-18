@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     asset_list_source: Literal["database", "fixture"] = "database"
     text_search_source: Literal["mock", "service"] = "mock"
     text_search_mode: Literal["clip", "rrf"] = "clip"
+    text_threshold_enabled: bool = False
     text_rrf_repo_root: Path = Path(__file__).resolve().parents[3]
     text_rrf_frozen_config: Path = Path(__file__).resolve().parents[3] / "evaluation/configs/issue114-w6-retrieval.frozen.json"
     text_rrf_clip_storage: Path | None = None
