@@ -1,0 +1,162 @@
+{
+  "status": "passed",
+  "snapshot": "home-interior-1000-v1",
+  "assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+  "record_count": 1000,
+  "coverage": {
+    "asset_id": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "source": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "source_id": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "source_url": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "author": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "license": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "name": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "description": {
+      "present": 727,
+      "missing": 0,
+      "null": 0,
+      "empty": 273
+    },
+    "tags": {
+      "present": 793,
+      "missing": 0,
+      "null": 0,
+      "empty": 207
+    },
+    "category": {
+      "present": 828,
+      "missing": 0,
+      "null": 172,
+      "empty": 0
+    },
+    "thumbnail_path": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "model_path": {
+      "present": 0,
+      "missing": 0,
+      "null": 1000,
+      "empty": 0
+    },
+    "formats": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "face_count": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "checksum": {
+      "present": 0,
+      "missing": 0,
+      "null": 1000,
+      "empty": 0
+    },
+    "ingestion_status": {
+      "present": 1000,
+      "missing": 0,
+      "null": 0,
+      "empty": 0
+    },
+    "model_version": {
+      "present": 0,
+      "missing": 0,
+      "null": 1000,
+      "empty": 0
+    },
+    "index_version": {
+      "present": 0,
+      "missing": 0,
+      "null": 1000,
+      "empty": 0
+    }
+  },
+  "source_category_distribution": [
+    {
+      "category": "furniture-home",
+      "count": 491
+    },
+    {
+      "category": "architecture",
+      "count": 141
+    },
+    {
+      "category": "electronics-gadgets",
+      "count": 64
+    },
+    {
+      "category": "art-abstract",
+      "count": 42
+    },
+    {
+      "category": "food-drink",
+      "count": 33
+    },
+    {
+      "category": "cultural-heritage-history",
+      "count": 25
+    },
+    {
+      "category": "fashion-style",
+      "count": 23
+    },
+    {
+      "category": "animals-pets",
+      "count": 7
+    },
+    {
+      "category": "cars-vehicles",
+      "count": 1
+    },
+    {
+      "category": "characters-creatures",
+      "count": 1
+    }
+  ],
+  "source_category_distinct_nonempty": 10,
+  "source_category_without_value": 172,
+  "metadata_modified": false,
+  "reviewer": "AI assistant"
+}
