@@ -1,0 +1,306 @@
+[
+  {
+    "case_id": "chair",
+    "filters": {},
+    "hits": [
+      {
+        "asset_id": "objaverse_0102b2c1449f448687d62ea66ae2a26a",
+        "score": 0.35550528532248604
+      },
+      {
+        "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+        "score": 0.33530337780694486
+      },
+      {
+        "asset_id": "objaverse_a200d122239246c5a07724655a2f56f8",
+        "score": 0.3328223441349879
+      },
+      {
+        "asset_id": "objaverse_a562af9c76a346faaad36773554c4c28",
+        "score": 0.3314341779882122
+      },
+      {
+        "asset_id": "objaverse_db2de67e20b24c9096b6317e8db22cb0",
+        "score": 0.33121692459073016
+      },
+      {
+        "asset_id": "objaverse_2576ab8b5b8740218326176e8f69accd",
+        "score": 0.3307548768508761
+      },
+      {
+        "asset_id": "objaverse_039c6026571943d6ac45c6816bcc7ff1",
+        "score": 0.32896099340588913
+      },
+      {
+        "asset_id": "objaverse_2b42fe50f3ae45a78020ea341e4a20d0",
+        "score": 0.32701203128252776
+      },
+      {
+        "asset_id": "objaverse_ab65da1fdec04cfcb583391ae883f6b0",
+        "score": 0.3268390893424095
+      },
+      {
+        "asset_id": "objaverse_0297ffd148ff48c1b02d32457be0387d",
+        "score": 0.3243283821774719
+      }
+    ],
+    "profile": "clip",
+    "status": "success",
+    "versions": {
+      "config_version": "clip-text-exact-all-filtered-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-clip-v1",
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  },
+  {
+    "case_id": "lamp-filter",
+    "filters": {
+      "category": "furniture-home"
+    },
+    "hits": [
+      {
+        "asset_id": "objaverse_70e364b143a24d4eaf85689be03e1898",
+        "score": 0.33584211625162536
+      },
+      {
+        "asset_id": "objaverse_990a9903baf8477d9585b229111374cd",
+        "score": 0.3333557570458586
+      },
+      {
+        "asset_id": "objaverse_ffeaa43628bd4d30a6a0d24053556531",
+        "score": 0.3164060722615578
+      },
+      {
+        "asset_id": "objaverse_3ed9dec629424be08e3fb3fe9ba91a89",
+        "score": 0.31351329639400816
+      },
+      {
+        "asset_id": "objaverse_e816f01aa14b4af99a582b4d6a8cbdd0",
+        "score": 0.30920943740273554
+      },
+      {
+        "asset_id": "objaverse_8162e965fab44025acd1115019628652",
+        "score": 0.30882993202000336
+      },
+      {
+        "asset_id": "objaverse_4adc793119754406aa3bcd790782cd4c",
+        "score": 0.30858458072462197
+      },
+      {
+        "asset_id": "objaverse_65350c71fd4b413897c827501afa76b1",
+        "score": 0.30645686753720947
+      },
+      {
+        "asset_id": "objaverse_a17de7c0e2ae4296b330c21e948c3800",
+        "score": 0.3050185678907892
+      },
+      {
+        "asset_id": "objaverse_16c85e84b509435fb5c0880537267a0b",
+        "score": 0.3044537834131321
+      }
+    ],
+    "profile": "clip",
+    "status": "success",
+    "versions": {
+      "config_version": "clip-text-exact-all-filtered-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-clip-v1",
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  },
+  {
+    "case_id": "empty-filter",
+    "filters": {
+      "category": "__c5_no_match__"
+    },
+    "hits": [],
+    "profile": "clip",
+    "status": "valid_empty",
+    "versions": {
+      "config_version": "clip-text-exact-all-filtered-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-clip-v1",
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  },
+  {
+    "case_id": "image-first-candidate",
+    "filters": {},
+    "hits": [
+      {
+        "asset_id": "objaverse_0002e50309b44e409c96f440202d90b3",
+        "score": 0.9999999999999971
+      },
+      {
+        "asset_id": "objaverse_cb9799a43d454f449af2390231783465",
+        "score": 0.8678341115743231
+      },
+      {
+        "asset_id": "objaverse_70e364b143a24d4eaf85689be03e1898",
+        "score": 0.860088360233846
+      },
+      {
+        "asset_id": "objaverse_c02bd5c41c924a89a3ead094d0a990b8",
+        "score": 0.8580787600123534
+      },
+      {
+        "asset_id": "objaverse_fed9eb3c1dd74e839056f29ec4667e52",
+        "score": 0.8574363613524034
+      },
+      {
+        "asset_id": "objaverse_02c4ee90724144fba9cb896602318f2d",
+        "score": 0.8448275549485974
+      },
+      {
+        "asset_id": "objaverse_d3dab13c7559402a82e0019fb347fbb3",
+        "score": 0.8380036941125535
+      },
+      {
+        "asset_id": "objaverse_990a9903baf8477d9585b229111374cd",
+        "score": 0.837406768639044
+      },
+      {
+        "asset_id": "objaverse_0256779d7f5d4aeaadc15f89ab24fb0a",
+        "score": 0.8353630333452456
+      },
+      {
+        "asset_id": "objaverse_61a994793a1f47d39e3d6501ace5fdcf",
+        "score": 0.8319574206167902
+      }
+    ],
+    "profile": "clip",
+    "status": "success",
+    "versions": {
+      "config_version": "image-exact-all-filtered-rgb-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-clip-v1",
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  },
+  {
+    "case_id": "chair",
+    "filters": {},
+    "hits": [
+      {
+        "asset_id": "objaverse_9886cfd1558c4c789eee16a44121d68b",
+        "score": 0.8946631854194576
+      },
+      {
+        "asset_id": "objaverse_7b7a77cb9f734cd984b219e70d812e47",
+        "score": 0.8835474104663841
+      },
+      {
+        "asset_id": "objaverse_b07d263a7ab942e6935e77cd75bf1194",
+        "score": 0.8798962517736053
+      },
+      {
+        "asset_id": "objaverse_0628b3ca2be14ddcbccb237bc969e67e",
+        "score": 0.879000845552698
+      },
+      {
+        "asset_id": "objaverse_a562af9c76a346faaad36773554c4c28",
+        "score": 0.8717350657345557
+      },
+      {
+        "asset_id": "objaverse_bde4cde7c6474e9e9e27fed55671478c",
+        "score": 0.870592296721955
+      },
+      {
+        "asset_id": "objaverse_e092f97f52ce4267b67b80097e6218c2",
+        "score": 0.8703629187085969
+      },
+      {
+        "asset_id": "objaverse_b6078349c10c49518a608697b3e039f1",
+        "score": 0.86361816708086
+      },
+      {
+        "asset_id": "objaverse_a028928b36a449248464bbe50f4dc62b",
+        "score": 0.859857403518795
+      },
+      {
+        "asset_id": "objaverse_c16c4162368b4bacafcd0487c6f7de2a",
+        "score": 0.8598221977757143
+      }
+    ],
+    "profile": "e5",
+    "status": "success",
+    "versions": {
+      "config_version": "issue218-e5-exact-all-filtered-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-e5-v1",
+      "model_version": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    }
+  },
+  {
+    "case_id": "lamp-filter",
+    "filters": {
+      "category": "furniture-home"
+    },
+    "hits": [
+      {
+        "asset_id": "objaverse_8162e965fab44025acd1115019628652",
+        "score": 0.8978761596826108
+      },
+      {
+        "asset_id": "objaverse_92bb160b69bb47f2a24e9a265c3b9a66",
+        "score": 0.8541189099781943
+      },
+      {
+        "asset_id": "objaverse_a759f6f592084e04be62a57d578b6cb6",
+        "score": 0.8502504680669379
+      },
+      {
+        "asset_id": "objaverse_ffeaa43628bd4d30a6a0d24053556531",
+        "score": 0.8473024491654587
+      },
+      {
+        "asset_id": "objaverse_ce237530639441e28869b44297587e5a",
+        "score": 0.8456619877240471
+      },
+      {
+        "asset_id": "objaverse_8f5ddca7167e4c0e8a2cc552a855737a",
+        "score": 0.8448825542812779
+      },
+      {
+        "asset_id": "objaverse_557b41fcddb34840849fc067551a8c09",
+        "score": 0.8378361380310988
+      },
+      {
+        "asset_id": "objaverse_31035435a88940f3bf2884a06732b66b",
+        "score": 0.8374564677468243
+      },
+      {
+        "asset_id": "objaverse_b4c56d782b8b4ed7963793253a584185",
+        "score": 0.8374528395331596
+      },
+      {
+        "asset_id": "objaverse_8502ef845bbd40b899c1cd968483caba",
+        "score": 0.8351815476413358
+      }
+    ],
+    "profile": "e5",
+    "status": "success",
+    "versions": {
+      "config_version": "issue218-e5-exact-all-filtered-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-e5-v1",
+      "model_version": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    }
+  },
+  {
+    "case_id": "empty-filter",
+    "filters": {
+      "category": "__c5_no_match__"
+    },
+    "hits": [],
+    "profile": "e5",
+    "status": "valid_empty",
+    "versions": {
+      "config_version": "issue218-e5-exact-all-filtered-v1-k10",
+      "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "index_version": "issue218-home-interior-1000-v1-e5-v1",
+      "model_version": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    }
+  }
+]
