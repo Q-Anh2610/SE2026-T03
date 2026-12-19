@@ -1,0 +1,384 @@
+{
+  "artifact": {
+    "bytes": 33546883,
+    "checksums_verified": 2045,
+    "download_url": null,
+    "entries": 2046,
+    "filename": "issue218-home-interior-1000-v1-indexes.zip",
+    "publication_comment_url": "https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658",
+    "publication_status": "published_downloads_verified",
+    "sha256": "a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca",
+    "transport": {
+      "checksums_download_url": "https://github.com/user-attachments/files/36556176/issue218-transport-checksums.txt",
+      "format": "two ordered gzip streams over byte ranges of the original sealed ZIP",
+      "parts": [
+        {
+          "bytes": 16989125,
+          "download_url": "https://github.com/user-attachments/files/36556109/issue218-home-interior-1000-v1-indexes.zip.part01.gz",
+          "filename": "issue218-home-interior-1000-v1-indexes.zip.part01.gz",
+          "sha256": "f23ef4b09ee95542f67dd359cf5877b05c8abaf400c76a5a6cb0ba3aa5771ce8",
+          "uncompressed_bytes": 17000000
+        },
+        {
+          "bytes": 16380231,
+          "download_url": "https://github.com/user-attachments/files/36556142/issue218-home-interior-1000-v1-indexes.zip.part02.gz",
+          "filename": "issue218-home-interior-1000-v1-indexes.zip.part02.gz",
+          "sha256": "a53d1f6695c78f73199bec65263d0c1012d719c29cb453ea377eea554f1d6971",
+          "uncompressed_bytes": 16546883
+        }
+      ],
+      "reassemble_command": "gzip -dc issue218-home-interior-1000-v1-indexes.zip.part01.gz issue218-home-interior-1000-v1-indexes.zip.part02.gz > issue218-home-interior-1000-v1-indexes.zip",
+      "reassembled_zip_bytes": 33546883,
+      "reassembled_zip_sha256": "a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca",
+      "remote_download_check": {
+        "all_part_sha256_matched": true,
+        "authentication": "none",
+        "checksum_file_byte_identical": true,
+        "download_url_suffix_used": "?download=1",
+        "note": "Bare attachment URLs returned HTTP 404; explicit download URLs with no-cache headers succeeded after comment publication.",
+        "publication_comment_url": "https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658",
+        "reassembled_zip_byte_identical": true,
+        "remote_bytes_verified": true,
+        "status": "passed",
+        "verified_at_utc": "2026-12-18T16:01:13.238232+00:00"
+      },
+      "roundtrip_verified": true
+    }
+  },
+  "authorization_sha256": "7b1c783d772d684756d00ed53b5150e055abbca3c48b4405dfda2c59268a4a7c",
+  "clip_encode_source_sha": "24f140ae23a7da72f96f78557229c1b330884a7c",
+  "execution": {
+    "aggregate_used": {
+      "clip_asset_images": 1000,
+      "clip_image_smoke_encodes": 1,
+      "clip_text_smoke_encodes": 3,
+      "e5_asset_passages": 1000,
+      "e5_text_smoke_encodes": 3,
+      "smoke_search_attempts": 7
+    },
+    "device": "cpu",
+    "environment": {
+      "cpu_count": 8,
+      "machine": "AMD64",
+      "os": "Windows",
+      "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+      "release": "11"
+    },
+    "origin_elapsed_seconds": 112.562831,
+    "origin_error_code": "idempotency_changed",
+    "origin_peak_rss_bytes": 977076224,
+    "origin_status": "partial",
+    "origin_used": {
+      "clip_asset_images": 1000,
+      "clip_image_smoke_encodes": 0,
+      "clip_text_smoke_encodes": 0,
+      "e5_asset_passages": 0,
+      "e5_text_smoke_encodes": 0,
+      "smoke_search_attempts": 0
+    },
+    "packages": {
+      "huggingface-hub": "0.36.2",
+      "numpy": "2.5.4",
+      "pillow": "13.0.0",
+      "portalocker": "3.2.0",
+      "pydantic": "2.14.1",
+      "qdrant-client": "1.15.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.8.0",
+      "transformers": "4.57.1"
+    },
+    "recovery_elapsed_seconds": 130.221421,
+    "recovery_model_load_attempts": {
+      "clip": 1,
+      "e5": 1
+    },
+    "recovery_peak_rss_bytes": 1131577344,
+    "recovery_status": "complete",
+    "recovery_used": {
+      "clip_asset_images": 0,
+      "clip_image_smoke_encodes": 1,
+      "clip_text_smoke_encodes": 3,
+      "e5_asset_passages": 1000,
+      "e5_text_smoke_encodes": 3,
+      "smoke_search_attempts": 7
+    },
+    "seed": 0,
+    "torch_interop_threads": 4,
+    "torch_threads": 4,
+    "total_execution_seconds_before_packaging": 242.784252
+  },
+  "input_preparation_source_sha": "6fad23868df67ab2988c42c67ea5142bf8578260",
+  "input_sha256": {
+    "candidate-ids.txt": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+    "corpus-manifest.json": "91ec7eda4671311a6d136597728ae44f8edd664c98dda13acd593c2e44a13bd9",
+    "corpus.jsonl": "0ce74bd0b75d7b83c8e2206e95d2566dc2eb3bc8b6b29d8bf4a0c7e96c7502da",
+    "package-preview-map.csv": "b3dfaea8511571eb224eaad16fe3df6a7912d1180c1e1c359f54df9f4d3bed76",
+    "point-id-map.json": "d3db6f4cf658e16a627ff4e290c8bd1754b90c801a4d47cf4d31e49f98294734",
+    "ready.json": "8c5fae925abc94408018e13b7189082a5acf00c16b1bcd26a212e70be7b0fb3d",
+    "snapshot-manifest.json": "84af77fa69da651c516df0d5e66d3cb6fd9ce02882ebd7f9f038838533105547",
+    "source.json": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73"
+  },
+  "integration": {
+    "api_ui_default_changed": false,
+    "c5_ci_verified": false,
+    "c5_pr_merged": false,
+    "db_loaded_by_c5": false,
+    "member_approval_verified": false,
+    "quality_benchmark_executed": false,
+    "reconciliation_completed": false
+  },
+  "origin_summary_sha256": "c4cf5434c9d7a7b47087c405680442a63c934e678d1dc6b7428a00b2042f57d8",
+  "plan_sha256": "1b4d320e19be8ffabf480ab48ae6a66f704b936e6d6428950454a38ddca27ed7",
+  "prepared_config_sha256": "a636597433df9bd6350c8e7d3b98030c8f046cf761a0bdf5ff1a02364c44da73",
+  "preservation": {
+    "agreement_preserved": true,
+    "cache_preserved": true,
+    "inputs_preserved": true,
+    "origin_preserved": true,
+    "references_preserved": true,
+    "sources_preserved": true
+  },
+  "profiles": {
+    "clip": {
+      "asset_count": 1000,
+      "audit": {
+        "asset_count": 1000,
+        "point_count": 1000,
+        "point_payload_vector_sha256": "b350a3420570d41e51340efe858d543f4c2decbaa4d6a988ed9d6410a510c4c5"
+      },
+      "build_receipt": {
+        "asset_encode_attempts": 0,
+        "encoded": 0,
+        "failures": [],
+        "mode": "reused_persisted_vectors",
+        "origin_asset_encode_attempts": 1000,
+        "point_count": 1000,
+        "profile": "clip",
+        "retries": 0,
+        "reused_vectors": 1000,
+        "scope": "CLIP adoption-audit-idempotency; no encoder or retrieval calls",
+        "status": "passed",
+        "upserted_this_run": 0
+      },
+      "collection": "issue218_home_interior_1000_clip_v1",
+      "idempotency": {
+        "asset_count": 1000,
+        "encoder_calls": 0,
+        "point_count": 1000,
+        "policy": "replay-closed-reopen-exact-submitted-v2",
+        "status": "passed",
+        "upserts": 2
+      },
+      "idempotency_audit_sha256": "a24d4b092de076c1fc9588793e325f246bfdc2caa582372c7ad2ec0537b4798e",
+      "index_config": {
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "dimension": 512,
+        "index_version": "issue218-home-interior-1000-v1-clip-v1",
+        "model_id": "openai/clip-vit-base-patch32",
+        "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "preprocessing_version": "clip-slow-processor-rgb-l2-v1"
+      },
+      "input_sha256": {
+        "candidate-ids.txt": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+        "corpus-manifest.json": "91ec7eda4671311a6d136597728ae44f8edd664c98dda13acd593c2e44a13bd9",
+        "corpus.jsonl": "0ce74bd0b75d7b83c8e2206e95d2566dc2eb3bc8b6b29d8bf4a0c7e96c7502da",
+        "package-preview-map.csv": "b3dfaea8511571eb224eaad16fe3df6a7912d1180c1e1c359f54df9f4d3bed76",
+        "point-id-map.json": "d3db6f4cf658e16a627ff4e290c8bd1754b90c801a4d47cf4d31e49f98294734",
+        "ready.json": "8c5fae925abc94408018e13b7189082a5acf00c16b1bcd26a212e70be7b0fb3d",
+        "snapshot-manifest.json": "84af77fa69da651c516df0d5e66d3cb6fd9ce02882ebd7f9f038838533105547",
+        "source.json": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73"
+      },
+      "manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd",
+      "persistence_audit_sha256": "6eb53fbe509be2e748ec1c358eab136035f23a120659475964e2a3ba4a0c3200",
+      "point_count": 1000,
+      "source_sha": "b1c349b9f66b35cb5002e7dcddb53d26694a5685",
+      "storage_sha256": {
+        "collection/issue218_home_interior_1000_clip_v1/storage.sqlite": "176a84009369ef2024db469d25cd7e881ec5d5d1d2d8e72f0d05ce7cf4962cb7",
+        "meta.json": "f00d74799f1da54af876249f575b8818ce21d4f7eefb080bbc3fb454a2950139"
+      },
+      "vector_name": "clip_6f3a271647617274",
+      "vector_origin": {
+        "clip_storage_sha256": {
+          "collection/issue218_home_interior_1000_clip_v1/storage.sqlite": "176a84009369ef2024db469d25cd7e881ec5d5d1d2d8e72f0d05ce7cf4962cb7",
+          "meta.json": "f00d74799f1da54af876249f575b8818ce21d4f7eefb080bbc3fb454a2950139"
+        },
+        "plan_sha256": "8924b8ce070d7e4bdbd603c077625c8670383e96d4ee08c012e372e951975350",
+        "policy": "reuse-verified-persisted-clip-no-reencode-v1",
+        "run_summary_sha256": "c4cf5434c9d7a7b47087c405680442a63c934e678d1dc6b7428a00b2042f57d8",
+        "source_sha": "24f140ae23a7da72f96f78557229c1b330884a7c"
+      }
+    },
+    "e5": {
+      "asset_count": 1000,
+      "audit": {
+        "asset_count": 1000,
+        "point_count": 1000,
+        "point_payload_vector_sha256": "f2ec4f4e11ba91cfc6208388ab529b11076bebf1e82e3877e589e48ba1069ed8"
+      },
+      "build_receipt": {
+        "asset_encode_attempts": 1000,
+        "encoded": 1000,
+        "failures": [],
+        "finished_at_utc": "2026-12-18T15:32:18.557130+00:00",
+        "profile": "e5",
+        "retries": 0,
+        "scope": "index-build-persistence-idempotency; no retrieval smoke or benchmark",
+        "started_at_utc": "2026-12-18T15:30:58.114610+00:00",
+        "status": "passed",
+        "upserted": 1000
+      },
+      "collection": "issue218_home_interior_1000_e5_v1",
+      "idempotency": {
+        "asset_count": 1000,
+        "encoder_calls": 0,
+        "point_count": 1000,
+        "policy": "replay-closed-reopen-exact-submitted-v2",
+        "status": "passed",
+        "upserts": 2
+      },
+      "idempotency_audit_sha256": "bf423c2c0cb91ef26ec5338d89c28819a1da7a544a4521972ab0e7f80dad43aa",
+      "index_config": {
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "dimension": 384,
+        "index_version": "issue218-home-interior-1000-v1-e5-v1",
+        "model_id": "intfloat/multilingual-e5-small",
+        "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "preprocessing_version": "e5-fast-right-truncate512-mask-mean-fp32-l2-v1"
+      },
+      "input_sha256": {
+        "candidate-ids.txt": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+        "corpus-manifest.json": "91ec7eda4671311a6d136597728ae44f8edd664c98dda13acd593c2e44a13bd9",
+        "corpus.jsonl": "0ce74bd0b75d7b83c8e2206e95d2566dc2eb3bc8b6b29d8bf4a0c7e96c7502da",
+        "package-preview-map.csv": "b3dfaea8511571eb224eaad16fe3df6a7912d1180c1e1c359f54df9f4d3bed76",
+        "point-id-map.json": "d3db6f4cf658e16a627ff4e290c8bd1754b90c801a4d47cf4d31e49f98294734",
+        "ready.json": "8c5fae925abc94408018e13b7189082a5acf00c16b1bcd26a212e70be7b0fb3d",
+        "snapshot-manifest.json": "84af77fa69da651c516df0d5e66d3cb6fd9ce02882ebd7f9f038838533105547",
+        "source.json": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73"
+      },
+      "manifest_sha256": "1d61cdb9f0333b6ea895ed57ed6e80ff20f8cb96d3d774e2957ace0e44fcaca5",
+      "persistence_audit_sha256": "c8a4ce41e055bfa4b7f4338fa415d661cebda807b703af40d4b9b3f87f775a90",
+      "point_count": 1000,
+      "source_sha": "b1c349b9f66b35cb5002e7dcddb53d26694a5685",
+      "storage_sha256": {
+        "collection/issue218_home_interior_1000_e5_v1/storage.sqlite": "00e376ff81f7c407a0fdf5dfab6970ae9840b7196e3496d971480a6831bf10cd",
+        "meta.json": "ce2c3bf7e226f9224eb8fe9cc813d01c9bca933fe8e05ec5c2fd56536f9ef8ff"
+      },
+      "vector_name": "e5_5eff72d6a9d2bbb5",
+      "vector_origin": null
+    }
+  },
+  "raw_summary_sha256": "14081ae25503be946a6c8d3f719d97b46a00d21c7470a0f096e7ef3424c09c27",
+  "schema_version": "issue218-index-build-evidence-v1",
+  "scope": "CLIP/E5 candidate1000 index build, recovery, integrity, idempotency and operational smoke; not DB reconciliation/quality benchmark/API activation",
+  "smoke": [
+    {
+      "case_id": "chair",
+      "filters": {},
+      "hit_count": 10,
+      "profile": "clip",
+      "status": "success",
+      "versions": {
+        "config_version": "clip-text-exact-all-filtered-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-clip-v1",
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+      }
+    },
+    {
+      "case_id": "lamp-filter",
+      "filters": {
+        "category": "furniture-home"
+      },
+      "hit_count": 10,
+      "profile": "clip",
+      "status": "success",
+      "versions": {
+        "config_version": "clip-text-exact-all-filtered-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-clip-v1",
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+      }
+    },
+    {
+      "case_id": "empty-filter",
+      "filters": {
+        "category": "__c5_no_match__"
+      },
+      "hit_count": 0,
+      "profile": "clip",
+      "status": "valid_empty",
+      "versions": {
+        "config_version": "clip-text-exact-all-filtered-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-clip-v1",
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+      }
+    },
+    {
+      "case_id": "image-first-candidate",
+      "filters": {},
+      "hit_count": 10,
+      "profile": "clip",
+      "status": "success",
+      "versions": {
+        "config_version": "image-exact-all-filtered-rgb-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-clip-v1",
+        "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+      }
+    },
+    {
+      "case_id": "chair",
+      "filters": {},
+      "hit_count": 10,
+      "profile": "e5",
+      "status": "success",
+      "versions": {
+        "config_version": "issue218-e5-exact-all-filtered-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-e5-v1",
+        "model_version": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      }
+    },
+    {
+      "case_id": "lamp-filter",
+      "filters": {
+        "category": "furniture-home"
+      },
+      "hit_count": 10,
+      "profile": "e5",
+      "status": "success",
+      "versions": {
+        "config_version": "issue218-e5-exact-all-filtered-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-e5-v1",
+        "model_version": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      }
+    },
+    {
+      "case_id": "empty-filter",
+      "filters": {
+        "category": "__c5_no_match__"
+      },
+      "hit_count": 0,
+      "profile": "e5",
+      "status": "valid_empty",
+      "versions": {
+        "config_version": "issue218-e5-exact-all-filtered-v1-k10",
+        "dataset_snapshot": "home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+        "index_version": "issue218-home-interior-1000-v1-e5-v1",
+        "model_version": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      }
+    }
+  ],
+  "snapshot": "home-interior-1000-v1",
+  "source_sha": "b1c349b9f66b35cb5002e7dcddb53d26694a5685",
+  "status": "index_stage_complete",
+  "tests": {
+    "latest_command": "backend/.venv/Scripts/python.exe -B -m pytest -q backend/tests/unit/test_snapshot_run.py backend/tests/unit/test_snapshot_index.py",
+    "latest_result": "46 passed in 16.88s",
+    "scope": "fixture/regression; separate from real runtime evidence"
+  },
+  "verified_at_utc": "2026-12-18T15:39:06.290473+00:00"
+}
