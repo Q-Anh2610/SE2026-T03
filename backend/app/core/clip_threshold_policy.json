@@ -1,0 +1,34 @@
+{
+  "decision_version": "issue209-c4-threshold-validation-v1",
+  "signal_version": "query-top1-full-precision-ge-v1",
+  "threshold": 0.26,
+  "identity": {
+    "candidate_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "source_manifest_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "filters": {},
+    "score_type": "cosine",
+    "config_version": "clip-text-exact-all-filtered-v1-k200",
+    "sources": [
+      {
+        "source": "clip_text_to_preview",
+        "model_id": "openai/clip-vit-base-patch32",
+        "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "issue89-clip-preflight-76d5d2c095b6",
+        "config_version": "clip-text-exact-all-filtered-v1-k200",
+        "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+        "collection": "issue89_image_previews",
+        "vector_name": "clip_bdd84b49a263010b",
+        "source_manifest_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+        "index_manifest_ref": "clip/index-manifest.json",
+        "index_manifest_sha256": "7ebba709c46fec69dc4485cd0b358e82ca48c60ce568b3a03111ac943b882528",
+        "candidate_limit": 200,
+        "corpus_sha256": null,
+        "recipe_version": null,
+        "corpus_manifest_sha256": null,
+        "audit_policy": "exact-pre-post-local-cosine-transition-v1"
+      }
+    ]
+  },
+  "source_artifact": "evaluation/results/issue209-c4-v1/decision.json",
+  "source_artifact_sha256": "b20a683001a0ee963ff8b648dfb7b8a144fddd49c28f23b65d8744375c327cdd"
+}

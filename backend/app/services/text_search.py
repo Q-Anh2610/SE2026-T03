@@ -51,13 +51,15 @@ def matches_database_filters(asset: Asset, filters: TextSearchFilters) -> bool:
 
 def execute_text_search(
     session: Session, request: LiveTextSearchRequest, candidates: TextSearchCandidates,
+    *, threshold_decision=None,
 ) -> LiveTextSearchResponse:
-    return execute_search(session, request, candidates)
+    return execute_search(session, request, candidates, threshold_decision=threshold_decision)
 
 
 def execute_search(
     session: Session, request: LiveTextSearchRequest | LiveImageSearchRequest,
     candidates: TextSearchCandidates,
+    *, threshold_decision=None,
 ) -> LiveTextSearchResponse:
     image_search = isinstance(request, LiveImageSearchRequest)
     ids = [hit.asset_id for hit in candidates.hits]
@@ -68,13 +70,19 @@ def execute_search(
         if len(assets) != len(ids) or any(not matches_database_filters(asset, request.filters) for asset in assets.values()):
             raise unavailable()
 
-    total = len(ids)
+    visible_hits = [] if threshold_decision is not None and threshold_decision.state == 'rejected_by_threshold' else candidates.hits
+    total = len(visible_hits)
     pages = (total + request.limit - 1) // request.limit
     offset = (request.page - 1) * request.limit
-    selected = candidates.hits[offset:offset + request.limit] if offset < total else []
+    selected = visible_hits[offset:offset + request.limit] if offset < total else []
     # Kiểm tra mapping + response trước commit. UUID tạm chỉ tồn tại nội bộ,
     # sau commit thay đúng hai trường ID bằng UUID do persistence cấp.
     response_model = LiveImageSearchResponse if image_search else LiveTextSearchResponse
+    if threshold_decision is not None:
+        from app.schemas.clip_threshold import CLIPTextSearchResponse
+        if image_search:
+            raise ValueError('CLIP text threshold is not an image policy.')
+        response_model = CLIPTextSearchResponse
     explanation = clip_explanation(response_model.retrieval_source)
     with search_phase('response_build'):
         response = response_model(
@@ -88,9 +96,18 @@ def execute_search(
             versions=candidates.versions,
             pagination=Pagination(page=request.page, limit=request.limit, total=total, pages=pages,
                                   has_next=request.page < pages), mock=False,
+            **({'threshold_decision': threshold_decision} if threshold_decision is not None else {}),
         )
         response.model_dump_json()  # Serialization cũng phải hợp lệ trước khi ghi event.
     persist = persist_image_search_event if image_search else persist_text_search_event
+    kwargs = {}
+    if threshold_decision is not None:
+        kwargs['retrieval_provenance'] = {'schema_version': 'clip-threshold-event-v1',
+            'threshold_decision': threshold_decision.model_dump(mode='json'),
+            'retrieval_identity': getattr(candidates, 'identity', None),
+            'candidate_count_before_threshold': len(ids),
+            'page': request.page, 'limit': request.limit, 'total': total}
+        request = LiveTextSearchRequest.model_validate(request.model_dump(include=set(LiveTextSearchRequest.model_fields)))
     identifier = persist(session, request, candidates.versions,
-        result_asset_ids=[result.asset.asset_id for result in response.results])
+        result_asset_ids=[result.asset.asset_id for result in response.results], **kwargs)
     return response.model_copy(update={"query_id": identifier, "search_event_id": identifier})

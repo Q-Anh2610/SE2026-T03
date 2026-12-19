@@ -298,3 +298,69 @@ không đổi. Đây là kiểm chứng do Codex chạy local, chưa nhận là 
 dùng, CI hoặc approval/merge. Chưa push/PR ở thời điểm ghi.
 Regression backend cuối đạt 1583 tests; file RRF mới nhất đạt 9 tests sau bổ sung
 kiểm shutdown chờ request đang chạy. Không cộng các lượt trùng nhau thành tổng.
+
+## C5 — Chuẩn bị inputs/index snapshot1000 (#218), 18/12/2026
+
+Lê Thị Linh Chi giao Codex hỗ trợ khối chuẩn bị trên nhánh
+`feat/218-snapshot1000-index`, từ source `dd9ee916e7f757d076e8d3c741d3776a054ee0af`.
+Đã rà implementation và đầu vào đã nhận; thêm script chuẩn bị offline tái sử dụng
+recipe metadata, tạo ready/corpus/UUID mapping/checksums/config dự thảo, fixture
+tests và [kế hoạch C5](guides/issue218-index-plan.md). Chi tự chạy hai file tests
+chuẩn bị/corpus trong Git Bash: **33 passed in 1.49s**, theo output đã gửi.
+Khối inputs đã commit tại `6fad23868df67ab2988c42c67ea5142bf8578260`; Chi xuất
+`prepared-01` đủ 1.000 asset và kiểm **1.009 checksum, 0 mismatch**. Xem
+[bằng chứng inputs](evidence/issue218-input-preparation.md). Codex bổ sung module
+build/audit C5 riêng và fixtures vectors giả. Chi chạy module mới cùng inputs
+và guards E5/C3 cũ: **118 passed in 138.28s (0:02:18)**. Không cộng lượt33
+trước vào tổng118; đây là local fixtures, không phải inference hoặc CI.
+Module build/audit đã commit `a19a67b`. Khối kế tiếp thêm runner plan/preflight/run,
+guards giao việc và ngân sách, smoke trên copies, receipts/đóng gói cùng
+[runbook C5](guides/issue218-runner.md). Chi chạy nhóm runner/build-audit:
+**36 passed in 13.78s** sau khi Codex sửa thiếu import fixture `package`
+(lượt đầu24 passed/12 lỗi setup). Không cộng36 với118 do có tests trùng.
+Runner commit `24f140a`, plan/preflight và giao việc lượt đầu đã có. Chi chạy
+`build-01`: encode1.000 CLIP assets rồi partial ở kiểm idempotency, E5/smoke0;
+preservation flags đều đạt. Codex sửa false-positive do normalization RAM
+float32/add và float64/update, giữ exact persisted comparisons; Chi chạy nhóm
+runner/build-audit: **38 passed in13.14s**. Luồng adoption/recovery dùng lại vectors
+và ngân sách còn lại đã qua nhóm tests recovery/build-audit: **46 passed in16.88s**,
+sau sửa lỗi lọc summary gốc khỏi ZIP (lượt trước45 passed/1 failed).
+Không cộng các lượt tests trùng. Xem
+[bằng chứng partial/recovery](evidence/issue218-partial-run-recovery.md).
+Chi commit bản sửa `b1c349b9f66b35cb5002e7dcddb53d26694a5685` và tự chạy
+recovery thành công: CLIP/E5 đều đủ 1.000 points, CLIP asset encodes mới 0,
+E5 passages 1.000, 7 query encodes/7 searches (5 success/2 valid_empty).
+Persistence/idempotency và mọi preservation flag đạt; gói ZIP 33.546.883 bytes,
+SHA-256 `a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca`.
+Codex kiểm độc lập 2.045 checksum entries, không nạp model/mở client. Xem
+[kết quả C5](evidence/issue218-c5-index-results.md) và
+[hướng dẫn nhận gói](guides/issue218-index-handoff.md). Đủ đầu ra kỹ thuật để
+bàn giao #224/#205. Chi đã [công bố gói](https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658);
+Codex tải kiểm không đăng nhập qua URL `?download=1`, hashes hai phần/checksum
+và bytes ZIP ghép lại đều khớp bản local. Còn PR vào develop, CI, approval và merge.
+Không benchmark; giữ DB/API/UI/default, frozen200 và output lượt cũ nguyên trạng.
+
+## A4 — CLIP threshold API (#221), 18/12/2026
+
+Quỳnh Anh giao Codex triển khai C4 decision vào text CLIP trên nhánh
+`feat/221-clip-query-threshold`, core commit `12c412a`. Bổ sung khai báo ngôn ngữ,
+scope/identity guard, bốn trạng thái, phân trang và provenance event; tái sử dụng
+migration0005, không đổi RRF/image hoặc bật default. Smoke HTTP với CLIP thật
+ghi 9 events và kiểm rollback/503/reference hashes; tests tập trung 78 đạt,
+Frontend contract 156 đạt. [Hồ sơ kiểm chứng](evidence/issue221-clip-threshold-api.md)
+và [bàn giao D3](guides/issue221-clip-threshold-api.md) ghi phạm vi cụ thể.
+Đây là kiểm chứng Codex local, chưa nhận CI/approval/merge hoặc demo người dùng.
+Regression backend cuối đạt 1.623 tests, không skip; nhóm explanation/text/image
+sau sửa fixture example đạt 55 tests. Không cộng các lượt overlapping thành tổng.
+
+## A5 — PostgreSQL/API snapshot 1.000 (#201), 18/12/2026
+
+Quỳnh Anh giao Codex chuẩn bị phần DB/API trước trên nhánh
+`feat/201-snapshot1000-postgres`. Tái sử dụng DatabaseWriter/CLI/migrations/API;
+thêm offline cache guard và verifier pinned package #199. DB test riêng nạp đủ
+1.000 records hai lượt, IDs/metadata/protected fields khớp; HTTP 20 pages/1.000
+detail cùng filters/errors đạt. Tests tập trung 277 đạt, có PostgreSQL guard/
+rollback probes riêng. [Report](evidence/issue201-snapshot1000-db.md) và
+[runbook/bàn giao](guides/issue201-snapshot1000-db.md) dẫn bằng chứng thật và
+reader/tái lập test DB. Chưa push/PR/CI/review/merge; C5 #218 và đối chiếu
+manifest–DB–Qdrant còn chờ, chưa đổi default hoặc nhận benchmark 1.000 đã chạy.

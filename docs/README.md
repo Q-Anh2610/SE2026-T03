@@ -1,5 +1,13 @@
 # Tài liệu dự án
 
+- [A5 — PostgreSQL/API snapshot 1.000 #201](guides/issue201-snapshot1000-db.md):
+  offline ingestion, DB test/reader và SQL bàn giao #205;
+  [bằng chứng nạp/chạy lại/API](evidence/issue201-snapshot1000-db.md), còn chờ index C5 để đối chiếu.
+
+- [A4 — CLIP threshold và contract D3 #221](guides/issue221-clip-threshold-api.md):
+  trạng thái/query language, scope C4, persistence và cấu hình opt-in;
+  [bằng chứng HTTP/DB](evidence/issue221-clip-threshold-api.md).
+
 - [API CLIP+E5/RRF A3 — #215](guides/issue215-text-rrf-api.md): contract,
   config opt-in, migration provenance, OpenAPI và bàn giao D2;
   [smoke HTTP/DB thật](evidence/issue215-text-rrf-api.md).
