@@ -9,6 +9,8 @@ Giao diện theo [DESIGN.md](DESIGN.md): nền sáng mặc định, một cột,
 
 Màn đầu gồm tiêu đề, ô tìm kiếm ở giữa và gallery bốn ảnh gợi ý (bốn cột trên máy tính, hai cột trên điện thoại). Khi gửi truy vấn hợp lệ, phần giới thiệu và gallery được thay bằng loading/kết quả/lỗi; xóa truy vấn đưa trang về màn đầu và giữ bộ lọc. Gallery là hình trang trí độc lập với dữ liệu retrieval. Nguồn ảnh và prompt tại [public/images/discovery](public/images/discovery/README.md).
 
+Favicon gồm `public/favicon.svg`, `public/favicon.ico` (16/32/64 px) và `public/apple-touch-icon.png` (180 px), là bản đơn giản hóa của logo để đọc rõ ở cỡ nhỏ; `index.html` trỏ tới ba file này.
+
 Nút mặt trăng/mặt trời ở header bật/tắt chế độ tối; mặc định nền sáng khi chưa có lựa chọn, lưu trong `localStorage` (`connected-theme`) và khôi phục khi tải lại. Đổi giao diện không xóa truy vấn, kết quả hay bộ lọc. Nếu storage bị chặn, vẫn đổi được trong phiên; áp dụng theme trước render để tránh lóe nền sáng. Tìm kiếm giữ ô nhập/nút gửi trong cùng một khối; không thêm dependency UI.
 ## Điều hướng bằng bàn phím và màn hình hẹp
 
