@@ -72,6 +72,10 @@
         </details>
       </section>
       <section aria-label="Mức liên quan" class="rating-panel">
+        <div class="rating-options">
+          <label class="suggestion-toggle"><input id="use-suggestions" type="checkbox" checked> Gợi ý theo tên asset</label>
+          <span id="suggestion-text" class="suggestion-text" hidden></span>
+        </div>
         <div class="rating">
           <button type="button" data-score="0" class="score score-0">
             <kbd>0</kbd><span><strong>Không phù hợp</strong><small>Khác đối tượng hoặc công dụng</small></span>
@@ -88,6 +92,7 @@
           <div class="foot-actions">
             <button type="button" id="clear" hidden>Bỏ điểm đã lưu</button>
             <button type="button" id="resume">Mục chưa chấm</button>
+            <button type="button" id="save-score" class="save-score">Lưu điểm <kbd>Enter</kbd></button>
           </div>
         </div>
         <details id="note-details" class="optional-note">

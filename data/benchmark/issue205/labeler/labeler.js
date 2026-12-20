@@ -17,12 +17,45 @@ const titles = {
   "k3-coffee-maker": "Máy pha cà phê",
   "k3-mug": "Cốc có quai",
 };
+// These rules recognize words in the source title. A score still needs the reviewer's confirmation.
+const titleRules = {
+  "k3-ottoman": [/\b(ottomans?|poufs?|foot ?stools?|don boc)\b/, /\b(fabric|velvet|textile|boc vai|nhung)\b/, /\b(armless|no armrests?|khong tay vin)\b/, /\b(backless|no back(?:rest)?|khong tua lung)\b/],
+  "k3-bar-stool": [/\b(bar ?stools?|bar chairs?|counter stools?|ghe bar|barstuhl)\b/, /\b(tall|high|cao)\b/, /\b(foot ?rest|foot rail|gac chan)\b/],
+  "k3-ceiling-fan": [/\b(ceiling fans?|quat tran)\b/, /\b((visible|exposed|open) blades?|canh lo)\b/],
+  "k3-microwave": [/\b(microwaves?|lo vi song)\b/, /\b(countertop|counter top|de ban)\b/, /\b(front door|door and controls on the front|cua truoc)\b/, /\b(controls?|bang dieu khien)\b/],
+  "k3-washer": [/\b(washing machines?|clothes washers?|may giat)\b/, /\b(front load(?:ing)?|cua truoc|mat truoc)\b/, /\b(round door|round front loading door|cua.{0,12}tron)\b/],
+  "k3-stacked-books": [/\b(books|book stacks?|chong sach|sach roi)\b/, /\b(stacks?|stacked|piles?|chong)\b/],
+  "k3-candlestick": [/\b(candles?|candle ?holders?|candlesticks?|nen|chan nen)\b/, /\b(candle in|candle with holder|nen dat)\b/, /\b(tabletop|table top|de ban)\b/],
+  "k3-teapot": [/\b(tea ?pots?|am tra)\b/, /\b(spouts?|voi rot)\b/, /\b(handles?|tay cam|quai)\b/],
+  "k3-vase": [/\b(vases?|flower vases?|binh hoa|lo hoa)\b/, /\b(narrow neck(?:ed)?|slim neck(?:ed)?|co hep)\b/],
+  "k3-fireplace": [/\b(fireplaces?|hearths?|lo suoi)\b/, /\b(open hearth|open fireplace|khoang dot ho)\b/],
+  "k3-radiator": [/\b(radiators?|bo tan nhiet trong phong)\b/, /\b(fins?|finned|la tan nhiet)\b/, /\b(metal|cast iron|steel|kim loai)\b/],
+  "k3-range-hood": [/\b(range hoods?|cooker hoods?|kitchen hoods?|extractor hoods?|may hut mui)\b/, /\b(wall mounted|above.*stove|over.*cooktop|lap tren bep)\b/],
+  "k3-gas-cooktop": [/\b(gas (stoves?|cook ?tops?|hobs?|ranges?)|bep ga)\b/, /\b(burners?|dau dot)\b/, /\b(pan supports?|grates?|kieng)\b/],
+  "k3-coffee-maker": [/\b(coffee (makers?|machines?)|espresso machines?|may pha ca phe)\b/, /\b(countertop|counter top|de ban)\b/, /\b(cup clearance|cup below|coc duoi voi)\b/],
+  "k3-mug": [/\b(mugs?|coc co quai|coc gom)\b/, /\b(ceramic|porcelain|stoneware|gom|su)\b/, /\b(handles?|co quai)\b/],
+};
+
+function suggestScore(groupId, assetName) {
+  const rule = titleRules[groupId];
+  const name = (assetName || "").normalize("NFKD").replace(/\p{M}/gu, "")
+    .replace(/đ/gi, "d").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  if (!rule || !name || !rule[0].test(name)) {
+    return {score: 0, reason: "Tên asset chưa khớp từ khóa đối tượng"};
+  }
+  if (rule.slice(1).every((feature) => feature.test(name))) {
+    return {score: 2, reason: "Tên có từ khóa của đối tượng và đặc điểm"};
+  }
+  return {score: 1, reason: "Tên khớp đối tượng, ảnh cần xác nhận đặc điểm"};
+}
+
 const id = (name) => document.getElementById(name);
 const grades = Array.from(document.querySelectorAll("[data-score]"));
 const number = new Intl.NumberFormat("vi-VN");
 const state = {
   session: null, group: null, labels: {}, progress: {}, split: "validation",
   index: 0, busy: false, imageReady: false, imageRequest: 0,
+  useSuggestions: true, suggested: null, selectedScore: null,
 };
 
 function message(text, error = false) {
@@ -73,9 +106,24 @@ function currentDecision() {
 function syncControls() {
   const canLabel = !state.busy && state.imageReady && currentDecision() === "equivalent";
   const saved = state.labels[currentAsset()?.id];
+  const selected = state.useSuggestions ? state.selectedScore : saved?.relevance;
+  const suggestion = id("suggestion-text");
+  suggestion.hidden = !state.useSuggestions || !state.suggested || currentDecision() !== "equivalent";
+  if (!suggestion.hidden) {
+    if (saved && state.selectedScore === saved.relevance) {
+      suggestion.textContent = `Điểm đã lưu ${saved.relevance}`;
+    } else if (state.selectedScore !== state.suggested.score) {
+      suggestion.textContent = `Đã chọn ${state.selectedScore} · Enter để lưu`;
+    } else {
+      suggestion.textContent = `Gợi ý ${state.suggested.score} · ${state.suggested.reason}`;
+    }
+  }
+  id("save-score").hidden = !state.useSuggestions;
+  id("save-score").disabled = !canLabel || state.selectedScore === null;
+  id("use-suggestions").disabled = state.busy;
   for (const button of grades) {
     button.disabled = !canLabel;
-    button.setAttribute("aria-pressed", String(saved?.relevance === Number(button.dataset.score)));
+    button.setAttribute("aria-pressed", String(selected === Number(button.dataset.score)));
   }
   id("clear").hidden = !saved;
   id("clear").disabled = state.busy || currentDecision() !== "equivalent";
@@ -138,6 +186,8 @@ function showSaved() {
 function showAsset(index) {
   state.index = index;
   const asset = currentAsset();
+  state.suggested = suggestScore(state.group.id, asset.name);
+  state.selectedScore = state.labels[asset.id]?.relevance ?? state.suggested.score;
   id("asset-position").textContent = `Ảnh ${number.format(index + 1)} / ${number.format(state.session.assets.length)}`;
   id("asset-meta").textContent = [asset.name, asset.id].filter(Boolean).join(" · ");
   id("source-details").open = false;
@@ -239,12 +289,16 @@ async function choose(score) {
     else delete state.labels[asset.id];
     state.progress = result.progress;
     if (score === null) {
+      state.selectedScore = state.suggested.score;
       showSaved();
       message("Đã bỏ điểm. Mục này trở về chưa chấm.");
     } else {
       const next = firstPending(state.index + 1);
       if (next >= 0) showAsset(next);
-      else showSaved();
+      else {
+        state.selectedScore = result.label.relevance;
+        showSaved();
+      }
       message(next >= 0 ? `Đã lưu điểm ${score}. ${result.label.evidence_note}` : "Đã lưu và hoàn thành nhóm.");
     }
     refreshProgress();
@@ -254,6 +308,7 @@ async function choose(score) {
         const updated = await request("/api/group?id=" + encodeURIComponent(state.group.id));
         state.labels = updated.labels;
         state.progress = updated.progress;
+        state.selectedScore = state.labels[asset.id]?.relevance ?? state.suggested.score;
         refreshProgress();
         showSaved();
       } catch {
@@ -313,7 +368,30 @@ async function exportLabels() {
   }
 }
 
+function selectScore(score) {
+  if (!state.useSuggestions) {
+    choose(score);
+    return;
+  }
+  if (state.busy || !state.imageReady || currentDecision() !== "equivalent") return;
+  state.selectedScore = score;
+  syncControls();
+}
+
+function changeSuggestions() {
+  state.useSuggestions = id("use-suggestions").checked;
+  state.selectedScore = state.labels[currentAsset().id]?.relevance ?? state.suggested.score;
+  try {
+    localStorage.setItem(state.session.session_key + "-suggestions", state.useSuggestions ? "on" : "off");
+  } catch {
+    // A browser without stored preferences can still score every image.
+  }
+  syncControls();
+}
+
 function events() {
+  id("use-suggestions").addEventListener("change", changeSuggestions);
+  id("save-score").addEventListener("click", () => choose(state.selectedScore));
   id("export").addEventListener("click", exportLabels);
   id("confirm").addEventListener("click", () => setDecision("equivalent"));
   id("flag").addEventListener("click", () => setDecision("revise"));
@@ -324,7 +402,7 @@ function events() {
   id("clear").addEventListener("click", () => choose(null));
   id("split-validation").addEventListener("click", () => changeSplit("validation"));
   id("split-test").addEventListener("click", () => changeSplit("test"));
-  for (const button of grades) button.addEventListener("click", () => choose(Number(button.dataset.score)));
+  for (const button of grades) button.addEventListener("click", () => selectScore(Number(button.dataset.score)));
   id("zoom").addEventListener("click", () => {
     id("preview-large").src = id("preview").src;
     id("preview-dialog").showModal();
@@ -332,9 +410,13 @@ function events() {
   document.addEventListener("keydown", (event) => {
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || id("preview-dialog").open ||
         (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"))) return;
-    if (/^[012]$/.test(event.key)) {
+    const acceptsEnter = !event.target.closest?.("a, summary, #clear, #flag, #export, #zoom, .split-tabs, .groups");
+    if (event.key === "Enter" && state.useSuggestions && !id("save-score").disabled && acceptsEnter) {
       event.preventDefault();
-      choose(Number(event.key));
+      choose(state.selectedScore);
+    } else if (/^[012]$/.test(event.key)) {
+      event.preventDefault();
+      selectScore(Number(event.key));
     } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       move(event.key === "ArrowLeft" ? -1 : 1);
@@ -346,6 +428,12 @@ async function start() {
   try {
     state.session = await request("/api/session");
     state.progress = state.session.progress;
+    try {
+      state.useSuggestions = localStorage.getItem(state.session.session_key + "-suggestions") !== "off";
+    } catch {
+      state.useSuggestions = true;
+    }
+    id("use-suggestions").checked = state.useSuggestions;
     id("reviewer").textContent = state.session.reviewer;
     const group = state.session.groups.find((item) => item.id === recalledGroup()) ??
       state.session.groups.find((item) => item.split === "validation");
