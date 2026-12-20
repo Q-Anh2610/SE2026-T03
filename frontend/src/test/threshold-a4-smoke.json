@@ -1,0 +1,91 @@
+{
+  "accepted_example": {
+    "query_id": "0e5f98ce-f8bb-4f20-b0dd-357bd0018dcb",
+    "search_event_id": "0e5f98ce-f8bb-4f20-b0dd-357bd0018dcb",
+    "query": "wooden chair",
+    "results": [
+      {
+        "rank": 1,
+        "asset": {
+          "asset_id": "objaverse_a0fa677edd6a417f869d7dcf224484c4",
+          "name": "wood chair",
+          "description": "learning blender lowpolly modelling and PBR texturing in substance painter, I thank Blender Guru for the tutorial on Youtube.",
+          "category": "architecture",
+          "tags": [
+            "wooden",
+            "chair"
+          ],
+          "formats": [
+            "glb",
+            "gltf",
+            "usdz"
+          ],
+          "face_count": 3060,
+          "thumbnail_url": "https://media.sketchfab.com/models/a0fa677edd6a417f869d7dcf224484c4/thumbnails/79acfe72fde343e08ffb0e3c8579e2f0/178d78c5210c488b98d818623b31f450.jpeg",
+          "source": "objaverse",
+          "source_url": "https://sketchfab.com/3d-models/a0fa677edd6a417f869d7dcf224484c4",
+          "author": "jp_ayodo",
+          "license": "by"
+        },
+        "retrieval_sources": [
+          "clip_text_to_preview"
+        ],
+        "explanation": "CLIP so khớp văn bản truy vấn với ảnh preview; xếp hạng theo cosine giảm dần. Điểm cosine không phải xác suất hay phần trăm chính xác.",
+        "score": 0.33530337780694486,
+        "score_type": "cosine"
+      }
+    ],
+    "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue89-clip-preflight-76d5d2c095b6",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+    },
+    "pagination": {
+      "page": 1,
+      "limit": 1,
+      "total": 200,
+      "pages": 200,
+      "has_next": true
+    },
+    "mock": false,
+    "threshold_decision": {
+      "state": "accepted",
+      "reason": "at_or_above_threshold",
+      "query_language": "en",
+      "policy_version": "issue209-c4-threshold-validation-v1",
+      "signal_version": "query-top1-full-precision-ge-v1",
+      "threshold": 0.26,
+      "top1_score": 0.33530337780694486
+    }
+  },
+  "rejected_example": {
+    "query_id": "97e0868c-b498-4393-84c0-a146be1b88a1",
+    "search_event_id": "97e0868c-b498-4393-84c0-a146be1b88a1",
+    "query": "quantum particle collision detector",
+    "results": [],
+    "versions": {
+      "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue89-clip-preflight-76d5d2c095b6",
+      "config_version": "clip-text-exact-all-filtered-v1-k200",
+      "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+    },
+    "pagination": {
+      "page": 1,
+      "limit": 12,
+      "total": 0,
+      "pages": 0,
+      "has_next": false
+    },
+    "mock": false,
+    "threshold_decision": {
+      "state": "rejected_by_threshold",
+      "reason": "below_threshold",
+      "query_language": "en",
+      "policy_version": "issue209-c4-threshold-validation-v1",
+      "signal_version": "query-top1-full-precision-ge-v1",
+      "threshold": 0.26,
+      "top1_score": 0.2588403967659146
+    }
+  }
+}

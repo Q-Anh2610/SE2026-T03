@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseResponse } from './contract'
 import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse, makeThresholdResponse } from '../../test/fixtures'
 import rrfBackendExample from '../../test/rrf-backend-example.json'
+import thresholdSmoke from '../../test/threshold-a4-smoke.json'
 import type { LiveSearchResponse, SearchResponse } from './types'
 
 describe('live text search W3 response invariants (#63)', () => {
@@ -153,5 +154,18 @@ describe('CLIP threshold decision (A4 #221, D3 #232)', () => {
   it('rejects a decision on a mock response', () => {
     const response = { ...makeResponse(), threshold_decision: makeThresholdResponse().threshold_decision }
     expect(() => parseResponse(response, makeRequest())).toThrow()
+  })
+})
+
+describe('raw A4 responses from the #221 HTTP smoke', () => {
+  it('parses the accepted response', () => {
+    const parsed = parseResponse(thresholdSmoke.accepted_example, { query: 'wooden chair', filters: {}, limit: 1, page: 1 })
+    expect((parsed as LiveSearchResponse).threshold_decision).toMatchObject({ state: 'accepted', threshold: 0.26 })
+  })
+
+  it('parses the rejected response with no results', () => {
+    const parsed = parseResponse(thresholdSmoke.rejected_example, makeRequest('quantum particle collision detector'))
+    expect(parsed.results).toEqual([])
+    expect((parsed as LiveSearchResponse).threshold_decision).toMatchObject({ state: 'rejected_by_threshold', reason: 'below_threshold' })
   })
 })
