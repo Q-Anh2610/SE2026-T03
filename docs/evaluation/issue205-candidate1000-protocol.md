@@ -79,6 +79,9 @@ mỗi reviewer, lưu độc lập rồi mới adjudicate. Ảnh và metadata ngu
 tục lấy từ gói #199 với attribution/license đi kèm. Receipt ghi trạng thái
 Draft và số nhãn mới bằng 0.
 
+[Rà 15 cặp query và chấm thử nhóm validation](issue205-bilingual-qrels-pilot.md)
+ghi riêng các nhãn thử để reviewer đối chiếu.
+
 ## Quy trình chuẩn bị query, split và qrels
 
 1. Tạo bộ query/qrels K3 riêng, có modality, ngôn ngữ, `query_group_id`,
