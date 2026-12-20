@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chấm nhãn #205</title>
+  <link rel="stylesheet" href="/labeler.css">
+  <script defer src="/labeler.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <span class="project">Issue #205</span>
+      <h1>Chấm nhãn tìm kiếm</h1>
+    </div>
+    <div class="top-actions">
+      <span id="reviewer"></span>
+      <button id="export" class="export" type="button" disabled>Xuất bản chấm <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+  <div id="export-receipt" class="export-receipt" role="status" hidden>
+    <span id="export-path"></span>
+    <a id="download-export" download>Tải ZIP</a>
+  </div>
+  <main id="workspace" hidden>
+    <aside aria-label="Chọn nhóm query">
+      <section class="overall">
+        <div><h2>Tiến độ</h2><strong id="total-progress"></strong></div>
+        <progress id="total-bar" value="0" max="1" aria-label="Tiến độ toàn bộ"></progress>
+      </section>
+      <div class="split-tabs" role="group" aria-label="Tập query">
+        <button id="split-validation" type="button" aria-pressed="true">Validation</button>
+        <button id="split-test" type="button" aria-pressed="false">Test</button>
+      </div>
+      <nav id="groups" class="groups" aria-label="Nhóm trong tập hiện tại"></nav>
+    </aside>
+    <section class="review" aria-label="Chấm từng asset">
+      <section class="query-panel">
+        <div class="query-header">
+          <h2 id="group-title"></h2>
+          <span id="group-progress" class="tabular"></span>
+        </div>
+        <div class="phrases">
+          <div><span class="language">VI</span><p id="query-vi"></p></div>
+          <div><span class="language">EN</span><p id="query-en" lang="en"></p></div>
+        </div>
+        <div id="consent-panel" class="consent">
+          <p id="consent-text">Hai câu có cùng ý định tìm kiếm?</p>
+          <button type="button" id="confirm">Cùng ý</button>
+          <button type="button" id="flag">Cần rà lại</button>
+        </div>
+      </section>
+      <section class="asset-panel" aria-label="Ảnh preview">
+        <div class="asset-strip">
+          <div class="navigation">
+            <button type="button" id="previous" aria-label="Ảnh trước" title="Ảnh trước">←</button>
+            <span id="asset-position" class="tabular" aria-live="polite"></span>
+            <button type="button" id="next" aria-label="Ảnh sau" title="Ảnh sau">→</button>
+          </div>
+          <div class="navigation">
+            <button type="button" id="skip">Bỏ qua</button>
+            <button type="button" id="zoom">Phóng ảnh</button>
+          </div>
+        </div>
+        <div class="preview-frame" id="preview-frame" aria-busy="true">
+          <img id="preview" alt="Ảnh preview của asset đang chấm">
+          <p id="preview-status">Đang tải ảnh…</p>
+        </div>
+        <details class="source" id="source-details">
+          <summary>Thông tin asset</summary>
+          <p id="asset-meta"></p>
+        </details>
+      </section>
+      <section aria-label="Mức liên quan" class="rating-panel">
+        <div class="rating">
+          <button type="button" data-score="0" class="score score-0">
+            <kbd>0</kbd><span><strong>Không phù hợp</strong><small>Khác đối tượng hoặc công dụng</small></span>
+          </button>
+          <button type="button" data-score="1" class="score score-1">
+            <kbd>1</kbd><span><strong>Phù hợp một phần</strong><small>Cùng loại hoặc công dụng, thiếu đặc điểm cần tìm</small></span>
+          </button>
+          <button type="button" data-score="2" class="score score-2">
+            <kbd>2</kbd><span><strong>Phù hợp</strong><small>Đúng đối tượng và các đặc điểm yêu cầu</small></span>
+          </button>
+        </div>
+        <div class="rating-footer">
+          <div><p id="saved-label"></p><p id="status" role="status"></p></div>
+          <div class="foot-actions">
+            <button type="button" id="clear" hidden>Bỏ điểm đã lưu</button>
+            <button type="button" id="resume">Mục chưa chấm</button>
+          </div>
+        </div>
+        <details id="note-details" class="optional-note">
+          <summary>Thêm ghi chú riêng</summary>
+          <label for="extra-note" class="sr-only">Ghi chú bổ sung</label>
+          <textarea maxlength="400" rows="2" id="extra-note" placeholder="Ví dụ: phần cổ bình bị che khuất"></textarea>
+        </details>
+      </section>
+    </section>
+  </main>
+  <p role="alert" id="startup">Đang mở phiên chấm nhãn…</p>
+  <dialog id="preview-dialog">
+    <form method="dialog"><button type="submit" aria-label="Đóng ảnh phóng to">Đóng</button></form>
+    <img id="preview-large" alt="Xem ảnh preview ở kích thước lớn">
+  </dialog>
+</body>
+</html>
