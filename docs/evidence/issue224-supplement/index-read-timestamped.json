@@ -1,0 +1,207 @@
+{
+  "issue": 224,
+  "run_started_at_utc": "2026-12-20T13:18:13.977858+00:00",
+  "source_package": "D:\\SE\\handoff-issue224\\received\\index-receipt-Zjck5T\\extracted",
+  "helper_sha256": "6512073f0f5f118a58d9f4cb815d9675668b4086c27f03b0971f555dc9775089",
+  "adapter_sha256": "c8660d1910acb1fcebb02f18f32b4c5a951471f626edd742c5d71d9b3f24eccf",
+  "qdrant_client_version": "1.15.1",
+  "index_read_attempts": {
+    "clip": {
+      "read_started_at_utc": "2026-12-20T13:18:23.252765+00:00",
+      "read_finished_at_utc": "2026-12-20T13:18:23.446215+00:00",
+      "adapter_returned_successfully": true,
+      "scope": "Adapter call including client creation, config/count/payload reads and client closure; metadata comparison follows."
+    },
+    "e5": {
+      "read_started_at_utc": "2026-12-20T13:18:23.467923+00:00",
+      "read_finished_at_utc": "2026-12-20T13:18:23.602944+00:00",
+      "adapter_returned_successfully": true,
+      "scope": "Adapter call including client creation, config/count/payload reads and client closure; metadata comparison follows."
+    }
+  },
+  "status": "index_metadata_audit_passed",
+  "mode": "index_metadata_audit_only",
+  "private_copy": "D:\\SE\\handoff-issue224\\audit-runs\\index-timestamp-716087b720c9484a9a9fb93e83377614\\package",
+  "postgresql": "not_run",
+  "integrated_audit_performed": false,
+  "evaluation_gate_open": false,
+  "normalization_verified": false,
+  "indexes": {
+    "clip": {
+      "status": "passed",
+      "read_timing": {
+        "read_started_at_utc": "2026-12-20T13:18:23.252765+00:00",
+        "read_finished_at_utc": "2026-12-20T13:18:23.446215+00:00",
+        "adapter_returned_successfully": true,
+        "scope": "Adapter call including client creation, config/count/payload reads and client closure; metadata comparison follows."
+      },
+      "comparison_completed_at_utc": "2026-12-20T13:18:23.467352+00:00",
+      "manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd",
+      "receipt": {
+        "status": "index_read_completed",
+        "collection": "issue218_home_interior_1000_clip_v1",
+        "vector_name": "clip_6f3a271647617274",
+        "dimension": 512,
+        "distance": "Cosine",
+        "exact_point_count": 1000,
+        "scanned_point_count": 1000,
+        "candidate_reconciliation": "not_run",
+        "vectors_loaded": false,
+        "normalization_verified": false
+      },
+      "checks": {
+        "vector_config": {
+          "status": "passed"
+        },
+        "point_id_mapping": {
+          "status": "passed",
+          "errors": []
+        },
+        "payload_versions": {
+          "status": "passed",
+          "errors": []
+        },
+        "candidate_ids": {
+          "status": "passed"
+        }
+      },
+      "metadata_comparison": {
+        "status": "passed",
+        "expected_count": 1000,
+        "actual_record_count": 1000,
+        "unique_valid_actual_ids": 1000,
+        "matched_candidate_ids": 1000,
+        "metadata_compared_candidate_count": 1000,
+        "outside_policy": "fail",
+        "compared_fields": [
+          "source",
+          "source_id",
+          "source_url",
+          "author",
+          "license",
+          "name",
+          "description",
+          "tags",
+          "category",
+          "thumbnail_path",
+          "model_path",
+          "formats",
+          "face_count",
+          "checksum",
+          "ingestion_status"
+        ],
+        "missing_ids": [],
+        "out_of_scope_ids": [],
+        "duplicate_ids": [],
+        "invalid_records": [],
+        "invalid_source_pair_ids": [],
+        "duplicate_source_pairs": [],
+        "metadata_comparison_skipped_duplicate_ids": [],
+        "metadata_mismatches": []
+      }
+    },
+    "e5": {
+      "status": "passed",
+      "read_timing": {
+        "read_started_at_utc": "2026-12-20T13:18:23.467923+00:00",
+        "read_finished_at_utc": "2026-12-20T13:18:23.602944+00:00",
+        "adapter_returned_successfully": true,
+        "scope": "Adapter call including client creation, config/count/payload reads and client closure; metadata comparison follows."
+      },
+      "comparison_completed_at_utc": "2026-12-20T13:18:23.624452+00:00",
+      "manifest_sha256": "1d61cdb9f0333b6ea895ed57ed6e80ff20f8cb96d3d774e2957ace0e44fcaca5",
+      "receipt": {
+        "status": "index_read_completed",
+        "collection": "issue218_home_interior_1000_e5_v1",
+        "vector_name": "e5_5eff72d6a9d2bbb5",
+        "dimension": 384,
+        "distance": "Cosine",
+        "exact_point_count": 1000,
+        "scanned_point_count": 1000,
+        "candidate_reconciliation": "not_run",
+        "vectors_loaded": false,
+        "normalization_verified": false
+      },
+      "checks": {
+        "vector_config": {
+          "status": "passed"
+        },
+        "point_id_mapping": {
+          "status": "passed",
+          "errors": []
+        },
+        "payload_versions": {
+          "status": "passed",
+          "errors": []
+        },
+        "candidate_ids": {
+          "status": "passed"
+        }
+      },
+      "metadata_comparison": {
+        "status": "passed",
+        "expected_count": 1000,
+        "actual_record_count": 1000,
+        "unique_valid_actual_ids": 1000,
+        "matched_candidate_ids": 1000,
+        "metadata_compared_candidate_count": 1000,
+        "outside_policy": "fail",
+        "compared_fields": [
+          "source",
+          "source_id",
+          "source_url",
+          "author",
+          "license",
+          "name",
+          "description",
+          "tags",
+          "category",
+          "thumbnail_path",
+          "model_path",
+          "formats",
+          "face_count",
+          "checksum",
+          "ingestion_status"
+        ],
+        "missing_ids": [],
+        "out_of_scope_ids": [],
+        "duplicate_ids": [],
+        "invalid_records": [],
+        "invalid_source_pair_ids": [],
+        "duplicate_source_pairs": [],
+        "metadata_comparison_skipped_duplicate_ids": [],
+        "metadata_mismatches": []
+      }
+    }
+  },
+  "errors": [],
+  "reference": {
+    "receipt": {
+      "status": "reference_validated",
+      "record_count": 1000,
+      "unique_asset_ids": 1000,
+      "unique_source_pairs": 1000,
+      "assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+      "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+      "metadata_normalized": false,
+      "database": "not_run",
+      "qdrant": "not_run"
+    },
+    "metadata_validation": {
+      "status": "passed",
+      "record_count": 1000,
+      "adapter_valid_count": 1000,
+      "adapter_invalid_count": 0,
+      "field_errors": [],
+      "invalid_records": [],
+      "normalization_changes": [],
+      "source_records_replaced": false
+    }
+  },
+  "received_source_files_unchanged": true,
+  "private_copy_changed_files": [
+    "clip/qdrant/.lock",
+    "e5/qdrant/.lock"
+  ],
+  "run_completed_at_utc": "2026-12-20T13:18:26.460563+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "zip_verified_and_extracted",
+  "checked_at_utc": "2026-12-19T16:27:23.926825+00:00",
+  "source_comment": "https://github.com/Q-Anh2610/SE2026-T03/issues/201#issuecomment-7864689265",
+  "zip_sha256": "3b2478280815f93e292b4d4e88116089ba14e88a5fb6a06f5dde467bfd8ecb88",
+  "zip_bytes": 192021,
+  "extracted_root": "D:\\SE\\handoff-issue224\\received\\postgres-receipt-aDXNTA\\extracted",
+  "extracted_file_count": 6,
+  "database_restored": false,
+  "postgresql_read": false,
+  "integrated_audit_performed": false,
+  "evaluation_gate_open": false
+}
