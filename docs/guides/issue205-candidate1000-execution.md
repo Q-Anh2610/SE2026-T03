@@ -1,9 +1,16 @@
 # Kịch bản latency và E2E K3 — Issue #205
 
-Dự thảo cho `home-interior-1000-v1`. Chạy kiểm fixture được ngay. Chỉ chạy
-latency hoặc browser E2E trên stack thật sau khi PostgreSQL, Qdrant và
-biên bản đối chiếu đã bàn giao trên cùng snapshot. [Protocol và các đầu vào
-còn chờ](../evaluation/issue205-candidate1000-protocol.md).
+Dự thảo cho `home-interior-1000-v1`. Chạy kiểm fixture được ngay. Quality,
+latency và browser E2E thật chờ audit tích hợp #224 hoàn tất và đầu vào #205
+được khóa. [Protocol và trạng thái bàn giao](../evaluation/issue205-candidate1000-protocol.md).
+
+[Cấu hình đo dự thảo](../../evaluation/configs/issue205-candidate1000.draft.json)
+và `latency-order.csv` được chuẩn bị offline. Lịch CLIP dự kiến có 20 query
+text chọn từ validation W8 và 20 query ảnh similarity W8, sắp xếp theo
+SHA-256 của UTF-8 `205:<query_id>` trong từng modality. Năm query đầu dùng
+cho cold và warm-up. Pha warm chạy cả 20 query qua năm lượt tuần tự. Các
+query này phục vụ đo thời gian riêng với bộ quality K3. Trước khóa, kiểm
+bytes ảnh theo SHA-256 trong lịch và giữ attribution của nguồn W8.
 
 ## Kiểm binding một lần trước khi đo
 

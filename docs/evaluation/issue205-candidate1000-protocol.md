@@ -2,9 +2,7 @@
 
 Bản chuẩn bị K3 của Đoàn Thị Minh Khuê dùng snapshot `home-interior-1000-v1`
 đã tiếp nhận tại #199. Lượt đánh giá quality, latency và E2E chỉ bắt đầu sau
-khi nhận đủ PostgreSQL, Qdrant và biên bản đối chiếu trên cùng snapshot.
-Tài liệu này chốt phạm vi chuẩn bị. Query set, qrels, split và cấu hình thực
-thi sẽ được khóa khi đủ đầu vào. [Issue #205](https://github.com/Q-Anh2610/SE2026-T03/issues/205),
+khi audit tích hợp #224 đã hoàn tất và đầu vào đã khóa. [Issue #205](https://github.com/Q-Anh2610/SE2026-T03/issues/205),
 [xác nhận nhận snapshot](https://github.com/Q-Anh2610/SE2026-T03/issues/199#issuecomment-7798928842),
 [kịch bản latency và E2E](../guides/issue205-candidate1000-execution.md).
 
@@ -39,6 +37,47 @@ rtk proxy backend/.venv/Scripts/python.exe -B scripts/audit_issue205_label_cover
 
 Audit chỉ đọc ZIP và file W8, không cần DB, Qdrant hay encoder. Checkout cần
 giữ raw bytes LF/CRLF theo [`.gitattributes`](../../.gitattributes).
+
+## Đầu vào dự thảo có thể chuẩn bị offline
+
+- [Query K3](../../data/benchmark/issue205/queries.csv) gồm 15 ý định nội thất
+  mới, mỗi ý định có một query tiếng Anh và một query tiếng Việt do Codex soạn
+  cho #205. Mỗi query mô tả loại asset và đặc điểm có thể quan sát. Báo kết
+  quả riêng theo ngôn ngữ. Hai câu cùng ý định dùng cùng split.
+- Với seed `205`, sắp xếp `query_group_id` theo SHA-256 của UTF-8
+  `205:<query_group_id>`. Sáu nhóm đầu vào validation, chín nhóm còn lại
+  vào test. Có 12 query validation và 18 query test. Trước khóa, rà ý định
+  gần trùng, cả giữa các nhóm mới và với W8.
+- Phương án dự thảo là chấm đủ 1.000 asset cho từng ý định mới. Mỗi reviewer có
+  6.000 cặp validation và 9.000 cặp test. Phiếu ghi cả hai câu, ID asset,
+  cohort 200/154/646, đường dẫn và SHA-256 preview tương đối theo gói #199.
+  Hai reviewer kiểm độ tương đương EN/VI trước khi dùng chung một phán đoán
+  cho hai query. Nếu ý định lệch, sửa trước khi chấm hoặc chấm riêng trước khi
+  khóa. Sau lượt chấm độc lập, xử lý bất đồng và chỉ đưa nhãn cuối đã thống
+  nhất vào qrels. Cặp chưa chấm hoặc chưa xử lý vẫn để trống.
+- 18.000 nhãn W8 đã chốt và split gốc được xuất riêng để tham chiếu. Bộ ảnh
+  similarity W8 được lên danh sách cho latency. Giá trị 0 trong nhãn W8 là
+  nhãn đã chấm cho đúng 200 asset W8. Quality ảnh K3 cần một bộ query và
+  nhãn ảnh riêng cho snapshot 1.000.
+- [Cấu hình đo dự thảo](../../evaluation/configs/issue205-candidate1000.draft.json)
+  ghi profile CLIP, pins của CLIP/E5, thứ tự latency, E2E desktop/mobile và các
+  điều kiện chuyển sang bản khóa. Dự kiến chạy CLIP text và ảnh qua API sản
+  phẩm khi có binding candidate1000. E5/RRF chỉ được thêm vào phép đo khi có
+  binding đã xác minh cho snapshot này.
+
+Từ repo root, đặt `$bundle` tới ZIP #199 đã nhận, và `$draftDir` tới thư mục
+local mới ngoài Git:
+
+~~~powershell
+rtk proxy backend/.venv/Scripts/python.exe -B -m scripts.prepare_issue205_inputs --bundle $bundle --output $draftDir
+~~~
+
+Kết quả gồm `queries.csv`, hai phiếu chấm `annotations-*.csv`, mẫu
+`new-qrels.template.csv`, query/qrels W8 tham chiếu, `latency-order.csv`,
+cấu hình và `receipt.draft.json` ghi SHA-256 từng tệp. Tạo một bản phiếu cho
+mỗi reviewer, lưu độc lập rồi mới adjudicate. Ảnh và metadata nguồn tiếp
+tục lấy từ gói #199 với attribution/license đi kèm. Receipt ghi trạng thái
+Draft và số nhãn mới bằng 0.
 
 ## Quy trình chuẩn bị query, split và qrels
 
@@ -88,10 +127,11 @@ giữ raw bytes LF/CRLF theo [`.gitattributes`](../../.gitattributes).
 
 | Đầu vào | Bằng chứng cần để chạy K3 | Trạng thái lúc chuẩn bị |
 | --- | --- | --- |
-| PostgreSQL — Quỳnh Anh | Bàn giao DB test riêng, revision/schema, đúng 1.000 ID, nguồn/hash, bằng chứng đọc API và cách audit event/feedback. | Đã nhận gói #199. Chưa thấy bàn giao DB test. [#201](https://github.com/Q-Anh2610/SE2026-T03/issues/201) |
-| Qdrant — Chi | Bàn giao collection riêng, manifest/index/model/config versions, hash, 1.000 candidate IDs, mapping point–asset và profile chạy được. | Đã nhận gói #199. Chưa thấy index đã kiểm và bàn giao. [#218](https://github.com/Q-Anh2610/SE2026-T03/issues/218) |
-| Đối chiếu — Huyền | Biên bản đã xử lý chênh lệch, ghi tập ID, counts, metadata và versions giữa manifest–DB–index trên cùng snapshot. | Chưa có biên bản bàn giao. [#205](https://github.com/Q-Anh2610/SE2026-T03/issues/205) |
+| PostgreSQL — Quỳnh Anh | DB test riêng, revision/schema, đúng 1.000 ID, nguồn/hash, bằng chứng đọc API và cách audit. | Đã có backup PostgreSQL 17, migration `0005` và hướng dẫn restore/đọc. [Bàn giao #201](https://github.com/Q-Anh2610/SE2026-T03/issues/201#issuecomment-7864689265) |
+| Qdrant — Chi | Collection, manifest/index/model/config versions, hashes, candidate IDs và mapping point–asset. | Đã có gói CLIP/E5 candidate1000. [Bàn giao #218](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7849638659) |
+| Đối chiếu — Huyền | Kết luận audit tích hợp, gồm tập ID, counts, metadata, versions và các sai lệch đã xử lý. | Biên bản đã đối chiếu riêng PostgreSQL, CLIP và E5. Trạng thái vẫn là `integrated_audit_performed=false` và `evaluation_gate_open=false`. [Biên bản #224](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7871625725) |
 
-Khi đủ ba đầu vào, đối chiếu snapshot/version với gói đã xác nhận và chốt
-run binding trong [kịch bản thực thi](../guides/issue205-candidate1000-execution.md).
-Hồ sơ coverage, latency, E2E và kết quả K3 được lưu riêng khỏi W8 và K2.
+Khi audit tích hợp #224 hoàn tất, đối chiếu snapshot/version và khóa query,
+qrels, candidate, split, profile và cấu hình bằng SHA-256. Dùng
+[kịch bản thực thi](../guides/issue205-candidate1000-execution.md) để chốt
+binding và kiểm setup. Lưu kết quả K3 riêng khỏi W8 và K2.
