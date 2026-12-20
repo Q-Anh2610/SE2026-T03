@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../../app/App'
-import { deferred, makeLiveResponse, makeRequest, makeResponse } from '../../test/fixtures'
+import { deferred, makeLiveResponse, makeRequest, makeResponse, makeThresholdResponse } from '../../test/fixtures'
 import type { AssetClient, AssetDetailResponse, AssetListResponse, SearchClient, SearchResponse } from './types'
 
 const api = vi.hoisted(() => ({ mockMode: true, getSearchClient: vi.fn(), getAssetClient: vi.fn() }))
@@ -200,6 +200,32 @@ describe('search page behavior', () => {
     }))
     api.getSearchClient.mockResolvedValue({ search: searchMock })
     api.getAssetClient.mockResolvedValue({ listAssets: listAssetsMock, getAsset: getAssetMock })
+  })
+
+  it('explains a threshold rejection without claiming that no asset matches', async () => {
+    searchMock.mockResolvedValueOnce(makeThresholdResponse('rejected_by_threshold'))
+    render(<App />)
+    await userEvent.setup().type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    expect(await screen.findByRole('heading', { name: 'Chưa có kết quả đạt ngưỡng theo cấu hình hiện tại' })).toBeVisible()
+    expect(screen.getByText('Thử đổi từ khóa hoặc bỏ bộ lọc đang chọn.')).toBeVisible()
+    expect(screen.queryByRole('heading', { name: 'Chưa có asset phù hợp' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/không có asset/i)).not.toBeInTheDocument()
+  })
+
+  it.each(['empty_before_threshold', 'not_applied'] as const)('keeps the normal empty state for %s', async (state) => {
+    searchMock.mockResolvedValueOnce({ ...makeThresholdResponse(state), results: [], pagination: { page: 1, limit: 12, total: 0, pages: 0, has_next: false } })
+    render(<App />)
+    await userEvent.setup().type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    expect(await screen.findByRole('heading', { name: 'Chưa có asset phù hợp' })).toBeVisible()
+    expect(screen.queryByText(/đạt ngưỡng/)).not.toBeInTheDocument()
+  })
+
+  it('shows ranked results for an accepted threshold decision', async () => {
+    searchMock.mockResolvedValueOnce(makeThresholdResponse('accepted'))
+    render(<App />)
+    await userEvent.setup().type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    expect(await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+    expect(screen.queryByText(/đạt ngưỡng/)).not.toBeInTheDocument()
   })
 
   it('shows the search workspace and discovery examples before searching', () => {

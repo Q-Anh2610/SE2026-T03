@@ -424,6 +424,7 @@ export function SearchPage() {
   const visibleCatalogItems = catalogItems.filter((asset) => !category || asset.category === category)
   const visibleCount = state.status === 'success' ? visibleResults.length : visibleCatalogItems.length
   const pageCount = state.status === 'success' ? results.length : catalogItems.length
+  const rejectedByThreshold = state.status === 'success' && !state.response.mock && state.response.threshold_decision?.state === 'rejected_by_threshold'
   const pagination = state.status === 'success' || state.status === 'browsing' ? state.response.pagination : null
   const activeFilterCount = Object.values(filters).filter((value) => value.trim() !== '').length
   const isBusy = state.status === 'loading' || state.status === 'browsing-loading'
@@ -552,7 +553,8 @@ export function SearchPage() {
             {category && <div className="active-filter"><span>Đang lọc: <strong>{category}</strong> · chỉ trong trang đã nhận</span><button type="button" onClick={clearFilter}>Xóa bộ lọc</button></div>}
             {isBusy && <><p className="loading-message" aria-hidden="true">{state.status === 'browsing-loading' ? 'Đang tải danh sách asset…' : 'Đang tìm asset…'}</p><div className="loading-grid" aria-hidden="true">{[1, 2, 3].map((value) => <div className="skeleton-card" key={value}><div /><span /><span /></div>)}</div></>}
             {state.status === 'error' && <div className="empty-state error-state" role="alert"><h3>Chưa thể lấy kết quả</h3><p>{state.message}</p><button className="primary-button" type="button" onClick={retry}>Thử lại</button></div>}
-            {(state.status === 'success' || state.status === 'browsing') && visibleCount === 0 && <div className="empty-state"><h3>Chưa có asset phù hợp</h3><p>{isCatalogView ? 'Kiểm tra cách viết bộ lọc hoặc đặt lại bộ lọc API để xem thư viện.' : 'Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.'}</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
+            {rejectedByThreshold && visibleCount === 0 && <div className="empty-state"><h3>Chưa có kết quả đạt ngưỡng theo cấu hình hiện tại</h3><p>Thử đổi từ khóa hoặc bỏ bộ lọc đang chọn.</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
+            {(state.status === 'success' || state.status === 'browsing') && visibleCount === 0 && !rejectedByThreshold && <div className="empty-state"><h3>Chưa có asset phù hợp</h3><p>{isCatalogView ? 'Kiểm tra cách viết bộ lọc hoặc đặt lại bộ lọc API để xem thư viện.' : 'Thử mô tả ngắn hơn hoặc xóa bộ lọc đang chọn.'}</p><button type="button" onClick={resetSearch}>Xóa tìm kiếm và bộ lọc</button></div>}
             {state.status === 'success' && visibleResults.length > 0 && (
               <ul className={assetGridClass(visibleResults.length)} aria-label="Kết quả asset">
                 {visibleResults.map((result) => (
