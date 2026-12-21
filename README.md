@@ -29,8 +29,9 @@
 ## Giới thiệu
 
 Thư viện 3D có hàng nghìn asset, nhưng tên file thường không nói lên hình dáng. Dự án cho phép mô tả
-bằng lời ("ghế xanh chân gỗ cho góc đọc sách") hoặc đưa một ảnh tham chiếu, rồi trả về các asset gần
-nhất theo **ảnh xem trước** và metadata. Dữ liệu hiện tại là **200 asset nội thất** lấy từ Objaverse.
+bằng tiếng Anh ("a blue chair with wooden legs") hoặc đưa một ảnh tham chiếu, rồi trả về các asset gần
+nhất theo **ảnh xem trước** và metadata. Web mặc định dùng **200 asset nội thất** lấy từ Objaverse; snapshot **1.000 asset** đã có
+PostgreSQL, index CLIP/E5 và lượt đánh giá riêng.
 
 ![Kết quả tìm kiếm văn bản](docs/images/demo-results.webp)
 
@@ -77,6 +78,10 @@ nên chỉ dùng để xếp hạng, không phải xác suất hay phần trăm.
 Đánh giá trên 200 asset, 90 truy vấn (70 văn bản + 20 ảnh). Ở bước so sánh C2, nDCG@10 trung
 bình trên validation là 0,5477 (CLIP) và 0,7152 (SigLIP 2). Chi tiết và giới hạn:
 [Model Card](docs/model-card.md) · [Dataset Card](docs/dataset-card.md).
+
+Trên snapshot 1.000 asset (CLIP, tập test, 9 cặp truy vấn), tiếng Anh đạt Recall@10 65,37% và
+nDCG@10 67,92%; **tiếng Việt không có asset liên quan nào trong top 10**. Xem
+[báo cáo K3](docs/evaluation/issue205-k3-evaluation-report.md).
 
 ## Cài đặt
 
@@ -131,19 +136,19 @@ phát hành ngày 11/12/2026. Tiến độ từng tuần: [weekly-progress](docs
 
 | Thành viên | Phụ trách | Đã làm |
 |---|---|---|
-| Vũ Nguyễn Quỳnh Anh | API, database, nghiệp vụ | Contract OpenAPI, PostgreSQL + Alembic, search event, tích hợp CLIP và RRF vào API, điều phối phát hành |
-| Trịnh Thị Thu Huyền | Ingestion, dữ liệu | Pipeline Objaverse có checksum/retry, snapshot 200 asset, manifest và provenance, nhãn benchmark |
-| Lê Thị Linh Chi | Embedding, retrieval | CLIP + Qdrant, service RRF, so sánh SigLIP 2, Model Card, đánh giá ngưỡng ngoài miền |
-| Nguyễn Văn Duy | Giao diện | Tìm văn bản/ảnh, bộ lọc, chi tiết asset, feedback, trang quản trị, hiển thị điểm RRF |
-| Đoàn Thị Minh Khuê | Evaluation, E2E, CI/Docker | Benchmark 90 truy vấn, CI, Docker stack, E2E, test plan, benchmark ảnh |
+| Vũ Nguyễn Quỳnh Anh | API, database, nghiệp vụ | Contract OpenAPI, PostgreSQL + Alembic, search event, nạp 1.000 asset, tích hợp CLIP, RRF và ngưỡng vào API, điều phối phát hành |
+| Trịnh Thị Thu Huyền | Ingestion, dữ liệu | Pipeline Objaverse có checksum/retry, snapshot 200 và 1.000 asset, manifest và provenance, đối chiếu DB–index, nhãn benchmark |
+| Lê Thị Linh Chi | Embedding, retrieval | CLIP + Qdrant, index 1.000 asset, service RRF, so sánh SigLIP 2, Model Card, đánh giá ngưỡng ngoài miền |
+| Nguyễn Văn Duy | Giao diện | Tìm văn bản/ảnh, bộ lọc, chi tiết asset, feedback, trang quản trị, hiển thị điểm RRF và trạng thái ngưỡng |
+| Đoàn Thị Minh Khuê | Evaluation, E2E, CI/Docker | Benchmark 90 truy vấn, CI, Docker stack, E2E, test plan, benchmark ảnh, đánh giá trên 1.000 asset |
 
-Việc đang mở: mở rộng dataset lên 1.000 asset, ngưỡng cho truy vấn ngoài miền, benchmark tiếng Việt
-(tùy chọn). Xem [ROADMAP](ROADMAP.md).
+Các việc trên đã nằm trên `develop`; phần sau v1.0.0 chờ PR release lên `main`. Xem [ROADMAP](ROADMAP.md).
 
 ## Giới hạn hiện tại
 
-- Dữ liệu chỉ có 200 asset nội thất; kết quả không suy ra cho miền khác.
-- Chưa có benchmark tiếng Việt, nên chưa tuyên bố chất lượng tiếng Việt.
+- Dữ liệu chỉ gồm đồ nội thất; kết quả không suy ra cho miền khác.
+- Tìm bằng tiếng Việt với CLIP cho kết quả kém (báo cáo K3); hãy dùng tiếng Anh.
+- Ngưỡng từ chối truy vấn ngoài miền mặc định tắt, và giao diện chưa gửi `query_language` nên chưa áp dụng từ web.
 - Chưa có SLA hay kiểm thử tải đồng thời. Lỗi 503 ở `qdrant_count` khi tìm bằng ảnh chưa rõ nguyên nhân
   gốc, xem [known issue](docs/release/issue170-503-known-issue.md).
 - Tìm kiếm dựa trên ảnh xem trước và metadata, không phân tích mesh 3D.
