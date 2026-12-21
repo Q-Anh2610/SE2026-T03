@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseResponse } from './contract'
 import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse, makeThresholdResponse } from '../../test/fixtures'
 import rrfBackendExample from '../../test/rrf-backend-example.json'
+import rrfSmoke from '../../test/rrf-a3-smoke.json'
 import thresholdSmoke from '../../test/threshold-a4-smoke.json'
 import type { LiveSearchResponse, SearchResponse } from './types'
 
@@ -25,6 +26,11 @@ describe('live text search W3 response invariants (#63)', () => {
     const response = makeLiveResponse()
     Object.assign(response.results[0], { score_type: scoreType, score })
     expect(() => parseResponse(response, makeRequest())).toThrow('không đúng contract')
+  })
+
+  it('accepts the real A3 HTTP response recorded in the #215 smoke evidence', () => {
+    const response = parseResponse(rrfSmoke, makeRequest(rrfSmoke.query, rrfSmoke.pagination.limit))
+    expect(response.results.map((result) => result.score_type)).toEqual(['rrf', 'rrf', 'rrf'])
   })
 
   it('accepts RRF results with per-source contributions that sum to the score', () => {
