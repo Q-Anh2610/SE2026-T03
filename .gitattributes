@@ -111,3 +111,9 @@ evaluation/results/issue209-c4-v1/*.csv text eol=lf
 docs/evaluation/issue209-ood-threshold-results.md text eol=lf
 docs/guides/issue209-threshold-handoff.md text eol=lf
 docs/evidence/issue209-c4-run-20261217.md text eol=lf
+
+# #224: preserve checksummed evidence and recorded adapter source bytes.
+docs/evidence/issue224-provenance/** -text
+docs/evidence/issue224-supplement/** -text
+docs/evidence/issue224-index-metadata-audit.json -text
+scripts/audit_snapshot_1000.py -text
