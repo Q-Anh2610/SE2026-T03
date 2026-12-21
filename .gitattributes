@@ -111,3 +111,7 @@ evaluation/results/issue209-c4-v1/*.csv text eol=lf
 docs/evaluation/issue209-ood-threshold-results.md text eol=lf
 docs/guides/issue209-threshold-handoff.md text eol=lf
 docs/evidence/issue209-c4-run-20261217.md text eol=lf
+
+# #205: preserve the locked quality manifest and runtime preflight evidence.
+data/benchmark/issue205/quality-inputs.lock.json text eol=lf
+docs/evidence/issue205-runtime-preflight-20261221.json text eol=lf

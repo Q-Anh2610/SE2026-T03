@@ -12,6 +12,12 @@ cho cold và warm-up. Pha warm chạy cả 20 query qua năm lượt tuần tự
 query này phục vụ đo thời gian riêng với bộ quality K3. Trước khóa, kiểm
 bytes ảnh theo SHA-256 trong lịch và giữ attribution của nguồn W8.
 
+## Kết quả kiểm stack trước lượt đo ngày 21/12/2026
+
+- [PostgreSQL 17.12 và Qdrant C5](../evidence/issue205-runtime-preflight-20261221.json) đã được kiểm trên bản sao riêng. PostgreSQL restore thành công, revision `0005`, giao dịch chỉ đọc thấy 1.000 ID khớp snapshot. API tài sản trả HTTP 200 với `mock=false` cho danh sách đủ 1.000 asset và ba mẫu chi tiết, qua kiểm ASGI trên kết nối chỉ đọc. Hai bản sao Qdrant CLIP/E5 mỗi collection có 1.000 point và khớp hash payload/vector từ #218.
+- Bootstrap API text và ảnh từ chối manifest `issue218-index-manifest-v1`. Loader text nhận `clip-text-index-manifest-v1` hoặc đi qua nhánh `image-index-manifest-v1`; loader ảnh yêu cầu `image-index-manifest-v1`. Cần Chi (#218) cung cấp binding C5 được API hỗ trợ để kiểm sentinel `mock=false`, versions và ID trên cùng origin. Kiểm lại kết nối DB qua cùng origin sẽ dùng để đo.
+- Đã tách bốn JSONL quality theo split và ngôn ngữ từ [manifest khóa](../../data/benchmark/issue205/quality-inputs.lock.json). Lịch latency có 220 request dự kiến và 20/20 ảnh W8 khớp checksum. Endpoint đo, fixture E2E runtime và cấu hình đo cuối chờ binding. Chưa gửi request đo.
+
 ## Kiểm binding một lần trước khi đo
 
 - Ghi source SHA, sạch hay dirty, máy/OS/CPU/RAM, Docker images, Node/
