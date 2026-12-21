@@ -1,0 +1,144 @@
+{
+  "schema": "issue205-candidate1000-measurement-draft-v1",
+  "status": "draft",
+  "prerequisites": {
+    "integrated_audit": {
+      "issue": 224,
+      "accepted_report": null
+    },
+    "input_lock": {
+      "receipt": null
+    }
+  },
+  "snapshot": {
+    "version": "home-interior-1000-v1",
+    "candidate_count": 1000,
+    "source_assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+    "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64"
+  },
+  "database": {
+    "handoff_issue": 201,
+    "postgres_major": 17,
+    "migration_revision": "0005",
+    "runtime_binding": null
+  },
+  "seed": 205,
+  "split": {
+    "method": "ascending SHA-256 of UTF-8 <seed>:<query_group_id>",
+    "validation_groups": 6,
+    "test_groups": 9
+  },
+  "judgments": {
+    "policy": "full_snapshot_per_new_intent",
+    "grades": [
+      0,
+      1,
+      2
+    ],
+    "independent_reviewers": 2,
+    "language_equivalence_requires_review": true
+  },
+  "http": {
+    "origin": null,
+    "timeout_seconds": 30,
+    "client_retries": 0,
+    "page": 1,
+    "limit": 12,
+    "filters": {},
+    "endpoints": {
+      "text": "/api/v1/search/text",
+      "image": "/api/v1/search/image"
+    }
+  },
+  "profiles": {
+    "clip": {
+      "planned_modalities": [
+        "text",
+        "image"
+      ],
+      "runtime_binding": null,
+      "collection": "issue218_home_interior_1000_clip_v1",
+      "named_vector": "clip_6f3a271647617274",
+      "dimension": 512,
+      "distance": "Cosine",
+      "model": "openai/clip-vit-base-patch32",
+      "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "index_version": "issue218-home-interior-1000-v1-clip-v1",
+      "index_manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd"
+    },
+    "e5": {
+      "planned_modalities": [],
+      "runtime_binding": null,
+      "collection": "issue218_home_interior_1000_e5_v1",
+      "named_vector": "e5_5eff72d6a9d2bbb5",
+      "dimension": 384,
+      "distance": "Cosine",
+      "model": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "index_version": "issue218-home-interior-1000-v1-e5-v1",
+      "index_manifest_sha256": "1d61cdb9f0333b6ea895ed57ed6e80ff20f8cb96d3d774e2957ace0e44fcaca5",
+      "corpus_sha256": "0ce74bd0b75d7b83c8e2206e95d2566dc2eb3bc8b6b29d8bf4a0c7e96c7502da",
+      "corpus_manifest_sha256": "91ec7eda4671311a6d136597728ae44f8edd664c98dda13acd593c2e44a13bd9"
+    },
+    "rrf": {
+      "planned_modalities": [],
+      "runtime_binding": null
+    }
+  },
+  "quality": {
+    "planned_tracks": [
+      "k3_text_en",
+      "k3_text_vi"
+    ],
+    "full_judgment_metrics": {
+      "recall_at": [
+        5,
+        10
+      ],
+      "binary_ndcg_at": [
+        10
+      ],
+      "relevance_at_least": 1
+    },
+    "w8_reference": {
+      "text_queries": "data/benchmark/queries.csv",
+      "text_qrels": "data/benchmark/qrels.csv",
+      "image_queries": "data/benchmark/image_queries_v1.csv",
+      "image_qrels": "data/benchmark/image_qrels_v1.csv",
+      "image_sources": "data/benchmark/image_query_sources_v1.csv"
+    }
+  },
+  "latency": {
+    "planned_profile": "clip",
+    "workers": 1,
+    "cold_requests": 5,
+    "warmup_requests": 5,
+    "warm_queries_per_modality": 20,
+    "warm_passes": 5,
+    "text_source": "w8_text_validation",
+    "image_source": "w8_image_similarity",
+    "percentiles": [
+      50,
+      95
+    ],
+    "percentile_method": "nearest_rank",
+    "image_media_verified": false
+  },
+  "e2e": {
+    "case_ids": [
+      "E2E-01",
+      "E2E-02",
+      "E2E-03",
+      "E2E-04",
+      "E2E-05",
+      "E2E-06"
+    ],
+    "targets": [
+      "desktop",
+      "mobile"
+    ],
+    "workers": 1,
+    "retries": 0,
+    "fixture_receipt": null
+  }
+}

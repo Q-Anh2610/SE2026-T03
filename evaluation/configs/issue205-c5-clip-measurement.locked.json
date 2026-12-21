@@ -1,0 +1,138 @@
+{
+  "schema": "issue205-c5-clip-measurement-lock-v1",
+  "status": "locked",
+  "scope": "CLIP C5 HTTP text and image",
+  "handoff": {
+    "runtime_pr": 234,
+    "runtime_source_sha": "e364e35b4c7aec0381c6f896147d9eb0301b785d",
+    "reconciliation_comment": "https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7888083973",
+    "runtime_comment": "https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7898866533"
+  },
+  "snapshot": {
+    "version": "home-interior-1000-v1",
+    "candidate_count": 1000,
+    "source_assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+    "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64"
+  },
+  "postgresql": {
+    "handoff_issue": 201,
+    "major": 17,
+    "migration_revision": "0005",
+    "search_events_commit_verified": true
+  },
+  "clip": {
+    "collection": "issue218_home_interior_1000_clip_v1",
+    "named_vector": "clip_6f3a271647617274",
+    "dimension": 512,
+    "distance": "Cosine",
+    "model": "openai/clip-vit-base-patch32",
+    "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue218-home-interior-1000-v1-clip-v1",
+    "index_manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd",
+    "preprocessing": "clip-slow-processor-rgb-l2-v1",
+    "cache_mode": "offline",
+    "qdrant_mode": "private-local-copy",
+    "config_versions": {
+      "text": "clip-text-exact-all-filtered-v1-k200",
+      "image": "image-exact-all-filtered-rgb-v1-k200"
+    },
+    "text_threshold_enabled": false
+  },
+  "http": {
+    "origin": "http://127.0.0.1:18705",
+    "timeout_seconds": 30,
+    "client_retries": 0,
+    "page": 1,
+    "limit": 12,
+    "filters": {},
+    "endpoints": {
+      "text": "/api/v1/search/text",
+      "image": "/api/v1/search/image"
+    },
+    "mock_enabled": false,
+    "workers": 1
+  },
+  "quality": {
+    "input_lock_sha256": "a69065e8d56daa12348eba1a7dee5ec2af29b10205022ade03918cd4af0ece2a",
+    "runner_datasets": {
+      "quality-test-en.json": {
+        "query_rows": 9,
+        "sha256": "aa02cda225d2aad01b2c4857d5eba2877767f1db0388de14986e4a9d2a80f63b",
+        "dataset": "quality-test-en.jsonl"
+      },
+      "quality-test-vi.json": {
+        "query_rows": 9,
+        "sha256": "c98eedbea5985cf168ed8a177a11c49269309fe4e86615b876c8b1567c22ef5f",
+        "dataset": "quality-test-vi.jsonl"
+      },
+      "quality-validation-en.json": {
+        "query_rows": 6,
+        "sha256": "9b52f6d2e2934781bd17bd0e4475332b6fbff67a6a0e286a0843f98bfc0ea299",
+        "dataset": "quality-validation-en.jsonl"
+      },
+      "quality-validation-vi.json": {
+        "query_rows": 6,
+        "sha256": "a7970aae042840d02987c22bed6fedb379bdf4f7ad05468cc3686da032138280",
+        "dataset": "quality-validation-vi.jsonl"
+      }
+    },
+    "relevance_at_least": 1,
+    "recall_at": [
+      5,
+      10
+    ],
+    "binary_ndcg_at": [
+      10
+    ]
+  },
+  "latency": {
+    "schema": "issue205-latency-preflight-v1",
+    "seed": 205,
+    "media_sha256_matches": 20,
+    "image_sources_sha256": "e7466e23e84f18c3b5ef9dc12c752324f7064fd94336b69cfa58b48e612f4210",
+    "planned_requests": {
+      "text": {
+        "cold": 5,
+        "warmup": 5,
+        "warm": 100
+      },
+      "image": {
+        "cold": 5,
+        "warmup": 5,
+        "warm": 100
+      }
+    },
+    "schedule_sha256": "64253b88050f4d67ed6ff74a60b00e8c50c95b4aa1be60ce53213e43ecf86be2",
+    "measurement_requests_sent": 0,
+    "workers": 1,
+    "percentiles": [
+      50,
+      95
+    ],
+    "percentile_method": "nearest_rank",
+    "client_retries": 0
+  },
+  "e2e": {
+    "case_ids": [
+      "E2E-01",
+      "E2E-02",
+      "E2E-03",
+      "E2E-04",
+      "E2E-05",
+      "E2E-06"
+    ],
+    "targets": [
+      "desktop",
+      "mobile"
+    ],
+    "workers": 1,
+    "retries": 0,
+    "fixture_receipt": null
+  },
+  "evidence_sha256": {
+    "receipt.json": "c7f85e4e0a7fd370654915ca523b3a41d1eb22b388f079735126aaf4fd5ea675",
+    "text.json": "e46cd73103fc2fbaa133d4ec7d9b06d1367939d38150dda60f3dea10915b8f3f",
+    "image.json": "7d969f6db86a33ddc19b63349bbeabf5310d04bc099ccb7d2d8fc09f989f639b"
+  },
+  "benchmark_executed": false
+}

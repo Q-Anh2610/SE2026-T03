@@ -1,0 +1,31 @@
+query_group_id,asset_id,cohort,sampling_stratum,preview_sha256,relevance,annotator,review_status,evidence_note
+k3-vase,objaverse_018cff2beb324e609446af6f64d059e2,w8_200,cohort_sample,c2db9415079acc137c980a0a68d84a9ace144941100e754c870e84b5ff8ffbb6,0,Codex,ai_pilot,"Đèn treo tạo hình cánh hoa, có bóng và dây treo."
+k3-vase,objaverse_aa0072d9ebd04f3c87a9204c5a4d4f72,outside_w8_354,cohort_sample,9b1a8732c351c8023d01cc37da700c3a7fb2877410b6c881a0edffeae6554e65,0,Codex,ai_pilot,"Ghế xoay lưng cao, có chân đế chữ thập."
+k3-vase,objaverse_00b360de1846428eb5c23464824c5fc8,w8_200,cohort_sample,9fecb3184dbf5f602969a4416b6003ffd99ed1b043333511037ae8002636cbbc,0,Codex,ai_pilot,Bồn cầu với két nước và bệ ngồi.
+k3-vase,objaverse_eb471eaf65a3468780f114a01c430e99,new_since_354,cohort_sample,2c1f20104094e222ede19ecba3341275b02ba57eb71b75c05247d72328f48fd4,0,Codex,ai_pilot,Bàn tròn mặt gỗ có chân.
+k3-vase,objaverse_d71a587324824412b74847b0e44cfe5c,new_since_354,cohort_sample,a2928a41e04d4402258885f63696c3717285b63943e4a8fa471f7ec3a2a32085,0,Codex,ai_pilot,"Đèn treo hình trụ, dây treo hiện rõ."
+k3-vase,objaverse_210462efb3b34699ad6fbbcae8e27172,outside_w8_354,cohort_sample,b2809130124f9229b9ce4d26d689645de5e043f041eb647a60fbd4e383566e46,0,Codex,ai_pilot,Ghế kim loại có lưng tựa và chân.
+k3-vase,objaverse_b5dd9578b7d84170867defe731fafe8a,new_since_354,cohort_sample,21abb5294257664412ddbf4005437211926219423ee28696177a9b60c028bb8b,0,Codex,ai_pilot,Sofa có tay vịn và tựa lưng.
+k3-vase,objaverse_e33e50b9595c4be888cea2e9fb6a67de,new_since_354,cohort_sample,b59fcb7a62f3324efa50983660b127117a357a3e2827172fbc3df525f218d727,0,Codex,ai_pilot,Thanh đèn treo với ba bóng.
+k3-vase,objaverse_740602d31e7d409cbd9070fe6e280a3f,new_since_354,cohort_sample,74f8c46236ef5590f3051b98e1162c2a5c0abbfd556dae717dd9b3bdb3e0f105,0,Codex,ai_pilot,Ghế bọc nệm màu đen có tựa lưng.
+k3-vase,objaverse_41fbe5b95184415ea2d37c333d83474a,outside_w8_354,cohort_sample,49c4534c2d7c82ab2e3f47ef7b6987894da5d018611d929e100f54f9bde36e0a,0,Codex,ai_pilot,Ghế thư giãn bọc nệm có tay vịn.
+k3-vase,objaverse_690c8fdb9c3548b89b5226a90637d41b,w8_200,cohort_sample,fcd15d04568434350037d9a11857e5b759fbbddaed922413601ab2aace7890ab,0,Codex,ai_pilot,Ghế xanh một vỏ ngồi có chân đỡ.
+k3-vase,objaverse_869f53e777524f1289bfe6eefbc88fad,outside_w8_354,cohort_sample,649c52b1f6b435e4cb378bf5e8b34986330a0b3058071624a9b86b07e4a9bdf5,0,Codex,ai_pilot,Ghế văn phòng có tựa lưng và bánh xe.
+k3-vase,objaverse_9ae7b722a6834c729896e441fa88a1fa,outside_w8_354,cohort_sample,9fe5ac994df0a68c90b75e6800ca61d3491ea93f72f10ad48c346cd5968730b4,0,Codex,ai_pilot,Bồn rửa chữ nhật kèm vòi.
+k3-vase,objaverse_181c197a71534f028f8aa65646587107,w8_200,cohort_sample,18255156c86200409e5e2848bd604c42e5c69421d548d0f827e1a55cfddb95e6,0,Codex,ai_pilot,Gương đứng có khung.
+k3-vase,objaverse_a0fa677edd6a417f869d7dcf224484c4,w8_200,cohort_sample,b64223ea0c799beacff5e657a222326625f664616f17bcc81a604423de638478,0,Codex,ai_pilot,Ghế gỗ với mặt ngồi và tựa lưng.
+k3-vase,objaverse_66b40aabfe7447128fbe4126530e7e96,new_since_354,container_title,5659fae4c45830673b9fb9a0414d280645390fa02454876a9441424dfde0518d,0,Codex,ai_pilot,"Bình kim loại có nắp khóa, hình dáng của vật chứa có nắp."
+k3-vase,objaverse_15141904e5e7418eaf536d5c073bdc67,new_since_354,container_title,051b7908a5a47fea6495c4ab234873c952cfa971cf2c1a47e4c05032f74224d2,0,Codex,ai_pilot,Ấm có nắp và vòi rót ngắn.
+k3-vase,objaverse_a249e3c5902347a39c9397b3c499257a,new_since_354,container_title,352cf9e3091bb9ef7aba910480ce8868bf3d29ecfbc83fa128ea45645d3a51c9,0,Codex,ai_pilot,"Chậu trồng cây miệng mở rộng, thành loe."
+k3-vase,objaverse_711812ad9a874f93baecaa11af4530c1,new_since_354,container_title,e9d7552d7e77eb8ec55a5ba6a7f718a5113eb9cd3b4b5e4f6af539c422ee2808,0,Codex,ai_pilot,Chai thủy tinh xanh có nút bần.
+k3-vase,objaverse_f011261d1b2845448f8f43b92df92383,new_since_354,vase_title,a7cece6f5f6cafb3c6c7bbb687cf8ebeb7908fec995bf7398b637f942314148a,2,Codex,ai_pilot,"Bình trang trí đơn, cổ dài và hẹp rõ so với thân phình."
+k3-vase,objaverse_adaa658ba1b6473d9a55c10fb248c487,new_since_354,vase_title,0e0fe5c88ae8359cf696c73279aecfad30b5db03739583b30787e66a4de4abc6,2,Codex,ai_pilot,Bộ ba bình trang trí với bình xanh dương và bình trắng có cổ hẹp nhìn rõ. Điểm áp dụng cho cả asset bộ.
+k3-vase,objaverse_efbc8da1b1c2411d9162df959904e0bb,new_since_354,container_title,475e1fdc940c7dd87d1fdabd483bde4cb7aa58e1236b575e54dbd7ed683c1ab7,0,Codex,ai_pilot,Chai xịt có đầu phun ở trên.
+k3-vase,objaverse_ae49e732d4204f55b9b28fef53b05a89,new_since_354,container_title,50f15eaa2f5c72c61ab78ca5899c558a3a4cc28a66879ae620cbfddd9cde3000,0,Codex,ai_pilot,"Ấm màu tối có quai vòng, nắp và vòi rót."
+k3-vase,objaverse_03625ebdd8b34cef85eb9cb3a099497f,new_since_354,container_title,3961e9997741c7a823dabbfd196e05f4d80636201797e3dd5d1d8425dacd86f5,0,Codex,ai_pilot,"Bình rót bằng kim loại có nắp, tay cầm và vòi dài."
+k3-vase,objaverse_3b1ec77859f54a638af934c4d317fc53,new_since_354,container_title,010506919d788ee15b6bfedb54afc78e023a524d7fdfff49671ab211812e14ca,0,Codex,ai_pilot,Hai chai nhỏ có cổ ren hoặc đầu nhỏ giọt.
+k3-vase,objaverse_04bef8e589524b8c9d7a3bb206b206a8,new_since_354,vase_title,fe78b0ebbd1971cf4fc9470f6b8613ef7dfb2adda0db7ec07fb6ff2aac143e2b,1,Codex,ai_pilot,"Bình bày hoa, phần trên gắn với miệng loe và cổ hẹp chưa rõ."
+k3-vase,objaverse_05485469a7a840c1b91aa1b213e658ae,new_since_354,container_title,ee96faa67156d8163f5dbbb0742fb5bd81b70a11d1b258fc79c16aaca44bbfae,0,Codex,ai_pilot,"Bát đá nông và rộng, không có cổ."
+k3-vase,objaverse_26733e519ffb4933ae8ba58272a1b31d,new_since_354,container_title,3d56887898c0b2eec5a13eda68388a6a76523d6bd749f0543a13eb5fd0a4af61,0,Codex,ai_pilot,Bình nước kim loại có nắp vặn và vòng xách.
+k3-vase,objaverse_1e7c24861ab0453184cf78fa781e284d,new_since_354,vase_title,668a46dc91ba38ac589b00ecba4f3fbb67dc18f377e7bf230ff4135ab8aca1b7,1,Codex,ai_pilot,"Bình trang trí có hai quai, thân thắt thấp và miệng rộng. Cổ hẹp chưa rõ."
+k3-vase,objaverse_3abee9e4162b433c941698240cd2559d,new_since_354,container_title,50fb21c02e3a7e931905d01a0bb72f7c8ea20c6562bfdfabc27270d8d4b448b8,0,Codex,ai_pilot,"Ấm có nắp, quai và vòi rót dài."
