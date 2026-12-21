@@ -38,6 +38,14 @@ rtk proxy backend/.venv/Scripts/python.exe -B scripts/audit_issue205_label_cover
 Audit chỉ đọc ZIP và file W8, không cần DB, Qdrant hay encoder. Checkout cần
 giữ raw bytes LF/CRLF theo [`.gitattributes`](../../.gitattributes).
 
+## Đầu vào quality K3 đã khóa
+
+[Manifest khóa đầu vào](../../data/benchmark/issue205/quality-inputs.lock.json) pin snapshot #199, thứ tự 1.000 candidate IDs, query Anh–Việt, split seed 205 và qrels đã chốt. Hai người chấm độc lập 15.000 cặp ý định–asset mỗi người, thống nhất 151 mục lệch điểm gồm 79 validation và 72 test. Qrels có đủ 30.000 dòng hợp lệ gồm 12.000 validation và 18.000 test. Mỗi phán đoán ứng với cả hai query trong cùng nhóm. Cả 30 query đều có ít nhất một nhãn relevance ≥1.
+
+Bản xuất khớp checksum, hai file chấm gốc và quyết định hai reviewer đã lưu. Giữ ZIP, CSV có ghi chú và phiếu độc lập trong bàn giao riêng. Dùng SHA-256 trong manifest để kiểm từng tệp trước khi tính điểm. Metadata, license và preview giữ nguồn #199. Qrels K3 chỉ dùng cho quality text Anh–Việt. Nhãn W8 và pilot giữ ở phạm vi riêng.
+
+[Bổ sung #224](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7888083973) xác nhận đối chiếu metadata từ các lượt đọc riêng. Cấu hình đo vẫn ở bản dự thảo cho đến khi API xác minh binding PostgreSQL và Qdrant đúng snapshot, cùng media latency và fixture E2E. Chỉ chạy benchmark thật sau khi khóa cả cấu hình đo.
+
 ## Đầu vào dự thảo có thể chuẩn bị offline
 
 - [Query K3](../../data/benchmark/issue205/queries.csv) gồm 15 ý định nội thất
