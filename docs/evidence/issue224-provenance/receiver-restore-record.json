@@ -1,0 +1,17 @@
+﻿{
+    "recorded_at_utc":  "2026-12-20T12:29:28.7172462Z",
+    "description":  "Retrospective receiver restore record; not an original pg_restore log",
+    "source_backup_receipt":  "issue201-backup-receipt.json",
+    "source_zip_sha256":  "3b2478280815f93e292b4d4e88116089ba14e88a5fb6a06f5dde467bfd8ecb88",
+    "dump_sha256":  "b43f56006bbebbd8f3fca284207d2bca65a06b7a74e5f7d12db279af005cc59b",
+    "receiver_database":  "test_issue201_received",
+    "receiver_schema":  "issue201_ffe8ad5b9fb44355bdbd118678e0cc96",
+    "restore_exit_code_reported":  0,
+    "restore_exit_code_basis":  "Reported by operator Trinh Thi Thu Huyen in the work session",
+    "restore_executed_at_utc":  null,
+    "original_restore_log_available":  false,
+    "receiver_all_table_row_digests_recomputed":  false,
+    "followup_sql_exit_code":  0,
+    "followup_sql_evidence":  "D:/SE/handoff-issue224/audit-runs/postgres-read-a4cd1e9a71bc497a8e27f219015801d2/",
+    "adapter_receipt":  "postgres-read.json"
+}

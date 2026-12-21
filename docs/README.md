@@ -1,10 +1,31 @@
 # Tài liệu dự án
 
-- [Release notes v1.0.0 — bản nháp](release/v1.0.0-draft.md): phạm vi, hướng dẫn chạy
-  và [known issue 503 đã chấp nhận có điều kiện](release/issue170-503-known-issue.md);
-  chưa phát hành/tag. [Trạng thái release #174 sau quyết định 503](release/w8-candidate-handoff.md#8-quyết-định-503-và-điều-kiện-phát-hành)
+- [A5 — PostgreSQL/API snapshot 1.000 #201](guides/issue201-snapshot1000-db.md):
+  offline ingestion, DB test/reader và SQL bàn giao #205;
+  [bằng chứng nạp/chạy lại/API](evidence/issue201-snapshot1000-db.md), còn chờ index C5 để đối chiếu.
+
+- [A4 — CLIP threshold và contract D3 #221](guides/issue221-clip-threshold-api.md):
+  trạng thái/query language, scope C4, persistence và cấu hình opt-in;
+  [bằng chứng HTTP/DB](evidence/issue221-clip-threshold-api.md).
+
+- [API CLIP+E5/RRF A3 — #215](guides/issue215-text-rrf-api.md): contract,
+  config opt-in, migration provenance, OpenAPI và bàn giao D2;
+  [smoke HTTP/DB thật](evidence/issue215-text-rrf-api.md).
+
+- [Service text CLIP+E5/RRF C3 - #198](guides/issue198-text-rrf-service.md):
+  factory/pins W6, lifecycle, output/errors và interface bàn giao A3;
+  chưa kích hoạt HTTP hoặc đổi default.
+
+- [Release notes v1.0.0](release/v1.0.0.md): đã phát hành 11/12/2026 tại `6838392`,
+  có link release và asset kiểm chứng. [Known issue 503](release/issue170-503-known-issue.md)
+  phân biệt bản gốc với bản vá sau phát hành.
+  [Trạng thái release #174 hiện hành](release/w8-candidate-handoff.md#9-chốt-phát-hành-và-cập-nhật-sau-v100--16122026)
   ghi SHA/PR/CI và phân biệt bằng chứng lịch sử với trạng thái hiện tại;
   các mục readiness/demo bên dưới liên kết tới hồ sơ gốc theo ngày của từng lượt.
+- [Demo offline trên laptop](guides/offline-demo-v1.md): chuẩn bị model/ảnh/DB/index,
+  phục vụ preview local và phân biệt source release với cấu hình riêng của laptop.
+- [Diễn tập offline 16/12](evidence/issue207-offline-v1-demo.md): summary 20/20 E2E,
+  kiểm ảnh và audit DB, giữ rõ cách chặn mạng mô phỏng và giới hạn.
 - [Kiểm chứng local bổ sung #174 — 10–11/12](evidence/issue174-local-verification-20261211.md):
   regression, Docker và E2E thật/audit đạt ở các lượt cuối; giữ các lỗi ban đầu,
   binding khác #170 và các điều kiện phát hành còn mở.

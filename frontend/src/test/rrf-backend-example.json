@@ -1,0 +1,118 @@
+{
+  "query_id": "00000000-0000-4000-8000-000000000215",
+  "search_event_id": "00000000-0000-4000-8000-000000000215",
+  "query": "wooden chair",
+  "mock": false,
+  "pagination": {
+    "page": 1,
+    "limit": 12,
+    "total": 1,
+    "pages": 1,
+    "has_next": false
+  },
+  "versions": {
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "example-index-clip_text_to_preview",
+    "config_version": "example-frozen-text-version",
+    "dataset_snapshot": "example-shared-snapshot",
+    "sources": [
+      {
+        "source": "clip_text_to_preview",
+        "model_id": "openai/clip-vit-base-patch32",
+        "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+        "index_version": "example-index-clip_text_to_preview",
+        "config_version": "example-source-config",
+        "dataset_snapshot": "example-shared-snapshot",
+        "source_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "index_manifest_ref": "clip_text_to_preview/index-manifest.json",
+        "index_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "collection": "example-collection",
+        "vector_name": "example-vector",
+        "candidate_limit": 200,
+        "corpus_sha256": null,
+        "recipe_version": null,
+        "corpus_manifest_sha256": null,
+        "audit_policy": "exact-pre-post-local-cosine-transition-v1"
+      },
+      {
+        "source": "e5_text_to_metadata",
+        "model_id": "intfloat/multilingual-e5-small",
+        "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index_version": "example-index-e5_text_to_metadata",
+        "config_version": "example-source-config",
+        "dataset_snapshot": "example-shared-snapshot",
+        "source_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "index_manifest_ref": "e5_text_to_metadata/index-manifest.json",
+        "index_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "collection": "example-collection",
+        "vector_name": "example-vector",
+        "candidate_limit": 200,
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "recipe_version": "example-recipe",
+        "corpus_manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "audit_policy": "exact-pre-post-local-cosine-transition-v1"
+      }
+    ],
+    "source_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "candidate_ids_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "recipe_version": "example-recipe",
+    "parameters": {
+      "rank_constant": 20,
+      "weights": [
+        1,
+        1
+      ],
+      "cutoff": 200,
+      "clip_candidate_limit": 200,
+      "e5_candidate_limit": 200,
+      "frozen_config_sha256": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5"
+    }
+  },
+  "results": [
+    {
+      "asset_id": "example-chair",
+      "rank": 1,
+      "asset": {
+        "asset_id": "example-chair",
+        "name": "Ghế gỗ đơn giản",
+        "description": "Bản ghi minh họa tự tạo; không có file asset 3D thật.",
+        "category": "Nội thất",
+        "tags": [
+          "ghế",
+          "gỗ",
+          "chair",
+          "wood"
+        ],
+        "formats": [
+          "glb"
+        ],
+        "face_count": null,
+        "thumbnail_url": null,
+        "source": "example",
+        "source_url": null,
+        "author": null,
+        "license": null
+      },
+      "score": 0.09523809523809523,
+      "score_type": "rrf",
+      "contributions": [
+        {
+          "source": "clip_text_to_preview",
+          "rank": 1,
+          "contribution": 0.047619047619047616
+        },
+        {
+          "source": "e5_text_to_metadata",
+          "rank": 1,
+          "contribution": 0.047619047619047616
+        }
+      ],
+      "retrieval_sources": [
+        "clip_text_to_preview",
+        "e5_text_to_metadata"
+      ],
+      "explanation": "Ví dụ minh họa RRF; không phải cosine hay phần trăm tương đồng."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issue": 221,
+  "base_sha": "9f04f5c",
+  "implementation_commit": "12c412a",
+  "example_fix_commit": "3c9aef5275c9db6b4c8ddd56d35ce0e2acbeccb2",
+  "regression": {
+    "command": "python -m pytest tests/unit tests/integration -q --maxfail=1",
+    "passed": 1623,
+    "skipped": 0,
+    "duration_seconds": 316.33,
+    "environment": "TEST_DATABASE_URL set to isolated test_* PostgreSQL; DATABASE_URL unset"
+  },
+  "focused": {
+    "passed": 78,
+    "duration_seconds": 58.53
+  },
+  "explanation_after_example_fix": {
+    "passed": 55,
+    "duration_seconds": 2.69
+  },
+  "frontend_contract": {
+    "command": "npm test -- src/features/search/contract.test.ts src/features/search/live-contract.test.ts",
+    "passed": 156,
+    "files_passed": 2
+  },
+  "smoke": {
+    "report": "issue221-http-smoke-20261218.json",
+    "status": "passed",
+    "durable_events": 9,
+    "reference_bytes_unchanged": true
+  },
+  "source_sha256": {
+    "backend/app/core/clip_threshold_policy.json": "895a7db6f7634ace71f4c608c986ad2c178d99c6554d4e74125c4bf323353ef0",
+    "backend/app/schemas/clip_threshold.py": "af59a57f2336aca1bb34c192a805c75bf97bb3e9ecd9ee53729caab679c26e03",
+    "backend/app/services/clip_threshold.py": "75f72f4518fe7440eeb66f85ee6986b6d176fe3647643e2db20daacf6e272ec9",
+    "backend/app/services/clip_source_runtime.py": "d137a623cb5eb61dcc0beec31edc59c431e1cd33e471efa9b1aad87d6001d687",
+    "backend/app/services/text_search.py": "f17a0de28899d7b065c0b67724541bee081efb14c7e2a433e38c8233498a3013",
+    "backend/app/api/text_search.py": "3275e6889f76fa1b07092f177ff72fe6f5d06e8d92ff4343113f6684555a63a1",
+    "scripts/verify_clip_threshold_api.py": "35dcee998cf85c9c00bcafde6ae500403af5bfa40fc8e60ce8a3413a4d102742"
+  },
+  "ci_observed": false,
+  "pushed": false,
+  "note": "Do not sum overlapping test runs. Smoke predates example-only correction; report binds its actual API implementation commit."
+}

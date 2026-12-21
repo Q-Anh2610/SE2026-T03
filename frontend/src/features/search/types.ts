@@ -28,13 +28,21 @@ export interface AssetMetadata {
   license: string | null
 }
 
+/** Đóng góp 1/(k+hạng) của một nguồn vào điểm RRF (contract A3, #215). */
+export interface SourceContribution {
+  source: string
+  rank: number
+  contribution: number
+}
+
 export interface SearchResult {
   rank: number
   asset: AssetMetadata
   retrieval_sources: string[]
   explanation: string
   score: number | null
-  score_type?: 'cosine'
+  score_type?: 'cosine' | 'rrf'
+  contributions?: SourceContribution[]
 }
 
 export interface Pagination {
@@ -64,9 +72,23 @@ export interface MockSearchResponse extends SearchResponseBase {
   versions: SearchVersions
 }
 
+export type ThresholdState = 'accepted' | 'rejected_by_threshold' | 'empty_before_threshold' | 'not_applied'
+
+/** Backend A4 decision (#221). Present only on CLIP text responses; the UI never derives it from scores. */
+export interface ThresholdDecision {
+  state: ThresholdState
+  reason: string
+  query_language: 'en' | 'vi' | 'und'
+  policy_version: string | null
+  signal_version: string | null
+  threshold: number | null
+  top1_score: number | null
+}
+
 export interface LiveSearchResponse extends SearchResponseBase {
   mock: false
   versions: SearchVersions & { dataset_snapshot: string }
+  threshold_decision?: ThresholdDecision
 }
 
 export type SearchResponse = MockSearchResponse | LiveSearchResponse

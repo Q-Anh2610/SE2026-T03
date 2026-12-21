@@ -84,6 +84,10 @@ response thành công không có nghĩa các thành phần này đã sẵn sàng
 
 ## Cấu hình
 
+Service text CLIP+E5/RRF C3 có factory tường minh, giữ pins W6 và trả kiểu nội bộ
+cho A3: [interface/lifecycle và ví dụ #198](../docs/guides/issue198-text-rrf-service.md).
+Phần này chưa nối vào HTTP/settings hoặc đổi default/image search.
+
 API text search #65: [bootstrap, cấu hình và kiểm chứng](../docs/guides/text-search-api.md).
 `APP_TEXT_SEARCH_SOURCE=service` chọn router dùng PostgreSQL và search service;
 startup nạp adapter #60 từ index manifest và model cache. Cấu hình/cache/index

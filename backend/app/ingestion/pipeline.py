@@ -60,6 +60,7 @@ def run_batch(
     limit: int | None = None,
     previous_report_path: str | Path | None = None,
     persist_asset=None,
+    offline_only: bool = False,
 ) -> dict:
     """Xử lý preview, rồi ghi DB nếu có hàm persistence."""
     if limit is not None and (type(limit) is not int or limit < 1):
@@ -141,6 +142,8 @@ def run_batch(
                     error_message=None,
                 )
             else:
+                if offline_only:
+                    raise ValueError("Không có preview cache hợp lệ trong chế độ offline.")
                 preview = download_preview_with_retry(
                     preview_url,
                     output_dir,
@@ -232,6 +235,8 @@ def run_batch(
         },
         "results": results,
     }
+    if offline_only:
+        report['config']['offline_only'] = True
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(

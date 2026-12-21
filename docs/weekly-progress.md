@@ -1,5 +1,8 @@
 # Tiến độ và điều phối theo tuần
 
+Trạng thái mới nhất ở [tổng kết W8 và sau phát hành ngày 16/12/2026](#tổng-kết-w8-và-hoàn-thiện-sau-v100--16122026).
+Các bảng kế hoạch và ghi chú chờ bàn giao bên dưới giữ đúng thời điểm lịch sử.
+
 [Kế hoạch tổng thể](../ROADMAP.md). Mỗi tuần ghi kết quả đã làm, phần chuyển tiếp
 và kế hoạch bàn giao cho tuần sau; giữ lại báo cáo các tuần trước.
 
@@ -364,3 +367,46 @@ PostgreSQL mới READ ONLY, khớp query/filters/result IDs/versions/asset/relev
 Codex chạy thay hoặc lượt E2E mới. Chưa ghi nhận người xem/người nhận xác nhận;
 review tiếp nhận demo, các xác nhận của nhóm và PR/CI/tích hợp vẫn theo dõi
 riêng tại #173. Những câu còn chờ ở mục chuẩn bị phía trên giữ thời điểm cũ.
+
+## Tổng kết W8 và hoàn thiện sau v1.0.0 — 16/12/2026
+
+Đối chiếu source develop `fd999b2`, main `0d18ab6` và các Issue/PR/comment
+hiện có. Lượt A2 #207 chỉ cập nhật hồ sơ, không chạy thêm backend, DB, E2E
+hoặc benchmark. [Release notes](release/v1.0.0.md) ghi phạm vi bản gốc.
+
+### Kết quả W8 và hình thức bàn giao
+
+| Thành viên | Kết quả đã ghi nhận | Bằng chứng và giới hạn |
+|---|---|---|
+| Quỳnh Anh | Điều phối phát hành v1.0.0, chốt SRS/kiến trúc, API/DB và đóng góp. #172/#173/#174 đã đóng. | [Release](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0), [review main bổ sung sau phát hành](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7627752393), [thao tác API/DB đã ghi](evidence/issue173-manual-demo.json). Giữ tách thao tác người dùng báo cáo với các lượt Codex thực thi. |
+| Huyền | PR #179 tích hợp ingestion/card/tests. #177 đã hoàn tất và đóng. | [Tổng kết #177](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686903866). 222 unit/8 PostgreSQL trên baseline f0b9962. Lượt 4 retry cases và giải thích bằng văn bản được nghiệm thu riêng, không ghi là video/demo trực tiếp. |
+| Chi | Chốt retrieval/model/index và tài liệu demo W8 tại #161. Sau phát hành đã review bản vá count timeout. | [Bàn giao W8](guides/issue161-w8-retrieval-handoff.md), [review main 7b5e5d6](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654526559). Lượt 55 unit tests độc lập giữ riêng, không cộng vào tests của Khuê. |
+| Duy | Chốt UI/demo qua PR #181, #180 đã đóng. | [Demo UI](guides/frontend-w8-demo.md), [xác nhận đóng góp W8](https://github.com/Q-Anh2610/SE2026-T03/issues/173#issuecomment-7590844058). Demo backend local giữ source/phạm vi riêng. |
+| Khuê | Evaluation/CI/candidate/main tại #167/#168/#169/#170 đã đóng, đã nhận hồ sơ nhóm và ingestion theo phạm vi review. | [Chốt #170](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654837892), [nghiệm thu văn bản #177](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686637932). Ca fixtures, E2E thật, archive review và demo số học được phân biệt. |
+
+Nhóm có bản phát hành v1.0.0 tại `6838392` từ 11/12. Hồ sơ bàn giao W8 đã
+được chốt theo bằng chứng từng người, giữ các hình thức nghiệm thu thực tế.
+Không còn chờ xác nhận lại #170/#177 chỉ để cập nhật bảng. Việc mọi thành viên
+đã demo trực tiếp trên cùng một máy/main mới không được suy từ trạng thái issue.
+
+### Công việc sau phát hành
+
+| Đầu việc | Trạng thái và bước tiếp theo |
+|---|---|
+| A1 bản vá count timeout | Đã xong #191/#192, kiểm main và đóng #170. Giữ known issue nguyên nhân hạ tầng còn chưa rõ. |
+| A2 hồ sơ phát hành | Đang thực hiện local ở #207, gồm release notes chính thức, tiến độ, đóng góp và hướng dẫn. Chưa ghi PR/CI/merge A2 khi chưa xảy ra. |
+| C2 so sánh model | #196/#197 đã xong, có [Model Card](model-card.md) và [báo cáo CLIP/SigLIP 2](evaluation/issue196-clip-siglip2-comparison.md), source benchmark được ghi riêng. |
+| C3 service RRF | #198/#202 đã xong, develop fd999b2, [Quỳnh Anh đã nhận interface](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7703744468). A3 triển khai HTTP/DB, D2 theo contract API, Khuê kiểm tích hợp trước kích hoạt. |
+| Snapshot 1.000 asset | #199 của Huyền và #201 của Quỳnh Anh còn mở. A5 #201 giữ để làm sau khi có manifest/preview mới. DB và index có thể triển khai song song trên cùng snapshot, rồi đối chiếu và đánh giá ở #205. |
+| Test Plan và benchmark bổ sung | #203 Test Plan/setup, #204 ảnh same-ID và #206 tiếng Việt còn mở. Giữ #206 là tùy chọn, không dùng để mở lại nghiệm thu bản gốc. |
+
+Main `0d18ab6` sau #200 đã có #194/#197. C3 mới ở develop, HTTP/UI và tìm ảnh
+tiếp tục CLIP. Chưa có release v1.0.1 hoặc bằng chứng đã deploy máy chủ.
+
+### Diễn tập laptop riêng
+
+[Hướng dẫn offline](guides/offline-demo-v1.md) và [summary diễn tập](evidence/issue207-offline-v1-demo.md)
+ghi source v1.0.0, preview local, 20/20 E2E và audit 26 events/10 receipts.
+Đây là lượt Codex thực thi chuẩn bị laptop, không phải demo trực tiếp của
+người dùng hoặc lượt model/E2E mới trong A2. Cấu hình máy cá nhân, credentials,
+cache, preview và volumes giữ ngoài Git.

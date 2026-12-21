@@ -35,6 +35,7 @@ def main(argv=None):
     parser.add_argument("--previous-report", type=Path)
     parser.add_argument("--max-attempts", type=positive_int, default=3)
     parser.add_argument("--limit", type=positive_int)
+    parser.add_argument("--offline", action="store_true", help="Chỉ dùng preview cache đã kiểm; không tải lại nếu cache thiếu/hỏng.")
     parser.add_argument(
         "--persist-db",
         action="store_true",
@@ -54,6 +55,8 @@ def main(argv=None):
         "limit": args.limit,
         "previous_report_path": args.previous_report,
     }
+    if args.offline:
+        options['offline_only'] = True
 
     try:
         if args.persist_db:

@@ -1,0 +1,131 @@
+{
+  "issue": 201,
+  "snapshot": "home-interior-1000-v1",
+  "prepared_at_utc": "2026-12-18T15:09:54.966360+00:00",
+  "source_commit": "1d7c85cf33b808b37c34adff2f73308648cfc7e2",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "status": "db_api_verified_index_pending",
+  "input": {
+    "snapshot": "home-interior-1000-v1",
+    "count": 1000,
+    "zip_sha256": "909ca80fadfb6082ec09515f26fc267ee0cbc263fc72d940e77ff32b075d02ad",
+    "assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+    "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+    "package_checksum_files": 1041,
+    "previews_verified": 1000,
+    "network_requests": 0
+  },
+  "database": "test_issue201",
+  "schema": "issue201_ffe8ad5b9fb44355bdbd118678e0cc96",
+  "baseline_file_hashes": {
+    "data/manifests/objaverse_200.json": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+    "data/manifests/home-interior-354-v1/assets_354.json": "93f65237ca51060aad75f0f672b2b16f76c89a64dce64d7473791f428e944614",
+    "evaluation/configs/issue114-w6-retrieval.frozen.json": "1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5"
+  },
+  "schema_lifecycle": "persistent_for_handoff",
+  "index_reconciliation": "pending_Chi_C5_issue218",
+  "serving_default_changed": false,
+  "qdrant_accessed": false,
+  "first_ingestion": {
+    "exit_code": 0,
+    "preview_summary": {
+      "input_count": 1000,
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1000
+    },
+    "database_saved": 1000,
+    "network_attempts": 0
+  },
+  "manifest_db": {
+    "count": 1000,
+    "missing_ids": [],
+    "extra_ids": [],
+    "metadata_mismatches": [],
+    "protected_field_or_status_mismatches": [],
+    "unique_asset_ids": 1000,
+    "unique_source_pairs": 1000
+  },
+  "second_ingestion": {
+    "exit_code": 0,
+    "preview_summary": {
+      "input_count": 1000,
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1000
+    },
+    "database_saved": 1000,
+    "network_attempts": 0
+  },
+  "rerun_identical_except_updated_at": true,
+  "api": {
+    "transport": "uvicorn_loopback_http",
+    "list_pages_verified": 20,
+    "detail_records_verified": 1000,
+    "filter_cases": [
+      {
+        "filters": {
+          "category": "furniture-home"
+        },
+        "expected": 491,
+        "actual": 491
+      },
+      {
+        "filters": {
+          "category": "no-such-category-a5"
+        },
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "filters": {
+          "license": "by-nc"
+        },
+        "expected": 114,
+        "actual": 114
+      },
+      {
+        "filters": {
+          "format": "glb"
+        },
+        "expected": 1000,
+        "actual": 1000
+      },
+      {
+        "filters": {
+          "face_count_min": 1000,
+          "face_count_max": 100000
+        },
+        "expected": 630,
+        "actual": 630
+      },
+      {
+        "filters": {
+          "category": "furniture-home",
+          "license": "by",
+          "format": "glb",
+          "face_count_min": 0
+        },
+        "expected": 442,
+        "actual": 442
+      }
+    ],
+    "out_of_range": true,
+    "validation_400": true,
+    "missing_detail_404": true
+  },
+  "migration_revision": "0005",
+  "readonly_reader_verified": true,
+  "reader_private_file": "reader.env",
+  "writer_private_file": "writer.env",
+  "metadata_transform": {
+    "ingestion_status": "source PENDING -> downloaded after verified cached preview; not searchable",
+    "other_source_metadata": "unchanged",
+    "model_path_checksum_model_version_index_version": "all null"
+  },
+  "errors": [],
+  "source_files_unchanged": true,
+  "runner_sha256": "b59a400c1663b1db9f20bc0a527eb589151cf358408af07000540b3a1f91d8cc",
+  "scope_note": "Only PostgreSQL/asset HTTP API verified; index C5 and reconciliation pending. Schema retained, secrets in ignored env files only."
+}

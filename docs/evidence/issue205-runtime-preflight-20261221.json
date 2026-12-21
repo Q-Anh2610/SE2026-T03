@@ -1,0 +1,132 @@
+{
+  "schema": "issue205-runtime-preflight-v1",
+  "source_revision": "382d68e832006de771235d67cb1de2e6d9daa032",
+  "snapshot": "home-interior-1000-v1",
+  "status": "blocked_product_runtime_binding",
+  "measurement_gate_open": false,
+  "benchmark_executed": false,
+  "postgresql_handoff_issue": 201,
+  "postgresql": {
+    "container": "issue205-k3-postgres",
+    "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+    "restore_exit_code": 0,
+    "read_started_at_utc": "2026-12-21T00:44:24.322508+00:00",
+    "read_finished_at_utc": "2026-12-21T00:44:24.853470+00:00",
+    "version": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "read_only": "on",
+    "database": "issue205_candidate1000",
+    "revision": "0005",
+    "assets": 1000,
+    "unique_ids": 1000,
+    "downloaded": 1000,
+    "null_index_metadata": 1000,
+    "schema": "issue201_ffe8ad5b9fb44355bdbd118678e0cc96",
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+    "dump_sha256": "b43f56006bbebbd8f3fca284207d2bca65a06b7a74e5f7d12db279af005cc59b",
+    "full_search_stack_binding_verified": false
+  },
+  "qdrant_handoff_issue": 218,
+  "qdrant": {
+    "audit_started_at_utc": "2026-12-21T00:44:23.746280+00:00",
+    "audit_finished_at_utc": "2026-12-21T00:44:56.971182+00:00",
+    "private_copy_audits": {
+      "clip": {
+        "collection": "issue218_home_interior_1000_clip_v1",
+        "vector_name": "clip_6f3a271647617274",
+        "manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd",
+        "asset_count": 1000,
+        "point_count": 1000,
+        "point_payload_vector_sha256": "b350a3420570d41e51340efe858d543f4c2decbaa4d6a988ed9d6410a510c4c5"
+      },
+      "e5": {
+        "collection": "issue218_home_interior_1000_e5_v1",
+        "vector_name": "e5_5eff72d6a9d2bbb5",
+        "manifest_sha256": "1d61cdb9f0333b6ea895ed57ed6e80ff20f8cb96d3d774e2957ace0e44fcaca5",
+        "asset_count": 1000,
+        "point_count": 1000,
+        "point_payload_vector_sha256": "f2ec4f4e11ba91cfc6208388ab529b11076bebf1e82e3877e589e48ba1069ed8"
+      }
+    },
+    "http_search_runtime_binding": {
+      "text": {
+        "code": "unsupported_manifest_schema",
+        "expected": "'clip-text-index-manifest-v1'",
+        "actual": "issue218-index-manifest-v1"
+      },
+      "image": {
+        "code": "unsupported_manifest_schema",
+        "expected": "'image-index-manifest-v1'",
+        "actual": "issue218-index-manifest-v1"
+      }
+    },
+    "http_service_bootstrap": {
+      "text": false,
+      "image": false
+    },
+    "benchmark_gate_open": false
+  },
+  "quality_runner_inputs": {
+    "schema": "issue205-quality-runner-inputs-v1",
+    "quality_input_lock_sha256": "a69065e8d56daa12348eba1a7dee5ec2af29b10205022ade03918cd4af0ece2a",
+    "relevance_at_least": 1,
+    "files": {
+      "quality-test-en.jsonl": {
+        "query_rows": 9,
+        "sha256": "aa02cda225d2aad01b2c4857d5eba2877767f1db0388de14986e4a9d2a80f63b"
+      },
+      "quality-test-vi.jsonl": {
+        "query_rows": 9,
+        "sha256": "c98eedbea5985cf168ed8a177a11c49269309fe4e86615b876c8b1567c22ef5f"
+      },
+      "quality-validation-en.jsonl": {
+        "query_rows": 6,
+        "sha256": "9b52f6d2e2934781bd17bd0e4475332b6fbff67a6a0e286a0843f98bfc0ea299"
+      },
+      "quality-validation-vi.jsonl": {
+        "query_rows": 6,
+        "sha256": "a7970aae042840d02987c22bed6fedb379bdf4f7ad05468cc3686da032138280"
+      }
+    },
+    "product_endpoint_bound": false
+  },
+  "latency_inputs": {
+    "schema": "issue205-latency-preflight-v1",
+    "seed": 205,
+    "media_sha256_matches": 20,
+    "image_sources_sha256": "e7466e23e84f18c3b5ef9dc12c752324f7064fd94336b69cfa58b48e612f4210",
+    "planned_requests": {
+      "text": {
+        "cold": 5,
+        "warmup": 5,
+        "warm": 100
+      },
+      "image": {
+        "cold": 5,
+        "warmup": 5,
+        "warm": 100
+      }
+    },
+    "schedule_sha256": "64253b88050f4d67ed6ff74a60b00e8c50c95b4aa1be60ce53213e43ecf86be2",
+    "measurement_requests_sent": 0
+  },
+  "evaluation_fixture_tests_passed": 158,
+  "product_assets_api": {
+    "scope": "product ASGI routes against the restored PostgreSQL, read-only connection; no proxy or search request",
+    "read_started_at_utc": "2026-12-21T00:49:10.600164+00:00",
+    "read_finished_at_utc": "2026-12-21T00:49:12.270908+00:00",
+    "health_status": 200,
+    "openapi_status": 200,
+    "asset_list_status": 200,
+    "asset_list_total": 1000,
+    "details_checked": 3,
+    "mock": false,
+    "postgresql_asset_routes_verified": true,
+    "search_service_ready": {
+      "text": false,
+      "image": false
+    },
+    "benchmark_requests_sent": 0
+  }
+}

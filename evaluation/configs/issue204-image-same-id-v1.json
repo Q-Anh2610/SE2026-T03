@@ -1,0 +1,26 @@
+{
+  "version": "issue204-image-same-id-v1",
+  "seed": 204,
+  "maximum_queries": 15,
+  "dhash_reject_distance": 3,
+  "mesh_source_prefix": "https://huggingface.co/datasets/allenai/objaverse/resolve/898361cfae852fdb13e7cc50f93f3236f88827c6/",
+  "object_paths_sha256": "db88ff78942613f10566ec4723fb8b8f558c37ffe8e78a8fc5428a20b93886a0",
+  "candidate_count": 200,
+  "candidate_manifest_sha256": "9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd",
+  "ready_manifest_sha256": "050ebe41f3a33dec671a879b165ee3ecf68b914c20f5f1b62051a643d11143b3",
+  "index_manifest_sha256": "7ebba709c46fec69dc4485cd0b358e82ca48c60ce568b3a03111ac943b882528",
+  "storage_sha256": {
+    "collection/issue89_image_previews/storage.sqlite": "a03e10dec77dd34e317a1843deba85933dd94041d11bc33f6d6e5dcd0bbed8ca",
+    "meta.json": "501a8a30698552f9cafcac899f08115d3c51051c35f51641fc5e6458bb8c7b6d"
+  },
+  "filters": {},
+  "candidate_limit": 200,
+  "metric_cutoffs": [1, 5, 10],
+  "primary_split": "test",
+  "versions": {
+    "model_version": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "index_version": "issue89-clip-preflight-76d5d2c095b6",
+    "config_version": "image-exact-all-filtered-rgb-v1-k200",
+    "dataset_snapshot": "home-interior-clear-200-v3-sha256:9dcc0afdab56adfd670ef1ecb0bc6e2a968a76eeb978be1ec0f32ff5fc7a9ffd"
+  }
+}

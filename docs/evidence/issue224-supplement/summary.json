@@ -1,0 +1,305 @@
+{
+  "issue": 224,
+  "status": "linked_metadata_reconciliation_passed",
+  "generated_at_utc": "2026-12-20T13:43:08.205607+00:00",
+  "mode": "linked_evidence_from_separate_read_runs",
+  "assets_sha256": "7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73",
+  "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+  "postgresql_receipt": {
+    "status": "database_read_completed",
+    "database": "test_issue201_received",
+    "schema": "issue201_ffe8ad5b9fb44355bdbd118678e0cc96",
+    "connected_user": "issue201_reader_ebdeef70ffd9",
+    "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "transaction_read_only": true,
+    "transaction_isolation": "repeatable read",
+    "statement_timeout": "30s",
+    "record_count": 1000,
+    "max_rows": 1000,
+    "candidate_reconciliation": "not_run",
+    "business_database_sync": "not_verified",
+    "read_started_at_utc": "2026-12-19T16:59:03.095517+00:00",
+    "read_completed_at_utc": "2026-12-19T16:59:03.219093+00:00",
+    "target_host": "127.0.0.1",
+    "target_port": 18712,
+    "identity_basis": "current_database/current_user/server_version queried inside the read-only transaction"
+  },
+  "postgresql_runtime_check": {
+    "status": "passed",
+    "policy": "DB ingestion_status must be downloaded; reference ingestion_status remains unchanged.",
+    "violations": []
+  },
+  "comparisons": {
+    "postgresql": {
+      "status": "passed",
+      "expected_count": 1000,
+      "actual_record_count": 1000,
+      "unique_valid_actual_ids": 1000,
+      "matched_candidate_ids": 1000,
+      "metadata_compared_candidate_count": 1000,
+      "outside_policy": "fail",
+      "compared_fields": [
+        "source",
+        "source_id",
+        "source_url",
+        "author",
+        "license",
+        "name",
+        "description",
+        "tags",
+        "category",
+        "thumbnail_path",
+        "model_path",
+        "formats",
+        "face_count",
+        "checksum",
+        "model_version",
+        "index_version"
+      ],
+      "missing_ids": [],
+      "out_of_scope_ids": [],
+      "duplicate_ids": [],
+      "invalid_records": [],
+      "invalid_source_pair_ids": [],
+      "duplicate_source_pairs": [],
+      "metadata_comparison_skipped_duplicate_ids": [],
+      "metadata_mismatches": []
+    },
+    "clip": {
+      "status": "passed",
+      "expected_count": 1000,
+      "actual_record_count": 1000,
+      "unique_valid_actual_ids": 1000,
+      "matched_candidate_ids": 1000,
+      "metadata_compared_candidate_count": 1000,
+      "outside_policy": "fail",
+      "compared_fields": [
+        "source",
+        "source_id",
+        "source_url",
+        "author",
+        "license",
+        "name",
+        "description",
+        "tags",
+        "category",
+        "thumbnail_path",
+        "model_path",
+        "formats",
+        "face_count",
+        "checksum",
+        "ingestion_status"
+      ],
+      "missing_ids": [],
+      "out_of_scope_ids": [],
+      "duplicate_ids": [],
+      "invalid_records": [],
+      "invalid_source_pair_ids": [],
+      "duplicate_source_pairs": [],
+      "metadata_comparison_skipped_duplicate_ids": [],
+      "metadata_mismatches": []
+    },
+    "e5": {
+      "status": "passed",
+      "expected_count": 1000,
+      "actual_record_count": 1000,
+      "unique_valid_actual_ids": 1000,
+      "matched_candidate_ids": 1000,
+      "metadata_compared_candidate_count": 1000,
+      "outside_policy": "fail",
+      "compared_fields": [
+        "source",
+        "source_id",
+        "source_url",
+        "author",
+        "license",
+        "name",
+        "description",
+        "tags",
+        "category",
+        "thumbnail_path",
+        "model_path",
+        "formats",
+        "face_count",
+        "checksum",
+        "ingestion_status"
+      ],
+      "missing_ids": [],
+      "out_of_scope_ids": [],
+      "duplicate_ids": [],
+      "invalid_records": [],
+      "invalid_source_pair_ids": [],
+      "duplicate_source_pairs": [],
+      "metadata_comparison_skipped_duplicate_ids": [],
+      "metadata_mismatches": []
+    }
+  },
+  "indexes": {
+    "clip": {
+      "status": "passed",
+      "read_timing": {
+        "read_started_at_utc": "2026-12-20T13:18:23.252765+00:00",
+        "read_finished_at_utc": "2026-12-20T13:18:23.446215+00:00",
+        "adapter_returned_successfully": true,
+        "scope": "Adapter call including client creation, config/count/payload reads and client closure; metadata comparison follows."
+      },
+      "comparison_completed_at_utc": "2026-12-20T13:18:23.467352+00:00",
+      "manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd",
+      "receipt": {
+        "status": "index_read_completed",
+        "collection": "issue218_home_interior_1000_clip_v1",
+        "vector_name": "clip_6f3a271647617274",
+        "dimension": 512,
+        "distance": "Cosine",
+        "exact_point_count": 1000,
+        "scanned_point_count": 1000,
+        "candidate_reconciliation": "not_run",
+        "vectors_loaded": false,
+        "normalization_verified": false
+      },
+      "checks": {
+        "vector_config": {
+          "status": "passed"
+        },
+        "point_id_mapping": {
+          "status": "passed",
+          "errors": []
+        },
+        "payload_versions": {
+          "status": "passed",
+          "errors": []
+        },
+        "candidate_ids": {
+          "status": "passed"
+        }
+      },
+      "metadata_comparison": {
+        "status": "passed",
+        "expected_count": 1000,
+        "actual_record_count": 1000,
+        "unique_valid_actual_ids": 1000,
+        "matched_candidate_ids": 1000,
+        "metadata_compared_candidate_count": 1000,
+        "outside_policy": "fail",
+        "compared_fields": [
+          "source",
+          "source_id",
+          "source_url",
+          "author",
+          "license",
+          "name",
+          "description",
+          "tags",
+          "category",
+          "thumbnail_path",
+          "model_path",
+          "formats",
+          "face_count",
+          "checksum",
+          "ingestion_status"
+        ],
+        "missing_ids": [],
+        "out_of_scope_ids": [],
+        "duplicate_ids": [],
+        "invalid_records": [],
+        "invalid_source_pair_ids": [],
+        "duplicate_source_pairs": [],
+        "metadata_comparison_skipped_duplicate_ids": [],
+        "metadata_mismatches": []
+      }
+    },
+    "e5": {
+      "status": "passed",
+      "read_timing": {
+        "read_started_at_utc": "2026-12-20T13:18:23.467923+00:00",
+        "read_finished_at_utc": "2026-12-20T13:18:23.602944+00:00",
+        "adapter_returned_successfully": true,
+        "scope": "Adapter call including client creation, config/count/payload reads and client closure; metadata comparison follows."
+      },
+      "comparison_completed_at_utc": "2026-12-20T13:18:23.624452+00:00",
+      "manifest_sha256": "1d61cdb9f0333b6ea895ed57ed6e80ff20f8cb96d3d774e2957ace0e44fcaca5",
+      "receipt": {
+        "status": "index_read_completed",
+        "collection": "issue218_home_interior_1000_e5_v1",
+        "vector_name": "e5_5eff72d6a9d2bbb5",
+        "dimension": 384,
+        "distance": "Cosine",
+        "exact_point_count": 1000,
+        "scanned_point_count": 1000,
+        "candidate_reconciliation": "not_run",
+        "vectors_loaded": false,
+        "normalization_verified": false
+      },
+      "checks": {
+        "vector_config": {
+          "status": "passed"
+        },
+        "point_id_mapping": {
+          "status": "passed",
+          "errors": []
+        },
+        "payload_versions": {
+          "status": "passed",
+          "errors": []
+        },
+        "candidate_ids": {
+          "status": "passed"
+        }
+      },
+      "metadata_comparison": {
+        "status": "passed",
+        "expected_count": 1000,
+        "actual_record_count": 1000,
+        "unique_valid_actual_ids": 1000,
+        "matched_candidate_ids": 1000,
+        "metadata_compared_candidate_count": 1000,
+        "outside_policy": "fail",
+        "compared_fields": [
+          "source",
+          "source_id",
+          "source_url",
+          "author",
+          "license",
+          "name",
+          "description",
+          "tags",
+          "category",
+          "thumbnail_path",
+          "model_path",
+          "formats",
+          "face_count",
+          "checksum",
+          "ingestion_status"
+        ],
+        "missing_ids": [],
+        "out_of_scope_ids": [],
+        "duplicate_ids": [],
+        "invalid_records": [],
+        "invalid_source_pair_ids": [],
+        "duplicate_source_pairs": [],
+        "metadata_comparison_skipped_duplicate_ids": [],
+        "metadata_mismatches": []
+      }
+    }
+  },
+  "source_reports": [
+    {
+      "path": "evidence/postgres-read.json",
+      "sha256": "1c6cffa508f6f933f26012425cc51a63a109680c4de29842890497a6220a509a"
+    },
+    {
+      "path": "evidence/index-read-timestamped.json",
+      "sha256": "c775967160fbef07615874233036411054ae7860ad83b480600769e8984d13f3"
+    }
+  ],
+  "original_reports_modified": false,
+  "simultaneous_cross_system_read": false,
+  "single_integrated_runner_executed": false,
+  "evaluation_gate_open": false,
+  "limitations": [
+    "Receiver restore exit 0 was reported by operator; original restore log/time unavailable.",
+    "All-table row digests in backup receipt were verified on sender, not recomputed on receiver.",
+    "Reads are separate and on different dates; no current serving-state attestation.",
+    "Vector normalization, passage regeneration and benchmark are outside this check."
+  ]
+}

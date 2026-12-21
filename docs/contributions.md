@@ -1,5 +1,8 @@
 # Đóng góp thực tế
 
+Xem [chốt hồ sơ W8 và cập nhật sau v1.0.0 ngày 16/12/2026](#chốt-hồ-sơ-w8-và-cập-nhật-sau-v100--16122026)
+để đọc trạng thái hiện hành. Các dòng local/chưa merge/chờ tiếp nhận trong bảng cũ giữ đúng thời điểm ghi.
+
 > Bảng ngay dưới là ghi nhận lịch sử trước Issue #173. Các trạng thái chờ
 > CI/review/merge tại lúc ghi được giữ nguyên; xem phần đối chiếu ngày 03/12 bên dưới
 > để đọc trạng thái cập nhật. Không coi bảng lịch sử là trạng thái hiện tại.
@@ -221,3 +224,176 @@ HTTP/UI vẫn CLIP. Frozen artifacts/source stores giữ nguyên.
 demo/witness hoặc review của Khuê. Tài liệu/kết quả bổ sung còn local tại mốc ghi;
 PR vào develop, required checks, review độc lập và merge chưa được xác minh.
 Không tự đóng #196, thay model web hoặc phát hành từ kết quả benchmark này.
+
+## C3 - service text CLIP+E5/RRF của Chi - 14/12/2026
+
+Lê Thị Linh Chi (@LLC536) thực hiện [#198](https://github.com/Q-Anh2610/SE2026-T03/issues/198),
+Codex hỗ trợ code/tests/tài liệu trên nhánh `feat/198-text-rrf-service` từ develop
+`6550813` (user cung cấp output Git). Tái sử dụng fusion/RRF #91 và frozen loader
+#114; bổ sung source binding theo pins W6, factory có dependencies tường minh,
+lock request/post-audit và [interface/runbook A3](guides/issue198-text-rrf-service.md).
+
+Suite bốn file đạt **188 pytest tests**, encoder fixtures/Qdrant tạm; byte checker
+xác nhận frozen/local inputs đúng hashes, không nạp model/mở reference Qdrant.
+[Bằng chứng và giới hạn](evidence/issue198-c3-local-checks.md) tách fixture tests,
+readiness thật, latency lịch sử và các bước còn chờ. Không chạy benchmark hoặc
+HTTP/E2E mới, không đổi default/image search, frozen artifacts hay reference index.
+
+Code/tài liệu còn local, chưa commit tại mốc ghi. Chờ Quỳnh Anh tiếp nhận interface
+và PR vào develop, CI/review/merge theo quy trình; không ghi thay các bước đó hoặc
+coi hoạt động Codex là Chi đã trực tiếp demo/model benchmark.
+
+## Chốt hồ sơ W8 và cập nhật sau v1.0.0 — 16/12/2026
+
+Lượt đối chiếu A2 #207 dựa vào Git/GitHub và báo cáo đã có, không chạy thêm
+tests hoặc xác nhận thay người thực hiện. Các ghi nhận dưới đây bổ sung
+trạng thái, giữ nguyên provenance của bảng lịch sử.
+
+| Thành viên | Công việc và kết quả | Review/bàn giao và giới hạn |
+|---|---|---|
+| Quỳnh Anh | Điều phối #174 và release v1.0.0 tại 6838392, tổng hợp #173. Sau phát hành thực hiện A1 qua #191/#192, rà API/DB và tiếp nhận main có bản vá. | [Release](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0), [READY API/persistence](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654370559), [tiếp nhận C3](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7703744468). Giữ review sau tag là bổ sung sau phát hành. |
+| Huyền | #177/#179 chốt dataset card, ingestion tests và demo retry/idempotency. 222 unit/8 PostgreSQL trên baseline f0b9962; 4 retry cases mới tại 55825f1. | [Comment tổng kết](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686903866), được Quỳnh Anh/Khuê nghiệm thu giải thích bằng văn bản. Không nhận đã trình bày trực tiếp hoặc DB đã được chạy lại ở comment mới. |
+| Chi | #161 chốt retrieval W8, review A1; C2 #196/#197 đã merge ở 6550813, C3 #198/#202 đã merge ở fd999b2. | [C2](evaluation/issue196-clip-siglip2-comparison.md), [C3 bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7699728580), [Quỳnh Anh tiếp nhận A3](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7703744468). Các dòng “chưa commit/merge” trong mục C2/C3 phía trên là mốc local lịch sử. C3 có 188 tests fixtures, không nhận là HTTP/model/E2E mới. |
+| Duy | #180/#181 chốt UI và hướng dẫn demo, đã merge tại fa2c459. Đã review UI candidate và bàn giao đóng góp W8. | [Xác nhận tại #173](https://github.com/Q-Anh2610/SE2026-T03/issues/173#issuecomment-7590844058), [guide UI](guides/frontend-w8-demo.md). #180 đóng, D2 chưa được ghi hoàn thành từ C3. |
+| Khuê | Hoàn tất #167/#168/#169/#170, kiểm main 7b5e5d6 sau bản vá với 63 focused tests, 20/20 E2E và audit 26 events/10 receipts. Tiếp nhận ingestion và giải thích #177. | [Chốt kiểm main](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654837892), [đối chiếu #177](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686637932). Không cộng tests Chi chạy riêng hoặc nhóm demo vốn thuộc suite gốc. |
+
+**A2 đang làm local tại #207.** Quỳnh Anh giao Codex đồng bộ release notes,
+ROADMAP, hồ sơ bàn giao, tiến độ/đóng góp và hướng dẫn demo offline. Kiểm tài
+liệu và Git được ghi trong bản bàn giao commit, chưa nhận CI/review/merge PR.
+Không có thay đổi API/schema/model/index hoặc lần chạy mới benchmark/E2E trong A2.
+
+Lượt diễn tập laptop trước đó được ghi riêng ở [summary offline](evidence/issue207-offline-v1-demo.md).
+Codex chạy source v1.0.0 trên dữ liệu sao chép riêng, bổ sung cấu hình phục vụ
+preview local và các nút mở/tắt ngoài Git. Không ghi thành người dùng trực tiếp
+demo, một deploy máy chủ hoặc chức năng mới đã có trong tag.
+
+## K1 — Test Plan và bàn giao setup bản 200 asset
+
+Codex tổng hợp tài liệu cho [Issue #203](https://github.com/Q-Anh2610/SE2026-T03/issues/203),
+do Đoàn Thị Minh Khuê chủ trì. [Test Plan](evaluation/issue203-test-plan.md)
+dẫn các lượt kiểm theo đúng source và người chạy. [Runbook](guides/issue203-setup-handoff.md)
+ghi pins, cách nhận và xác minh đầu vào cùng giới hạn tái lập. Lượt này kiểm
+liên kết tài liệu và SHA-256 của hai ZIP #114, source manifest, frozen config
+và protocol #150. Kết quả runtime trong ma trận lấy từ bằng chứng hiện có.
+Đầu ra local chờ review và tích hợp theo quy trình repo.
+
+## K2 — Benchmark ảnh same-ID bản 200 asset
+
+Codex thực hiện [Issue #204](https://github.com/Q-Anh2610/SE2026-T03/issues/204)
+do Đoàn Thị Minh Khuê chủ trì. Đã khóa 15 ảnh render khác preview trên
+candidate200 và đo CLIP thật trên bản sao index #89. Test 9 query đạt
+Hit@1 3/9, Hit@5 6/9 và Hit@10 7/9. Kiểm thử local đạt 125 evaluation
+tests và 77 unit tests backend liên quan. [Report](evaluation/issue204-image-same-id.md)
+dẫn SHA chạy, raw ranking, ZIP ảnh và phạm vi kết quả. Commit local chờ review.
+
+## A3 — API text CLIP+E5/RRF (#215), 17/12/2026
+
+Quỳnh Anh giao Codex tích hợp service C3 vào HTTP trên nhánh
+`feat/215-text-rrf-api`. Code `79aca01` thêm mode RRF opt-in, DTO/contributions,
+mapping/phân trang, provenance hai nguồn và migration0005; giữ CLIP mặc định
+cho service và image API. [Runbook/bàn giao D2](guides/issue215-text-rrf-api.md)
+và [bằng chứng](evidence/issue215-text-rrf-api.md) dẫn tests PostgreSQL, smoke
+HTTP với CLIP/E5 thật: 20 mẫu, 26 events, kiểm rollback/503 và reference hashes
+không đổi. Đây là kiểm chứng do Codex chạy local, chưa nhận là demo của người
+dùng, CI hoặc approval/merge. Chưa push/PR ở thời điểm ghi.
+Regression backend cuối đạt 1583 tests; file RRF mới nhất đạt 9 tests sau bổ sung
+kiểm shutdown chờ request đang chạy. Không cộng các lượt trùng nhau thành tổng.
+
+## C5 — Chuẩn bị inputs/index snapshot1000 (#218), 18/12/2026
+
+Lê Thị Linh Chi giao Codex hỗ trợ khối chuẩn bị trên nhánh
+`feat/218-snapshot1000-index`, từ source `dd9ee916e7f757d076e8d3c741d3776a054ee0af`.
+Đã rà implementation và đầu vào đã nhận; thêm script chuẩn bị offline tái sử dụng
+recipe metadata, tạo ready/corpus/UUID mapping/checksums/config dự thảo, fixture
+tests và [kế hoạch C5](guides/issue218-index-plan.md). Chi tự chạy hai file tests
+chuẩn bị/corpus trong Git Bash: **33 passed in 1.49s**, theo output đã gửi.
+Khối inputs đã commit tại `6fad23868df67ab2988c42c67ea5142bf8578260`; Chi xuất
+`prepared-01` đủ 1.000 asset và kiểm **1.009 checksum, 0 mismatch**. Xem
+[bằng chứng inputs](evidence/issue218-input-preparation.md). Codex bổ sung module
+build/audit C5 riêng và fixtures vectors giả. Chi chạy module mới cùng inputs
+và guards E5/C3 cũ: **118 passed in 138.28s (0:02:18)**. Không cộng lượt33
+trước vào tổng118; đây là local fixtures, không phải inference hoặc CI.
+Module build/audit đã commit `a19a67b`. Khối kế tiếp thêm runner plan/preflight/run,
+guards giao việc và ngân sách, smoke trên copies, receipts/đóng gói cùng
+[runbook C5](guides/issue218-runner.md). Chi chạy nhóm runner/build-audit:
+**36 passed in 13.78s** sau khi Codex sửa thiếu import fixture `package`
+(lượt đầu24 passed/12 lỗi setup). Không cộng36 với118 do có tests trùng.
+Runner commit `24f140a`, plan/preflight và giao việc lượt đầu đã có. Chi chạy
+`build-01`: encode1.000 CLIP assets rồi partial ở kiểm idempotency, E5/smoke0;
+preservation flags đều đạt. Codex sửa false-positive do normalization RAM
+float32/add và float64/update, giữ exact persisted comparisons; Chi chạy nhóm
+runner/build-audit: **38 passed in13.14s**. Luồng adoption/recovery dùng lại vectors
+và ngân sách còn lại đã qua nhóm tests recovery/build-audit: **46 passed in16.88s**,
+sau sửa lỗi lọc summary gốc khỏi ZIP (lượt trước45 passed/1 failed).
+Không cộng các lượt tests trùng. Xem
+[bằng chứng partial/recovery](evidence/issue218-partial-run-recovery.md).
+Chi commit bản sửa `b1c349b9f66b35cb5002e7dcddb53d26694a5685` và tự chạy
+recovery thành công: CLIP/E5 đều đủ 1.000 points, CLIP asset encodes mới 0,
+E5 passages 1.000, 7 query encodes/7 searches (5 success/2 valid_empty).
+Persistence/idempotency và mọi preservation flag đạt; gói ZIP 33.546.883 bytes,
+SHA-256 `a5247b16cd26a2c2dc4cfad2a297c158dd8f7df4c9f78551fbb29747505055ca`.
+Codex kiểm độc lập 2.045 checksum entries, không nạp model/mở client. Xem
+[kết quả C5](evidence/issue218-c5-index-results.md) và
+[hướng dẫn nhận gói](guides/issue218-index-handoff.md). Đủ đầu ra kỹ thuật để
+bàn giao #224/#205. Chi đã [công bố gói](https://github.com/Q-Anh2610/SE2026-T03/issues/218#issuecomment-7845764658);
+Codex tải kiểm không đăng nhập qua URL `?download=1`, hashes hai phần/checksum
+và bytes ZIP ghép lại đều khớp bản local. Còn PR vào develop, CI, approval và merge.
+Không benchmark; giữ DB/API/UI/default, frozen200 và output lượt cũ nguyên trạng.
+
+## Bổ sung runtime C5 cho API text/ảnh — #205
+
+Lê Thị Linh Chi giao Codex triển khai adapter opt-in theo yêu cầu của Khuê tại
+[#205](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7898213625),
+trên nhánh `feat/205-c5-api-runtime` từ develop `16dd56b`. Tái sử dụng native
+manifest/auditor C5, CLIP encoder và hai search services; lifespan dùng chung
+encoder/client/store/lock, thêm settings, fixtures tests và
+[runbook](guides/issue205-c5-api-runtime.md). Mặc định vẫn tắt; không rebuild
+asset vectors, sửa gói #218 hoặc thay factory frozen200.
+
+Phần bổ sung còn local, chưa commit/PR/CI/review/merge. Chi chạy tests mới:
+25 passed/2 failed in 40.09s; Codex sửa fixture override mất dependency graph
+trong hai ca validation/bootstrap-failure, giữ assertions 400/503. Chi chạy lại:
+**27 passed in 15.77s**. Regression tám file đạt **101 passed, 3 skipped in16.25s**;
+ba ca RRF/PostgreSQL skip vì thiếu TEST_DATABASE_URL test riêng, không nhận là
+đã đạt. Không cộng các lượt trùng; ghi riêng tests mới và regression.
+Chưa có lượt model/DB/HTTP thật từ adapter này. Xem
+[bằng chứng và giới hạn](evidence/issue205-c5-api-runtime.md). Kết quả build C5,
+reconciliation #224 và kiểm chứng runtime mới được ghi tách riêng.
+
+## A4 — CLIP threshold API (#221), 18/12/2026
+
+Quỳnh Anh giao Codex triển khai C4 decision vào text CLIP trên nhánh
+`feat/221-clip-query-threshold`, core commit `12c412a`. Bổ sung khai báo ngôn ngữ,
+scope/identity guard, bốn trạng thái, phân trang và provenance event; tái sử dụng
+migration0005, không đổi RRF/image hoặc bật default. Smoke HTTP với CLIP thật
+ghi 9 events và kiểm rollback/503/reference hashes; tests tập trung 78 đạt,
+Frontend contract 156 đạt. [Hồ sơ kiểm chứng](evidence/issue221-clip-threshold-api.md)
+và [bàn giao D3](guides/issue221-clip-threshold-api.md) ghi phạm vi cụ thể.
+Đây là kiểm chứng Codex local, chưa nhận CI/approval/merge hoặc demo người dùng.
+Regression backend cuối đạt 1.623 tests, không skip; nhóm explanation/text/image
+sau sửa fixture example đạt 55 tests. Không cộng các lượt overlapping thành tổng.
+
+## A5 — PostgreSQL/API snapshot 1.000 (#201), 18/12/2026
+
+Quỳnh Anh giao Codex chuẩn bị phần DB/API trước trên nhánh
+`feat/201-snapshot1000-postgres`. Tái sử dụng DatabaseWriter/CLI/migrations/API;
+thêm offline cache guard và verifier pinned package #199. DB test riêng nạp đủ
+1.000 records hai lượt, IDs/metadata/protected fields khớp; HTTP 20 pages/1.000
+detail cùng filters/errors đạt. Tests tập trung 277 đạt, có PostgreSQL guard/
+rollback probes riêng. [Report](evidence/issue201-snapshot1000-db.md) và
+[runbook/bàn giao](guides/issue201-snapshot1000-db.md) dẫn bằng chứng thật và
+reader/tái lập test DB. Chưa push/PR/CI/review/merge; C5 #218 và đối chiếu
+manifest–DB–Qdrant còn chờ, chưa đổi default hoặc nhận benchmark 1.000 đã chạy.
+
+## Duy — D2, D3, README và favicon, 18–20/12/2026
+
+Nguyễn Văn Duy ([@nvndy27](https://github.com/nvndy27)), Claude Code hỗ trợ. Cả bốn PR
+đã được Quỳnh Anh approve và merge vào `develop`; chưa đưa lên `main` tại lúc ghi.
+Kết quả test là lượt local ghi trong từng PR, không chạy lại khi viết mục này.
+
+| Việc | Issue/PR | Kết quả + kiểm thử | Còn thiếu |
+|---|---|---|---|
+| D2 hiển thị kết quả CLIP+E5/RRF | [#220](https://github.com/Q-Anh2610/SE2026-T03/issues/220), [PR #223](https://github.com/Q-Anh2610/SE2026-T03/pull/223) merge `906b9de` | Điểm RRF, đóng góp theo nguồn, contract tests; typecheck/eslint/build đạt, vitest 630/630 | Không chạy backend sống; UI đã đọc response thật của #215 qua [PR #236](https://github.com/Q-Anh2610/SE2026-T03/pull/236), vitest 650/650, chờ review |
+| README, giấy phép, bảo mật | [#225](https://github.com/Q-Anh2610/SE2026-T03/issues/225), [PR #227](https://github.com/Q-Anh2610/SE2026-T03/pull/227) merge `fcb3d4b` | README mới kèm 3 ảnh, `LICENSE` (MIT), `SECURITY.md`, `CODE_OF_CONDUCT.md`; kiểm liên kết nội bộ | Không; cả nhóm đồng ý MIT trên group chat (Duy xác nhận 21/12) |
+| Favicon | [#228](https://github.com/Q-Anh2610/SE2026-T03/issues/228), [PR #229](https://github.com/Q-Anh2610/SE2026-T03/pull/229) merge `0879455` | SVG, ICO, biểu tượng iOS; build và eslint đạt, `/favicon.svg` trả 200 | Không; Duy xem icon trên tab Firefox ngày 21/12 |
+| D3 trạng thái ngưỡng CLIP | [#232](https://github.com/Q-Anh2610/SE2026-T03/issues/232), [PR #233](https://github.com/Q-Anh2610/SE2026-T03/pull/233) merge `16dd56b` | Thông báo riêng khi bị ngưỡng loại, kiểm contract với 2 response thật của #221; typecheck/eslint/build đạt, vitest 648/648 | Chưa kiểm trực quan; UI chưa gửi `query_language` nên người dùng chưa thấy thông báo này |

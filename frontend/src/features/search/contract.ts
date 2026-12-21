@@ -148,6 +148,45 @@ function isValidPagination(pagination: unknown, page: number, limit: number, ite
   return pagination.pages === pages && pagination.has_next === (page < pages) && itemCount === expectedCount
 }
 
+/** score_type/score/contributions phải khớp nhau; RRF chỉ hợp lệ ở response live (contract A3). */
+function isConsistentScore(result: Record<string, unknown>, mock: boolean): boolean {
+  const { score, score_type: scoreType, contributions } = result
+  if (scoreType === undefined) return contributions === undefined
+  if (mock || typeof score !== 'number') return false
+  if (scoreType === 'cosine') return contributions === undefined && score >= -1 && score <= 1
+  if (scoreType !== 'rrf' || score <= 0 || !Array.isArray(contributions) || contributions.length === 0) return false
+  let total = 0
+  for (const item of contributions) {
+    if (!isRecord(item) || typeof item.source !== 'string' || !item.source
+      || !Number.isInteger(item.rank) || (item.rank as number) < 1
+      || typeof item.contribution !== 'number' || !(item.contribution > 0)) return false
+    total += item.contribution
+  }
+  return Math.abs(total - score) < 1e-6
+}
+
+const THRESHOLD_REASONS: Record<string, readonly string[]> = {
+  accepted: ['at_or_above_threshold'],
+  rejected_by_threshold: ['below_threshold'],
+  empty_before_threshold: ['no_candidates'],
+  not_applied: ['disabled', 'language_not_declared', 'language_outside_scope', 'filters_outside_scope', 'identity_unverified', 'identity_outside_scope'],
+}
+
+const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
+const isFiniteNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
+
+/** A4 #221: each state has a fixed reason and null/non-null policy fields; never inferred from scores. */
+function isThresholdDecision(value: unknown, resultCount: number): boolean {
+  if (!isRecord(value) || typeof value.state !== 'string' || !Object.hasOwn(THRESHOLD_REASONS, value.state)
+    || !THRESHOLD_REASONS[value.state]!.includes(value.reason as string)
+    || !['en', 'vi', 'und'].includes(value.query_language as string)) return false
+  const policy = [value.policy_version, value.signal_version, value.threshold, value.top1_score]
+  if (value.state === 'not_applied') return policy.every((field) => field === null)
+  if (!isNonEmptyString(value.policy_version) || !isNonEmptyString(value.signal_version) || !isFiniteNumber(value.threshold)) return false
+  if (value.state === 'empty_before_threshold' ? value.top1_score !== null : !isFiniteNumber(value.top1_score)) return false
+  return value.state === 'accepted' || resultCount === 0
+}
+
 export function parseResponse(value: unknown, request: SearchRequest): SearchResponse {
   const invalid = () => new Error('Dữ liệu trả về không đúng contract nháp. Hãy thử lại hoặc kiểm tra API.')
   if (!isRecord(value) || typeof value.mock !== 'boolean'
@@ -176,12 +215,14 @@ export function parseResponse(value: unknown, request: SearchRequest): SearchRes
     if (!isRecord(result) || result.rank !== position + 1 || !isAsset(result.asset)
       || !isStringArray(result.retrieval_sources) || typeof result.explanation !== 'string'
       || (result.score !== null && (typeof result.score !== 'number' || !Number.isFinite(result.score)))
-      || (result.score_type !== undefined && (result.score_type !== 'cosine'
-        || value.mock || typeof result.score !== 'number' || result.score < -1 || result.score > 1))
+      || !isConsistentScore(result, value.mock)
       || identifiers.has(result.asset.asset_id)) {
       throw invalid()
     }
     identifiers.add(result.asset.asset_id)
+  }
+  if ('threshold_decision' in value && (value.mock !== false || !isThresholdDecision(value.threshold_decision, value.results.length))) {
+    throw invalid()
   }
   return value as unknown as SearchResponse
 }

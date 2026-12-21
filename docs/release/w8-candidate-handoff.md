@@ -1,5 +1,9 @@
 # Chuẩn bị chốt candidate cho #169 — #174
 
+> Cập nhật 16/12/2026 tại A2 #207. v1.0.0 đã phát hành, #169/#170/#173/#174
+> đã đóng. Xem [release notes chính thức](v1.0.0.md) và mục 9 cuối file.
+> Mục 1–8 giữ các lượt chuẩn bị/kiểm chứng ngày 05–11/12 cùng giới hạn ban đầu.
+
 Ngày 05/12/2026, Quỳnh Anh/Codex hỗ trợ; nhánh `docs/174-candidate-readiness`.
 Đây là hồ sơ preflight và phần bổ sung trước khi chốt SHA, không là nghiệm thu
 candidate/main/release. Không mở release PR, push vào develop/main hoặc tạo tag.
@@ -125,7 +129,7 @@ không copy base dự kiến như thể đã có cả bản sửa đang nằm tr
 
 Mục 1–5 giữ nguyên hồ sơ **05/12**, không phải trạng thái release hiện tại.
 Phần này tổng hợp Git/GitHub và bằng chứng owner; không chạy lại ứng dụng.
-[Release notes nháp](v1.0.0-draft.md) và
+[Bản release notes nháp tại mốc 10/12](https://github.com/Q-Anh2610/SE2026-T03/blob/68383925165f819d5f6a8233d3aab9406e11c5b4/docs/release/v1.0.0-draft.md) và
 [snapshot metadata](../evidence/issue174-release-preparation-20261210.json)
 ghi phạm vi hiện hành. Chưa có tag/release v1.0.0 tại lần kiểm này.
 
@@ -259,3 +263,23 @@ commit mới nhất và merge theo quy trình; có thể chuyển Ready for revi
 Kiểm main/CI, hồ sơ demo #173 và tag/release thuộc phần phát hành sau tích hợp,
 không phải điều kiện phải hoàn thành trước khi merge PR tài liệu #188.
 Giữ nguyên các số liệu/provenance của từng lượt; chưa đánh dấu #170/#174 hoặc M7 xong.
+
+## 9. Chốt phát hành và cập nhật sau v1.0.0 — 16/12/2026
+
+| Mốc | Kết quả và nguồn |
+|---|---|
+| Bản nộp gốc | [v1.0.0](https://github.com/Q-Anh2610/SE2026-T03/releases/tag/v1.0.0), phát hành 11/12/2026 tại `68383925165f819d5f6a8233d3aab9406e11c5b4` sau #189, có asset verification đúng SHA |
+| Tiếp nhận main gốc | [Quỳnh Anh tiếp nhận bổ sung sau phát hành](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7627752393), không hồi tố thành review trước tag |
+| Bản vá 503 sau phát hành | #191/#192 đã merge, main `7b5e5d6` có bounded count retry. [#170 đã chốt](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654837892), nguyên nhân hạ tầng vẫn chưa rõ |
+| Hồ sơ nhóm | #173/#174/#180 đã đóng. [#177 đã chốt](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686903866) với giải thích bằng văn bản, không gọi là demo trực tiếp/video |
+| Phần tích hợp mới | Main `0d18ab6` sau #200 có cập nhật tiến độ và C2/Model Card. Develop `fd999b2` sau #202 có C3 và đã [bàn giao A3](https://github.com/Q-Anh2610/SE2026-T03/issues/198#issuecomment-7703744468), chưa bật RRF trên HTTP |
+
+[Release notes](v1.0.0.md) là điểm đọc hiện hành. [Tổng kết tuần](../weekly-progress.md)
+và [đóng góp](../contributions.md) dẫn đầu ra của từng người theo đúng hình thức.
+Việc nộp bản gốc không cần chờ kế hoạch hoàn thiện sau v1.0.0.
+
+Demo laptop dùng [hướng dẫn offline](../guides/offline-demo-v1.md), với dữ liệu,
+model cache và index chuẩn bị ngoài Git. Bằng chứng diễn tập 16/12 là lượt
+local riêng, không thay kiểm main của Khuê hoặc chứng nhận đã deploy máy chủ.
+Lượt soạn A2 chỉ đối chiếu hồ sơ/Git/GitHub và kiểm tài liệu, không chạy lại
+model, database, benchmark hoặc E2E.

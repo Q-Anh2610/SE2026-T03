@@ -17,6 +17,7 @@ trình đang chạy; `/docs` là Swagger UI. Các file export trong Git là cấ
 | [openapi-text-search.json](../openapi-text-search.json) | service | mock | RAM/mock | PostgreSQL |
 | [openapi-image-search.json](../openapi-image-search.json) | service | service | RAM/mock | PostgreSQL |
 | [openapi-feedback.json](../openapi-feedback.json) | service | service | PostgreSQL | PostgreSQL |
+| [openapi-text-rrf.json](../openapi-text-rrf.json) | RRF opt-in | service CLIP | PostgreSQL | PostgreSQL |
 
 Các spec đều có health, jobs/status và reindex routes; route hiện diện không
 đồng nghĩa quyền admin/reindex đã được bật. Exporter dùng development, bật mock
@@ -34,8 +35,12 @@ chỉ bật search service không tự đổi feedback RAM sang PostgreSQL.
   không chọn database. Production luôn đọc DB.
 - Có thể cấu hình các mode độc lập, nhưng feedback cần khớp nguồn event.
   Để dùng feedback thật cho cả text/ảnh, chọn profile của openapi-feedback.json.
-- Cấu hình fusion W6/E5/RRF đã khóa cho evaluation không tự thay baseline của
-  HTTP API. API service hiện tại dùng CLIP, score_type=cosine.
+- Text service mặc định CLIP/cosine. A3 bổ sung RRF opt-in qua
+  `APP_TEXT_SEARCH_MODE=rrf`; xem [contract A3](../guides/issue215-text-rrf-api.md).
+- A4 bổ sung `query_language` cho request CLIP và `threshold_decision` trong
+  response CLIP, kể cả `not_applied` khi flag tắt. Ngưỡng mặc định tắt;
+  chỉ áp phạm vi C4 đã kiểm, không áp RRF/image. Xem
+  [contract A4/D3](../guides/issue221-clip-threshold-api.md).
 
 ## Endpoints và response
 

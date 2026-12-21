@@ -19,6 +19,7 @@ logger = logging.getLogger(__name__)
 def persist_text_search_event(
     session: Session, request: LiveTextSearchRequest, versions: SearchExecutionVersions,
     *, result_asset_ids: list[str] | None = None,
+    retrieval_provenance: dict | None = None,
 ) -> UUID:
     """Commit trước HTTP 200. Dùng session riêng theo request, không commit việc khác.
 
@@ -35,6 +36,7 @@ def persist_text_search_event(
         search_event_id=identifier, query_type="text", query_text=request.query,
         query_image_ref=None, filters=request.filters.model_dump(exclude_none=True),
         result_asset_ids=result_asset_ids, **versions.model_dump(),
+        retrieval_provenance=retrieval_provenance,
     )
     return _commit_event(session, event)
 
