@@ -304,8 +304,14 @@ evaluation_gate_open=false.
 - Các file nguồn của gói nhận được giữ nguyên sau lượt đọc.
 - Đã đọc PostgreSQL bằng reader READ ONLY, so đủ 1.000 record
   với reference; metadata comparison và runtime checks passed.
-- Đã tổng hợp receipt/manifests và report index có timestamp
-  trong gói bổ sung; đang chờ Khuê phản hồi tiếp nhận gói bổ sung.
+- Đoàn Thị Minh Khuê (@doanminhkhue25) đã xác nhận nhận đúng ZIP,
+kiểm SHA-256 và 27/27 checksum nội bộ, tiếp nhận bằng chứng
+đối chiếu chỉ đọc #224 cho phần dữ liệu #205:
+
+https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7897535303
+
+Việc kiểm cấu hình phục vụ trên stack đo và benchmark #205
+được theo dõi riêng; không thuộc xác nhận metadata này.
 
 ### PostgreSQL #201 đã tiếp nhận
 

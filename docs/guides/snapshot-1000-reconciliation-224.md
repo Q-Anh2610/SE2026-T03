@@ -316,8 +316,15 @@ Xem field matrix để biết chính xác từng trường và chính sách.
 
 - [Summary bổ sung](../evidence/issue224-supplement/summary.json).
 - [Index report có timestamp](../evidence/issue224-supplement/index-read-timestamped.json).
-- [Tests audit](../evidence/issue224-supplement/audit-tests.log).
-- [JUnit XML](../evidence/issue224-supplement/audit-tests.xml).
+Tests audit: 148 passed trong 2,73 giây, exit code 0.
+Log và JUnit XML được giữ ngoài Git, trong gói bằng chứng bổ sung:
+
+[Gói bổ sung và checksum](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7888083973).
+
+- Tests audit: 148 passed trong 2,73 giây, exit code 0.
+Log và JUnit XML được giữ ngoài Git trong
+[gói bằng chứng bổ sung](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7888083973).
+
 - [Checksums bổ sung](../evidence/issue224-supplement/CHECKSUMS.sha256).
 - [Backup receipt #201](../evidence/issue224-provenance/issue201-backup-receipt.json).
 - [Bản ghi restore máy nhận](../evidence/issue224-provenance/receiver-restore-record.json).
@@ -394,9 +401,14 @@ làm kết quả khớp và không tự mở gate đánh giá.
 Các xác nhận này là rà bằng chứng theo phạm vi, không thay formal
 approval, CI hoặc kết quả benchmark.
 
-Khuê đã tiếp nhận metadata ban đầu; phản hồi về gói bổ sung được
-theo dõi tại #205. Không ghi nhận đã nghiệm thu gói bổ sung
-nếu chưa có phản hồi tương ứng.
+Đoàn Thị Minh Khuê (@doanminhkhue25) đã xác nhận nhận đúng ZIP,
+kiểm SHA-256 và 27/27 checksum nội bộ, tiếp nhận bằng chứng
+đối chiếu chỉ đọc #224 cho phần dữ liệu #205:
+
+https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7897535303
+
+Việc kiểm cấu hình phục vụ trên stack đo và benchmark #205
+được theo dõi riêng; không thuộc xác nhận metadata này.
 
 Quality/latency/E2E tiếp tục theo các gate và đầu vào cuối của #205.
 

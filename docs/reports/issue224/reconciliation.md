@@ -258,8 +258,12 @@ Bản evidence trong repository:
 
 - [Summary bổ sung](../../evidence/issue224-supplement/summary.json).
 - [Report index có timestamp](../../evidence/issue224-supplement/index-read-timestamped.json).
-- [Tests audit: 148 passed](../../evidence/issue224-supplement/audit-tests.log).
-- [JUnit XML](../../evidence/issue224-supplement/audit-tests.xml).
+
+Tests audit: 148 passed trong 2,73 giây, exit code 0.
+Log và JUnit XML được giữ ngoài Git, trong gói bằng chứng bổ sung:
+
+[Gói bổ sung và checksum](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7888083973).
+
 - [Checksums](../../evidence/issue224-supplement/CHECKSUMS.sha256).
 
 Gói bổ sung đúng đã được gửi tại:
@@ -275,9 +279,14 @@ https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7888083973
   CLIP–E5 đạt trong phạm vi bằng chứng đã rà:
   https://github.com/Q-Anh2610/SE2026-T03/issues/224#issuecomment-7887118609
 
-- Đoàn Thị Minh Khuê (@doanminhkhue25) đã tiếp nhận metadata ban đầu.
-  Gói bổ sung đúng đã gửi lại; đang chờ phản hồi về kết luận
-  reconciliation liên nguồn cho #205.
+- Đoàn Thị Minh Khuê (@doanminhkhue25) đã xác nhận nhận đúng ZIP,
+kiểm SHA-256 và 27/27 checksum nội bộ, tiếp nhận bằng chứng
+đối chiếu chỉ đọc #224 cho phần dữ liệu #205:
+
+https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7897535303
+
+Việc kiểm cấu hình phục vụ trên stack đo và benchmark #205
+được theo dõi riêng; không thuộc xác nhận metadata này.
 
 Các xác nhận trên không thay formal approval hoặc CI của PR.
 evaluation_gate_open=false.
