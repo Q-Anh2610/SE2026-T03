@@ -12,6 +12,12 @@ cho cold và warm-up. Pha warm chạy cả 20 query qua năm lượt tuần tự
 query này phục vụ đo thời gian riêng với bộ quality K3. Trước khóa, kiểm
 bytes ảnh theo SHA-256 trong lịch và giữ attribution của nguồn W8.
 
+## Cấu hình C5 CLIP đã khóa ngày 21/12/2026
+
+[Manifest cấu hình đo](../../evaluation/configs/issue205-c5-clip-measurement.locked.json) pin source PR #234, Qdrant, PostgreSQL, qrels, lịch latency và biên bản HTTP. Hai route trả HTTP 200 với `mock=false`, đúng versions và ID thuộc snapshot. PostgreSQL đã commit hai search event. [Bàn giao của Chi](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7898866533)
+
+Quality text Anh–Việt đã có dữ liệu theo split và cấu hình runner. Sau khi khởi động lại đúng stack source đã pin và kiểm các hash, chạy validation trước lượt test. Latency đã có lịch 220 request và 20 ảnh đối chiếu checksum. Trước khi tính latency cần kiểm cơ chế restart riêng từng mẫu cold theo protocol. E2E còn thiếu fixture candidate1000 và xác nhận UI/proxy desktop/mobile. Chưa chạy benchmark thật.
+
 ## Kết quả kiểm stack trước lượt đo ngày 21/12/2026
 
 - [PostgreSQL 17.12 và Qdrant C5](../evidence/issue205-runtime-preflight-20261221.json) đã được kiểm trên bản sao riêng. PostgreSQL restore thành công, revision `0005`, giao dịch chỉ đọc thấy 1.000 ID khớp snapshot. API tài sản trả HTTP 200 với `mock=false` cho danh sách đủ 1.000 asset và ba mẫu chi tiết, qua kiểm ASGI trên kết nối chỉ đọc. Hai bản sao Qdrant CLIP/E5 mỗi collection có 1.000 point và khớp hash payload/vector từ #218.

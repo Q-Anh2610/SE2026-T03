@@ -115,3 +115,4 @@ docs/evidence/issue209-c4-run-20261217.md text eol=lf
 # #205: preserve the locked quality manifest and runtime preflight evidence.
 data/benchmark/issue205/quality-inputs.lock.json text eol=lf
 docs/evidence/issue205-runtime-preflight-20261221.json text eol=lf
+evaluation/configs/issue205-c5-clip-measurement.locked.json text eol=lf
