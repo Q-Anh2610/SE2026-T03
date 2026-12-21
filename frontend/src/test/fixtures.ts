@@ -1,4 +1,4 @@
-import type { LiveSearchResponse, MockSearchResponse, SearchRequest } from '../features/search/types'
+import type { LiveSearchResponse, MockSearchResponse, SearchRequest, ThresholdState } from '../features/search/types'
 
 export function makeRequest(query = 'ghế gỗ', limit = 12): SearchRequest {
   return { query, filters: {}, limit, page: 1 }
@@ -78,4 +78,29 @@ export function deferred<Value>() {
     reject = rejectPromise
   })
   return { promise, resolve, reject }
+}
+
+/** Threshold decision in the A4 shape (#221); test data, never evidence of real retrieval. */
+export function makeThresholdResponse(state: ThresholdState = 'accepted'): LiveSearchResponse {
+  const live = makeLiveResponse()
+  const noResults = state === 'rejected_by_threshold' || state === 'empty_before_threshold'
+  const applied = state !== 'not_applied'
+  const reasons: Record<ThresholdState, string> = {
+    accepted: 'at_or_above_threshold', rejected_by_threshold: 'below_threshold',
+    empty_before_threshold: 'no_candidates', not_applied: 'language_not_declared',
+  }
+  return {
+    ...live,
+    results: noResults ? [] : live.results,
+    pagination: noResults
+      ? { page: 1, limit: 12, total: 0, pages: 0, has_next: false }
+      : live.pagination,
+    threshold_decision: {
+      state, reason: reasons[state], query_language: state === 'not_applied' ? 'und' : 'en',
+      policy_version: applied ? 'issue209-c4-threshold-validation-v1' : null,
+      signal_version: applied ? 'query-top1-full-precision-ge-v1' : null,
+      threshold: applied ? 0.26 : null,
+      top1_score: state === 'rejected_by_threshold' ? 0.2588 : state === 'accepted' ? 0.31 : null,
+    },
+  }
 }

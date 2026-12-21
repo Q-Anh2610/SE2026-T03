@@ -116,3 +116,9 @@ docs/evidence/issue209-c4-run-20261217.md text eol=lf
 data/benchmark/issue205/quality-inputs.lock.json text eol=lf
 docs/evidence/issue205-runtime-preflight-20261221.json text eol=lf
 evaluation/configs/issue205-c5-clip-measurement.locked.json text eol=lf
+
+# #224: preserve checksummed evidence and recorded adapter source bytes.
+docs/evidence/issue224-provenance/** -text
+docs/evidence/issue224-supplement/** -text
+docs/evidence/issue224-index-metadata-audit.json -text
+scripts/audit_snapshot_1000.py -text

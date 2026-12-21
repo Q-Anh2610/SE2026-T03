@@ -340,6 +340,26 @@ Codex tải kiểm không đăng nhập qua URL `?download=1`, hashes hai phần
 và bytes ZIP ghép lại đều khớp bản local. Còn PR vào develop, CI, approval và merge.
 Không benchmark; giữ DB/API/UI/default, frozen200 và output lượt cũ nguyên trạng.
 
+## Bổ sung runtime C5 cho API text/ảnh — #205
+
+Lê Thị Linh Chi giao Codex triển khai adapter opt-in theo yêu cầu của Khuê tại
+[#205](https://github.com/Q-Anh2610/SE2026-T03/issues/205#issuecomment-7898213625),
+trên nhánh `feat/205-c5-api-runtime` từ develop `16dd56b`. Tái sử dụng native
+manifest/auditor C5, CLIP encoder và hai search services; lifespan dùng chung
+encoder/client/store/lock, thêm settings, fixtures tests và
+[runbook](guides/issue205-c5-api-runtime.md). Mặc định vẫn tắt; không rebuild
+asset vectors, sửa gói #218 hoặc thay factory frozen200.
+
+Phần bổ sung còn local, chưa commit/PR/CI/review/merge. Chi chạy tests mới:
+25 passed/2 failed in 40.09s; Codex sửa fixture override mất dependency graph
+trong hai ca validation/bootstrap-failure, giữ assertions 400/503. Chi chạy lại:
+**27 passed in 15.77s**. Regression tám file đạt **101 passed, 3 skipped in16.25s**;
+ba ca RRF/PostgreSQL skip vì thiếu TEST_DATABASE_URL test riêng, không nhận là
+đã đạt. Không cộng các lượt trùng; ghi riêng tests mới và regression.
+Chưa có lượt model/DB/HTTP thật từ adapter này. Xem
+[bằng chứng và giới hạn](evidence/issue205-c5-api-runtime.md). Kết quả build C5,
+reconciliation #224 và kiểm chứng runtime mới được ghi tách riêng.
+
 ## A4 — CLIP threshold API (#221), 18/12/2026
 
 Quỳnh Anh giao Codex triển khai C4 decision vào text CLIP trên nhánh

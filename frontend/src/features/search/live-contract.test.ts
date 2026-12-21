@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { parseResponse } from './contract'
-import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse } from '../../test/fixtures'
+import { makeLiveResponse, makeRequest, makeResponse, makeRrfResponse, makeThresholdResponse } from '../../test/fixtures'
 import rrfBackendExample from '../../test/rrf-backend-example.json'
-import type { SearchResponse } from './types'
+import thresholdSmoke from '../../test/threshold-a4-smoke.json'
+import type { LiveSearchResponse, SearchResponse } from './types'
 
 describe('live text search W3 response invariants (#63)', () => {
   it('preserves mock:false, dataset snapshot and IDs from the API', () => {
@@ -121,5 +122,50 @@ describe('RRF payload exported from the A3 backend example (#220)', () => {
     expect(first).toMatchObject({ score_type: 'rrf', rank: 1, retrieval_sources: ['clip_text_to_preview', 'e5_text_to_metadata'] })
     expect(first?.contributions?.map((c) => c.source)).toEqual(['clip_text_to_preview', 'e5_text_to_metadata'])
     expect(first?.score).toBeCloseTo(2 / 21)
+  })
+})
+
+describe('CLIP threshold decision (A4 #221, D3 #232)', () => {
+  it.each(['accepted', 'rejected_by_threshold', 'empty_before_threshold', 'not_applied'] as const)(
+    'accepts a %s decision', (state) => {
+      const response = makeThresholdResponse(state)
+      expect((parseResponse(response, makeRequest()) as LiveSearchResponse).threshold_decision?.state).toBe(state)
+    })
+
+  it('still accepts a live response without a decision', () => {
+    expect(parseResponse(makeLiveResponse(), makeRequest())).toHaveProperty('mock', false)
+  })
+
+  it.each<[string, (response: ReturnType<typeof makeThresholdResponse>) => void]>([
+    ['an unknown state', (r) => { Object.assign(r.threshold_decision!, { state: 'maybe' }) }],
+    ['a reason that belongs to another state', (r) => { r.threshold_decision!.reason = 'disabled' }],
+    ['results on a rejected decision', (r) => { r.results = makeLiveResponse().results }],
+    ['a non-object decision', (r) => { Object.assign(r, { threshold_decision: 'rejected' }) }],
+    ['an unknown query language', (r) => { Object.assign(r.threshold_decision!, { query_language: 'fr' }) }],
+    ['policy fields on a not_applied decision', (r) => { r.threshold_decision = { ...makeThresholdResponse('accepted').threshold_decision!, state: 'not_applied', reason: 'disabled' } }],
+  ])('rejects %s', (_name, mutate) => {
+    const state = _name.includes('rejected') && _name.startsWith('results') ? 'rejected_by_threshold'
+      : _name.includes('not_applied') ? 'not_applied' : 'accepted'
+    const response = makeThresholdResponse(state)
+    mutate(response)
+    expect(() => parseResponse(response, makeRequest())).toThrow()
+  })
+
+  it('rejects a decision on a mock response', () => {
+    const response = { ...makeResponse(), threshold_decision: makeThresholdResponse().threshold_decision }
+    expect(() => parseResponse(response, makeRequest())).toThrow()
+  })
+})
+
+describe('raw A4 responses from the #221 HTTP smoke', () => {
+  it('parses the accepted response', () => {
+    const parsed = parseResponse(thresholdSmoke.accepted_example, { query: 'wooden chair', filters: {}, limit: 1, page: 1 })
+    expect((parsed as LiveSearchResponse).threshold_decision).toMatchObject({ state: 'accepted', threshold: 0.26 })
+  })
+
+  it('parses the rejected response with no results', () => {
+    const parsed = parseResponse(thresholdSmoke.rejected_example, makeRequest('quantum particle collision detector'))
+    expect(parsed.results).toEqual([])
+    expect((parsed as LiveSearchResponse).threshold_decision).toMatchObject({ state: 'rejected_by_threshold', reason: 'below_threshold' })
   })
 })

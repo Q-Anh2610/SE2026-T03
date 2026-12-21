@@ -31,15 +31,23 @@ def create_app(settings: Settings | None = None, *, text_search_service: TextSea
                image_search_service=None, reindex_operation=None) -> FastAPI:
     if settings is None:
         settings = Settings()
+    if settings.c5_search_enabled and (text_search_service is not None or image_search_service is not None):
+        raise ValueError("C5 builds one shared runtime; per-route service injection is not supported.")
 
     @asynccontextmanager
     async def lifespan(application):
         try:
-            if settings.text_search_source == "service" and application.state.text_search_service is None:
+            if settings.c5_search_enabled:
+                from starlette.concurrency import run_in_threadpool
+                from app.services.c5_search_runtime import build_c5_search_service
+                shared = await run_in_threadpool(build_c5_search_service, settings)
+                application.state.text_search_service = shared
+                application.state.image_search_service = shared
+            elif settings.text_search_source == "service" and application.state.text_search_service is None:
                 from starlette.concurrency import run_in_threadpool
                 from app.services.text_search_runtime import build_text_search_service
                 application.state.text_search_service = await run_in_threadpool(build_text_search_service, settings)
-            if settings.image_search_source == "service" and application.state.image_search_service is None:
+            if not settings.c5_search_enabled and settings.image_search_source == "service" and application.state.image_search_service is None:
                 from starlette.concurrency import run_in_threadpool
                 from app.services.image_search_runtime import build_image_search_service
                 application.state.image_search_service = await run_in_threadpool(build_image_search_service, settings)

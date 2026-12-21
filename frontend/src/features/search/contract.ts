@@ -165,6 +165,28 @@ function isConsistentScore(result: Record<string, unknown>, mock: boolean): bool
   return Math.abs(total - score) < 1e-6
 }
 
+const THRESHOLD_REASONS: Record<string, readonly string[]> = {
+  accepted: ['at_or_above_threshold'],
+  rejected_by_threshold: ['below_threshold'],
+  empty_before_threshold: ['no_candidates'],
+  not_applied: ['disabled', 'language_not_declared', 'language_outside_scope', 'filters_outside_scope', 'identity_unverified', 'identity_outside_scope'],
+}
+
+const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
+const isFiniteNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
+
+/** A4 #221: each state has a fixed reason and null/non-null policy fields; never inferred from scores. */
+function isThresholdDecision(value: unknown, resultCount: number): boolean {
+  if (!isRecord(value) || typeof value.state !== 'string' || !Object.hasOwn(THRESHOLD_REASONS, value.state)
+    || !THRESHOLD_REASONS[value.state]!.includes(value.reason as string)
+    || !['en', 'vi', 'und'].includes(value.query_language as string)) return false
+  const policy = [value.policy_version, value.signal_version, value.threshold, value.top1_score]
+  if (value.state === 'not_applied') return policy.every((field) => field === null)
+  if (!isNonEmptyString(value.policy_version) || !isNonEmptyString(value.signal_version) || !isFiniteNumber(value.threshold)) return false
+  if (value.state === 'empty_before_threshold' ? value.top1_score !== null : !isFiniteNumber(value.top1_score)) return false
+  return value.state === 'accepted' || resultCount === 0
+}
+
 export function parseResponse(value: unknown, request: SearchRequest): SearchResponse {
   const invalid = () => new Error('Dữ liệu trả về không đúng contract nháp. Hãy thử lại hoặc kiểm tra API.')
   if (!isRecord(value) || typeof value.mock !== 'boolean'
@@ -198,6 +220,9 @@ export function parseResponse(value: unknown, request: SearchRequest): SearchRes
       throw invalid()
     }
     identifiers.add(result.asset.asset_id)
+  }
+  if ('threshold_decision' in value && (value.mock !== false || !isThresholdDecision(value.threshold_decision, value.results.length))) {
+    throw invalid()
   }
   return value as unknown as SearchResponse
 }
