@@ -384,3 +384,16 @@ rollback probes riêng. [Report](evidence/issue201-snapshot1000-db.md) và
 [runbook/bàn giao](guides/issue201-snapshot1000-db.md) dẫn bằng chứng thật và
 reader/tái lập test DB. Chưa push/PR/CI/review/merge; C5 #218 và đối chiếu
 manifest–DB–Qdrant còn chờ, chưa đổi default hoặc nhận benchmark 1.000 đã chạy.
+
+## Duy — D2, D3, README và favicon, 18–20/12/2026
+
+Nguyễn Văn Duy ([@nvndy27](https://github.com/nvndy27)), Claude Code hỗ trợ. Cả bốn PR
+đã được Quỳnh Anh approve và merge vào `develop`; chưa đưa lên `main` tại lúc ghi.
+Kết quả test là lượt local ghi trong từng PR, không chạy lại khi viết mục này.
+
+| Việc | Issue/PR | Kết quả + kiểm thử | Còn thiếu |
+|---|---|---|---|
+| D2 hiển thị kết quả CLIP+E5/RRF | [#220](https://github.com/Q-Anh2610/SE2026-T03/issues/220), [PR #223](https://github.com/Q-Anh2610/SE2026-T03/pull/223) merge `906b9de` | Điểm RRF, đóng góp theo nguồn, contract tests; typecheck/eslint/build đạt, vitest 630/630 | Mới dùng payload ví dụ từ backend, chưa chạy với model/index RRF thật |
+| README, giấy phép, bảo mật | [#225](https://github.com/Q-Anh2610/SE2026-T03/issues/225), [PR #227](https://github.com/Q-Anh2610/SE2026-T03/pull/227) merge `fcb3d4b` | README mới kèm 3 ảnh, `LICENSE` (MIT), `SECURITY.md`, `CODE_OF_CONDUCT.md`; kiểm liên kết nội bộ | Chờ cả nhóm xác nhận giấy phép MIT |
+| Favicon | [#228](https://github.com/Q-Anh2610/SE2026-T03/issues/228), [PR #229](https://github.com/Q-Anh2610/SE2026-T03/pull/229) merge `0879455` | SVG, ICO, biểu tượng iOS; build và eslint đạt, `/favicon.svg` trả 200 | Chưa kiểm bằng mắt trên tab trình duyệt |
+| D3 trạng thái ngưỡng CLIP | [#232](https://github.com/Q-Anh2610/SE2026-T03/issues/232), [PR #233](https://github.com/Q-Anh2610/SE2026-T03/pull/233) merge `16dd56b` | Thông báo riêng khi bị ngưỡng loại, kiểm contract với 2 response thật của #221; typecheck/eslint/build đạt, vitest 648/648 | Chưa kiểm trực quan; UI chưa gửi `query_language` nên người dùng chưa thấy thông báo này |
