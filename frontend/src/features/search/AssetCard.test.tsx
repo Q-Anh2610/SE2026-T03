@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AssetCard } from './AssetCard'
 import { makeResponse, makeRrfResponse } from '../../test/fixtures'
 import rrfBackendExample from '../../test/rrf-backend-example.json'
+import rrfSmoke from '../../test/rrf-a3-smoke.json'
 import type { SearchResult } from './types'
 
 describe('asset result card', () => {
@@ -71,6 +72,14 @@ describe('asset result card', () => {
     expect(screen.getByText('Điểm RRF')).toBeVisible()
     expect(screen.getByText(/CLIP.*hạng 1/)).toBeInTheDocument()
     expect(screen.getByText(/E5.*hạng 1/)).toBeInTheDocument()
+  })
+
+  it('renders every result of the real A3 smoke response with both source ranks', () => {
+    const results = rrfSmoke.results as unknown as SearchResult[]
+    render(<ul>{results.map((result) => <AssetCard key={result.asset.asset_id} result={result} />)}</ul>)
+    expect(screen.getAllByText('Điểm RRF')).toHaveLength(results.length)
+    expect(screen.getByText(/CLIP.*hạng 2/)).toBeInTheDocument()
+    expect(screen.getByText(/E5.*hạng 3/)).toBeInTheDocument()
   })
 
   it('renders a provided image and an external source link with safe link attributes', () => {
