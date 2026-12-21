@@ -2,7 +2,7 @@
 
 Phiên bản: 1.0 | Ngày: 08/10/2026 | Nhóm: 5 người | Thời gian: 8 tuần + 2 tuần dự phòng.
 
-Mục 1–9 giữ kế hoạch triển khai ban đầu. Trạng thái thực hiện và phần còn cần hoàn thiện được đối chiếu tại mục 10, cập nhật ngày **16/12/2026**. Mỗi kết luận hoàn thành dẫn đến bằng chứng tương ứng; các kết quả kiểm thử giữ nguyên source và phạm vi của từng lượt chạy. Xác nhận rubric môn học trước khi chốt yêu cầu cuối.
+Mục 1–9 giữ kế hoạch triển khai ban đầu. Trạng thái thực hiện và phần còn cần hoàn thiện được đối chiếu tại mục 10, cập nhật ngày **16/12/2026**, bổ sung trạng thái đầu việc ngày **21/12/2026**. Mỗi kết luận hoàn thành dẫn đến bằng chứng tương ứng; các kết quả kiểm thử giữ nguyên source và phạm vi của từng lượt chạy. Xác nhận rubric môn học trước khi chốt yêu cầu cuối.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -237,9 +237,9 @@ Mốc source đối chiếu của A2 #207 là develop `fd999b29f780565da8f72e12f
 | Milestone | Tuần | Trạng thái thực tế | Bằng chứng và phần còn lại |
 |---|---|---|---|
 | M0 Prototype/contracts | 1 | Nền tảng đã tích hợp | [Tổng kết W1](docs/weekly-progress.md), [SRS](docs/srs.md), [contract API](docs/contracts/api-v1.md). Bản tổng kết giữ ghi chú về quy mô manifest/PoC ở thời điểm W1; dữ liệu và retrieval thật được kiểm ở các mốc sau. |
-| M1 Dataset/baseline | 2 | Pipeline, API và baseline đã tích hợp | [Active dataset](data/ACTIVE_DATASET.md), [kiểm API asset](docs/guides/asset-api-verification.md), [bàn giao ingestion](docs/reports/issue177/ingestion-handoff-w8.md). Candidate chính có 200 asset; mục tiêu 1.000–3.000 chưa đạt. |
+| M1 Dataset/baseline | 2 | Pipeline, API và baseline đã tích hợp | [Active dataset](data/ACTIVE_DATASET.md), [kiểm API asset](docs/guides/asset-api-verification.md), [bàn giao ingestion](docs/reports/issue177/ingestion-handoff-w8.md). Web mặc định dùng 200 asset; [snapshot 1.000](docs/evidence/issue199-snapshot-1000-verification.json) đã có DB, index và đánh giá riêng (21/12). |
 | M2 Text search | 3 | Luồng tìm chữ thật đã có; thiếu tag trung gian | [Hướng dẫn API text](docs/guides/text-search-api.md), [demo retrieval](docs/guides/issue161-search-demo.md), [kiểm main mới](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7651037795). Chưa có tag v0.1.0; không tạo lại tag lịch sử chỉ để đủ bảng. |
-| M3 Image search | 4 | Luồng tìm ảnh và dữ liệu đánh giá đã tích hợp | [Demo retrieval](docs/guides/issue161-search-demo.md), [evaluation W8](docs/evaluation/issue167-w8-evaluation-report.md), [kiểm main có bản vá](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7651037795). Có 20 truy vấn ảnh similarity. Sau v1.0.0, [C2 đã bổ sung so sánh CLIP/SigLIP 2](docs/evaluation/issue196-clip-siglip2-comparison.md); benchmark same-ID còn theo dõi ở #204. |
+| M3 Image search | 4 | Luồng tìm ảnh và dữ liệu đánh giá đã tích hợp | [Demo retrieval](docs/guides/issue161-search-demo.md), [evaluation W8](docs/evaluation/issue167-w8-evaluation-report.md), [kiểm main có bản vá](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7651037795). Có 20 truy vấn ảnh similarity. Sau v1.0.0, [C2 đã bổ sung so sánh CLIP/SigLIP 2](docs/evaluation/issue196-clip-siglip2-comparison.md); benchmark same-ID đã chốt ở #204. |
 | M4 MVP | 5 | Các luồng MVP đã tích hợp; thiếu tag trung gian | [Tích hợp API W5](docs/guides/w5-api-integration.md), [SRS và truy vết chức năng](docs/srs.md), [kiểm UI/API/DB trên main](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7651037795). Chưa có tag v0.5.0. Phạm vi metadata/payload theo contract và báo cáo tương ứng, không suy thành đồng bộ mọi thay đổi DB–Qdrant. |
 | M5 Model decision | 6 | Đã khóa cấu hình W6 và chạy test benchmark | [ADR 0001](docs/adr/0001-w6-retrieval-config.md), [benchmark test W6](docs/evaluation/issue128-w6-test-benchmark.md). Text evaluation chọn CLIP+E5/RRF k=20. C2 sau phát hành chọn SigLIP 2 trong phép so với CLIP, chưa so trực tiếp với RRF. HTTP/UI vẫn CLIP, chưa có SLA/ngân sách lưu trữ được nghiệm thu. |
 | M6 Reproducibility | 7 | Có runbook, rebuild và bằng chứng tái lập trong phạm vi đã ghi | [Docker setup](docs/guides/docker-clean-setup-w7.md), [API reproducibility](docs/guides/api-reproducibility-w7.md), [evaluation reproducibility](docs/guides/evaluation-reproducibility-w8.md), [performance W7](docs/evaluation/issue150-w7-performance.md). Kiểm main mới dùng project/DB/volume/collection mới trên cùng máy và cache model có sẵn; không coi đó là máy độc lập hoặc cold-cache. |
@@ -265,25 +265,25 @@ Phân công dưới đây là đề xuất cho giai đoạn hoàn thiện. Mỗi
 |---|---|---|
 | Chốt #170 — đã xong | Khuê | [Đã đóng sau review/tiếp nhận](https://github.com/Q-Anh2610/SE2026-T03/issues/170#issuecomment-7654837892), giữ known issue hạ tầng và provenance. |
 | Chốt #177 — đã xong | Huyền | [Đã đóng](https://github.com/Q-Anh2610/SE2026-T03/issues/177#issuecomment-7686903866), có giải thích bằng văn bản và nghiệm thu của Quỳnh Anh/Khuê, không ghi thành demo trực tiếp/video. |
-| A2 hồ sơ phát hành — đang thực hiện #207 | Quỳnh Anh | Hoàn thiện [release notes](docs/release/v1.0.0.md), hồ sơ bàn giao, tiến độ và đóng góp trên nhánh tài liệu. Review/CI/merge A2 vẫn là bước riêng. |
+| A2 hồ sơ phát hành — đã xong [#207](https://github.com/Q-Anh2610/SE2026-T03/issues/207) | Quỳnh Anh | [Release notes](docs/release/v1.0.0.md) và hồ sơ bàn giao. |
 | C2 Model Card và so sánh SigLIP 2 — đã xong #196/#197 | Chi | Có [Model Card](docs/model-card.md), [báo cáo C2](docs/evaluation/issue196-clip-siglip2-comparison.md), không tự đổi model web. |
-| Test Plan và bàn giao setup — #203 còn mở | Khuê | [Ma trận ca kiểm](docs/evaluation/issue203-test-plan.md) và [runbook bàn giao](docs/guides/issue203-setup-handoff.md) tổng hợp kết quả, pins và giới hạn tái lập của bản 200 asset. Review #203 theo quy trình repo. |
-| Benchmark ảnh same-ID — #204 chờ review | Khuê | [Report K2](docs/evaluation/issue204-image-same-id.md) có 15 ảnh render khác preview trên candidate200, split 6/9 và Hit@1/5/10. Kết quả riêng với 20 truy vấn similarity W8. |
+| Test Plan và bàn giao setup — đã xong [#203](https://github.com/Q-Anh2610/SE2026-T03/issues/203) | Khuê | [Ma trận ca kiểm](docs/evaluation/issue203-test-plan.md), [runbook](docs/guides/issue203-setup-handoff.md) cho bản 200 asset. |
+| Benchmark ảnh same-ID — đã xong [#204](https://github.com/Q-Anh2610/SE2026-T03/issues/204) | Khuê | [Report K2](docs/evaluation/issue204-image-same-id.md), 15 ảnh trên candidate200. |
 | Duyệt preview thủ công — đề xuất | Huyền | Rà 200 ID và ghi người duyệt thực tế, lỗi ảnh/trùng/sai đối tượng, số đạt và danh sách cần xử lý. Không coi rà AI là xác nhận người đã duyệt hết. |
-| Mở rộng snapshot lên 1.000 asset — #199 còn mở | Huyền | Manifest và dataset card mới, license, checksum và lý do loại; giữ nguyên snapshot 200 để tái lập. Đây là bước đầu của chuỗi mở rộng bên dưới. |
-| A5 nạp DB cho snapshot mới — #201 để làm sau | Quỳnh Anh | Sau manifest mới của Huyền, kiểm số bản ghi, metadata, chạy lại và API; bàn giao nguồn DB/phiên bản để đối chiếu. |
-| Tạo index cho snapshot mới — nếu mở rộng | Chi | Sau manifest mới của Huyền, tạo collection riêng, ghi model/config/pins, point IDs và lỗi; bàn giao manifest index. |
-| Đối chiếu metadata DB/index mới — nếu mở rộng | Huyền | Sau hai đầu ra DB và index, báo ID thiếu/thừa và trường lệch; kiểm lại sau xử lý rồi bàn giao cho Khuê. |
-| Đánh giá snapshot mới — #205 còn mở | Khuê | Sau đối chiếu, cập nhật độ phủ nhãn, khóa tập ứng viên và đo chất lượng/latency/E2E riêng; giữ báo cáo W8 cũ. |
+| Mở rộng snapshot 1.000 asset — đã xong [#199](https://github.com/Q-Anh2610/SE2026-T03/issues/199) | Huyền | [Kiểm chứng snapshot](docs/evidence/issue199-snapshot-1000-verification.json); giữ nguyên snapshot 200. |
+| A5 nạp DB snapshot 1.000 — đã xong [#201](https://github.com/Q-Anh2610/SE2026-T03/issues/201) | Quỳnh Anh | [Hướng dẫn DB](docs/guides/issue201-snapshot1000-db.md). |
+| Index snapshot 1.000 — đã xong [#218](https://github.com/Q-Anh2610/SE2026-T03/issues/218) | Chi | [Bàn giao index](docs/guides/issue218-index-handoff.md). |
+| Đối chiếu metadata DB/index — đã xong [#224](https://github.com/Q-Anh2610/SE2026-T03/issues/224) | Huyền | [Kết quả audit](docs/evidence/issue224-index-metadata-audit.json). |
+| Đánh giá snapshot 1.000 — đã xong [#205](https://github.com/Q-Anh2610/SE2026-T03/issues/205) | Khuê | [Báo cáo K3](docs/evaluation/issue205-k3-evaluation-report.md): quality tiếng Việt với CLIP rất thấp. |
 | C3 service RRF k=20 — đã xong #198/#202 | Chi | [Interface/runbook](docs/guides/issue198-text-rrf-service.md) đã bàn giao A3, chưa kích hoạt HTTP/UI. |
-| A3 tích hợp RRF vào API — có thể bắt đầu | Quỳnh Anh | Service C3 đã có, kiểm filters, pagination, event persistence, versions và lỗi dependency; gửi JSON/OpenAPI cho Duy. Chỉ chuyển default sau kiểm chứng API/UI/vận hành. |
-| Hiển thị kết quả RRF — nếu UI cần đổi | Duy | Sau contract API, giữ thứ tự server và giải thích đúng score; nếu contract/UI giữ nguyên thì review tích hợp thay vì tạo việc sửa UI. #180 đã đóng. |
-| Ngưỡng truy vấn ngoài miền — tùy chọn | Chi | Đánh giá trên validation, ghi trade-off và quyết định dùng/bỏ. Ngưỡng cosine và RRF phải được xem theo từng cấu hình. |
-| API kết quả dưới ngưỡng — tùy chọn | Quỳnh Anh | Chỉ sau quyết định dùng ngưỡng của Chi; kiểm total/pagination/event và phân biệt HTTP 200 rỗng với 503. |
-| UI không có kết quả đủ ngưỡng — tùy chọn | Duy | Sau API, tái sử dụng trạng thái rỗng và gợi ý thay query/filter. Chỉ tạo issue nếu cần thay giao diện. |
-| Benchmark tiếng Việt — tùy chọn #206 còn mở | Khuê | Tập câu, nhãn, split và metric riêng; nêu rõ cấu hình CLIP hay RRF, không suy chất lượng từ tên model multilingual. |
+| A3 tích hợp RRF vào API — đã xong [#215](https://github.com/Q-Anh2610/SE2026-T03/issues/215) | Quỳnh Anh | [Contract](docs/guides/issue215-text-rrf-api.md); bật tùy chọn, default vẫn CLIP. |
+| Hiển thị kết quả RRF — đã xong [#220](https://github.com/Q-Anh2610/SE2026-T03/issues/220) | Duy | Giao diện giữ thứ tự server và giải thích điểm RRF. |
+| Ngưỡng truy vấn ngoài miền — đã xong [#209](https://github.com/Q-Anh2610/SE2026-T03/issues/209) | Chi | [Bàn giao C4](docs/guides/issue209-threshold-handoff.md): CLIP 0,26; không dùng cho RRF. |
+| API kết quả dưới ngưỡng — đã xong [#221](https://github.com/Q-Anh2610/SE2026-T03/issues/221) | Quỳnh Anh | [Contract](docs/guides/issue221-clip-threshold-api.md); mặc định tắt. |
+| UI trạng thái dưới ngưỡng — đã xong [#232](https://github.com/Q-Anh2610/SE2026-T03/issues/232) | Duy | Giao diện chưa gửi `query_language` nên ngưỡng chưa áp dụng từ web. |
+| Benchmark tiếng Việt riêng — không thực hiện [#206](https://github.com/Q-Anh2610/SE2026-T03/issues/206) | Khuê | Đóng "not planned"; K3 đã đo một bộ Anh–Việt nhỏ. |
 
-**Số liệu tham chiếu:** 200 asset trong candidate chính; 70 text tiếng Anh + 20 image similarity = **90 truy vấn**, gồm 36 validation/54 test. [Báo cáo W8](docs/evaluation/issue167-w8-evaluation-report.md) giữ giới hạn nhãn, môi trường và phạm vi. [Benchmark same-ID K2](docs/evaluation/issue204-image-same-id.md) là phép đo riêng trên 15 ảnh render. Benchmark tiếng Việt và nghiệm thu quy mô 1.000–3.000 thuộc phần việc tiếp theo. Tag v0.1.0/v0.5.0 chưa có; ghi nhận thiếu sót quy trình thay vì tạo lại lịch sử.
+**Số liệu tham chiếu:** 200 asset trong candidate chính; 70 text tiếng Anh + 20 image similarity = **90 truy vấn**, gồm 36 validation/54 test. [Báo cáo W8](docs/evaluation/issue167-w8-evaluation-report.md) giữ giới hạn nhãn, môi trường và phạm vi. [Benchmark same-ID K2](docs/evaluation/issue204-image-same-id.md) là phép đo riêng trên 15 ảnh render. K3 trên 1.000 asset là phép đo riêng, không gộp với 90 truy vấn trên. Tag v0.1.0/v0.5.0 chưa có; ghi nhận thiếu sót quy trình thay vì tạo lại lịch sử.
 
 **Thứ tự bàn giao:** dữ liệu mới → DB và index song song → đối chiếu → đánh giá; RRF → API → UI nếu cần; quyết định ngưỡng → API → UI nếu cần. Việc đóng hồ sơ W8 và tổng hợp tài liệu có thể làm ngay, không cần chờ các mở rộng này.
 
