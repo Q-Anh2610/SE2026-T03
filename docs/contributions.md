@@ -460,3 +460,14 @@ chưa lock/model.
 Operator khóa input v2 thành công trước model run; protocol SHA-256
 `74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`.
 Chưa có preflight/model output hoặc kết luận quality OOD mới.
+
+### #244 — lượt v2-01 và sửa PID supervisor (local)
+
+Operator chạy40 query thành công theo source22fb927; lượt bị từ chối nghiệm thu
+vì supervisor đo launcher11456 thay worker22312. Số~4 MiB bị loại; peak~0,96 GiB
+chỉ là worker tự báo, không xác nhận enforcement. Reference/source giữ nguyên.
+Grid chẩn đoán0/201 điểm đạt; policy tắt, threshold null. Giữ receipts/claim gốc,
+không rerun model. Chi sửa handoff/ancestry/process handle và bổ sung tests nhỏ
+không nạp model. Operator chạy **82 passed in2.62s**, gồm Windows tiny-worker
+PID/memory; không cộng với73 tests cũ và không nhận model v2-01 đã nghiệm thu.
+Xem [evidence và giới hạn](evidence/issue244-validation-v2-incomplete.json).

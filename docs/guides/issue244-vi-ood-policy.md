@@ -1,5 +1,37 @@
 # Policy OOD text C5 tiếng Việt — #244
 
+## Lượt model v2-01 — không nghiệm thu vì supervisor theo dõi sai PID
+
+Operator đã thực thi một lượt theo source `22fb92727fea14e3eef5f752be76400c80eecfa7`
+và input lock `74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`.
+40 query đều thành công;40 retrieval/CLIP encodes/generations,0 asset encode,
+0 rebuild,0 failed query. Supervisor báo source/reference giữ nguyên.
+
+Lượt này **không được nghiệm thu**: launcher PID11456, worker PID22312.
+Supervisor đọc4.337.664 bytes (~4,14 MiB) của launcher; worker tự báo peak
+1.028.022.272 bytes (~0,96 GiB). Loại số4 MiB khỏi kết luận model RAM;
+không nhận enforcement RSS realtime đã đúng. Wall supervisor34,55s.
+Giữ nguyên worker-report/samples/protocol/preflight/supervisor/decision và claim.
+Không sửa receipts lịch sử hoặc gán mã sửa PID sau này thành source đo.
+
+Chỉ số dưới đây là **chẩn đoán, không dùng kích hoạt policy**: coverage eligibility/
+signal100%,0 query lỗi,0/201 điểm grid đạt cả hai tiêu chí. Khi FR=0/15, FA thấp
+nhất9/16 (56,25%) ở0,24; khi FA<=10%, FR thấp nhất2/15 (13,33%) ở0,27.
+Hai ngưỡng này chỉ minh họa trade-off của grid đã khóa, không phải ngưỡng chọn.
+ID macro known-positive Recall@10=29,68%, binary nDCG@10=23,71% trước rejection.
+Không coi qrels known-positive là bộ relevance đầy đủ cho mọi ID mới.
+
+Quyết định hiện tại: **giữ packaged policy tắt, threshold null**.
+[Evidence chẩn đoán và hashes](../evidence/issue244-validation-v2-incomplete.json).
+Sửa runner dùng PID handshake được kiểm ancestry và process handle thực;
+operator chạy82 tests đạt trong2,62 giây, gồm Windows tiny-worker PID/memory;
+chưa có model run bằng code sửa, không hợp thức hóa lượt v2-01.
+Ngân sách một lượt đã tiêu thụ; không chạy lại chỉ để làm đẹp RSS hoặc metrics.
+Muốn đo lại phải có quyết định/ngân sách mới trước lượt đó, giữ nguyên evidence.
+
+Các phần chuẩn bị bên dưới là lịch sử trước lượt v2-01.
+
+
 ## Protocol v2 trước model run — bộ nhãn đã review
 
 Protocol đang dùng: [issue244-ood-validation-v2.json](../configs/issue244-ood-validation-v2.json).
