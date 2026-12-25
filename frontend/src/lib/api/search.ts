@@ -7,7 +7,7 @@ import {
   validateRequest,
 } from '../../features/search/contract'
 import type { AssetClient, MockScenario, SearchClient } from '../../features/search/types'
-import { apiUrl, getJson, REQUEST_TIMEOUT_MS } from './http'
+import { apiUrl, getJson, rateLimitMessage, REQUEST_TIMEOUT_MS } from './http'
 
 export { ApiError, type ApiErrorKind } from './http'
 
@@ -49,6 +49,7 @@ export function createHttpSearchClient(baseUrl = ''): SearchClient {
         if (signal.aborted) throw error
         throw new Error('Không kết nối được dịch vụ tìm kiếm. Kiểm tra kết nối rồi thử lại.', { cause: error })
       }
+      if (response.status === 429) throw new Error(rateLimitMessage(response))
       if (!response.ok) {
         throw new Error(response.status === 400 || response.status === 422
           ? request.query_language === 'vi'

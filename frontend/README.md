@@ -57,6 +57,7 @@ bị thay/xóa. Chế độ này luôn gọi HTTP kể cả Vite development; c�
 HTTP 400 được ánh xạ theo `error.code`: `INVALID_REQUEST`, `INVALID_FILTERS`,
 `IMAGE_TOO_LARGE`, `IMAGE_DIMENSIONS_EXCEEDED`, `UNSUPPORTED_IMAGE`, `INVALID_IMAGE`.
 Lỗi không rõ mã hoặc JSON hỏng dùng thông báo chung; không hiện chi tiết nội bộ server.
+HTTP 429 khi tìm text hoặc ảnh báo gửi quá nhanh, kèm số giây từ `Retry-After` nếu hợp lệ (#254).
 
 UI nhận cả response mock có nhãn và response service theo #80. Response thật phải
 có hash ảnh `sha256:...`, query/event ID trùng nhau dạng UUID, snapshot và versions,
