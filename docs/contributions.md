@@ -441,3 +441,33 @@ test độc lập của owner. [Kiểm kê/giới hạn](evaluation/issue244-ood
 [runbook/interface/bàn giao](guides/issue244-vi-ood-policy.md). Nhánh do operator
 tạo: `feat/244-vi-ood-policy`, nền `41b8e635f9ad4de88941e067868bb2c65c0fd792`;
 chưa commit/PR/review/merge và chưa đánh dấu Issue hoàn tất.
+
+### #244 — protocol v2 theo nhãn đã review (local, fixture tests đạt)
+
+Chi tiếp nối sau PR247 trên nhánh `feat/244-ood-calibration-v2`: tạo protocol v2
+15 ID/16 OOD/5 snapshot_missing/4 ambiguous trước model run, giữ nguyên v1,
+6 seed, identity, signal/grid/rate targets và ngân sách40 query. Sửa validator,
+runner source receipts, mẫu số metric và tests chống dùng lại định mức v1.
+Thông báo ZIP final đã có; còn kiểm bytes/hash/schema rồi khóa input. Chưa có
+model output; operator đã chạy73 tests v2 đạt trong3,26 giây,
+không cộng với69 tests v1. Policy tiếp tục tắt.
+
+Đã nhận gói final #244 từ comment8072550706, ZIP hash khớp; kiểm tĩnh counts/
+groups/seed/positives và receipt đạt. File input nguyên byte giữ trong ignored
+`data/processed/issue244/inputs-01/`; tests v2 đã đạt73 passed in3.26s,
+chưa lock/model.
+
+Operator khóa input v2 thành công trước model run; protocol SHA-256
+`74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`.
+Chưa có preflight/model output hoặc kết luận quality OOD mới.
+
+### #244 — lượt v2-01 và sửa PID supervisor (local)
+
+Operator chạy40 query thành công theo source22fb927; lượt bị từ chối nghiệm thu
+vì supervisor đo launcher11456 thay worker22312. Số~4 MiB bị loại; peak~0,96 GiB
+chỉ là worker tự báo, không xác nhận enforcement. Reference/source giữ nguyên.
+Grid chẩn đoán0/201 điểm đạt; policy tắt, threshold null. Giữ receipts/claim gốc,
+không rerun model. Chi sửa handoff/ancestry/process handle và bổ sung tests nhỏ
+không nạp model. Operator chạy **82 passed in2.62s**, gồm Windows tiny-worker
+PID/memory; không cộng với73 tests cũ và không nhận model v2-01 đã nghiệm thu.
+Xem [evidence và giới hạn](evidence/issue244-validation-v2-incomplete.json).

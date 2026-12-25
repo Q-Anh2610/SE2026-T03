@@ -1,0 +1,182 @@
+{
+  "schema": "issue244-v2-incomplete-run-diagnostic-v1",
+  "run_directory": "data/processed/issue244/validation-v2-01",
+  "source_sha_at_measurement": "22fb92727fea14e3eef5f752be76400c80eecfa7",
+  "source_files_sha256_at_measurement": {
+    "scripts/validate_issue244.py": "7ca13c3b2874c8eafcbba218dce800e1523e8753888b4c0fd7c77267b55ccbf9",
+    "scripts/issue244_inputs.py": "d37a3dfd1a3a89c5fcf5b4a7e546781b5ceec847a2b672a6ed59d00bdb6de22f",
+    "backend/app/search/vi_ood.py": "79c559fbcf9d98a5b662ec795c1f0178a3d7f3be1f2b392a4431c143f2a71072",
+    "backend/app/search/vi_ood_policy.py": "d68a555bcb801c0fa97fad2726cf439dc8169c2222ca3ae6c15d99890c795905",
+    "backend/app/search/vi_ood_policy.json": "63532b0fd77fd1fcc4d039769248e9f6de4a70defc7e5c08d9a2473ed04056f6",
+    "backend/app/search/vi_query.py": "284b50e7f3cef4b0e80b6fa7598ad0edf82c73027bb52f0f83e27fd3cc0c5d82",
+    "backend/app/embedding/vi_translator.py": "a891b9f9a6e52d1759849d19ac0b2cb683db7ef2098db78d4c5c0905f03e30c3",
+    "backend/app/embedding/clip_encoder.py": "6838eaba9e553797378cba35d71e2ca7823c48a3edd22902f8337996bbd100ec",
+    "backend/app/search/text_search.py": "021fa376a9b86f4bb58d9ae16e07fd67144d196718cc1bda25f0ed640abac809",
+    "backend/app/search/vector_search.py": "3cc8ab869b025bf57c74c24a3140811bdfb6621931294cba52a8f66871c96787",
+    "backend/app/search/retrieval_config.py": "ccf4602c51bdf233f77e0cb55c0f5ff822c2709ce93e438fc428aafcee355203",
+    "backend/app/search/qdrant_store.py": "124a1a12e79314890c79e7b59d7de45360d161e1fd4ae00a551c4e63961f573f",
+    "backend/app/search/snapshot_index.py": "e5aa619750a187565f71560a0d83469e1ad81301612726de6a9adc83c9148540",
+    "backend/requirements.txt": "f2505fc2aeb0e448ac8de7c3ca83d1282fda590d93d810aa60691d51991fd076",
+    "backend/requirements-vi.txt": "9b1b1967428de4acd71f33effe50f9402e22c6cd482c7d8907657448157e90a4",
+    "docs/configs/issue244-ood-validation-v1.json": "abc9aac91eda8aa167be406be6333a2a7ddc0dbbacd03d86b088be7ff3c0647b",
+    "docs/configs/issue244-ood-validation-v2.json": "36a582395eb925f9c7e8c8eb5b9d1a2cf36946cc7af8abe306864cf8e7e5f4ed",
+    "evaluation/metrics/recall.py": "e019ad5331cc19348c04748334ad67066fc2ea2aafbe287decaec79303fa9366",
+    "evaluation/metrics/ranking.py": "7bbaa06db8e18e934080fab8743c4d2bc9ed3022f53898602159d0298ec040f2"
+  },
+  "protocol_sha256": "74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa",
+  "raw_artifact_sha256": {
+    "decision.json": "566b37e2329f978d4c9b2359c458c27ef5c1c50a4f3fb75bfd78313629cd676b",
+    "preflight.json": "2b39eaa7946c2f631fa964c0d2bd89fad3560f492ed3ee054f2b03779af9e95f",
+    "protocol.json": "74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa",
+    "samples.jsonl": "d833b4e640e45f130beb674f05f7f4786f6ec481368abf884e6abe74028d7532",
+    "supervisor.json": "3c5fdef11f3ec0aebf396fe44355f23d43a30c2566f6f2f6d89f73ef18f240dd",
+    "worker-pid.json": "c3f23de65e2343d3700873382a84343687bb23074e33dca54c1f50531582809c",
+    "worker-report.json": "6623b343be7cd20fd3cbd249abc5e8bc867ad69936347259106eba46df715c93"
+  },
+  "status": "not_accepted_rss_pid_crosscheck_failed",
+  "usable_for_policy_activation": false,
+  "supervisor": {
+    "worker_pid": 11456,
+    "worker_exit_code": 0,
+    "supervisor_failure": null,
+    "observed_peak_worker_rss_bytes": 4337664,
+    "rss_measurements": 337,
+    "rss_crosscheck_passed": false,
+    "reference_unchanged": true,
+    "source_unchanged": true,
+    "wall_seconds": 34.54974020004738,
+    "complete": false
+  },
+  "actual_worker_pid": 22312,
+  "worker_self_reported_memory": {
+    "pid": 22312,
+    "rss_bytes": 979128320,
+    "peak_rss_bytes": 1028022272
+  },
+  "accounting": {
+    "retrieval_calls": 40,
+    "clip_query_encodes": 40,
+    "translator_generations": 40,
+    "asset_encodes": 0,
+    "index_rebuilds": 0,
+    "failed_queries": 0
+  },
+  "counts": {
+    "id": 15,
+    "ood": 16,
+    "snapshot_missing": 5,
+    "ambiguous": 4
+  },
+  "diagnostic_only": {
+    "query_errors": 0,
+    "eligibility_coverage": 1.0,
+    "signal_coverage": 1.0,
+    "grid_points": 201,
+    "passing_grid_points": 0,
+    "best_fa_at_zero_fr": {
+      "threshold": 0.24,
+      "id_false_rejection": {
+        "count": 0,
+        "denominator": 15,
+        "rate": 0.0
+      },
+      "ood_false_acceptance": {
+        "count": 9,
+        "denominator": 16,
+        "rate": 0.5625
+      },
+      "empty_before_threshold": 0,
+      "id_empty_before_threshold": 0,
+      "id_quality_before": {
+        "known_positive_recall10": 0.2968253968253968,
+        "binary_ndcg10": 0.2370610876664963
+      },
+      "id_quality_after": {
+        "known_positive_recall10": 0.2968253968253968,
+        "binary_ndcg10": 0.2370610876664963
+      },
+      "snapshot_missing": {
+        "accepted": 5,
+        "denominator": 5
+      },
+      "ambiguous": {
+        "accepted": 4,
+        "denominator": 4
+      },
+      "passes": false
+    },
+    "best_fr_at_target_fa": {
+      "threshold": 0.27,
+      "id_false_rejection": {
+        "count": 2,
+        "denominator": 15,
+        "rate": 0.13333333333333333
+      },
+      "ood_false_acceptance": {
+        "count": 1,
+        "denominator": 16,
+        "rate": 0.0625
+      },
+      "empty_before_threshold": 0,
+      "id_empty_before_threshold": 0,
+      "id_quality_before": {
+        "known_positive_recall10": 0.2968253968253968,
+        "binary_ndcg10": 0.2370610876664963
+      },
+      "id_quality_after": {
+        "known_positive_recall10": 0.2968253968253968,
+        "binary_ndcg10": 0.2370610876664963
+      },
+      "snapshot_missing": {
+        "accepted": 3,
+        "denominator": 5
+      },
+      "ambiguous": {
+        "accepted": 4,
+        "denominator": 4
+      },
+      "passes": false
+    }
+  },
+  "index_audit_before": {
+    "asset_count": 1000,
+    "point_count": 1000,
+    "point_payload_vector_sha256": "b350a3420570d41e51340efe858d543f4c2decbaa4d6a988ed9d6410a510c4c5"
+  },
+  "index_audit_after": {
+    "asset_count": 1000,
+    "point_count": 1000,
+    "point_payload_vector_sha256": "79f9cd44b616a81b7db23108613da427328f60939dd0b26b7a1688aa2f38d30c"
+  },
+  "decision": "keep_packaged_policy_disabled",
+  "selected_threshold": null,
+  "successful_calibration_claimed": false,
+  "model_rerun_performed": false,
+  "budget_state": "one_model_run_consumed_do_not_reuse_claim_or_delete_evidence",
+  "runner_fix": "validate_handoff_pid_ancestry_monitor_and_stop_actual_worker_handle",
+  "runner_fix_tests": {
+    "authority": "operator_supplied_terminal_output",
+    "passed": 82,
+    "seconds": 2.62,
+    "command": "backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini backend/tests/unit/test_issue244_supervisor.py backend/tests/unit/test_issue244_validation.py backend/tests/unit/test_vi_ood.py -q",
+    "windows_tiny_worker_pid_and_memory_test": "passed_no_model_loaded",
+    "agent_executed_tests": false,
+    "model_rerun": false,
+    "tested_source_sha256": {
+      "scripts/issue244_supervisor.py": "cb156e9c179ef8ee273f6a98c51182160f992a5ce8126f29c61ff52edfe1983e",
+      "scripts/validate_issue244.py": "3cd6b8d463ab057f413cd4c9a367a6c2443f93bf17dd0ba125cc092a90e3c023",
+      "scripts/issue244_inputs.py": "d37a3dfd1a3a89c5fcf5b4a7e546781b5ceec847a2b672a6ed59d00bdb6de22f",
+      "backend/tests/unit/test_issue244_supervisor.py": "b6d96ef41f9d1d37d8d7da5da925648358feb6d6878b53ca0620b4f0eb517130",
+      "backend/tests/unit/test_issue244_validation.py": "43debf67ad869922e68f45653f52183a9dd737f948e4779dd9df173ad4b7f0c6",
+      "backend/tests/unit/test_vi_ood.py": "cffba9e2ea4a2b07d9d5a60dd880b289d634693bb52b2eb7ae057f2e28dff243"
+    }
+  },
+  "limitations": [
+    "supervisor_monitored_launcher_11456_not_worker_22312",
+    "4337664_bytes_is_not_model_RSS",
+    "live_worker_RSS_enforcement_not_verified_for_this_run",
+    "1028022272_bytes_is_worker_self_peak_only",
+    "do_not_relabel_historical_run_as_passed",
+    "validation_not_independent_test_known_positive_retrieval_labels"
+  ]
+}

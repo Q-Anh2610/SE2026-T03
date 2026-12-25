@@ -23,44 +23,20 @@ from scripts.issue244_inputs import (
     REPO, TEMPLATE, file_hash, operating_points, read_inputs, read_protocol,
     require, strict_json, validate_rows, read_rows, write_json,
 )
+from scripts.issue244_supervisor import process_memory, supervise_worker
 from app.embedding import vi_translator as mt
 from app.search.vi_ood_policy import expected_identity, POLICY_VERSION, SIGNAL_VERSION
 
 SOURCE_FILES = ["scripts/validate_issue244.py", "scripts/issue244_inputs.py",
+    "scripts/issue244_supervisor.py",
     "backend/app/search/vi_ood.py", "backend/app/search/vi_ood_policy.py",
     "backend/app/search/vi_ood_policy.json", "backend/app/search/vi_query.py",
     "backend/app/embedding/vi_translator.py", "backend/app/embedding/clip_encoder.py",
     "backend/app/search/text_search.py", "backend/app/search/vector_search.py",
     "backend/app/search/retrieval_config.py", "backend/app/search/qdrant_store.py",
     "backend/app/search/snapshot_index.py", "backend/requirements.txt", "backend/requirements-vi.txt",
-    "docs/configs/issue244-ood-validation-v1.json", "evaluation/metrics/recall.py", "evaluation/metrics/ranking.py"]
-
-
-class ProcessMemory(ctypes.Structure):
-    _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + [
-        (name, ctypes.c_size_t) for name in ("peak_rss", "rss", "peak_paged", "paged",
-                                            "peak_nonpaged", "nonpaged", "pagefile", "peak_pagefile")]
-
-
-def process_memory(pid):
-    require(sys.platform == "win32", "windows_memory_accounting_required")
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
-    kernel.OpenProcess.restype = wintypes.HANDLE
-    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
-    kernel.CloseHandle.restype = wintypes.BOOL
-    kernel.K32GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(ProcessMemory), wintypes.DWORD]
-    kernel.K32GetProcessMemoryInfo.restype = wintypes.BOOL
-    handle = kernel.OpenProcess(0x0400 | 0x0010, False, pid)
-    require(bool(handle), "worker_memory_handle_unavailable")
-    try:
-        counters = ProcessMemory()
-        counters.cb = ctypes.sizeof(counters)
-        require(kernel.K32GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb),
-                "worker_memory_measurement_unavailable")
-        return {"pid": pid, "rss_bytes": counters.rss, "peak_rss_bytes": counters.peak_rss}
-    finally:
-        kernel.CloseHandle(handle)
+    "docs/configs/issue244-ood-validation-v1.json", "docs/configs/issue244-ood-validation-v2.json",
+    "evaluation/metrics/recall.py", "evaluation/metrics/ranking.py"]
 
 
 def available_memory():
@@ -267,42 +243,21 @@ def run(args):
                "--index-root", str(reference), "--output", str(output), "--acknowledge-model-run"]
     if args.source_sha:
         command.extend(["--source-sha", args.source_sha])
-    started, peak, measurements, failure = time.monotonic(), 0, 0, None
     process = subprocess.Popen(command, cwd=REPO, env=child_env)
-    try:
-        while process.poll() is None:
-            if time.monotonic() - started > protocol["budget"]["maximum_wall_seconds"]:
-                failure = "wall_budget_exceeded"
-                break
-            try:
-                memory = process_memory(process.pid)
-                peak = max(peak, memory["peak_rss_bytes"])
-                measurements += 1
-            except ValueError:
-                if process.poll() is None:
-                    failure = "rss_measurement_unavailable"
-                break
-            if peak > protocol["budget"]["maximum_worker_peak_rss_bytes"]:
-                failure = "worker_rss_cap_exceeded"
-                break
-            time.sleep(0.1)
-    finally:
-        if process.poll() is None:
-            process.terminate()
-        process.wait()
+    monitored = supervise_worker(process, output, protocol["budget"])
     worker_report = strict_json((output / "worker-report.json").read_bytes()) if (output / "worker-report.json").exists() else None
     pid_receipt = strict_json((output / "worker-pid.json").read_bytes()) if (output / "worker-pid.json").exists() else {}
-    rss_verified = bool(worker_report and pid_receipt.get("pid") == process.pid
-        and worker_report["worker_memory"]["pid"] == process.pid and measurements > 0
-        and peak >= worker_report["worker_memory"]["peak_rss_bytes"] * 0.95)
-    receipt = {"worker_pid": process.pid, "worker_exit_code": process.returncode,
-        "supervisor_failure": failure, "observed_peak_worker_rss_bytes": peak,
-        "rss_measurements": measurements, "rss_crosscheck_passed": rss_verified,
+    rss_verified = bool(worker_report and monitored["worker_parent_chain_verified"]
+        and pid_receipt.get("pid") == monitored["worker_pid"]
+        and worker_report["worker_memory"]["pid"] == monitored["worker_pid"]
+        and monitored["rss_measurements"] > 0
+        and monitored["observed_peak_worker_rss_bytes"] >= worker_report["worker_memory"]["peak_rss_bytes"] * 0.95)
+    receipt = {**monitored, "rss_crosscheck_passed": rss_verified,
         "reference_unchanged": before == tree_hashes(reference),
-        "source_unchanged": checks["source_files_sha256"] == {p: file_hash(REPO / p) for p in SOURCE_FILES},
-        "wall_seconds": time.monotonic() - started}
-    receipt["complete"] = (process.returncode == 0 and failure is None and rss_verified
-                            and receipt["reference_unchanged"] and receipt["source_unchanged"])
+        "source_unchanged": checks["source_files_sha256"] == {p: file_hash(REPO / p) for p in SOURCE_FILES}}
+    receipt["complete"] = (monitored["launcher_exit_code"] == 0 and monitored["worker_exit_code"] == 0
+        and monitored["supervisor_failure"] is None and rss_verified
+        and receipt["reference_unchanged"] and receipt["source_unchanged"])
     write_json(output / "supervisor.json", receipt)
     if not receipt["complete"]:
         write_json(output / "decision.json", {"decision": "keep_disabled", "reason": "incomplete_or_unverified_run",

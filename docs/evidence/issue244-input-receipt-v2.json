@@ -1,0 +1,57 @@
+{
+  "schema": "issue244-received-inputs-v2",
+  "status": "inputs_locked_pending_model_preflight",
+  "source_comment": "https://github.com/Q-Anh2610/SE2026-T03/issues/244#issuecomment-8072550706",
+  "zip_url": "https://github.com/user-attachments/files/36847754/issue244-validation-final.zip",
+  "zip_sha256": "c28464e64e3caffa5cbf3559f93d8013aef4017693ecb49c18278079664308e9",
+  "queries_sha256": "68ba92b1c7373946ffda5f93f1e17ed2ba345356d7ee22cadd52b978ab89555b",
+  "receipt_sha256": "2922147eb7f830975cee5e1cbbdbe2027b0ce3820d3527e08dcdfbd095db4760",
+  "counts": {
+    "id": 15,
+    "snapshot_missing": 5,
+    "ood": 16,
+    "ambiguous": 4
+  },
+  "seed_unchanged": true,
+  "groups": 40,
+  "queries_path": "data/processed/issue244/inputs-01/queries.jsonl",
+  "receipt_path": "data/processed/issue244/inputs-01/receipt.json",
+  "review_reference": "https://github.com/Q-Anh2610/SE2026-T03/issues/244#issuecomment-8072422167",
+  "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+  "static_checks": [
+    "zip_hash_and_two_member_inventory",
+    "final_counts_and_unique_groups",
+    "six_seed_rows_unchanged",
+    "positive_ids_inside_pinned_candidate1000",
+    "reviewed_bathtub_label",
+    "dining_table_positive_removed",
+    "receipt_hash_and_groups"
+  ],
+  "fixture_tests_v2": {
+    "authority": "operator_supplied_terminal_output",
+    "passed": 73,
+    "seconds": 3.26,
+    "command": "backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini backend/tests/unit/test_vi_ood.py backend/tests/unit/test_issue244_validation.py -q",
+    "agent_executed_tests": false,
+    "model_validation": false,
+    "tested_source_sha256": {
+      "scripts/issue244_inputs.py": "d37a3dfd1a3a89c5fcf5b4a7e546781b5ceec847a2b672a6ed59d00bdb6de22f",
+      "scripts/validate_issue244.py": "7ca13c3b2874c8eafcbba218dce800e1523e8753888b4c0fd7c77267b55ccbf9",
+      "backend/tests/unit/test_issue244_validation.py": "43debf67ad869922e68f45653f52183a9dd737f948e4779dd9df173ad4b7f0c6",
+      "backend/tests/unit/test_vi_ood.py": "cffba9e2ea4a2b07d9d5a60dd880b289d634693bb52b2eb7ae057f2e28dff243",
+      "backend/app/search/vi_ood.py": "79c559fbcf9d98a5b662ec795c1f0178a3d7f3be1f2b392a4431c143f2a71072",
+      "backend/app/search/vi_ood_policy.py": "d68a555bcb801c0fa97fad2726cf439dc8169c2222ca3ae6c15d99890c795905",
+      "backend/app/search/vi_ood_policy.json": "63532b0fd77fd1fcc4d039769248e9f6de4a70defc7e5c08d9a2473ed04056f6",
+      "docs/configs/issue244-ood-validation-v2.json": "36a582395eb925f9c7e8c8eb5b9d1a2cf36946cc7af8abe306864cf8e7e5f4ed"
+    }
+  },
+  "input_lock": {
+    "protocol_path": "data/processed/issue244/inputs-01/protocol.locked.json",
+    "protocol_sha256": "74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa",
+    "schema": "issue244-ood-validation-v2",
+    "authority": "operator_lock_command_and_local_bytes_verified",
+    "model_loaded": false
+  },
+  "model_validation": null,
+  "policy": "disabled_pending_validation"
+}

@@ -113,7 +113,7 @@ def test_missing_labels_preflight_stops_before_cache_memory_or_model_imports(dat
     args = SimpleNamespace(protocol=inputs.TEMPLATE, protocol_sha=None, index_root="unused")
     result = runner.preflight(args)
     assert not result["ready"] and not result["model_loaded"]
-    assert result["missing_counts"] == {"id": 10, "ood": 16, "snapshot_missing": 4, "ambiguous": 4}
+    assert result["missing_counts"] == {"id": 9, "ood": 16, "snapshot_missing": 5, "ambiguous": 4}
     cache.assert_not_called()
     memory.assert_not_called()
 
@@ -123,9 +123,10 @@ def test_offline_selection_separates_diagnostic_labels_and_keeps_id_quality(data
     report = inputs.operating_points(dataset.rows, samples, dataset.protocol)
     assert report["selected_threshold"] == 0.21 and report["eligibility_coverage"] == 1
     selected = report["selected_operating_point"]
-    assert selected["id_false_rejection"] == {"count": 0, "denominator": 16, "rate": 0}
+    assert selected["id_false_rejection"] == {"count": 0, "denominator": 15, "rate": 0}
     assert selected["ood_false_acceptance"] == {"count": 0, "denominator": 16, "rate": 0}
-    assert selected["snapshot_missing"] == selected["ambiguous"] == {"accepted": 4, "denominator": 4}
+    assert selected["snapshot_missing"] == {"accepted": 5, "denominator": 5}
+    assert selected["ambiguous"] == {"accepted": 4, "denominator": 4}
     assert selected["id_quality_before"] == selected["id_quality_after"]
 
 
@@ -171,3 +172,44 @@ def test_duplicate_json_keys_and_nonfinite_numbers_are_rejected():
     for raw in (b'{"threshold":0.1,"threshold":0.2}', b'{"score":NaN}'):
         with pytest.raises(ValueError):
             strict_json(raw)
+
+
+
+def test_v2_amends_counts_before_run_and_preserves_frozen_plan():
+    protocol, _ = inputs.read_protocol()
+    prior_path = inputs.REPO / "docs/configs/issue244-ood-validation-v1.json"
+    prior = strict_json(prior_path.read_bytes())
+    assert protocol["schema"] == "issue244-ood-validation-v2"
+    assert protocol["supersedes_protocol_sha256"] == inputs.file_hash(prior_path)
+    assert prior["required_counts"] == {"id": 16, "ood": 16, "snapshot_missing": 4, "ambiguous": 4}
+    assert protocol["required_counts"] == {"id": 15, "ood": 16, "snapshot_missing": 5, "ambiguous": 4}
+    for key in ("identity", "signal_version", "seed_sha256", "existing_seed_counts",
+                "selection", "budget", "threshold_grid", "published_k3_test_group_ids_excluded"):
+        assert protocol[key] == prior[key]
+    assert all(protocol[k] is None for k in ("queries_path", "queries_sha256", "receipt_path", "receipt_sha256"))
+
+
+def test_historical_v1_cannot_be_used_by_v2_runner():
+    prior_path = inputs.REPO / "docs/configs/issue244-ood-validation-v1.json"
+    with pytest.raises(ValueError, match="protocol_changed_requires_new_version"):
+        inputs.read_protocol(prior_path, inputs.file_hash(prior_path))
+
+
+def test_old_label_counts_cannot_enter_validation_or_metric_denominators(dataset):
+    row = next(r for r in dataset.rows if r["label"] == "snapshot_missing")
+    row.update(label="id", relevant_asset_ids=[dataset.candidates[0]], qrels_scope="known_positives")
+    with pytest.raises(ValueError, match="label_counts_mismatch"):
+        validate(dataset)
+    with pytest.raises(ValueError, match="observation_label_counts_mismatch"):
+        inputs.operating_points(dataset.rows, observations(dataset), dataset.protocol)
+
+
+def test_one_policy_false_rejection_uses_fifteen_id_queries(dataset):
+    samples = observations(dataset)
+    i = next(i for i, row in enumerate(dataset.rows) if row["label"] == "id")
+    samples[i]["ranking"][0]["score"] = 0.1
+    report = inputs.operating_points(dataset.rows, samples, dataset.protocol)
+    point = next(p for p in report["operating_points"] if p["threshold"] == 0.21)
+    assert point["id_false_rejection"] == {"count": 1, "denominator": 15, "rate": 1 / 15}
+    assert point["ood_false_acceptance"]["denominator"] == 16
+    assert not point["passes"]
