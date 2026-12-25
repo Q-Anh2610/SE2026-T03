@@ -422,3 +422,22 @@ Peak worker tự báo ~0,96 GiB; không dùng số 4 MiB của supervisor để 
 hoặc xác nhận RSS guard realtime. [Report](evaluation/issue240-vi-query-validation.md)
 và [ADR](adr/0002-vi-query-translation.md). Chưa có PR/CI/owner review/tích hợp
 API/UI hoặc test độc lập; không cộng hai lượt fixture tests có phần trùng.
+
+### OOD text C5 tiếng Việt — #244 (local, fixture tests đạt)
+
+Lê Thị Linh Chi (@LLC536), Codex hỗ trợ: triển khai decision/eligibility riêng
+ở tầng retrieval qua pipeline dịch #240, native C5 binding/audit, policy có hash
+và mặc định tắt; giữ nguyên guard C5/schema/ngưỡng C4. Soạn tests synthetic,
+protocol trước model run, input lock/runner40 calls và RSS PID/peak crosscheck.
+Operator chạy hai file tests mới: **69 passed in 3.25s**. Chưa chạy model,
+chưa xác minh enforcement RSS và chưa có số FR/FA/coverage.
+
+Kiểm kê tái sử dụng6 query Việt ID/positives #240; soạn34 draft để review,
+chưa coi draft là nhãn. Còn thiếu review/receipt final cho10 ID,16 OOD,
+4 snapshot_missing,4 ambiguous. Giữ policy tắt, threshold null; không tune
+theo test K3 đã công bố hoặc dùng score/ranking #240 chọn threshold. C4/#240 và
+index/reference giữ nguyên; không rebuild/encode asset hoặc nhận API/UI/CI/
+test độc lập của owner. [Kiểm kê/giới hạn](evaluation/issue244-ood-validation.md),
+[runbook/interface/bàn giao](guides/issue244-vi-ood-policy.md). Nhánh do operator
+tạo: `feat/244-vi-ood-policy`, nền `41b8e635f9ad4de88941e067868bb2c65c0fd792`;
+chưa commit/PR/review/merge và chưa đánh dấu Issue hoàn tất.
