@@ -78,11 +78,22 @@ def execute_search(
     # Kiểm tra mapping + response trước commit. UUID tạm chỉ tồn tại nội bộ,
     # sau commit thay đúng hai trường ID bằng UUID do persistence cấp.
     response_model = LiveImageSearchResponse if image_search else LiveTextSearchResponse
+    query_processing = None
     if threshold_decision is not None:
-        from app.schemas.clip_threshold import CLIPTextSearchResponse
+        from app.schemas.clip_threshold import CLIPTextSearchResponse, QueryProcessingProvenance
         if image_search:
             raise ValueError('CLIP text threshold is not an image policy.')
         response_model = CLIPTextSearchResponse
+        query_processing = getattr(candidates, 'query_processing', None)
+        if query_processing is None:
+            input_language = getattr(request, 'query_language', 'und')
+            query_processing = QueryProcessingProvenance(
+                original_query=request.query,
+                input_language=input_language,
+                retrieval_query=request.query,
+                retrieval_language=input_language,
+                mode='disabled',
+            )
     explanation = clip_explanation(response_model.retrieval_source)
     with search_phase('response_build'):
         response = response_model(
@@ -96,7 +107,8 @@ def execute_search(
             versions=candidates.versions,
             pagination=Pagination(page=request.page, limit=request.limit, total=total, pages=pages,
                                   has_next=request.page < pages), mock=False,
-            **({'threshold_decision': threshold_decision} if threshold_decision is not None else {}),
+            **({'threshold_decision': threshold_decision, 'query_processing': query_processing}
+               if threshold_decision is not None else {}),
         )
         response.model_dump_json()  # Serialization cũng phải hợp lệ trước khi ghi event.
     persist = persist_image_search_event if image_search else persist_text_search_event
@@ -104,6 +116,7 @@ def execute_search(
     if threshold_decision is not None:
         kwargs['retrieval_provenance'] = {'schema_version': 'clip-threshold-event-v1',
             'threshold_decision': threshold_decision.model_dump(mode='json'),
+            'query_processing': query_processing.model_dump(mode='json'),
             'retrieval_identity': getattr(candidates, 'identity', None),
             'candidate_count_before_threshold': len(ids),
             'page': request.page, 'limit': request.limit, 'total': total}

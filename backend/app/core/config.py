@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     c5_index_manifest: Path | None = None
     c5_index_manifest_sha256: str | None = None
     c5_qdrant_local_path: Path | None = None
+    c5_vi_query_enabled: bool = False
+    c5_vi_translator_path: Path | None = None
+    c5_vi_query_cache_size: int = Field(default=128, ge=0, le=512)
+    c5_vi_query_timeout_seconds: float = Field(default=10.0, gt=0, le=10.0)
     text_rrf_repo_root: Path = Path(__file__).resolve().parents[3]
     text_rrf_frozen_config: Path = Path(__file__).resolve().parents[3] / "evaluation/configs/issue114-w6-retrieval.frozen.json"
     text_rrf_clip_storage: Path | None = None
@@ -60,6 +64,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def c5_runtime_is_explicit(self):
+        if self.c5_vi_query_enabled and not self.c5_search_enabled:
+            raise ValueError("C5 VI query translation requires C5 search enabled.")
         if self.c5_search_enabled and (
             self.text_search_source != "service" or self.image_search_source != "service"
             or self.text_search_mode != "clip" or self.text_threshold_enabled

@@ -2,6 +2,7 @@
 
 import logging
 
+from app.schemas.clip_threshold import QueryProcessingProvenance, VerifiedCLIPCandidates
 from app.search import snapshot_index as index
 from app.search.image_search import ImageSearchService
 from app.search.qdrant_store import QdrantStore
@@ -16,12 +17,59 @@ logger = logging.getLogger(__name__)
 C5_CLIP_MANIFEST_SHA256 = "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd"
 
 
+def _to_query_provenance(processed) -> QueryProcessingProvenance:
+    return QueryProcessingProvenance(
+        original_query=processed.original_query,
+        input_language=processed.input_language if processed.input_language is not None else "und",
+        retrieval_query=processed.retrieval_query,
+        retrieval_language=processed.retrieval_language if processed.retrieval_language is not None else "und",
+        mode=processed.mode,
+        processor_version=processed.processor_version,
+        translator_model=processed.translator_model,
+        translator_revision=processed.translator_revision,
+        translator_preprocessing=processed.translator_preprocessing,
+        cache_hit=processed.cache_hit,
+    )
+
+
+def load_vi_translator(settings):
+    """Load pinned offline Marian translator once at startup when VI query processing is enabled."""
+    from app.embedding.vi_translator import MarianVITranslator
+
+    return MarianVITranslator(root=settings.c5_vi_translator_path)
+
+
 class C5SearchAdapter(CLIPTextSearchAdapter):
     """Existing retrieval implementations share the same lock and client closure."""
 
-    def __init__(self, encoder, store, client):
+    def __init__(self, encoder, store, client, *, vi_service=None):
         super().__init__(TextSearchService(encoder, store), client)
         self.image_service = ImageSearchService(encoder, store)
+        self.vi_service = vi_service
+
+    def search_text(self, query, filters, *, query_language=None, candidate_limit=200):
+        with timed_adapter_lock(self.lock):
+            if self.closed:
+                raise SearchUnavailable("closed")
+            if self.vi_service is None:
+                try:
+                    return self.service.search_text(query, filters, candidate_limit=candidate_limit)
+                except SearchUnavailableError:
+                    raise SearchUnavailable("retrieval_unavailable") from None
+            if query_language not in (None, "und", "en", "vi"):
+                raise ValueError("query_language_must_be_en_vi_und_or_none")
+            vi_language = None if query_language in (None, "und") else query_language
+            try:
+                result = self.vi_service.search_text(
+                    query, filters, query_language=vi_language, candidate_limit=candidate_limit,
+                )
+            except SearchUnavailableError as exc:
+                raise SearchUnavailable(exc.reason) from None
+            return VerifiedCLIPCandidates(
+                hits=result.candidates.hits,
+                versions=result.candidates.versions,
+                query_processing=_to_query_provenance(result.query),
+            )
 
     def search_image(self, image_bytes, filters, *, candidate_limit=200):
         with timed_adapter_lock(self.lock):
@@ -50,7 +98,9 @@ def build_c5_search_service(settings):
     """Fail closed before model load on pin/profile/input/storage mismatch.
 
     Startup audits the cold copy, loads CLIP once and warms each query modality
-    once without retrieval/events. No rebuild, collection creation or upsert.
+    once without retrieval/events. When VI query processing is enabled, also
+    verifies C5/CLIP pins and loads the pinned offline translator once.
+    No rebuild, collection creation or upsert.
     A bootstrap error leaves both routes unavailable, without legacy fallback.
     """
     client = None
@@ -70,6 +120,11 @@ def build_c5_search_service(settings):
         manifest, prepared = index.load_index(root, expected_manifest_sha256=C5_CLIP_MANIFEST_SHA256)
         if manifest["profile"] != "clip":
             raise ValueError("C5 HTTP routes require the CLIP profile.")
+        store_config = index.index_config(prepared, "clip")
+        if settings.c5_vi_query_enabled:
+            from app.search import vi_query
+            if (store_config.dataset_snapshot, store_config.index_version) != (vi_query.C5_SNAPSHOT, vi_query.C5_INDEX):
+                raise ValueError("VI query translation requires pinned C5 snapshot and index.")
         client = open_private_client(settings.c5_qdrant_local_path, root)
         # The native manifest pins IDs, metadata and the exact persisted vectors.
         # Audit once before the first Qdrant cosine query changes its RAM matrix.
@@ -81,8 +136,24 @@ def build_c5_search_service(settings):
         from PIL import Image
         with Image.new("RGB", (224, 224)) as image:
             encoder.encode_images([image], batch_size=1)
-        store = QdrantStore(client, collection_name=manifest["collection"],
-                            config=index.index_config(prepared, "clip"))
+        store = QdrantStore(client, collection_name=manifest["collection"], config=store_config)
+        if settings.c5_vi_query_enabled:
+            from app.search import vi_query
+            actual_clip = (encoder.model_id, encoder.revision, encoder.dimension, encoder.preprocessing_version)
+            if actual_clip != vi_query.CLIP_PIN:
+                raise ValueError("VI query translation requires pinned CLIP encoder.")
+            translator = load_vi_translator(settings)
+            processor = vi_query.QueryProcessor(
+                vi_query.QueryProcessingConfig(
+                    enabled=True,
+                    cache_size=settings.c5_vi_query_cache_size,
+                    translation_timeout_seconds=settings.c5_vi_query_timeout_seconds,
+                ),
+                translator,
+            )
+            adapter = C5SearchAdapter(encoder, store, client)
+            adapter.vi_service = vi_query.VITextSearchService(adapter.service, processor)
+            return adapter
         return C5SearchAdapter(encoder, store, client)
     except Exception as exc:
         if client is not None:
