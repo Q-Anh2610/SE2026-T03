@@ -81,7 +81,7 @@ export function SearchPage() {
     try {
       request = validateRequest(input)
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'Yêu cầu tìm kiếm không hợp lệ.')
+      setFormError((error as Error).message)
       queryInput.current?.focus()
       return
     }
