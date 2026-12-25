@@ -6,8 +6,12 @@ export interface AssetFilters {
   face_count_max?: number | null
 }
 
+/** Ngôn ngữ do người dùng khai báo; bỏ trống thì API tự hiểu là `und` (chưa xác định). */
+export type QueryLanguage = 'en' | 'vi'
+
 export interface SearchRequest {
   query: string
+  query_language?: QueryLanguage
   filters: AssetFilters
   page?: number
   limit: number
@@ -120,3 +124,11 @@ export interface AssetClient {
   listAssets(query: AssetListQuery, signal: AbortSignal): Promise<AssetListResponse>
   getAsset(assetId: string, signal: AbortSignal): Promise<AssetDetailResponse>
 }
+
+export type SearchState =
+  | { status: 'idle' }
+  | { status: 'loading'; query: string }
+  | { status: 'browsing-loading' }
+  | { status: 'success'; response: SearchResponse }
+  | { status: 'browsing'; response: AssetListResponse }
+  | { status: 'error'; message: string; source: 'search' | 'browse' }

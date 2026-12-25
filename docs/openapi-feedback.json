@@ -876,7 +876,7 @@
           "search"
         ],
         "summary": "Tìm kiếm văn bản qua search service",
-        "description": "CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Response luôn có threshold_decision; rejection không khẳng định chắc chắn không tồn tại asset phù hợp. Lỗi dependency giữ 503, không fallback.",
+        "description": "CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Trên C5, dịch truy vấn Việt→Anh (#240) là opt-in; khi bật chỉ dịch query_language=vi, giữ query gốc, ghi query_processing và cập nhật config_version. Response luôn có threshold_decision và query_processing; lỗi dependency/dịch giữ 503, không fallback.",
         "operationId": "search_text_api_v1_search_text_post",
         "requestBody": {
           "content": {
@@ -954,6 +954,18 @@
                     "signal_version": null,
                     "threshold": null,
                     "top1_score": null
+                  },
+                  "query_processing": {
+                    "original_query": "wooden chair",
+                    "input_language": "und",
+                    "retrieval_query": "wooden chair",
+                    "retrieval_language": "und",
+                    "mode": "disabled",
+                    "processor_version": null,
+                    "translator_model": null,
+                    "translator_revision": null,
+                    "translator_preprocessing": null,
+                    "cache_hit": false
                   }
                 }
               }
@@ -970,6 +982,23 @@
                   "error": {
                     "code": "INVALID_REQUEST",
                     "message": "Yêu cầu không hợp lệ.",
+                    "details": []
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Quá nhiều yêu cầu tìm kiếm. Vui lòng thử lại sau.",
                     "details": []
                   }
                 }
@@ -1104,6 +1133,23 @@
                   "error": {
                     "code": "INVALID_REQUEST",
                     "message": "Yêu cầu không hợp lệ.",
+                    "details": []
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Quá nhiều yêu cầu tìm kiếm. Vui lòng thử lại sau.",
                     "details": []
                   }
                 }
@@ -1487,7 +1533,7 @@
               "und"
             ],
             "title": "Query Language",
-            "description": "Ngôn ngữ do caller khai báo; und=chưa xác định. Không tự nhận diện/dịch. Chỉ en đủ điều kiện ngôn ngữ cho C4.",
+            "description": "Ngôn ngữ do caller khai báo; und=chưa xác định. Không tự nhận diện ngôn ngữ. Chỉ en đủ điều kiện cho C4; khi bật dịch C5 #240 thì chỉ vi đi qua translator.",
             "default": "und"
           }
         },
@@ -1536,6 +1582,16 @@
           },
           "threshold_decision": {
             "$ref": "#/components/schemas/ThresholdDecision"
+          },
+          "query_processing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryProcessingProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -2218,6 +2274,114 @@
           "has_next"
         ],
         "title": "Pagination"
+      },
+      "QueryProcessingProvenance": {
+        "properties": {
+          "original_query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Original Query"
+          },
+          "input_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "vi",
+              "und"
+            ],
+            "title": "Input Language"
+          },
+          "retrieval_query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Retrieval Query"
+          },
+          "retrieval_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "vi",
+              "und"
+            ],
+            "title": "Retrieval Language"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "translated",
+              "english_passthrough",
+              "unspecified_passthrough"
+            ],
+            "title": "Mode"
+          },
+          "processor_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processor Version"
+          },
+          "translator_model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translator Model"
+          },
+          "translator_revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translator Revision"
+          },
+          "translator_preprocessing": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translator Preprocessing"
+          },
+          "cache_hit": {
+            "type": "boolean",
+            "title": "Cache Hit",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "original_query",
+          "input_language",
+          "retrieval_query",
+          "retrieval_language",
+          "mode"
+        ],
+        "title": "QueryProcessingProvenance",
+        "description": "Truy vết xử lý query (#240): tách biệt query/ngôn ngữ gốc với query/ngôn ngữ retrieval."
       },
       "ReindexRequest": {
         "properties": {

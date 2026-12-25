@@ -122,3 +122,42 @@ docs/evidence/issue224-provenance/** -text
 docs/evidence/issue224-supplement/** -text
 docs/evidence/issue224-index-metadata-audit.json -text
 scripts/audit_snapshot_1000.py -text
+
+# #240: stable translator, protocol, runner and fixture bytes.
+backend/app/embedding/vi_translator.py text eol=lf
+backend/app/search/vi_query.py text eol=lf
+backend/tests/unit/test_vi_query.py text eol=lf
+backend/tests/unit/test_issue240_validation.py text eol=lf
+backend/requirements-vi.txt text eol=lf
+scripts/validate_issue240.py text eol=lf
+docs/configs/issue240-validation-v1.json text eol=lf
+docs/guides/issue240-vi-query-retrieval.md text eol=lf
+docs/evidence/issue240-local-checks.json text eol=lf
+docs/configs/issue240-validation-v2.json text eol=lf
+docs/evidence/issue240-validation-v2.json text eol=lf
+docs/evaluation/issue240-vi-query-validation.md text eol=lf
+docs/adr/0002-vi-query-translation.md text eol=lf
+
+# #244: pin new policy/protocol/seed and executable source bytes across checkouts.
+backend/app/search/vi_ood.py text eol=lf
+backend/app/search/vi_ood_policy.json text eol=lf
+backend/app/search/vi_ood_policy.py text eol=lf
+backend/tests/unit/test_issue244_validation.py text eol=lf
+backend/tests/unit/test_vi_ood.py text eol=lf
+data/benchmark/issue244/review-draft.jsonl text eol=lf
+data/benchmark/issue244/seed-validation.jsonl text eol=lf
+docs/configs/issue244-ood-validation-v1.json text eol=lf
+docs/evaluation/issue244-ood-validation.md text eol=lf
+docs/evidence/issue244-input-inventory.json text eol=lf
+docs/guides/issue244-vi-ood-policy.md text eol=lf
+scripts/issue244_inputs.py text eol=lf
+scripts/validate_issue244.py text eol=lf
+
+# #244 v2: preserve pre-run protocol bytes; v1 stays frozen.
+docs/configs/issue244-ood-validation-v2.json text eol=lf
+docs/evidence/issue244-input-receipt-v2.json text eol=lf
+
+# #244: real worker PID supervision and immutable diagnostic evidence.
+scripts/issue244_supervisor.py text eol=lf
+backend/tests/unit/test_issue244_supervisor.py text eol=lf
+docs/evidence/issue244-validation-v2-incomplete.json text eol=lf

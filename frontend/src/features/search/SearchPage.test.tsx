@@ -804,4 +804,109 @@ describe('search page behavior', () => {
       await slowCatalog.promise.catch(() => undefined)
     })
   })
+
+  it('reloads the catalog instead of searching when an empty query is submitted after a catalog error', async () => {
+    listAssetsMock.mockRejectedValueOnce(new Error('Lỗi duyệt kiểm thử'))
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi duyệt kiểm thử')
+
+    await user.type(screen.getByRole('searchbox'), '{Enter}')
+    expect(await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+    expect(listAssetsMock).toHaveBeenCalledTimes(2)
+    expect(searchMock).not.toHaveBeenCalled()
+  })
+
+  it('keeps the catalog or search URL when clearing the category facet after an error', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const categoryTabs = () => screen.getByRole('group', { name: 'Lọc danh mục trong trang' })
+
+    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    await screen.findByRole('heading', { name: 'Ghế gỗ kiểm thử' })
+    await user.click(within(categoryTabs()).getByRole('button', { name: 'Nội thất' }))
+    listAssetsMock.mockRejectedValueOnce(new Error('Lỗi duyệt kiểm thử'))
+    await user.selectOptions(screen.getByLabelText('Số kết quả'), '6')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi duyệt kiểm thử')
+    await user.click(within(categoryTabs()).getByRole('button', { name: 'Tất cả' }))
+    let params = new URLSearchParams(window.location.search)
+    expect(params.get('mode')).toBe('browse')
+    expect(params.get('limit')).toBe('6')
+    expect(params.get('facet')).toBeNull()
+
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    await screen.findByRole('heading', { name: 'Kết quả tìm kiếm' })
+    await user.click(within(categoryTabs()).getByRole('button', { name: 'Nội thất' }))
+    searchMock.mockRejectedValueOnce(new Error('Lỗi tìm kiếm kiểm thử'))
+    await user.type(screen.getByRole('searchbox'), '{Enter}')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Lỗi tìm kiếm kiểm thử')
+    await user.click(within(categoryTabs()).getByRole('button', { name: 'Tất cả' }))
+    params = new URLSearchParams(window.location.search)
+    expect(params.get('mode')).toBe('search')
+    expect(params.get('q')).toBe('ghế gỗ')
+    expect(params.get('facet')).toBeNull()
+  })
+
+  it('ignores a late successful catalog response after the query is cleared', async () => {
+    const slowCatalog = deferred<AssetListResponse>()
+    listAssetsMock.mockReturnValueOnce(slowCatalog.promise)
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByRole('searchbox'), 'ghế')
+    await user.click(screen.getByRole('button', { name: 'Danh sách asset' }))
+    const catalogSignal = listAssetsMock.mock.calls.at(-1)![1]
+    await user.click(screen.getByRole('button', { name: 'Xóa truy vấn' }))
+    expect(catalogSignal.aborted).toBe(true)
+
+    await act(async () => {
+      slowCatalog.resolve({
+        items: [makeResponse().results[0]!.asset],
+        pagination: { page: 1, limit: 12, total: 1, pages: 1, has_next: false },
+        mock: true,
+      })
+      await slowCatalog.promise
+    })
+    expect(screen.queryByRole('heading', { name: 'Danh sách asset' })).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Bạn đang tìm gì?' })).toBeVisible()
+  })
+
+  it('shows the detail error message and ignores a detail failure that arrives after returning', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    getAssetMock.mockRejectedValueOnce(new Error('Máy chủ chi tiết lỗi'))
+    await user.click(await screen.findByRole('button', { name: 'Xem chi tiết Ghế gỗ kiểm thử' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Máy chủ chi tiết lỗi')
+    await user.click(screen.getAllByRole('button', { name: 'Quay lại danh sách' })[0]!)
+
+    const pendingDetail = deferred<AssetDetailResponse>()
+    getAssetMock.mockReturnValueOnce(pendingDetail.promise)
+    await user.click(screen.getByRole('button', { name: 'Xem chi tiết Ghế gỗ kiểm thử' }))
+    await user.click(screen.getByRole('button', { name: 'Quay lại danh sách' }))
+    await act(async () => {
+      pendingDetail.reject(new Error('Lỗi chi tiết muộn'))
+      await pendingDetail.promise.catch(() => undefined)
+    })
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Ghế gỗ kiểm thử' })).toBeVisible()
+  })
+
+  it('closes the detail view and runs the search from a history entry with another query', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByRole('searchbox'), 'ghế gỗ{Enter}')
+    await user.click(await screen.findByRole('button', { name: 'Xem chi tiết Ghế gỗ kiểm thử' }))
+    expect(await screen.findByRole('region', { name: 'Chi tiết asset' })).toBeVisible()
+
+    await act(async () => {
+      window.history.pushState(null, '', '/?mode=search&q=%C4%91%C3%A8n%20b%C3%A0n')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    await waitFor(() => expect(searchMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ query: 'đèn bàn' }), expect.any(AbortSignal),
+    ))
+    expect(screen.queryByRole('region', { name: 'Chi tiết asset' })).not.toBeInTheDocument()
+    expect(screen.getByRole('searchbox')).toHaveValue('đèn bàn')
+  })
 })

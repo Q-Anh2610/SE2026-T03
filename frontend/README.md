@@ -57,6 +57,7 @@ bị thay/xóa. Chế độ này luôn gọi HTTP kể cả Vite development; c�
 HTTP 400 được ánh xạ theo `error.code`: `INVALID_REQUEST`, `INVALID_FILTERS`,
 `IMAGE_TOO_LARGE`, `IMAGE_DIMENSIONS_EXCEEDED`, `UNSUPPORTED_IMAGE`, `INVALID_IMAGE`.
 Lỗi không rõ mã hoặc JSON hỏng dùng thông báo chung; không hiện chi tiết nội bộ server.
+HTTP 429 khi tìm text hoặc ảnh báo gửi quá nhanh, kèm số giây từ `Retry-After` nếu hợp lệ (#254).
 
 UI nhận cả response mock có nhãn và response service theo #80. Response thật phải
 có hash ảnh `sha256:...`, query/event ID trùng nhau dạng UUID, snapshot và versions,
@@ -103,6 +104,8 @@ npm run dev:api
 ```
 
 Chế độ API gọi `POST /api/v1/search/text`, `GET /api/v1/assets` và `GET /api/v1/assets/{asset_id}` cùng origin, hoặc origin `VITE_API_BASE_URL` trong `.env.local` (xem `.env.example`). Backend khác origin cần CORS/reverse proxy. Không tự fallback mock khi HTTP lỗi.
+
+Đặt `VITE_QUERY_LANGUAGE=true` lúc build/dev để hiện ô chọn ngôn ngữ mô tả và gửi `query_language` (`vi`/`en`; chưa chọn thì không gửi). Chỉ bật với API CLIP: mock và RRF trả 400 với field này. UI giữ query gốc và không tự đoán ngôn ngữ; việc dịch do backend quyết định. Với Docker Compose, đặt biến này trong `.env` ở gốc repo rồi build lại image frontend.
 
 `npm run build` luôn dùng HTTP API ở production; `npm run preview` chỉ phục vụ bản build đã tạo. Preview sẽ hiện lỗi nếu chưa có backend, thay vì giả kết quả thành công.
 

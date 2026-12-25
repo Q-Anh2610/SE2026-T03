@@ -397,3 +397,77 @@ Kết quả test là lượt local ghi trong từng PR, không chạy lại khi 
 | README, giấy phép, bảo mật | [#225](https://github.com/Q-Anh2610/SE2026-T03/issues/225), [PR #227](https://github.com/Q-Anh2610/SE2026-T03/pull/227) merge `fcb3d4b` | README mới kèm 3 ảnh, `LICENSE` (MIT), `SECURITY.md`, `CODE_OF_CONDUCT.md`; kiểm liên kết nội bộ | Không; cả nhóm đồng ý MIT trên group chat (Duy xác nhận 21/12) |
 | Favicon | [#228](https://github.com/Q-Anh2610/SE2026-T03/issues/228), [PR #229](https://github.com/Q-Anh2610/SE2026-T03/pull/229) merge `0879455` | SVG, ICO, biểu tượng iOS; build và eslint đạt, `/favicon.svg` trả 200 | Không; Duy xem icon trên tab Firefox ngày 21/12 |
 | D3 trạng thái ngưỡng CLIP | [#232](https://github.com/Q-Anh2610/SE2026-T03/issues/232), [PR #233](https://github.com/Q-Anh2610/SE2026-T03/pull/233) merge `16dd56b` | Thông báo riêng khi bị ngưỡng loại, kiểm contract với 2 response thật của #221; typecheck/eslint/build đạt, vitest 648/648 | Chưa kiểm trực quan; UI chưa gửi `query_language` nên người dùng chưa thấy thông báo này |
+
+### Cải thiện query tiếng Việt — #240 (local, chưa merge)
+
+Lê Thị Linh Chi (@LLC536): module dịch Việt–Anh opt-in dùng lại CLIP/index C5,
+cache/provenance/version guards, fixture tests, protocol và runner validation
+retrieval riêng. Khuê bàn giao 12 query/12.000 qrels validation tại #240; bản
+nhận đã đối chiếu ZIP và hashes CSV/receipt. Operator chạy **122 tests đạt / 53,23 giây**;
+8 file translator cache khớp hashes, dependencies đã pin. Preflight còn thiếu RAM
+(1,08 GiB trống / tối thiểu 2 GiB), chưa chạy model/validation, chưa có PR hoặc
+kết luận cải thiện. [Bằng chứng local](evidence/issue240-local-checks.json). [Runbook và giới hạn](guides/issue240-vi-query-retrieval.md).
+API/UI và test độc lập tiếp tục theo owner sau bàn giao; OOD ngoài phạm vi.
+
+Bổ sung runner nhẹ v2 trước model run: gate RAM một lần trước worker,
+coordinator không import runtime retrieval; giữ nguyên gate 2 GiB, cap 3 GiB/
+600 giây, native worker audits và protocol chất lượng. V1/evidence lịch sử giữ
+nguyên. Bản sửa v2 đang local, chờ fixture tests và validation của operator.
+
+Kết quả #240 v2: operator chạy 15 tests runner đạt / 0,72 giây và một lượt model
+validation thành công (36 service calls, 6 generations, không rebuild). Việt
+Recall@10 13,54%→38,89%, nDCG@10 10,17%→38,84%; ranking Anh/cache ổn định,
+reference giữ nguyên. Audit offline 12.000 qrels/36 samples/14 source hashes đạt.
+Peak worker tự báo ~0,96 GiB; không dùng số 4 MiB của supervisor để kết luận RAM
+hoặc xác nhận RSS guard realtime. [Report](evaluation/issue240-vi-query-validation.md)
+và [ADR](adr/0002-vi-query-translation.md). Chưa có PR/CI/owner review/tích hợp
+API/UI hoặc test độc lập; không cộng hai lượt fixture tests có phần trùng.
+
+### OOD text C5 tiếng Việt — #244 (local, fixture tests đạt)
+
+Lê Thị Linh Chi (@LLC536), Codex hỗ trợ: triển khai decision/eligibility riêng
+ở tầng retrieval qua pipeline dịch #240, native C5 binding/audit, policy có hash
+và mặc định tắt; giữ nguyên guard C5/schema/ngưỡng C4. Soạn tests synthetic,
+protocol trước model run, input lock/runner40 calls và RSS PID/peak crosscheck.
+Operator chạy hai file tests mới: **69 passed in 3.25s**. Chưa chạy model,
+chưa xác minh enforcement RSS và chưa có số FR/FA/coverage.
+
+Kiểm kê tái sử dụng6 query Việt ID/positives #240; soạn34 draft để review,
+chưa coi draft là nhãn. Còn thiếu review/receipt final cho10 ID,16 OOD,
+4 snapshot_missing,4 ambiguous. Giữ policy tắt, threshold null; không tune
+theo test K3 đã công bố hoặc dùng score/ranking #240 chọn threshold. C4/#240 và
+index/reference giữ nguyên; không rebuild/encode asset hoặc nhận API/UI/CI/
+test độc lập của owner. [Kiểm kê/giới hạn](evaluation/issue244-ood-validation.md),
+[runbook/interface/bàn giao](guides/issue244-vi-ood-policy.md). Nhánh do operator
+tạo: `feat/244-vi-ood-policy`, nền `41b8e635f9ad4de88941e067868bb2c65c0fd792`;
+chưa commit/PR/review/merge và chưa đánh dấu Issue hoàn tất.
+
+### #244 — protocol v2 theo nhãn đã review (local, fixture tests đạt)
+
+Chi tiếp nối sau PR247 trên nhánh `feat/244-ood-calibration-v2`: tạo protocol v2
+15 ID/16 OOD/5 snapshot_missing/4 ambiguous trước model run, giữ nguyên v1,
+6 seed, identity, signal/grid/rate targets và ngân sách40 query. Sửa validator,
+runner source receipts, mẫu số metric và tests chống dùng lại định mức v1.
+Thông báo ZIP final đã có; còn kiểm bytes/hash/schema rồi khóa input. Chưa có
+model output; operator đã chạy73 tests v2 đạt trong3,26 giây,
+không cộng với69 tests v1. Policy tiếp tục tắt.
+
+Đã nhận gói final #244 từ comment8072550706, ZIP hash khớp; kiểm tĩnh counts/
+groups/seed/positives và receipt đạt. File input nguyên byte giữ trong ignored
+`data/processed/issue244/inputs-01/`; tests v2 đã đạt73 passed in3.26s,
+chưa lock/model.
+
+Operator khóa input v2 thành công trước model run; protocol SHA-256
+`74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`.
+Chưa có preflight/model output hoặc kết luận quality OOD mới.
+
+### #244 — lượt v2-01 và sửa PID supervisor (local)
+
+Operator chạy40 query thành công theo source22fb927; lượt bị từ chối nghiệm thu
+vì supervisor đo launcher11456 thay worker22312. Số~4 MiB bị loại; peak~0,96 GiB
+chỉ là worker tự báo, không xác nhận enforcement. Reference/source giữ nguyên.
+Grid chẩn đoán0/201 điểm đạt; policy tắt, threshold null. Giữ receipts/claim gốc,
+không rerun model. Chi sửa handoff/ancestry/process handle và bổ sung tests nhỏ
+không nạp model. Operator chạy **82 passed in2.62s**, gồm Windows tiny-worker
+PID/memory; không cộng với73 tests cũ và không nhận model v2-01 đã nghiệm thu.
+Xem [evidence và giới hạn](evidence/issue244-validation-v2-incomplete.json).

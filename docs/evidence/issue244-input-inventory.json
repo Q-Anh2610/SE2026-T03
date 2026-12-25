@@ -1,0 +1,77 @@
+{
+  "schema": "issue244-input-inventory-v1",
+  "model_run_performed": false,
+  "c4": {
+    "language": "en",
+    "candidate_count": 200,
+    "counts": {
+      "id": 16,
+      "ood": 16,
+      "snapshot_missing": 4,
+      "ambiguous": 4
+    },
+    "usable_as_c5_vi_labels_without_additional_review": false,
+    "reviewed_queries_sha256": "4e7d5766fa14ed77cfccd2cbe6c2785e6ad64696f79c18b13fc10bb3ec3e43a8"
+  },
+  "issue240_inputs_sha256": {
+    "data/processed/issue240/inputs-k3-validation/queries.csv": "31b34cba2f81f0e4154259e9b396e2fc2eb215935925e8aef3d37385ed92fc0d",
+    "data/processed/issue240/inputs-k3-validation/qrels.csv": "f5813a7b313e4111189cf2708c1dd63de3e50e341e226d61951a7e7f0a3c3124",
+    "data/processed/issue240/inputs-k3-validation/receipt.json": "3c10b738bb559e8b7515bcd89ad125087d733d0173758009beaf69879b86ef88"
+  },
+  "seed_id_queries": [
+    {
+      "query_id": "k3-microwave-vi",
+      "positives": 16
+    },
+    {
+      "query_id": "k3-ottoman-vi",
+      "positives": 7
+    },
+    {
+      "query_id": "k3-radiator-vi",
+      "positives": 2
+    },
+    {
+      "query_id": "k3-stacked-books-vi",
+      "positives": 6
+    },
+    {
+      "query_id": "k3-vase-vi",
+      "positives": 12
+    },
+    {
+      "query_id": "k3-washer-vi",
+      "positives": 4
+    }
+  ],
+  "seed_sha256": "b267e9d40063b37ba36baef5272bde24b2f692b14cd9d4070827e9d9d4cff1a8",
+  "index_manifest_sha256": "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd",
+  "candidate_ids_sha256": "8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64",
+  "missing_counts": {
+    "id": 10,
+    "ood": 16,
+    "snapshot_missing": 4,
+    "ambiguous": 4
+  },
+  "cache_observation": "pinned_default_snapshot_directories_present; not loaded or rehashed in this inventory",
+  "calibration_metrics": null,
+  "decision": "keep_disabled_pending_reviewed_inputs_and_validation",
+  "fixture_tests": {
+    "status": "passed",
+    "authority": "operator_supplied_terminal_output",
+    "command": "backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini backend/tests/unit/test_vi_ood.py backend/tests/unit/test_issue244_validation.py -q",
+    "passed": 69,
+    "seconds": 3.25,
+    "agent_executed_tests": false,
+    "model_validation": false,
+    "ci_verified": false,
+    "tested_source_sha256": {
+      "backend/app/search/vi_ood.py": "79c559fbcf9d98a5b662ec795c1f0178a3d7f3be1f2b392a4431c143f2a71072",
+      "backend/app/search/vi_ood_policy.py": "d68a555bcb801c0fa97fad2726cf439dc8169c2222ca3ae6c15d99890c795905",
+      "backend/tests/unit/test_issue244_validation.py": "dcfda30297dc7915d168033ff32890c0040223894437d7fbad765230ad207810",
+      "backend/tests/unit/test_vi_ood.py": "cffba9e2ea4a2b07d9d5a60dd880b289d634693bb52b2eb7ae057f2e28dff243",
+      "scripts/issue244_inputs.py": "41f2900e1d3a7ebf928e9f3feb9594018dc80ff716d7ea7d988939d4ce5a06af",
+      "scripts/validate_issue244.py": "8ce5041f3dbca05e2f97bd8cd2828dd0a8374fa8cf04a59e8399f8eea276bb92"
+    }
+  }
+}

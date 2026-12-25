@@ -78,3 +78,33 @@ jobs:
         run: python -m scripts.verify_asset_api --ui
         env:
           PLAYWRIGHT_BROWSER_CHANNEL: chromium
+
+  c5-live:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, c5-candidate1000]
+    timeout-minutes: 15
+    concurrency: c5-candidate1000
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      C5_E2E_API_URL: ${{ vars.C5_E2E_API_URL }}
+      C5_E2E_BACKEND_SHA: ${{ vars.C5_E2E_BACKEND_SHA }}
+      VITE_QUERY_LANGUAGE: 'true'
+      VITE_SEARCH_MODE: api
+      VITE_API_BASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npx playwright test --config playwright.c5.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c5-live-e2e
+          path: frontend/test-results/c5/

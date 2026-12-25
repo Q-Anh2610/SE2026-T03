@@ -31,6 +31,12 @@ export function apiUrl(baseUrl: string, path: string): string {
   return `${baseUrl.replace(/\/$/, '')}${path}`
 }
 
+/** Message for HTTP 429; Retry-After is only shown when the backend sends whole seconds. */
+export function rateLimitMessage(response: Response): string {
+  const seconds = Number(/^\d{1,5}$/.exec(response.headers.get('Retry-After') ?? '')?.[0])
+  return `Bạn đang tìm kiếm quá nhanh. Hãy thử lại sau ${seconds > 0 ? `${seconds} giây` : 'ít phút'}.`
+}
+
 export interface ApiMessages {
   network: string
   invalid: string
