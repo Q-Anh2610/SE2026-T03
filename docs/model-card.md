@@ -117,7 +117,7 @@ Xem [runbook C2](guides/issue196-model-comparison.md). Các raw outputs C2 ở
 
 ## Giới hạn và cách sử dụng
 
-Candidate nhỏ và chỉ thuộc một miền; benchmark text là tiếng Anh. Không suy
+Candidate nhỏ và chỉ thuộc một miền; benchmark C2/W6 text là tiếng Anh. Không suy
 ra chất lượng tiếng Việt, toàn bộ Objaverse, viewer 3D/multi-view hoặc dữ
 liệu ngoài miền. Không có phép đo same-ID, OOD threshold hoặc SLA HTTP.
 Không suy các thuộc tính định dạng/license/face_count từ embedding ảnh.
@@ -135,3 +135,18 @@ Việc đổi model web hoặc cấu hình evaluation frozen cần quyết đị
 - [SigLIP 2 checkpoint/model card](https://huggingface.co/google/siglip2-base-patch16-224).
 - [Transformers 4.57.1 SigLIP2 notes](https://huggingface.co/docs/transformers/v4.57.1/model_doc/siglip2#notes)
   về lowercase, padding max length và 64 tokens.
+
+## Query Việt→Anh opt-in — #240
+
+`Helsinki-NLP/opus-mt-vi-en@c8d2853e77f5fae31124d993e0b35176b1c8914e`,
+[model card Apache-2.0](https://huggingface.co/Helsinki-NLP/opus-mt-vi-en/blob/c8d2853e77f5fae31124d993e0b35176b1c8914e/README.md).
+Native Marian + SentencePiece 0.2.1 / Sacremoses 0.1.1, CPU FP32/greedy/beam1,
+input 128 tokens không truncate, output tối đa 96 tokens, NFC/whitespace;
+8 model/tokenizer/config files được khóa SHA-256. Dịch cả câu chỉ khi caller
+khai báo `vi`; giữ CLIP/index C5, không đổi vector spaces hoặc encode asset.
+
+Trên 6 query Việt validation lịch sử: Recall@10 13,54%→38,89%, binary nDCG@10
+10,17%→38,84%; 6 query Anh giữ full ranking. Dịch còn sai nghĩa, không chọn
+model bằng test K3 và chưa đo held-out mới. Giữ mặc định, bàn giao opt-in để
+owner review. [Report, pins, bản dịch và giới hạn bộ nhớ](evaluation/issue240-vi-query-validation.md)
+· [ADR](adr/0002-vi-query-translation.md).
