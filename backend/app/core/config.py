@@ -57,6 +57,11 @@ class Settings(BaseSettings):
     cors_origins: list[str] = Field(default_factory=lambda: [
         "http://localhost:5173", "http://127.0.0.1:5173",
     ])
+    rate_limit_enabled: bool = True
+    rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
+    rate_limit_text_requests: int = Field(default=60, ge=1, le=10000)
+    rate_limit_image_requests: int = Field(default=20, ge=1, le=10000)
+    rate_limit_trust_proxy_headers: bool = False
 
     @model_validator(mode="after")
     def c5_runtime_is_explicit(self):
