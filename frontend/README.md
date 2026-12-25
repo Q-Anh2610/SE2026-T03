@@ -105,6 +105,8 @@ npm run dev:api
 
 Chế độ API gọi `POST /api/v1/search/text`, `GET /api/v1/assets` và `GET /api/v1/assets/{asset_id}` cùng origin, hoặc origin `VITE_API_BASE_URL` trong `.env.local` (xem `.env.example`). Backend khác origin cần CORS/reverse proxy. Không tự fallback mock khi HTTP lỗi.
 
+Đặt `VITE_QUERY_LANGUAGE=true` lúc build/dev để hiện ô chọn ngôn ngữ mô tả và gửi `query_language` (`vi`/`en`; chưa chọn thì không gửi). Chỉ bật với API CLIP: mock và RRF trả 400 với field này. UI giữ query gốc và không tự đoán ngôn ngữ; việc dịch do backend quyết định. Với Docker Compose, đặt biến này trong `.env` ở gốc repo rồi build lại image frontend.
+
 `npm run build` luôn dùng HTTP API ở production; `npm run preview` chỉ phục vụ bản build đã tạo. Preview sẽ hiện lỗi nếu chưa có backend, thay vì giả kết quả thành công.
 
 ## Kiểm tra

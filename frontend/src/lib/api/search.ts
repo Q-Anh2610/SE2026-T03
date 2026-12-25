@@ -52,7 +52,9 @@ export function createHttpSearchClient(baseUrl = ''): SearchClient {
       if (response.status === 429) throw new Error(rateLimitMessage(response))
       if (!response.ok) {
         throw new Error(response.status === 400 || response.status === 422
-          ? 'Yêu cầu tìm kiếm không hợp lệ. Kiểm tra nội dung và bộ lọc.'
+          ? request.query_language === 'vi'
+            ? 'Yêu cầu tìm kiếm không hợp lệ. Nếu mô tả tiếng Việt dài, hãy rút ngắn câu rồi thử lại.'
+            : 'Yêu cầu tìm kiếm không hợp lệ. Kiểm tra nội dung và bộ lọc.'
           : response.status === 404
             ? 'Không tìm thấy dịch vụ tìm kiếm. Kiểm tra địa chỉ API.'
             : 'Dịch vụ tìm kiếm chưa sẵn sàng. Hãy thử lại sau.')
