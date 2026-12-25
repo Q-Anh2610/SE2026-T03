@@ -213,3 +213,159 @@ def test_one_policy_false_rejection_uses_fifteen_id_queries(dataset):
     assert point["id_false_rejection"] == {"count": 1, "denominator": 15, "rate": 1 / 15}
     assert point["ood_false_acceptance"]["denominator"] == 16
     assert not point["passes"]
+
+
+
+@pytest.fixture
+def additional_slot(tmp_path, monkeypatch):
+    # Synthetic receipt/claim files only: never touch real claims or models.
+    monkeypatch.setattr(runner, "REPO", tmp_path)
+    protocol = {"budget": {"maximum_model_runs": 1, "retrieval_calls": 40}}
+    pin = "a" * 64
+    prior_path = tmp_path / f"data/processed/issue244/run-claims/{pin}.json"
+    prior_path.parent.mkdir(parents=True)
+    prior = {"protocol_sha256": pin, "output": "data/processed/issue244/validation-v2-01", "maximum_model_runs": 1}
+    inputs.write_json(prior_path, prior)
+    fixed = tmp_path / "fixed-source.py"
+    fixed.write_text("unchanged = True\n", encoding="utf-8")
+    evidence = tmp_path / "old-evidence.json"
+    inputs.write_json(evidence, {"complete": False})
+    authorization = {
+        "protocol_sha256": pin, "per_run_budget": deepcopy(protocol["budget"]), "additional_model_runs": 1,
+        "new_output": "data/processed/issue244/validation-v2-02",
+        "prior_claim_path": prior_path.relative_to(tmp_path).as_posix(),
+        "prior_claim_sha256": inputs.file_hash(prior_path), "prior_output": prior["output"],
+        "prior_evidence_sha256": {"old-evidence.json": inputs.file_hash(evidence)},
+        "unchanged_source_files_sha256": {"fixed-source.py": inputs.file_hash(fixed)},
+        "new_claim_path": f"data/processed/issue244/run-claims/{pin}-additional-01.json",
+        "authorization_reference": "fixture://synthetic-authorization"}
+    auth_path = tmp_path / runner.ADDITIONAL_RUN_AUTHORIZATION
+    auth_path.parent.mkdir(parents=True)
+    inputs.write_json(auth_path, authorization)
+    monkeypatch.setattr(runner, "ADDITIONAL_RUN_AUTHORIZATION_SHA256", inputs.file_hash(auth_path))
+    args = SimpleNamespace(protocol_sha=pin, additional_run_01=True, output=tmp_path / authorization["new_output"])
+    return SimpleNamespace(args=args, protocol=protocol, prior=prior_path, auth=auth_path,
+                           evidence=evidence, fixed=fixed, authorization=authorization)
+
+
+def test_additional_slot_is_separate_once_only_and_preserves_original(additional_slot):
+    data = additional_slot
+    original = data.prior.read_bytes()
+    claim_path, claim, raw = runner.plan_run_claim(data.args, data.protocol)
+    assert not claim_path.exists() and not data.args.output.exists()
+    assert claim_path != data.prior and claim["additional_model_runs"] == 1
+    assert raw == data.auth.read_bytes() and claim["prior_claim_sha256"] == inputs.file_hash(data.prior)
+    inputs.write_json(claim_path, claim)
+    with pytest.raises(ValueError, match="model_run_budget_already_claimed"):
+        runner.plan_run_claim(data.args, data.protocol)
+    assert data.prior.read_bytes() == original
+
+
+def test_original_slot_stays_exhausted_without_explicit_flag(additional_slot):
+    data = additional_slot
+    data.args.additional_run_01 = False
+    with pytest.raises(ValueError, match="model_run_budget_already_claimed"):
+        runner.plan_run_claim(data.args, data.protocol)
+
+
+@pytest.mark.parametrize("changed", ["auth", "prior", "evidence", "fixed"])
+def test_changed_authorization_or_history_or_pipeline_blocks_additional_slot(additional_slot, changed):
+    data = additional_slot
+    target = getattr(data, changed)
+    target.write_bytes(target.read_bytes() + b" ")
+    with pytest.raises(ValueError):
+        runner.plan_run_claim(data.args, data.protocol)
+
+
+@pytest.mark.parametrize("changed", ["protocol", "budget", "output", "existing_output"])
+def test_additional_slot_cannot_change_scope_budget_or_output(additional_slot, changed):
+    data = additional_slot
+    if changed == "protocol":
+        data.args.protocol_sha = "b" * 64
+    elif changed == "budget":
+        data.protocol["budget"]["retrieval_calls"] = 41
+    elif changed == "output":
+        data.args.output = data.args.output.parent / "another-run"
+    else:
+        data.args.output.mkdir(parents=True)
+    with pytest.raises(ValueError):
+        runner.plan_run_claim(data.args, data.protocol)
+
+
+def test_exhausted_slot_run_stops_before_preflight_or_worker(additional_slot, monkeypatch):
+    data = additional_slot
+    data.args.additional_run_01 = False
+    data.args.acknowledge_model_run = True
+    data.args.source_sha = "c" * 40
+    data.args.protocol = "unused"
+    data.args.index_root = data.args.output.parent / "reference"
+    (data.args.index_root / "qdrant").mkdir(parents=True)
+    monkeypatch.setattr(runner, "read_protocol", lambda *args: (data.protocol, data.args.protocol_sha))
+    preflight = Mock(side_effect=AssertionError("must not touch model cache/resources"))
+    launch = Mock(side_effect=AssertionError("must not launch worker"))
+    monkeypatch.setattr(runner, "preflight", preflight)
+    monkeypatch.setattr(runner.subprocess, "Popen", launch)
+    with pytest.raises(ValueError, match="model_run_budget_already_claimed"):
+        runner.run(data.args)
+    preflight.assert_not_called()
+    launch.assert_not_called()
+    assert not data.args.output.exists()
+
+
+
+def test_additional_slot_resource_block_does_not_consume_claim(additional_slot, monkeypatch):
+    data = additional_slot
+    data.args.acknowledge_model_run = True
+    data.args.source_sha = "c" * 40
+    data.args.protocol = "unused"
+    data.args.index_root = data.args.output.parent / "reference"
+    (data.args.index_root / "qdrant").mkdir(parents=True)
+    monkeypatch.setattr(runner, "read_protocol", lambda *args: (data.protocol, data.args.protocol_sha))
+    monkeypatch.setattr(runner, "preflight", lambda args: {"ready": False})
+    launch = Mock(side_effect=AssertionError("must not launch worker"))
+    monkeypatch.setattr(runner.subprocess, "Popen", launch)
+    claim_path, _, _ = runner.plan_run_claim(data.args, data.protocol)
+    with pytest.raises(ValueError, match="preflight_blocked_no_model_run"):
+        runner.run(data.args)
+    assert not claim_path.exists() and not data.args.output.exists()
+    launch.assert_not_called()
+
+
+def test_additional_run_orchestration_records_grant_and_cannot_retry(additional_slot, monkeypatch):
+    data = additional_slot
+    data.args.acknowledge_model_run = True
+    data.args.source_sha = "c" * 40
+    data.args.protocol = "unused"
+    data.args.index_root = data.args.output.parent / "reference"
+    (data.args.index_root / "qdrant").mkdir(parents=True)
+    original_claim = data.prior.read_bytes()
+    monkeypatch.setattr(runner, "read_protocol", lambda *args: (data.protocol, data.args.protocol_sha))
+    monkeypatch.setattr(runner, "preflight", lambda args: {"ready": True})
+    monkeypatch.setattr(runner, "SOURCE_FILES", ["fixed-source.py"])
+    data.protocol.update(queries_sha256="d" * 64, receipt_sha256="e" * 64)
+    data.args.protocol = data.args.index_root.parent / "fixture.locked.json"
+    inputs.write_json(data.args.protocol, data.protocol)
+    def launch_fixture(*args, **kwargs):
+        # Fixture observations/receipts only; no child process or model started.
+        inputs.write_json(data.args.output / "worker-pid.json", {"pid": 78})
+        inputs.write_json(data.args.output / "worker-report.json", {
+            "worker_memory": {"pid": 78, "peak_rss_bytes": 100},
+            "selection": {"selected_threshold": None, "decision": "keep_disabled"}})
+        (data.args.output / "samples.jsonl").write_text("", encoding="utf-8")
+        return SimpleNamespace(pid=77)
+    launch = Mock(side_effect=launch_fixture)
+    monkeypatch.setattr(runner.subprocess, "Popen", launch)
+    monkeypatch.setattr(runner, "supervise_worker", lambda *args: {
+        "launcher_exit_code": 0, "worker_exit_code": 0, "worker_pid": 78,
+        "worker_parent_chain_verified": True, "rss_measurements": 2,
+        "observed_peak_worker_rss_bytes": 100, "supervisor_failure": None})
+    runner.run(data.args)
+    report = strict_json((data.args.output / "report.json").read_bytes())
+    assert report["supervisor"]["complete"] is True
+    assert report["run_authorization"]["authorization_reference"] == "fixture://synthetic-authorization"
+    assert (data.args.output / "additional-run-authorization.json").read_bytes() == data.auth.read_bytes()
+    assert (data.args.output / "run-claim.json").exists()
+    assert data.prior.read_bytes() == original_claim
+    with pytest.raises(ValueError, match="model_run_budget_already_claimed"):
+        runner.run(data.args)
+    assert launch.call_count == 1

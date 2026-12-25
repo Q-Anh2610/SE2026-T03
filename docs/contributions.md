@@ -471,3 +471,14 @@ không rerun model. Chi sửa handoff/ancestry/process handle và bổ sung test
 không nạp model. Operator chạy **82 passed in2.62s**, gồm Windows tiny-worker
 PID/memory; không cộng với73 tests cũ và không nhận model v2-01 đã nghiệm thu.
 Xem [evidence và giới hạn](evidence/issue244-validation-v2-incomplete.json).
+
+### #244 — chuẩn bị lượt nghiệm thu bổ sung được cho phép (local)
+
+Chi chọn phương án 1 theo comment8074276358: thêm đúng một slot40 query,
+giữ nguyên input lock, grid, budget tài nguyên, pipeline và supervisor của
+947d318. Bổ sung biên bản ngân sách riêng và admission/claim độc quyền; không
+xóa/reset claim cũ hoặc tự retry. Source mới chỉ đổi runner admission/metadata,
+không đổi model/index/nhãn/selector. Operator chạy **95 passed in5.06s**,
+ba file tests #244; không cộng với82 tests có phần trùng. Chưa chạy model bổ sung;
+policy tiếp tục tắt và chưa tích hợp HTTP theo quyết định API owner. Lượt v2-01 vẫn
+giữ nguyên là chẩn đoán không nghiệm thu RSS.

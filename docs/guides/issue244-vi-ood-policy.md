@@ -1,5 +1,31 @@
 # Policy OOD text C5 tiếng Việt — #244
 
+## Một lượt kiểm chứng bổ sung đã được thống nhất — chưa thực thi
+
+PR #247 và #259 đã merge; bản sửa supervisor nằm trên develop
+`947d318014b5fc3fb0c8c55a779c91a365897207`.
+[Quỳnh Anh cho Chi chủ động chọn thêm đúng một lượt](https://github.com/Q-Anh2610/SE2026-T03/issues/244#issuecomment-8074276358).
+Chi chuẩn bị phương án 1 để hoàn tất nghiệm thu RSS, giữ nguyên nhãn đã chốt,
+input lock v2, 40 query, grid, tiêu chí lựa chọn, tài nguyên và không retry.
+
+[Biên bản ngân sách bổ sung](../configs/issue244-additional-run-01.json) là
+artifact riêng, không sửa protocol đã khóa hoặc nâng ngân sách của lượt v2-01.
+Runner thêm flag `--additional-run-01`, kiểm hash biên bản, claim/evidence cũ và
+hash pipeline/supervisor nền; chỉ cấp slot mới cố định cho
+`data/processed/issue244/validation-v2-02`. Claim mới tạo độc quyền với hậu tố
+`-additional-01.json`; dùng lại flag không cấp thêm lượt. Preflight không tiêu
+slot, không nạp model; cần cùng flag, protocol/hash và `--output` dự kiến.
+Lượt mới lưu biên bản và claim vào raw output/report; source SHA thực tế phải
+ghi từ commit có sửa admission này, không gán 947d318 thành source đo mới.
+
+Operator chạy **95 passed in5.06s** ở ba file tests #244; chưa chạy model bổ sung.
+Lượt v2-01 vẫn không nghiệm thu RSS và chỉ có
+giá trị chẩn đoán. Không sửa/xóa claim hoặc output cũ, không tự chạy thêm lượt
+khi v2-02 thất bại. Khi report hợp lệ, không có điểm grid đạt cũng là kết luận
+giữ tắt hợp lệ; không cần thay nhãn/grid để tìm threshold. Theo quyết định của
+API owner, policy vẫn tắt, threshold null và chưa tích hợp HTTP cho demo, kể cả
+nếu có candidate. Không sửa API/UI/index hoặc protocol v1/v2 trong bước này.
+
 ## Lượt model v2-01 — không nghiệm thu vì supervisor theo dõi sai PID
 
 Operator đã thực thi một lượt theo source `22fb92727fea14e3eef5f752be76400c80eecfa7`

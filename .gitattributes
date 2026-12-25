@@ -161,3 +161,6 @@ docs/evidence/issue244-input-receipt-v2.json text eol=lf
 scripts/issue244_supervisor.py text eol=lf
 backend/tests/unit/test_issue244_supervisor.py text eol=lf
 docs/evidence/issue244-validation-v2-incomplete.json text eol=lf
+
+# #244: immutable authorization for one additional verification slot.
+docs/configs/issue244-additional-run-01.json text eol=lf
