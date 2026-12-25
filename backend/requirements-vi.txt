@@ -1,0 +1,5 @@
+# Optional #240 translator; install AFTER backend/requirements.txt.
+# Existing torch/transformers/regex/click/tqdm pins remain authoritative.
+sentencepiece==0.2.1
+sacremoses==0.1.1
+joblib==1.5.2
