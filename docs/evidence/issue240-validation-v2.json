@@ -1,0 +1,458 @@
+{
+  "schema": "issue240-validation-evidence-v1",
+  "issue": 240,
+  "status": "retrieval_opt_in_candidate_validated_pending_owner_review",
+  "source_sha": null,
+  "source_state_at_measurement": "local_uncommitted",
+  "source_base_sha": "5749e50554a60098f9b28c36a110a94ce9f21feb",
+  "source_files_sha256": {
+    "backend/app/embedding/vi_translator.py": "a891b9f9a6e52d1759849d19ac0b2cb683db7ef2098db78d4c5c0905f03e30c3",
+    "backend/app/search/vi_query.py": "284b50e7f3cef4b0e80b6fa7598ad0edf82c73027bb52f0f83e27fd3cc0c5d82",
+    "backend/requirements-vi.txt": "9b1b1967428de4acd71f33effe50f9402e22c6cd482c7d8907657448157e90a4",
+    "scripts/validate_issue240.py": "938a801e699d44a50f480b657b068fa421613ec8561da005b745324aad469104",
+    "docs/configs/issue240-validation-v2.json": "2006bed625530e48d66cb8e48fe26455ca3d19f6254df56d0b6a9db69a305a42",
+    "backend/tests/unit/test_vi_query.py": "550360298ce372d9e8112a40e355d9369cb2209bfbc6b266e84cf255aca8dca8",
+    "backend/app/search/text_search.py": "021fa376a9b86f4bb58d9ae16e07fd67144d196718cc1bda25f0ed640abac809",
+    "backend/app/search/vector_search.py": "3cc8ab869b025bf57c74c24a3140811bdfb6621931294cba52a8f66871c96787",
+    "backend/app/search/qdrant_store.py": "124a1a12e79314890c79e7b59d7de45360d161e1fd4ae00a551c4e63961f573f",
+    "backend/app/search/snapshot_index.py": "356e696859800658621e9ee8632a4a1c80043b8d8d81495153d0859731bc3a8f",
+    "backend/app/embedding/clip_encoder.py": "6838eaba9e553797378cba35d71e2ca7823c48a3edd22902f8337996bbd100ec",
+    "evaluation/metrics/recall.py": "e019ad5331cc19348c04748334ad67066fc2ea2aafbe287decaec79303fa9366",
+    "evaluation/metrics/ranking.py": "7bbaa06db8e18e934080fab8743c4d2bc9ed3022f53898602159d0298ec040f2",
+    "backend/tests/unit/test_issue240_validation.py": "f58885fa3113e95afeed1353e132119cc4d070b6f4b914dc88d4d6abd36169ef"
+  },
+  "protocol_sha256": "2006bed625530e48d66cb8e48fe26455ca3d19f6254df56d0b6a9db69a305a42",
+  "measurement_started_timestamp_as_recorded": "2026-12-25T04:31:12.493252+00:00",
+  "environment_observed_after_run": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "runtime_dependencies": {
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "sentencepiece": "0.2.1",
+    "sacremoses": "0.1.1",
+    "joblib": "1.5.2"
+  },
+  "inputs": {
+    "queries_sha256": "31b34cba2f81f0e4154259e9b396e2fc2eb215935925e8aef3d37385ed92fc0d",
+    "qrels_sha256": "f5813a7b313e4111189cf2708c1dd63de3e50e341e226d61951a7e7f0a3c3124",
+    "receipt_sha256": "3c10b738bb559e8b7515bcd89ad125087d733d0173758009beaf69879b86ef88"
+  },
+  "translator_files_sha256": {
+    "config.json": "190952e8f4572e178fcadb653ed67d6fbd5a576e411b1e69b5628f3a287d40e4",
+    "generation_config.json": "bdf35ed0c2adac39290be99dc3111f704270425875f4a15b21403f15c2429161",
+    "source.spm": "9deb4f9e7bebd3876f4bf238a9eb52f2f95a1fba2210a4a8239167c55c15e67d",
+    "target.spm": "629182070d11db929990c603779345a11743b749f6586f224829303fa979c138",
+    "tokenizer_config.json": "8209e0a7ea4e8b8da5172e4c260320ab0bfd485d5735c722a084148e6e60274f",
+    "vocab.json": "07a5fc1c8250a0e3c503933c7e9145a9b5eee83afde59408deb640d85d79dd35",
+    "pytorch_model.bin": "b824e712e1668a5387d897cdd55f58ef45431bd61b14298d0426650cda4de58d",
+    "README.md": "a01298b73b38800792c820bd3a649a7f8d6580f6a3cd1c95c4f1743acbc0da5e"
+  },
+  "metrics": {
+    "baseline_en": {
+      "queries": 6,
+      "recall5": 0.623015873015873,
+      "recall10": 0.7132936507936508,
+      "ndcg10": 0.8265774736067718
+    },
+    "baseline_vi": {
+      "queries": 6,
+      "recall5": 0.052083333333333336,
+      "recall10": 0.13541666666666666,
+      "ndcg10": 0.10171226932529281
+    },
+    "enabled_first_en": {
+      "queries": 6,
+      "recall5": 0.623015873015873,
+      "recall10": 0.7132936507936508,
+      "ndcg10": 0.8265774736067718
+    },
+    "enabled_first_vi": {
+      "queries": 6,
+      "recall5": 0.2673611111111111,
+      "recall10": 0.3888888888888889,
+      "ndcg10": 0.3884211885144859
+    }
+  },
+  "latency_service_ms": {
+    "baseline_en": {
+      "p50_ms": 58.259100012946874,
+      "p95_ms": 68.48480005282909
+    },
+    "baseline_vi": {
+      "p50_ms": 83.9884000015445,
+      "p95_ms": 102.10099996766075
+    },
+    "enabled_first_en": {
+      "p50_ms": 56.59769999329001,
+      "p95_ms": 68.36330000078306
+    },
+    "enabled_first_vi": {
+      "p50_ms": 224.84119998989627,
+      "p95_ms": 313.0295999580994
+    },
+    "enabled_cached_en": {
+      "p50_ms": 61.22289999620989,
+      "p95_ms": 80.677000049036
+    },
+    "enabled_cached_vi": {
+      "p50_ms": 63.51090001408011,
+      "p95_ms": 172.77940001804382
+    },
+    "first_vi_service_call_ms": 225.38719995645806,
+    "remaining_uncached_vi_service_calls": {
+      "p50_ms": 224.84119998989627,
+      "p95_ms": 313.0295999580994
+    }
+  },
+  "load_seconds": {
+    "clip_including_fixed_probe": 1.3841434000059962,
+    "translator": 1.2089848999748938
+  },
+  "accounting": {
+    "retrieval_calls": 36,
+    "clip_query_encodes": 37,
+    "translator_generations": 6,
+    "asset_encodes": 0,
+    "index_rebuilds": 0,
+    "failed_queries": 0
+  },
+  "wall_seconds_supervisor": 17.190661799977534,
+  "memory": {
+    "worker_self_peak_rss_bytes": 1028931584,
+    "supervisor_observed_peak_bytes": 4333568,
+    "supervisor_RSS_measurement_accepted": false,
+    "live_RSS_enforcement_verified": false
+  },
+  "reference_unchanged": true,
+  "english_full_ranking_stable": true,
+  "cached_full_ranking_stable": true,
+  "index_audit_before": {
+    "asset_count": 1000,
+    "point_count": 1000,
+    "point_payload_vector_sha256": "b350a3420570d41e51340efe858d543f4c2decbaa4d6a988ed9d6410a510c4c5"
+  },
+  "index_audit_after": {
+    "asset_count": 1000,
+    "point_count": 1000,
+    "point_payload_vector_sha256": "79f9cd44b616a81b7db23108613da427328f60939dd0b26b7a1688aa2f38d30c"
+  },
+  "translations": [
+    {
+      "query_id": "k3-microwave-vi",
+      "original_query": "lò vi sóng để bàn có cửa và bảng điều khiển phía trước",
+      "input_language": "vi",
+      "retrieval_query": "microwaves for a table with doors and ahead panel",
+      "retrieval_language": "en",
+      "mode": "translated",
+      "processor_version": "issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89",
+      "translator_model": "Helsinki-NLP/opus-mt-vi-en",
+      "translator_revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+      "translator_preprocessing": "marian-vi-en-nfc-space-moses-greedy-v1",
+      "cache_hit": false
+    },
+    {
+      "query_id": "k3-ottoman-vi",
+      "original_query": "đôn bọc vải không có tay vịn hay tựa lưng",
+      "input_language": "vi",
+      "retrieval_query": "The canvass is empty of arms or a back.",
+      "retrieval_language": "en",
+      "mode": "translated",
+      "processor_version": "issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89",
+      "translator_model": "Helsinki-NLP/opus-mt-vi-en",
+      "translator_revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+      "translator_preprocessing": "marian-vi-en-nfc-space-moses-greedy-v1",
+      "cache_hit": false
+    },
+    {
+      "query_id": "k3-radiator-vi",
+      "original_query": "bộ tản nhiệt trong phòng có một dãy lá tản nhiệt bằng kim loại",
+      "input_language": "vi",
+      "retrieval_query": "The room's heat-creating platform has a series of metal radiating leaves.",
+      "retrieval_language": "en",
+      "mode": "translated",
+      "processor_version": "issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89",
+      "translator_model": "Helsinki-NLP/opus-mt-vi-en",
+      "translator_revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+      "translator_preprocessing": "marian-vi-en-nfc-space-moses-greedy-v1",
+      "cache_hit": false
+    },
+    {
+      "query_id": "k3-stacked-books-vi",
+      "original_query": "chồng sách rời để đặt trên mặt bàn",
+      "input_language": "vi",
+      "retrieval_query": "stacks of books to put on the table face",
+      "retrieval_language": "en",
+      "mode": "translated",
+      "processor_version": "issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89",
+      "translator_model": "Helsinki-NLP/opus-mt-vi-en",
+      "translator_revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+      "translator_preprocessing": "marian-vi-en-nfc-space-moses-greedy-v1",
+      "cache_hit": false
+    },
+    {
+      "query_id": "k3-vase-vi",
+      "original_query": "bình hoa trang trí có cổ hẹp",
+      "input_language": "vi",
+      "retrieval_query": "embellished flower with narrow neck",
+      "retrieval_language": "en",
+      "mode": "translated",
+      "processor_version": "issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89",
+      "translator_model": "Helsinki-NLP/opus-mt-vi-en",
+      "translator_revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+      "translator_preprocessing": "marian-vi-en-nfc-space-moses-greedy-v1",
+      "cache_hit": false
+    },
+    {
+      "query_id": "k3-washer-vi",
+      "original_query": "máy giặt có cửa nạp hình tròn ở mặt trước",
+      "input_language": "vi",
+      "retrieval_query": "The washing machine has a door that's rounded up in the front.",
+      "retrieval_language": "en",
+      "mode": "translated",
+      "processor_version": "issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89",
+      "translator_model": "Helsinki-NLP/opus-mt-vi-en",
+      "translator_revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+      "translator_preprocessing": "marian-vi-en-nfc-space-moses-greedy-v1",
+      "cache_hit": false
+    }
+  ],
+  "per_query": [
+    {
+      "query_id": "k3-ottoman-en",
+      "phase": "baseline",
+      "language": "en",
+      "positive_count": 7,
+      "recall5": 0.5714285714285714,
+      "recall10": 0.5714285714285714,
+      "ndcg10": 0.6920788373899057
+    },
+    {
+      "query_id": "k3-ottoman-en",
+      "phase": "enabled_first",
+      "language": "en",
+      "positive_count": 7,
+      "recall5": 0.5714285714285714,
+      "recall10": 0.5714285714285714,
+      "ndcg10": 0.6920788373899057
+    },
+    {
+      "query_id": "k3-ottoman-vi",
+      "phase": "baseline",
+      "language": "vi",
+      "positive_count": 7,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "ndcg10": 0.0
+    },
+    {
+      "query_id": "k3-ottoman-vi",
+      "phase": "enabled_first",
+      "language": "vi",
+      "positive_count": 7,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "ndcg10": 0.0
+    },
+    {
+      "query_id": "k3-microwave-en",
+      "phase": "baseline",
+      "language": "en",
+      "positive_count": 16,
+      "recall5": 0.25,
+      "recall10": 0.375,
+      "ndcg10": 0.6968404678259545
+    },
+    {
+      "query_id": "k3-microwave-en",
+      "phase": "enabled_first",
+      "language": "en",
+      "positive_count": 16,
+      "recall5": 0.25,
+      "recall10": 0.375,
+      "ndcg10": 0.6968404678259545
+    },
+    {
+      "query_id": "k3-microwave-vi",
+      "phase": "baseline",
+      "language": "vi",
+      "positive_count": 16,
+      "recall5": 0.0625,
+      "recall10": 0.0625,
+      "ndcg10": 0.09478836436955078
+    },
+    {
+      "query_id": "k3-microwave-vi",
+      "phase": "enabled_first",
+      "language": "vi",
+      "positive_count": 16,
+      "recall5": 0.1875,
+      "recall10": 0.25,
+      "ndcg10": 0.48864468918810133
+    },
+    {
+      "query_id": "k3-washer-en",
+      "phase": "baseline",
+      "language": "en",
+      "positive_count": 4,
+      "recall5": 1.0,
+      "recall10": 1.0,
+      "ndcg10": 1.0
+    },
+    {
+      "query_id": "k3-washer-en",
+      "phase": "enabled_first",
+      "language": "en",
+      "positive_count": 4,
+      "recall5": 1.0,
+      "recall10": 1.0,
+      "ndcg10": 1.0
+    },
+    {
+      "query_id": "k3-washer-vi",
+      "phase": "baseline",
+      "language": "vi",
+      "positive_count": 4,
+      "recall5": 0.25,
+      "recall10": 0.75,
+      "ndcg10": 0.5154852515822061
+    },
+    {
+      "query_id": "k3-washer-vi",
+      "phase": "enabled_first",
+      "language": "vi",
+      "positive_count": 4,
+      "recall5": 1.0,
+      "recall10": 1.0,
+      "ndcg10": 1.0
+    },
+    {
+      "query_id": "k3-stacked-books-en",
+      "phase": "baseline",
+      "language": "en",
+      "positive_count": 6,
+      "recall5": 0.5,
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7183750273402226
+    },
+    {
+      "query_id": "k3-stacked-books-en",
+      "phase": "enabled_first",
+      "language": "en",
+      "positive_count": 6,
+      "recall5": 0.5,
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7183750273402226
+    },
+    {
+      "query_id": "k3-stacked-books-vi",
+      "phase": "baseline",
+      "language": "vi",
+      "positive_count": 6,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "ndcg10": 0.0
+    },
+    {
+      "query_id": "k3-stacked-books-vi",
+      "phase": "enabled_first",
+      "language": "vi",
+      "positive_count": 6,
+      "recall5": 0.3333333333333333,
+      "recall10": 0.5,
+      "ndcg10": 0.527454161161288
+    },
+    {
+      "query_id": "k3-vase-en",
+      "phase": "baseline",
+      "language": "en",
+      "positive_count": 12,
+      "recall5": 0.4166666666666667,
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.8521705090845474
+    },
+    {
+      "query_id": "k3-vase-en",
+      "phase": "enabled_first",
+      "language": "en",
+      "positive_count": 12,
+      "recall5": 0.4166666666666667,
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.8521705090845474
+    },
+    {
+      "query_id": "k3-vase-vi",
+      "phase": "baseline",
+      "language": "vi",
+      "positive_count": 12,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "ndcg10": 0.0
+    },
+    {
+      "query_id": "k3-vase-vi",
+      "phase": "enabled_first",
+      "language": "vi",
+      "positive_count": 12,
+      "recall5": 0.08333333333333333,
+      "recall10": 0.08333333333333333,
+      "ndcg10": 0.11004588314904008
+    },
+    {
+      "query_id": "k3-radiator-en",
+      "phase": "baseline",
+      "language": "en",
+      "positive_count": 2,
+      "recall5": 1.0,
+      "recall10": 1.0,
+      "ndcg10": 1.0
+    },
+    {
+      "query_id": "k3-radiator-en",
+      "phase": "enabled_first",
+      "language": "en",
+      "positive_count": 2,
+      "recall5": 1.0,
+      "recall10": 1.0,
+      "ndcg10": 1.0
+    },
+    {
+      "query_id": "k3-radiator-vi",
+      "phase": "baseline",
+      "language": "vi",
+      "positive_count": 2,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "ndcg10": 0.0
+    },
+    {
+      "query_id": "k3-radiator-vi",
+      "phase": "enabled_first",
+      "language": "vi",
+      "positive_count": 2,
+      "recall5": 0.0,
+      "recall10": 0.5,
+      "ndcg10": 0.20438239758848611
+    }
+  ],
+  "raw_artifact_sha256": {
+    "report.json": "2f3360b61898172ae561cbdcbb90588b1c32a46742ee319adc6c81ff7428e76c",
+    "samples.jsonl": "5f704e6bc804b75f0676228fe114d0035e037fbdd64d6c9ef5217628544da0bd",
+    "run-inputs.json": "63776207ff7f544c962afee76f8dc48ab130efc2e61f9f2088af9259e439ef7a",
+    "protocol.json": "2006bed625530e48d66cb8e48fe26455ca3d19f6254df56d0b6a9db69a305a42",
+    "preflight.json": "e6d3f1b1fd912669c6c4ffda98a7e47d109ac1273245be9af8643ae1a2fb4de9",
+    "supervisor.json": "cf2e038a6622cc341403828bb97cde293220d7a4fd31c8d980b9d7ed657de899"
+  },
+  "offline_audit": "passed",
+  "decision": "opt_in_candidate_for_owner_review_keep_current_default",
+  "limitations": [
+    "6 historical validation intents per language; not independent held-out test",
+    "service timing only; not HTTP/UI/DB or SLA",
+    "semantic mistranslations remain",
+    "supervisor observed 4333568 bytes is not accepted as worker RSS",
+    "live supervisor RSS enforcement not verified; worker self peak is 1028931584 bytes",
+    "no real image-model regression run; existing image fixture tests reused",
+    "API/UI shared contract integration and independent evaluation remain with owners"
+  ]
+}

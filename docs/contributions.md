@@ -408,3 +408,17 @@ nhận đã đối chiếu ZIP và hashes CSV/receipt. Operator chạy **122 tes
 (1,08 GiB trống / tối thiểu 2 GiB), chưa chạy model/validation, chưa có PR hoặc
 kết luận cải thiện. [Bằng chứng local](evidence/issue240-local-checks.json). [Runbook và giới hạn](guides/issue240-vi-query-retrieval.md).
 API/UI và test độc lập tiếp tục theo owner sau bàn giao; OOD ngoài phạm vi.
+
+Bổ sung runner nhẹ v2 trước model run: gate RAM một lần trước worker,
+coordinator không import runtime retrieval; giữ nguyên gate 2 GiB, cap 3 GiB/
+600 giây, native worker audits và protocol chất lượng. V1/evidence lịch sử giữ
+nguyên. Bản sửa v2 đang local, chờ fixture tests và validation của operator.
+
+Kết quả #240 v2: operator chạy 15 tests runner đạt / 0,72 giây và một lượt model
+validation thành công (36 service calls, 6 generations, không rebuild). Việt
+Recall@10 13,54%→38,89%, nDCG@10 10,17%→38,84%; ranking Anh/cache ổn định,
+reference giữ nguyên. Audit offline 12.000 qrels/36 samples/14 source hashes đạt.
+Peak worker tự báo ~0,96 GiB; không dùng số 4 MiB của supervisor để kết luận RAM
+hoặc xác nhận RSS guard realtime. [Report](evaluation/issue240-vi-query-validation.md)
+và [ADR](adr/0002-vi-query-translation.md). Chưa có PR/CI/owner review/tích hợp
+API/UI hoặc test độc lập; không cộng hai lượt fixture tests có phần trùng.

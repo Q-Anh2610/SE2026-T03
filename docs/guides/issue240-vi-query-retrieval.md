@@ -1,10 +1,11 @@
 # Xử lý query tiếng Việt ở tầng retrieval — #240
 
-Trạng thái: triển khai local; operator chạy **122 tests đạt trong 53,23 giây**.
-Dependencies bổ sung đã cài, 8 file translator cache khớp hashes. Preflight
-đã kiểm 12 query và pins; còn chặn RAM (trống 1,08 GiB, yêu cầu tối thiểu 2 GiB).
-Chưa chạy model/quality/latency, chưa có PR và chưa tuyên bố cải thiện.
-[Bằng chứng kiểm tra local](../evidence/issue240-local-checks.json).
+Trạng thái: module retrieval opt-in đã qua fixture tests và một lượt validation
+v2 thành công. Việt Recall@10 13,54%→38,89%, nDCG@10 10,17%→38,84%; ranking Anh
+và cache ổn định. Giữ mặc định; API/UI/đánh giá độc lập theo owner.
+[Report và giới hạn](../evaluation/issue240-vi-query-validation.md).
+Evidence ban đầu [local checks](../evidence/issue240-local-checks.json) là snapshot
+lịch sử trước model run; evidence mới ở [validation v2](../evidence/issue240-validation-v2.json).
 Chi phụ trách module embedding/retrieval và validation của lựa chọn này.
 Quỳnh Anh tích hợp API/provenance; Duy tích hợp UI/ngôn ngữ; Khuê đánh giá
 độc lập sau bàn giao. Không bật OOD hoặc thay công việc của các owner.
@@ -15,15 +16,15 @@ Quỳnh Anh tích hợp API/provenance; Duy tích hợp UI/ngôn ngữ; Khuê đ
 trên candidate200, chưa chứng minh SigLIP 2 tốt cho tiếng Việt/candidate1000.
 Cache mặc định đã có CLIP/E5, chưa có translator. Người thực hiện đã cho phép
 tải translator khoảng 292 MB và cài dependencies bổ sung trong phiên #240.
-Giữ baseline làm mặc định cho đến khi có bằng chứng; chưa tuyên bố cải thiện.
+Giữ mặc định; validation hiện có hỗ trợ phương án opt-in trong phạm vi đã đo.
 
-[Protocol](../configs/issue240-validation-v1.json) ghi trước model run:
+[Protocol đang dùng v2](../configs/issue240-validation-v2.json) ghi trước model run:
 6 nhóm validation K3 (6 Việt + 6 Anh), không dùng test đã công bố; một lượt
 validation thành công, không tune/retry query; greedy, input 128 tokens không
 truncate, output tối đa 96 tokens. Một model worker CPU 2 threads/interop 2,
 một supervisor nhẹ, seed 0; tối đa 600 giây, peak worker RSS 3 GiB, RAM trống
 tối thiểu 2 GiB, disk trống tối thiểu 1 GiB. Không encode asset/rebuild.
-Supervisor Windows dừng worker khi vượt ngân sách thời gian/RSS.
+Supervisor Windows theo dõi thời gian/RSS; số RSS realtime có giới hạn được nêu trong report.
 
 Đầu vào do [Khuê bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/240#issuecomment-8054946315),
 ZIP SHA-256 `5cf86b6d5ffbe64316563db98700bd279a17713cbee819135d66f10e1189db24`.
@@ -147,11 +148,11 @@ bằng chứng tổng quát hay test độc lập. Khuê nhận config/hash/runn
 
 ## Tiếp tục sau preflight thiếu RAM
 
-Protocol hiện có SHA-256 `a2562c6f1d72e5f62e181363f5caa3f7cec3ff11db9ea7fb0318dce720c9e3ad`.
+Protocol v1 lịch sử có SHA-256 `a2562c6f1d72e5f62e181363f5caa3f7cec3ff11db9ea7fb0318dce720c9e3ad`.
 Hai output operator cung cấp đều còn 1.164.754.944 bytes RAM trống. Chưa có
 lượt model run, nên không có kết quả chất lượng/latency để so hoặc chọn lại.
 Giữ nguyên ngân sách; chỉ lặp preflight khi có thay đổi tài nguyên thực tế.
-Chỉ chạy lệnh dưới đây sau preflight `ready=true`, output đích chưa tồn tại:
+Lệnh dưới đây thuộc source/protocol v1 lịch sử; dùng protocol v2 theo mục sau cho runner hiện tại:
 
 ```bash
 backend/.venv/Scripts/python.exe -B scripts/validate_issue240.py run --protocol-sha a2562c6f1d72e5f62e181363f5caa3f7cec3ff11db9ea7fb0318dce720c9e3ad --output data/processed/issue240/validation-01 --acknowledge-model-run
@@ -161,3 +162,24 @@ Nếu đã commit source, thêm `--source-sha` với SHA đầy đủ do operato
 Nếu chưa commit, report ghi source local và hashes từng file thực thi; không
 gán SHA nền thành SHA của code mới. Giữ cả supervisor receipt và report;
 report không kèm supervisor thành công chưa được coi là lượt đo hoàn tất.
+
+## Runner nhẹ v2, trước lượt model đầu tiên
+
+V1 chưa khởi động model; các lần thử dừng ở preflight. Coordinator của v1
+import native index loader kéo theo NumPy/Qdrant/Pydantic, rồi worker import
+lại và yêu cầu thêm 2 GiB RAM trống. Trên máy 8 GiB, điều này làm chi phí điều
+phối tăng và có thể chặn sau khi một phần RAM đã được worker sử dụng.
+
+V2 giữ coordinator nhẹ: kiểm hash native manifest/candidate IDs, query/qrels/
+receipt và cache model mà không import runtime retrieval. Gate RAM 2 GiB kiểm
+một lần ở coordinator trước khi khởi động worker; worker kiểm receipt của gate.
+Worker vẫn dùng native `load_index`, audit cold private copy, qrels/hash/model/
+encoder guards trước inference. Supervisor tiếp tục theo dõi cap 3 GiB/600 giây; chưa xác minh được RSS realtime, xem report.
+V1 và evidence cũ giữ nguyên. Thay đổi này chưa dựa trên kết quả model/quality.
+
+Không đổi model, dtype, preprocessing, số candidate/query, ranking hoặc metric.
+Coordinator riêng quan sát khoảng 42 MiB, không import runtime model; worker tự ghi peak ~0,96 GiB ở lượt thành công. Không suy sang máy hoặc tải khác.
+Sau tests fixture, chạy preflight mới và dùng SHA protocol v2 do nó in ra.
+Không dùng lệnh v1/launcher cũ hoặc gán SHA commit v1 cho source đang sửa local.
+Report local có hashes từng executable; chỉ truyền source SHA mới khi operator
+đã commit và cung cấp đúng SHA. 15 tests v2 đạt / 0,72 giây; model validation 36 calls hoàn tất, xem report.

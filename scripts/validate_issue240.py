@@ -26,14 +26,14 @@ sys.path.insert(0, str(REPO / "backend"))
 sys.path.insert(0, str(REPO))
 from app.embedding import vi_translator as mt
 
-PROTOCOL = REPO / "docs/configs/issue240-validation-v1.json"
+PROTOCOL = REPO / "docs/configs/issue240-validation-v2.json"
 SOURCE_FILES = ["backend/app/embedding/vi_translator.py", "backend/app/search/vi_query.py",
                 "backend/requirements-vi.txt", "scripts/validate_issue240.py",
-                "docs/configs/issue240-validation-v1.json", "backend/tests/unit/test_vi_query.py",
+                "docs/configs/issue240-validation-v2.json", "backend/tests/unit/test_vi_query.py",
                 "backend/app/search/text_search.py", "backend/app/search/vector_search.py",
                 "backend/app/search/qdrant_store.py", "backend/app/search/snapshot_index.py",
                 "backend/app/embedding/clip_encoder.py", "evaluation/metrics/recall.py",
-                "evaluation/metrics/ranking.py"]
+                "evaluation/metrics/ranking.py", "backend/tests/unit/test_issue240_validation.py"]
 
 
 def require(condition, code):
@@ -52,7 +52,7 @@ def read_protocol(expected=None):
     actual = sha256(raw).hexdigest()
     require(expected is None or actual == expected, "protocol_hash_mismatch")
     protocol = json.loads(raw)
-    require(protocol["schema"] == "issue240-validation-v1" and protocol["split"] == "validation",
+    require(protocol["schema"] == "issue240-validation-v2" and protocol["split"] == "validation",
             "invalid_protocol")
     return protocol, actual
 
@@ -144,10 +144,57 @@ def tree_hashes(root):
             for p in sorted(Path(root).rglob("*")) if p.is_file()}
 
 
+def check_index_metadata(root, protocol):
+    """Coordinator-only byte checks; native C5 binding/audit stays in worker.
+
+    Importing snapshot_index here also imports NumPy/Qdrant/Pydantic and keeps
+    a second copy of that runtime resident in the supervisor for the whole run.
+    """
+    root = Path(root).resolve()
+    manifest_path = root / "index-manifest.json"
+    require(mt.file_sha256(manifest_path) == protocol["index_manifest_sha256"], "index_manifest_hash_mismatch")
+    manifest = json.loads(manifest_path.read_bytes())
+    require(manifest.get("schema_version") == "issue218-index-manifest-v1"
+            and manifest.get("profile") == "clip" and manifest.get("snapshot") == protocol["snapshot"],
+            "index_manifest_profile_mismatch")
+    candidates = (root / "inputs/candidate-ids.txt").resolve()
+    require(candidates.is_relative_to(root), "candidate_path_outside_index")
+    require(mt.file_sha256(candidates) == protocol["candidate_ids_sha256"], "candidate_ids_hash_mismatch")
+    ids = candidates.read_text(encoding="utf-8").splitlines()
+    require(len(ids) == protocol["candidate_count"] and len(set(ids)) == len(ids)
+            and all(ids) and manifest.get("asset_ids") == sorted(ids)
+            and manifest.get("asset_count") == len(ids) and manifest.get("point_count") == len(ids),
+            "candidate_count_or_manifest_ids_mismatch")
+    return set(ids)
+
+
+def require_ready(checks):
+    if not checks["ready"]:
+        print(json.dumps({"status": "preflight_blocked", "preflight": checks}, indent=2),
+              file=sys.stderr, flush=True)
+        raise ValueError("preflight_blocked")
+
+
+def worker_preflight_receipt(output, protocol, pin):
+    """Check the admission receipt; worker RAM is not counted as new demand.
+
+    Native inputs/index audit, qrels hashes and encoder/model pins are checked
+    again by the worker before model calls. Supervisor enforces worker RSS/time.
+    """
+    checks = json.loads((Path(output) / "preflight.json").read_bytes())
+    require(checks.get("ready") is True and checks.get("protocol_sha256") == pin
+            and checks.get("memory_gate_stage") == "coordinator_before_worker_start"
+            and checks.get("available_ram_bytes", 0) >= protocol["budget"]["minimum_available_ram_bytes"],
+            "invalid_worker_admission_receipt")
+    return checks
+
+
 def preflight(args):
     protocol, pin = read_protocol(getattr(args, "protocol_sha", None))
     result = {"protocol_sha256": pin, "model_loaded": False, "network_used": False,
-              "dependencies": {}, "blockers": []}
+              "dependencies": {}, "blockers": [],
+              "memory_gate_stage": "coordinator_before_worker_start",
+              "native_index_audit": "worker_before_model_load"}
     for name, expected in mt.DEPENDENCIES.items():
         try:
             actual = version(name).split("+")[0]
@@ -161,12 +208,7 @@ def preflight(args):
     except Exception:
         result["blockers"].append("pinned_translation_cache_missing_or_mismatched")
     try:
-        # Load/check native manifest and inputs, without opening storage or model.
-        from app.search.snapshot_index import load_index
-        manifest, prepared = load_index(args.index_root, expected_manifest_sha256=protocol["index_manifest_sha256"])
-        require(manifest["profile"] == "clip", "wrong_index_profile")
-        ids = {r["asset_id"] for r in prepared.records}
-        require(len(ids) == protocol["candidate_count"], "candidate_count_mismatch")
+        ids = check_index_metadata(args.index_root, protocol)
         queries, _ = read_quality_inputs(protocol, args.qrels, ids)
         result["validation_queries"] = len(queries)
     except Exception as error:
@@ -206,10 +248,8 @@ def worker(args):
     protocol, pin = read_protocol(args.protocol_sha)
     output, reference = Path(args.output).resolve(), Path(args.index_root).resolve()
     require(not output.is_relative_to(reference) and not reference.is_relative_to(output), "separate_output_required")
-    # Repeat static checks in worker to close accidental change between commands.
-    checks = preflight(args)
-    require(checks["ready"], "preflight_blocked")
-    write_json(output / "preflight.json", checks)
+    # Admission is checked once before worker launch; native guards below are unchanged.
+    checks = worker_preflight_receipt(output, protocol, pin)
     write_json(output / "protocol.json", protocol)
     source_hashes = {p: mt.file_sha256(REPO / p) for p in SOURCE_FILES}
     write_json(output / "run-inputs.json", {"source_files_sha256": source_hashes,
@@ -323,11 +363,12 @@ def run(args):
     if args.source_sha is not None:
         require(len(args.source_sha) == 40 and all(c in "0123456789abcdef" for c in args.source_sha), "invalid_source_sha")
     checks = preflight(args)
-    require(checks["ready"], "preflight_blocked")
+    require_ready(checks)
     output = Path(args.output).resolve()
     # A new ignored directory per attempt; never replace evidence or artifacts.
     require(output.is_relative_to((REPO / "data/processed/issue240").resolve()), "output_must_be_under_issue240")
     output.mkdir(parents=True, exist_ok=False)
+    write_json(output / "preflight.json", checks)
     reference_before = tree_hashes(Path(args.index_root).resolve())
     command = [sys.executable, "-B", str(Path(__file__).resolve()), "run", "--_worker",
                "--index-root", str(Path(args.index_root).resolve()), "--qrels", str(Path(args.qrels).resolve()),
