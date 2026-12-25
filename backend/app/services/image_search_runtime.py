@@ -2,9 +2,7 @@
 
 import logging
 
-from app.search.retrieval_timing import timed_adapter_lock
-
-from app.services.text_search import SearchUnavailable
+from app.services.text_search import SearchAdapterClosed, SearchUnavailable
 from app.services.text_search_runtime import LockedSearchAdapter, load_encoder, open_client
 
 logger = logging.getLogger(__name__)
@@ -14,9 +12,9 @@ class CLIPImageSearchAdapter(LockedSearchAdapter):
     def search_image(self, image_bytes, filters, *, candidate_limit=200):
         from app.search.image_search import SearchUnavailableError
 
-        with timed_adapter_lock(self.lock):
+        with self.acquire_lock():
             if self.closed:
-                raise SearchUnavailable("closed")
+                raise SearchAdapterClosed("closed")
             try:
                 return self.service.search_image(image_bytes, filters, candidate_limit=candidate_limit)
             except SearchUnavailableError:
@@ -58,7 +56,10 @@ def build_image_search_service(settings):
             encoder.encode_images([image], batch_size=1)
         finally:
             image.close()
-        return CLIPImageSearchAdapter(ImageSearchService(encoder, store), client)
+        return CLIPImageSearchAdapter(
+            ImageSearchService(encoder, store), client,
+            lock_timeout_seconds=settings.search_lock_timeout_seconds,
+        )
     except Exception as exc:
         if client is not None:
             client.close()

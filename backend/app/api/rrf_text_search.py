@@ -9,6 +9,7 @@ from app.api.text_search import ERRORS, text_parameters
 from app.api.examples import response_example
 from app.api.rrf_examples import rrf_example
 from app.core.errors import api_error
+from app.core.rate_limit import enforce_text_rate_limit
 from app.core.request_logging import log_request_error
 from app.core.search_diagnostics import record_search_failure
 from app.core.search_timing import search_phase
@@ -44,6 +45,7 @@ def rrf_session(request: Request, candidates: Annotated[RRFCandidates, Depends(r
 
 
 @router.post('/search/text', response_model=RRFTextSearchResponse, tags=['search'],
+    dependencies=[Depends(enforce_text_rate_limit)],
     summary='Tìm kiếm văn bản CLIP+E5/RRF (opt-in)',
     description='RRF k=20, weights 1/1, tối đa 200 asset duy nhất sau filters. Phân trang sau fusion; rank tính trong trang. Điểm RRF không phải cosine/xác suất. Sources chứa provenance cả CLIP và E5; legacy model/index chỉ CLIP. Mỗi request thành công kể cả trang rỗng/retry tạo event mới trước HTTP 200. Không fallback khi nguồn lỗi. JSON example minh họa, không phải versions runtime.',
     responses={200: response_example(rrf_example())})

@@ -44,6 +44,8 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        VITE_QUERY_LANGUAGE: ${VITE_QUERY_LANGUAGE:-}
     depends_on:
       backend:
         condition: service_healthy

@@ -5,6 +5,8 @@ from uuid import UUID
 
 from sqlalchemy import select
 
+from app.core.request_logging import mark_request_error
+from app.core.search_diagnostics import record_search_failure
 from app.core.search_timing import search_phase
 from app.models import Asset
 from app.schemas.api import Pagination
@@ -12,7 +14,7 @@ from app.schemas.rrf_search import RRFCandidates, RRFSearchResult, RRFTextSearch
 from app.schemas.text_search import SearchExecutionVersions
 from app.services.assets import asset_metadata
 from app.services.search_events import persist_text_search_event
-from app.services.text_search import matches_database_filters, unavailable
+from app.services.text_search import SearchMetadataDrift, matches_database_filters, unavailable
 
 
 def fusion_candidates(result) -> RRFCandidates:
@@ -33,11 +35,15 @@ def fusion_candidates(result) -> RRFCandidates:
 
 def execute_rrf_search(session, request, candidates):
     if candidates.filters != request.filters.model_dump(exclude_none=True):
+        mark_request_error("SEARCH_UNAVAILABLE", "metadata")
+        record_search_failure(SearchMetadataDrift("filter_drift"), phase="metadata")
         raise unavailable()
     ids = [hit.asset_id for hit in candidates.hits]
     with search_phase('metadata'):
         assets = {} if not ids else {a.asset_id: a for a in session.scalars(select(Asset).where(Asset.asset_id.in_(ids)))}
         if len(assets) != len(ids) or any(not matches_database_filters(a, request.filters) for a in assets.values()):
+            mark_request_error("SEARCH_UNAVAILABLE", "metadata")
+            record_search_failure(SearchMetadataDrift("metadata_drift"), phase="metadata")
             raise unavailable()
     offset = (request.page - 1) * request.limit
     selected = candidates.hits[offset:offset + request.limit]

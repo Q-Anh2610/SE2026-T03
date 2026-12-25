@@ -34,6 +34,45 @@ beforeEach(() => {
 })
 
 describe('text search UI through HTTP clients (simulated transport, no retrieval)', () => {
+  it('sends the declared language, keeps it in the URL and across retries, and restores it from history', async () => {
+    vi.stubEnv('VITE_QUERY_LANGUAGE', 'true')
+    fetchMock.mockResolvedValueOnce(new Response('private', { status: 503 }))
+      .mockImplementation(async (_url, options) => json(makeResponse(JSON.parse(options!.body as string).query)))
+    const user = userEvent.setup()
+    render(<SearchPage />)
+    const language = () => screen.getByRole('combobox', { name: 'Ngôn ngữ mô tả' })
+    const sent = (call: number) => JSON.parse(fetchMock.mock.calls[call][1]!.body as string)
+    await user.selectOptions(language(), 'vi')
+    submit('ghế gỗ')
+    await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: 'Thử lại' }))
+    await screen.findByRole('list', { name: 'Kết quả asset' })
+    expect([sent(0), sent(1)]).toEqual([expect.objectContaining({ query: 'ghế gỗ', query_language: 'vi' }), sent(0)])
+    expect(new URLSearchParams(window.location.search).get('lang')).toBe('vi')
+
+    await user.selectOptions(language(), '')
+    submit('chair')
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
+    expect(sent(2)).not.toHaveProperty('query_language')
+    expect(new URLSearchParams(window.location.search).has('lang')).toBe(false)
+
+    window.history.replaceState(null, '', '?mode=search&q=wooden+chair&lang=en')
+    fireEvent.popState(window)
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4))
+    expect(sent(3)).toMatchObject({ query: 'wooden chair', query_language: 'en' })
+    await waitFor(() => expect(language()).toHaveValue('en'))
+    vi.unstubAllEnvs()
+  })
+
+  it('hides the language selector and never sends the field when the API profile does not support it', async () => {
+    window.history.replaceState(null, '', '?mode=search&q=chair&lang=vi')
+    fetchMock.mockResolvedValue(json(makeResponse('chair')))
+    render(<SearchPage />)
+    await screen.findByRole('list', { name: 'Kết quả asset' })
+    expect(screen.queryByRole('combobox', { name: 'Ngôn ngữ mô tả' })).not.toBeInTheDocument()
+    expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string)).not.toHaveProperty('query_language')
+  })
+
   it('shows the live dataset snapshot and keeps IDs from the response without adding them to the request', async () => {
     const response = makeLiveResponse('ghế')
     fetchMock.mockResolvedValueOnce(json(response))
@@ -190,6 +229,17 @@ describe('text search UI through HTTP clients (simulated transport, no retrieval
       else old.reject(new TypeError('old connection failed'))
     })
     expect(screen.getByRole('status')).toHaveTextContent('“mới”')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('shows the rate-limit wait time and lets the user retry', async () => {
+    fetchMock.mockResolvedValueOnce(new Response('private server detail', { status: 429, headers: { 'Retry-After': '37' } }))
+      .mockResolvedValueOnce(json(makeResponse('ghế')))
+    render(<SearchPage />)
+    submit('ghế')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Hãy thử lại sau 37 giây.')
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Thử lại' }))
+    await screen.findByRole('list', { name: 'Kết quả asset' })
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
