@@ -1,5 +1,72 @@
 # Policy OOD text C5 tiếng Việt — #244
 
+## Validation v2-02 hoàn tất — quyết định giữ policy tắt
+
+Operator đã chạy đúng một lượt bổ sung theo
+[quyết định ngân sách](https://github.com/Q-Anh2610/SE2026-T03/issues/244#issuecomment-8074276358),
+source đo `5a913e1cc09b2d62e4a690a9cb084a19406769dd`. Không gán commit tài liệu sau đo làm source thực thi.
+Protocol/input lock v2 giữ nguyên `74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`;40 nhóm validation gồm
+15 ID,16 OOD,5 snapshot_missing,4 ambiguous; sáu seed #240 giữ nguyên.
+Lượt bổ sung đã sử dụng; không còn lượt model tự động được cho phép.
+
+**Kết quả runner: `validation_complete`, `keep_disabled`, `default_changed=false`.**
+Đã kiểm raw report/samples/claim và21 source hashes; audit offline tính lại đầy
+đủ201 điểm grid từ ranking đã ghi, không gọi model hoặc benchmark thêm.
+[Evidence machine-readable](../evidence/issue244-validation-v2-complete.json).
+
+| Nội dung | Kết quả |
+|---|---|
+| Calls/CLIP query encodes/translator generations |40/40/40;0 query lỗi |
+| Eligibility/signal coverage |40/40 =100% cho cả hai |
+| Grid đạt FR=0 và FA<=10% cùng tiêu chí quality |0/201 |
+| Threshold được chọn |null; không có operating point hợp lệ |
+| Baseline giữ policy tắt |FR0/15; FA16/16; missing5/5 và ambiguous4/4 được trả kết quả |
+| ID macro known-positive Recall@10 |29,68% trước/sau khi giữ policy tắt |
+| ID macro binary nDCG@10 |23,71% trước/sau khi giữ policy tắt |
+| Giữ FR=0: FA thấp nhất trên grid |9/16=56,25% ở0,24; không phải threshold chọn |
+| Giữ FA<=10%: FR thấp nhất trên grid |2/15=13,33%, FA1/16=6,25% ở0,27; không chọn |
+| Worker/launcher PID |20524/20368; ancestry/process handle đúng worker |
+| RSS |265 phép đo; supervisor và self peak cùng1.028.755.456 bytes (~0,96 GiB), crosscheck đạt |
+| Thời gian/giới hạn |27,16s /600s; peak dưới3 GiB; admission RAM>=2 GiB |
+| Source/reference |Runner kiểm unchanged; manifest/candidate hashes đối chiếu khớp |
+| Asset encode/rebuild |0/0 |
+| Tests trước lượt đo |Operator95 passed in5.06s; không cộng với82 tests cũ |
+
+Report SHA-256: `a5cfcce35c80dc9a2f85db490a3fdf94d0ec25ef3ca8f5246af7122b32ddc0a8`.
+Policy/candidate SHA-256: `63532b0fd77fd1fcc4d039769248e9f6de4a70defc7e5c08d9a2473ed04056f6`, giống policy mặc định hiện có;
+status vẫn `disabled_pending_validation`, threshold/report-link trong policy
+vẫn null. Không đổi schema policy chỉ để biểu diễn kết quả âm; report riêng ghi
+quyết định có bằng chứng. Giữ flag `OODConfig(enabled=False)` và guard C5 cũ.
+
+Gói evidence: `issue244-validation-v2-02-complete-evidence.zip` (1,243,066 bytes),
+SHA-256 `9ebf1f3888419234a1b2345acd8c3c410e5198da96f17fb039a935990c09fe61`;
+48 checksum nội bộ đã kiểm. Gói gồm raw receipts,
+inputs, exact source/tests và metadata, không weights/Qdrant storage.
+ZIP nguồn nhãn và receipts lượt v2-01 được giữ nguyên; lượt v2-01 không được
+đổi thành calibration hợp lệ sau bản sửa. Biên bản ngân sách giữ trạng thái
+`authorized_not_executed` tại thời điểm tạo; claim/report mới ghi đã sử dụng.
+
+### Bàn giao phần embedding/retrieval
+
+- **API (Quỳnh Anh):** module/interface/hash/version và rollback đã có ở phần
+  dưới. Theo quyết định owner, tiếp tục tắt policy, threshold null, chưa đưa
+  OOD decision C5 vào HTTP; không dùng DTO/ngưỡng C4 hoặc bỏ guard để ép bật.
+- **UI (Duy):** giữ hành vi hiện tại theo API owner; không cần thêm trạng thái
+  rejection C5 cho bản demo khi policy tắt.
+- **Evaluation (Khuê):** report này là validation40 ý định, qrels ID dạng known
+  positives, không phải test độc lập #245. Không dùng test K3 để tune grid,
+  nhãn hoặc threshold; không khẳng định khả năng OOD tổng quát.
+- **Dữ liệu (Huyền/Khuê):** giữ nguyên40 nhãn/split/seed đã bàn giao; không sửa
+  nhãn theo score. Snapshot_missing và ambiguous báo riêng, không gộp vào OOD.
+
+Hồ sơ triển khai/validation của Chi đã đủ để review kết luận giữ tắt. Commit
+report, PR/review/merge và cập nhật checklist Issue trên GitHub là bước bàn giao
+cuối; chưa tự nhận CI/reviewer approval cho nhánh report mới. API/UI và test
+độc lập theo owner không kéo dài phạm vi retrieval đã thống nhất của Chi.
+
+Các mục phía dưới lưu lịch sử chuẩn bị và lượt v2-01; kết luận hiện hành là
+validation v2-02 hoàn tất ở phần này.
+
 ## Một lượt kiểm chứng bổ sung đã được thống nhất — chưa thực thi
 
 PR #247 và #259 đã merge; bản sửa supervisor nằm trên develop

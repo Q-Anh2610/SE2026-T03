@@ -164,3 +164,6 @@ docs/evidence/issue244-validation-v2-incomplete.json text eol=lf
 
 # #244: immutable authorization for one additional verification slot.
 docs/configs/issue244-additional-run-01.json text eol=lf
+
+# #244: completed validation evidence uses stable raw bytes.
+docs/evidence/issue244-validation-v2-complete.json text eol=lf
