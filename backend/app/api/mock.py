@@ -3,12 +3,18 @@
 import hashlib
 from typing import Annotated
 
-from fastapi import APIRouter, Body, File, Form, Query, Request, UploadFile
+from fastapi import APIRouter, Body, Depends, File, Form, Query, Request, UploadFile
 from pydantic import ValidationError
 
 from app.api.examples import ASSET_EXAMPLE, FEEDBACK_EXAMPLE, IMAGE_SEARCH_EXAMPLE, PAGINATION_EXAMPLE, SEARCH_EXAMPLE, response_example
 from app.api.image_upload import read_validated_image
 from app.core.errors import api_error
+from app.core.rate_limit import (
+    RATE_LIMIT_ERROR_CODE,
+    RATE_LIMIT_ERROR_MESSAGE,
+    enforce_image_rate_limit,
+    enforce_text_rate_limit,
+)
 from app.schemas.api import AssetDetailResponse, AssetFilters, AssetListQuery, AssetListResponse, ErrorResponse, FeedbackRequest, FeedbackResponse, SearchResponse, TextSearchRequest
 from app.services.mock_api import MockStore, page_of
 
@@ -22,9 +28,15 @@ ERROR_RESPONSES = {
         (500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau."),
     ]
 }
+SEARCH_ERROR_RESPONSES = {
+    **ERROR_RESPONSES,
+    429: {"model": ErrorResponse, **response_example({"error": {
+        "code": RATE_LIMIT_ERROR_CODE, "message": RATE_LIMIT_ERROR_MESSAGE, "details": [],
+    }})},
+}
 router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
-image_router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
-text_router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
+image_router = APIRouter(prefix="/api/v1", responses=SEARCH_ERROR_RESPONSES)
+text_router = APIRouter(prefix="/api/v1", responses=SEARCH_ERROR_RESPONSES)
 list_router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
 
 
@@ -47,6 +59,7 @@ async def get_asset(request: Request, asset_id: str):
 
 
 @text_router.post("/search/text", response_model=SearchResponse, tags=["search"], summary="[Mock] Tìm kiếm văn bản",
+             dependencies=[Depends(enforce_text_rate_limit)],
              responses={200: response_example(SEARCH_EXAMPLE)})
 async def search_text(request: Request, value: Annotated[TextSearchRequest, Body(openapi_examples={
     "text": {"summary": "Tìm ghế gỗ", "value": {"query": "ghế gỗ", "filters": {}, "page": 1, "limit": 12}},
@@ -55,6 +68,7 @@ async def search_text(request: Request, value: Annotated[TextSearchRequest, Body
 
 
 @image_router.post("/search/image", response_model=SearchResponse, tags=["search"], summary="[Mock] Upload ảnh preview",
+             dependencies=[Depends(enforce_image_rate_limit)],
              description="JPEG/PNG decode được, tối đa 5 MiB, mỗi chiều tối đa 4096 pixel. Chỉ trả fixture cố định; chưa tìm theo nội dung ảnh.",
              openapi_extra={"requestBody": {"content": {"multipart/form-data": {
                  "example": {"image": "(chọn file JPEG/PNG)", "filters": '{"category":"Nội thất"}', "page": 1, "limit": 12},

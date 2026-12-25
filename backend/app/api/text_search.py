@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.api.examples import ASSET_EXAMPLE, PAGINATION_EXAMPLE, response_example
 from app.core.errors import api_error
+from app.core.rate_limit import RATE_LIMIT_ERROR_CODE, RATE_LIMIT_ERROR_MESSAGE, enforce_text_rate_limit
 from app.core.request_logging import log_request_error
 from app.core.search_timing import search_phase
 from app.core.search_diagnostics import record_search_failure
@@ -26,6 +27,7 @@ ERRORS = {
     status: {"model": ErrorResponse, **response_example({"error": {"code": code, "message": message, "details": []}})}
     for status, code, message in [
         (400, "INVALID_REQUEST", "Yêu cầu không hợp lệ."),
+        (429, RATE_LIMIT_ERROR_CODE, RATE_LIMIT_ERROR_MESSAGE),
         (500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau."),
         (503, "SEARCH_UNAVAILABLE", "Dịch vụ tìm kiếm chưa sẵn sàng. Vui lòng thử lại sau."),
     ]
@@ -80,6 +82,7 @@ def text_session(request: Request, candidates: Annotated[TextSearchCandidates, D
 
 
 @router.post("/search/text", response_model=CLIPTextSearchResponse, tags=["search"],
+             dependencies=[Depends(enforce_text_rate_limit)],
              summary="Tìm kiếm văn bản qua search service",
              description="CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Response luôn có threshold_decision; rejection không khẳng định chắc chắn không tồn tại asset phù hợp. Lỗi dependency giữ 503, không fallback.",
              responses={200: response_example(CLIP_EXAMPLE)})
