@@ -14,6 +14,7 @@ from app.api.jobs import router as jobs_router
 from app.api.reindex import router as reindex_router
 from app.core.config import Settings
 from app.core.errors import install_error_handlers
+from app.core.rate_limit import SearchRateLimiter, build_search_rate_limiter
 from app.core.request_logging import RequestLoggedFastAPI
 from app.api.mock import router as mock_router
 from app.api.mock import list_router as mock_list_router
@@ -28,7 +29,8 @@ from app.services.text_search import TextSearchService
 
 
 def create_app(settings: Settings | None = None, *, text_search_service: TextSearchService | None = None,
-               image_search_service=None, reindex_operation=None) -> FastAPI:
+               image_search_service=None, reindex_operation=None,
+               rate_limiter: SearchRateLimiter | None = None) -> FastAPI:
     if settings is None:
         settings = Settings()
     if settings.c5_search_enabled and (text_search_service is not None or image_search_service is not None):
@@ -102,6 +104,7 @@ def create_app(settings: Settings | None = None, *, text_search_service: TextSea
     application.state.image_search_service = image_search_service
     application.state.reindex_manager = None
     application.state.reindex_operation = reindex_operation
+    application.state.rate_limiter = rate_limiter if rate_limiter is not None else build_search_rate_limiter(settings)
     install_error_handlers(application)
     application.include_router(health_router)
     application.include_router(jobs_router)

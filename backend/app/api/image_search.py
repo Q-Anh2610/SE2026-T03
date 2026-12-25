@@ -14,6 +14,7 @@ from app.api.image_upload import read_validated_image
 from app.api.text_search import ERRORS, EXAMPLE
 from app.api.examples import response_example
 from app.core.errors import api_error
+from app.core.rate_limit import enforce_image_rate_limit
 from app.core.request_logging import log_request_error
 from app.core.search_timing import search_phase
 from app.core.search_diagnostics import record_search_failure
@@ -99,6 +100,7 @@ def image_session(request: Request, candidates: Annotated[TextSearchCandidates, 
 
 @router.post(
     "/search/image", response_model=LiveImageSearchResponse, tags=["search"],
+    dependencies=[Depends(enforce_image_rate_limit)],
     summary="Tìm asset bằng ảnh qua CLIP",
     description="CLIP image-to-preview; score_type=cosine trong [-1,1], không phải phần trăm chính xác. JPEG/PNG tối đa 5 MiB và 4096 px mỗi chiều. Filters AND, cửa sổ 200 ứng viên. Query là SHA-256 bytes ảnh gốc; event được commit trước HTTP 200. Ví dụ dùng dữ liệu minh họa.",
     responses={

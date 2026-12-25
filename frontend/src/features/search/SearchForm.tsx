@@ -1,12 +1,16 @@
 import type { FormEvent, ReactNode, RefObject } from 'react'
+import { isQueryLanguageEnabled, parseQueryLanguage } from './search-url'
+import type { QueryLanguage } from './types'
 
 interface SearchFormProps {
   query: string
+  queryLanguage?: QueryLanguage
   formError: string
   isBusy: boolean
   isBrowsing: boolean
   inputRef: RefObject<HTMLInputElement | null>
   onQueryChange: (value: string) => void
+  onQueryLanguageChange: (value?: QueryLanguage) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onClearQuery: () => void
   onBrowse: () => void
@@ -14,7 +18,7 @@ interface SearchFormProps {
   children: ReactNode
 }
 
-export function SearchForm({ query, formError, isBusy, isBrowsing, inputRef, onQueryChange, onSubmit, onClearQuery, onBrowse, children }: SearchFormProps) {
+export function SearchForm({ query, queryLanguage, formError, isBusy, isBrowsing, inputRef, onQueryChange, onQueryLanguageChange, onSubmit, onClearQuery, onBrowse, children }: SearchFormProps) {
   return (
     <section id="search-panel" className="search-panel" aria-label="Tìm kiếm asset">
       <form id="asset-search" onSubmit={onSubmit} noValidate role="search">
@@ -31,6 +35,16 @@ export function SearchForm({ query, formError, isBusy, isBrowsing, inputRef, onQ
         </div>
         {formError && <p id="query-error" className="field-error" role="alert">{formError}</p>}
         <div className="search-controls-row">
+          {isQueryLanguageEnabled() && (
+            <label className="limit-label" htmlFor="query-language">
+              <span className="visually-hidden">Ngôn ngữ mô tả</span>
+              <select id="query-language" value={queryLanguage ?? ''} disabled={isBusy} onChange={(event) => onQueryLanguageChange(parseQueryLanguage(event.target.value))}>
+                <option value="">Chưa chọn ngôn ngữ</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">Tiếng Anh</option>
+              </select>
+            </label>
+          )}
           {children}
           <button
             type="button"

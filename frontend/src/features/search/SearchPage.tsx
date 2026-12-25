@@ -19,6 +19,7 @@ function isNotFoundError(error: unknown): error is { kind: 'not_found'; message:
 export function SearchPage() {
   const [initialUrlState] = useState(readSearchUrlState)
   const [query, setQuery] = useState(initialUrlState.query)
+  const [queryLanguage, setQueryLanguage] = useState(initialUrlState.queryLanguage)
   const [limit, setLimit] = useState(initialUrlState.limit)
   const [category, setCategory] = useState(initialUrlState.facet)
   const [filters, setFilters] = useState({ ...initialUrlState.filters })
@@ -88,6 +89,7 @@ export function SearchPage() {
     syncUrlState({
       mode: 'search',
       query: request.query,
+      query_language: request.query_language,
       filters: request.filters,
       limit: request.limit,
       page: request.page ?? 1,
@@ -162,7 +164,7 @@ export function SearchPage() {
       void loadAssetCatalog({ filters: draftFilters, limit, page: 1 })
       return
     }
-    void search({ query, filters: draftFilters, limit, page: 1 })
+    void search({ query, query_language: queryLanguage, filters: draftFilters, limit, page: 1 })
   }
 
   function retry() {
@@ -256,6 +258,7 @@ export function SearchPage() {
       lastSearchParams.current = params
       const next = readSearchUrlState()
       setQuery(next.query)
+      setQueryLanguage(next.queryLanguage)
       setLimit(next.limit)
       setCategory(next.facet)
       setFilters(next.filters)
@@ -266,7 +269,7 @@ export function SearchPage() {
       }
 
       if (next.mode === 'search' && next.query) {
-        void search({ query: next.query, filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
+        void search({ query: next.query, query_language: next.queryLanguage, filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
       } else if (next.mode === 'browse') {
         void loadAssetCatalog({ filters: buildFilterDraft(next.filters), limit: next.limit, page: next.page }, 'replace', next.facet)
       } else {
@@ -284,6 +287,7 @@ export function SearchPage() {
     syncUrlState({
       mode: current.mode,
       query: current.query,
+      query_language: current.queryLanguage,
       filters: buildFilterDraft(current.filters),
       limit: current.limit,
       page: current.page,
@@ -324,11 +328,13 @@ export function SearchPage() {
               </div>
               <SearchForm
                 query={query}
+                queryLanguage={queryLanguage}
                 formError={formError}
                 isBusy={isBusy}
                 isBrowsing={isBrowsing}
                 inputRef={queryInput}
                 onQueryChange={(value) => { setQuery(value); setFormError('') }}
+                onQueryLanguageChange={setQueryLanguage}
                 onSubmit={submit}
                 onClearQuery={() => clearQuery()}
                 onBrowse={() => { void loadAssetCatalog({ filters: buildFilterDraft(filters), limit, page: 1 }) }}

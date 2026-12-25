@@ -4,9 +4,8 @@ from contextlib import ExitStack, closing
 import logging
 from pathlib import Path
 
-from app.services.text_search import SearchUnavailable
+from app.services.text_search import SearchAdapterClosed, SearchUnavailable
 from app.services.text_search_runtime import LockedSearchAdapter
-from app.search.retrieval_timing import timed_adapter_lock
 
 logger = logging.getLogger(__name__)
 FROZEN_SHA256 = '1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d5'
@@ -15,9 +14,9 @@ FROZEN_SHA256 = '1e1962058528e22b5235d989a3613b5077c02d479b8ac19e8dbc28fee0bd08d
 class RRFTextSearchAdapter(LockedSearchAdapter):
     def search_text(self, query, filters):
         from app.search.vector_search import SearchUnavailableError
-        with timed_adapter_lock(self.lock):
+        with self.acquire_lock():
             if self.closed:
-                raise SearchUnavailable('closed')
+                raise SearchAdapterClosed('closed')
             try:
                 return self.service.search_text(query, filters)
             except SearchUnavailableError:
@@ -65,7 +64,9 @@ def build_rrf_service(settings):
             # Initialize both CPU inference paths before receiving HTTP requests.
             clip_encoder.encode_text('warmup')
             e5_encoder.encode_text('warmup')
-            return RRFTextSearchAdapter(service, stack.pop_all())
+            return RRFTextSearchAdapter(
+                service, stack.pop_all(), lock_timeout_seconds=settings.search_lock_timeout_seconds,
+            )
     except Exception as exc:
         logger.error('RRF bootstrap unavailable: %s', type(exc).__name__)
         return None

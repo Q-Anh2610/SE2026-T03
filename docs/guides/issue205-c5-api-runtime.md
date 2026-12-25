@@ -134,3 +134,85 @@ IDs thuộc candidate snapshot, filters đúng và events commit thành công. H
 200 từ fake encoder/DB trong tests không là bằng chứng model/DB thật. Chỉ khóa
 cấu hình đo sau kiểm trên đúng PostgreSQL/private copy/cache của stack #205;
 adapter này không tự mở gate benchmark hoặc chạy quality/latency/E2E.
+
+## Dịch truy vấn tiếng Việt opt-in trên C5 — #240
+
+API `POST /api/v1/search/text` hỗ trợ nối adapter dịch Việt→Anh của #243 ở chế
+độ opt-in (`APP_C5_VI_QUERY_ENABLED`, mặc định `false`). Khi tắt, runtime không
+nạp translator và giữ nguyên baseline C5. Khi bật, threshold C4 vẫn phải tắt
+(`APP_TEXT_THRESHOLD_ENABLED=false`) và chỉ dùng cùng `APP_C5_SEARCH_ENABLED=true`.
+
+### Dependencies và cache translator đã pin
+
+Cài dependencies bổ sung vào `.venv` backend sau `backend/requirements.txt`:
+
+```powershell
+backend/.venv/Scripts/python.exe -m pip install -c backend/requirements.txt -r backend/requirements-vi.txt
+```
+
+Chuẩn bị cache offline đúng revision `Helsinki-NLP/opus-mt-vi-en@c8d2853e77f5fae31124d993e0b35176b1c8914e`
+(nếu máy chưa có cache):
+
+```powershell
+backend/.venv/Scripts/python.exe -B scripts/validate_issue240.py download --acknowledge-download
+```
+
+Vị trí cache Hugging Face mặc định (có thể trỏ trực tiếp bằng `APP_C5_VI_TRANSLATOR_PATH`
+hoặc cấu hình `HF_HOME` / `HF_HUB_CACHE`):
+
+`<HF_HUB_CACHE>/models--Helsinki-NLP--opus-mt-vi-en/snapshots/c8d2853e77f5fae31124d993e0b35176b1c8914e`
+
+Mặc định trên Windows khi không đặt `HF_HOME`:
+`%USERPROFILE%\.cache\huggingface\hub\models--Helsinki-NLP--opus-mt-vi-en\snapshots\c8d2853e77f5fae31124d993e0b35176b1c8914e`.
+
+### Biến môi trường bổ sung để bật dịch
+
+Thêm các biến sau vào phiên PowerShell C5 ở trên (giữ `HF_HUB_OFFLINE=1` và
+`TRANSFORMERS_OFFLINE=1`):
+
+```powershell
+$env:APP_C5_VI_QUERY_ENABLED = 'true'
+# Tùy chọn: không set hoặc comment dòng dưới để đọc cache Hugging Face mặc định (giá trị rỗng cũng được coi là None)
+# $env:APP_C5_VI_TRANSLATOR_PATH = 'C:\path\to\models--Helsinki-NLP--opus-mt-vi-en\snapshots\c8d2853e77f5fae31124d993e0b35176b1c8914e'
+$env:APP_C5_VI_QUERY_CACHE_SIZE = '128'
+$env:APP_C5_VI_QUERY_TIMEOUT_SECONDS = '10.0'
+```
+
+Startup nạp Marian một lần và chạy một lượt warmup cố định (`"ghế"`, không lưu
+vào cache LRU) để tránh cold-start cho câu tiếng Việt đầu tiên. Trong lúc phục
+vụ, bước dịch chạy dưới `RLock` + deadline riêng của `QueryProcessor` (không
+khóa chung CLIP/Qdrant nên không chặn `/search/image` hay truy vấn `en`).
+
+Rollback về baseline C5: đặt `APP_C5_VI_QUERY_ENABLED=false` và khởi động lại
+process; không cần migration hay rebuild index. Truy vấn `query_language="vi"`
+vượt 128 token trả `400 INVALID_REQUEST` để UI báo rút ngắn câu; lỗi thiếu
+cache/dependency/pin lúc startup hoặc lỗi/timeout dịch lúc chạy trả
+`503 SEARCH_UNAVAILABLE`, không fallback về baseline và không ghi `search_events`.
+
+### Mẫu request/response và `versions` dự kiến khi bật dịch
+
+Request `POST /api/v1/search/text`:
+
+```json
+{
+  "query": "ghế gỗ hiện đại",
+  "query_language": "vi",
+  "filters": {},
+  "page": 1,
+  "limit": 12
+}
+```
+
+- `response.query` và `search_events.query_text` giữ **query gốc** (`"ghế gỗ hiện đại"`).
+- `response.query_processing` và `search_events.retrieval_provenance.query_processing`
+  ghi `original_query`, `input_language` (`"vi"` / `"en"` / `"und"`),
+  `retrieval_query`, `retrieval_language`, `mode` (`"translated"` /
+  `"english_passthrough"` / `"unspecified_passthrough"` / `"disabled"`),
+  `processor_version`, `translator_model`, `translator_revision`,
+  `translator_preprocessing` và `cache_hit`.
+- `query_language: "en"` hoặc bỏ trống/`"und"` đi passthrough không gọi translator.
+- `versions` dự kiến với cấu hình mặc định (`cache_size=128`, `timeout=10.0`):
+  - `model_version`: `openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`
+  - `index_version`: `issue218-home-interior-1000-v1-clip-v1`
+  - `dataset_snapshot`: `home-interior-1000-v1-sha256:7aae62dd8ccc581c30eb0e33d5452977cfa0e7d35672e2c84371faf22bbd8d73`
+  - `config_version`: `clip-text-exact-all-filtered-v1-k200+issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89`

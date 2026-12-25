@@ -156,5 +156,6 @@ class RequestLoggedFastAPI(FastAPI):
         if origins:
             stack = CORSMiddleware(stack, allow_origins=origins,
                 allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-Admin-Key"],
-                expose_headers=[REQUEST_HEADER])
+                expose_headers=[REQUEST_HEADER, "Retry-After", "X-RateLimit-Limit",
+                                "X-RateLimit-Remaining", "X-RateLimit-Reset"])
         return RequestLoggingMiddleware(stack)

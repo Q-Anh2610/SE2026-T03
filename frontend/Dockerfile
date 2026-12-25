@@ -10,6 +10,8 @@ COPY tests ./tests
 COPY public ./public
 # Browser requests use the nginx origin; no environment files or secrets enter dist.
 ENV VITE_SEARCH_MODE=api VITE_API_BASE_URL=""
+# Set to true only when the API accepts query_language (CLIP profile, not mock/RRF).
+ARG VITE_QUERY_LANGUAGE=""
 RUN npm run build
 
 FROM nginx:1.28-alpine
