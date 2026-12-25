@@ -1,0 +1,207 @@
+# Policy OOD text C5 tiếng Việt — #244
+
+Trạng thái local, operator đã chạy fixture tests: **69 passed / 3,25 giây**. Chưa chạy model hoặc có PR. Packaged policy tiếp tục
+**tắt**, threshold/report validation đều null. [Kiểm kê đầu vào và giới hạn](../evaluation/issue244-ood-validation.md).
+Đây là phần embedding/retrieval của Chi; API/UI và test độc lập thuộc owner nhận bàn giao.
+
+## Phạm vi và identity
+
+Pipeline dùng đúng `VITextSearchService`/`QueryProcessor` #240 và CLIP C5 hiện có.
+Không thay encoder/index, lookup bản dịch từ câu Anh benchmark, sửa output dịch,
+encode asset hoặc dùng threshold C4 0,26. Universe là 1.000 asset; top200 là
+cửa sổ trả về, không phải candidate200. Chỉ áp policy cho input Việt được dịch
+sang Anh bằng processor đã pin, filters hiệu lực rỗng, mode CLIP text, window200.
+
+`app.search.vi_ood_policy.expected_identity()` khóa đầy đủ model/revision/512D/
+preprocessing/L2/Cosine, source/candidate hashes, index/manifest/collection/vector,
+config/window, translator/revision/preprocessing và processor hash. Processor
+hash của #240 còn khóa options, file hashes và dependencies translator.
+Manifest pin là `8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636c96e30120cd`;
+processor là `issue240-vi-query-v1-8b32593b9a0cd145984bae7c370b526f5298133273f849b93243b18099b88c89`.
+
+Policy version `issue244-vi-c5-ood-v1`, signal
+`vi-translated-c5-top1-full-precision-ge-v1`. Packaged JSON SHA-256:
+`63532b0fd77fd1fcc4d039769248e9f6de4a70defc7e5c08d9a2473ed04056f6`.
+Loader kiểm hash ngoài artifact, schema/identity và quan hệ status/threshold/report.
+Policy tùy chỉnh phải có expected SHA-256 tường minh từ cấu hình phía server.
+Không nhận threshold, identity, policy path/hash hoặc binding từ HTTP request.
+
+## Interface cho Quỳnh Anh
+
+```python
+from app.search.vi_ood import (
+    OODConfig, VIOODTextSearchService, processor_language, verify_c5_binding,
+)
+
+# vi_service là VITextSearchService #240 đã tạo từ C5 baseline của adapter.
+# Trong startup/shared lock, trước cosine retrieval đầu tiên, trên cold PRIVATE copy:
+binding = verify_c5_binding(vi_service, index_root)
+retrieval = VIOODTextSearchService(vi_service, binding=binding, config=OODConfig(enabled=False))
+
+# Trong cùng shared text/image adapter lock, trước mapping DB/phân trang:
+result = retrieval.search_text(
+    request.query, request.filters,
+    query_language=processor_language(request.query_language), candidate_limit=200,
+)
+raw_candidates = result.raw.candidates   # luôn giữ để kiểm metadata/provenance
+query_provenance = result.raw.query      # original/input và retrieval riêng
+candidates = result.candidates          # chia trang sau decision
+decision = result.decision
+```
+
+Binding đọc native manifest/inputs và audit **client đang dùng**, kiểm cold
+fingerprint với manifest. Nó không mở Qdrant reference, nạp model hoặc tạo
+collection. Caller phải cấp client private, giữ nguyên lifecycle/lock và không
+ghi vào index; runtime sản phẩm đã có guard private-copy tại #205. Binding phải
+tạo trước query đầu, không audit cold fingerprint trên RAM đã cosine-normalize.
+Không gọi lại binder cho từng request. Nó gắn vào đúng service/store/client/
+encoder instances; mỗi quyết định đối chiếu lại cấu hình và provenance/versions.
+
+Mapping ngôn ngữ: API `vi`→processor `vi`, `en`→`en`, `und`→`None`.
+API giữ nguyên `request.query_language=und` khi serialize/event; `None` chỉ là
+biểu diễn nội bộ #240. Không đổi input `vi` thành `en` vì retrieval đã dịch.
+Không tự đoán ngôn ngữ hoặc coi mọi layer dùng cùng enum.
+
+`OODDecision` là interface **nội bộ retrieval**, không phải HTTP DTO mới đã
+được nhóm duyệt. **Không đưa decision này vào `ThresholdDecision` C4 hiện có**:
+validator đó khóa `en`, policy và threshold C4. Quỳnh Anh review/chốt DTO/event/
+flag riêng để serialize provenance; Duy dùng contract API sau khi chốt.
+Guard C5 cấm `APP_TEXT_THRESHOLD_ENABLED=true` vẫn giữ nguyên. Không bỏ guard
+hoặc bật env cũ để kích hoạt #244.
+
+## Quyết định và rollback
+
+| State | Hành vi |
+|---|---|
+| `accepted` | Top1 full precision >= threshold; giữ toàn bộ ranking, kể cả hit thấp hơn ngưỡng. |
+| `rejected_by_threshold` | Top1 < threshold; candidates rỗng cho toàn query trước mọi phân trang; raw vẫn giữ. |
+| `empty_before_threshold` | Retrieval hợp lệ rỗng; không có top1, không gọi là OOD rejection. |
+| `not_applied` | Giữ nguyên candidates/versions/ranking và trả reason rõ. |
+
+Reasons không áp dụng theo thứ tự: `disabled`, `mode_outside_scope`,
+`language_not_declared`, `language_outside_scope`, `processing_outside_scope`,
+`filters_outside_scope`, `candidate_window_outside_scope`, `identity_unverified`,
+`identity_outside_scope`, `policy_not_validated`. Các trường active policy/signal/
+hash/threshold/top1 của `not_applied` đều null. Filters null được loại trước xét
+scope. Image/RRF/mock ngoài scope. Wrapper chỉ cung cấp phương thức CLIP text.
+
+Dependency/translation/index/hash/input lỗi giữ lỗi, không tạo decision thành
+công hay fallback baseline/mock. API vẫn cần kiểm metadata của raw candidates
+trước trả thành công và giữ các quy tắc event/rollback hiện có của owner.
+Các trang sau không lấy top1 của riêng trang để quyết định lại.
+
+Rollback: `OODConfig(enabled=False)` giữ pipeline dịch #240 và ranking của nó.
+Tắt dịch #240 là cấu hình khác; khi đó query Việt ngoài processing scope OOD.
+`enabled=True` với packaged policy hiện tại vẫn `policy_not_validated` nếu đủ
+eligibility, không có threshold ngầm. Khi validation đủ bằng chứng mới tạo
+artifact candidate riêng; không tự bật default hoặc stack dùng chung.
+
+## Inputs và protocol trước model run
+
+Seed `data/benchmark/issue244/seed-validation.jsonl` giữ sáu query Việt #240 và
+toàn bộ positive đã có trên 1.000 asset, không cần xin gán lại. Nguồn receipt/
+CSV hashes nằm trong mỗi row và [inventory](../evidence/issue244-input-inventory.json).
+Không dùng các score/ranking #240 để chọn threshold.
+
+`data/benchmark/issue244/review-draft.jsonl` có **34 đề xuất chưa review**:
+10 ID,16 OOD,4 snapshot_missing,4 ambiguous. Đây là câu Việt do AI soạn theo
+ý định C4; `label=null`, không được collector nhận. ID chỉ đề xuất positives C4
+còn thuộc C5; không tự khẳng định nhãn mới. Snapshot_missing phải kiểm lại trên
+C5 vì asset thiếu ở 200 có thể đã có ở 1.000. Không bắt nhóm gán lại mọi cặp cũ.
+
+Khuê/Huyền review ý định Việt, nhãn miền và nhóm gần trùng; giữ variant/bản dịch
+cùng ý định trong một group/split và loại ý định test K3 đã công bố. Nếu cần sửa
+draft để tránh near-duplicate test hoặc đổi label, hoàn tất trước khi khóa;
+không chạy thử model để chọn nhãn. Chi không chạy test độc lập của Khuê.
+
+Gói final gồm 40 dòng `queries.jsonl`: sáu seed nguyên vẹn +34 dòng đã review.
+Các trường mỗi dòng mới, tất cả bắt buộc:
+
+```json
+{
+  "query_id":"issue244-new-id-01-vi", "query_group_id":"new-intent-01",
+  "query":"câu Việt đã review", "language":"vi", "split":"validation",
+  "label":"id", "relevant_asset_ids":["ID-THẬT-TRONG-C5"],
+  "qrels_scope":"known_positives", "review_status":"reviewed",
+  "reviewed_by":"người review thật", "evidence":"link hoặc artifact bằng chứng",
+  "rationale":"căn cứ nhãn miền và positive; không dựa trên score"
+}
+```
+
+Ví dụ này chỉ mô tả schema, không phải nhãn có thể chạy. ID phải có positive
+thật; `qrels_scope` là `known_positives` hoặc `complete_candidate1000` theo bằng
+chứng thực tế. Ba nhãn còn lại dùng IDs `[]`, scope `not_applicable`. Input lỗi,
+query mơ hồ và snapshot_missing không tự biến thành OOD.
+
+`receipt.json` schema `issue244-label-receipt-v1`: `snapshot=home-interior-1000-v1`,
+`candidate_ids_sha256=8a2adfb095723b02809d22d76b2cc0731f9235e9de476890952738780215ea64`,
+hash nguyên byte `queries_sha256`, danh sách `query_group_ids` sorted,
+`reviewed_by`, `review_reference` thực tế, và bốn xác nhận:
+`validation_only=true`, `near_duplicate_groups_reviewed=true`,
+`published_test_intents_excluded=true`, `domain_labels_from_scores=false`.
+Receipt là provenance review, không phải bằng chứng tự động rằng nhãn đúng.
+
+[Protocol v1](../configs/issue244-ood-validation-v1.json) hiện blocked, inputs/hash
+chưa khóa. Sau nhận gói, đặt ở `data/processed/issue244/inputs-01/` (ignored).
+Runner có action `lock` kiểm hash/seed/nhãn/IDs/counts/groups và tạo protocol mới
+bằng exclusive write; không ghi đè template/lịch sử. `run` từ chối draft.
+
+Tiêu chí cố định: grid [-1,1] bước0,01; policy FR ID=0/16, FA OOD<=10% trên16,
+coverage eligibility và score đều100%, không lỗi, ID macro known-positive
+Recall@10/binary nDCG@10 không giảm sau rejection. Chọn FA thấp nhất rồi ngưỡng
+thấp nhất trong số đạt. Snapshot_missing/ambiguous báo riêng, không vào mẫu số
+OOD. Empty trước threshold ghi riêng, không tính thành policy FR; thiếu signal
+thì giữ tắt. Giới hạn mẫu nhỏ phải đi cùng report; chưa là test độc lập.
+
+## Lệnh và ngân sách
+
+Từ repo root trong Git Bash, operator chạy từng lệnh; agent không chạy pytest/model.
+
+```bash
+backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini backend/tests/unit/test_vi_ood.py backend/tests/unit/test_issue244_validation.py -q
+```
+
+Preflight draft chỉ báo blocked và không nạp model:
+
+```bash
+backend/.venv/Scripts/python.exe -B scripts/validate_issue244.py preflight
+```
+
+Khi đã có **hai file final** ở đúng thư mục, mới dùng:
+
+```bash
+backend/.venv/Scripts/python.exe -B scripts/validate_issue244.py lock --queries data/processed/issue244/inputs-01/queries.jsonl --receipt data/processed/issue244/inputs-01/receipt.json --output data/processed/issue244/inputs-01/protocol.locked.json
+```
+
+Lệnh model cụ thể chỉ chốt sau khi lock in hash và preflight READY trên protocol
+đó; không chạy placeholder/hash draft. CLI `run` yêu cầu `--protocol`,
+`--protocol-sha`, output mới và `--acknowledge-model-run`. `--source-sha` chỉ dùng
+khi operator cung cấp SHA commit đúng source; chưa commit thì lưu hashes file,
+không gán SHA nền thành SHA đo.
+
+Một model worker CPU2/interop2/seed0; một lượt tối đa40 calls,40 CLIP query
+encodes,40 generations, không probe/lượt cache/baseline Anh bổ sung, retry0,
+download0/asset encode0/rebuild0. Gate RAM trống2 GiB trước worker, disk1 GiB,
+wall600s, peak RSS3 GiB. Claim theo protocol hash ngăn chạy lại cùng lock; lỗi
+hạ tầng giữ evidence và dừng, không tự cấp lượt mới. Không chạy benchmark để
+kiểm docs hoặc sửa số đo lịch sử #240.
+
+Supervisor #244 dùng Win32 API khai báo đầy đủ kiểu, kiểm worker PID và đối
+chiếu peak tự báo với peak quan sát. Chưa chạy thật nên chưa xác nhận enforcement.
+Nếu không đối chiếu được, giữ tắt/không phát hành candidate hợp lệ; không dùng
+số4 MiB cũ làm bằng chứng. Lượt lỗi và partial report giữ nguyên, không retry query.
+
+Worker đọc/audit cold private copy trước retrieval, gọi cùng product pipeline,
+lưu từng full ranking/translation/versions/decision/timer, chạy grid offline
+trên đúng rankings đó. Supervisor kiểm reference/source không đổi rồi mới
+ghi final report và candidate policy/hash nếu đủ bằng chứng. Private RAM có thể
+đổi fingerprint do local cosine normalization; không yêu cầu bitwise RAM bất biến.
+
+## Bàn giao theo owner
+
+- Chi: module/tests/protocol/input audit và validation lựa chọn; kết quả pytest/model bổ sung từ output operator.
+- Khuê/Huyền: review34 draft và bàn giao nhãn/receipt phù hợp; Khuê giữ test độc lập riêng.
+- Quỳnh Anh: review interface, DTO/event/flag/lifecycle integration; giữ C4 guard và lỗi/metadata/event semantics.
+- Duy: hiển thị theo DTO API đã chốt, giữ query/ngôn ngữ gốc, không tự suy OOD từ rỗng/score.
+
+Không tự nhận HTTP/UI/CI/approval/merge hoặc test độc lập đã hoàn tất.

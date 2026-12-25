@@ -137,3 +137,18 @@ docs/configs/issue240-validation-v2.json text eol=lf
 docs/evidence/issue240-validation-v2.json text eol=lf
 docs/evaluation/issue240-vi-query-validation.md text eol=lf
 docs/adr/0002-vi-query-translation.md text eol=lf
+
+# #244: pin new policy/protocol/seed and executable source bytes across checkouts.
+backend/app/search/vi_ood.py text eol=lf
+backend/app/search/vi_ood_policy.json text eol=lf
+backend/app/search/vi_ood_policy.py text eol=lf
+backend/tests/unit/test_issue244_validation.py text eol=lf
+backend/tests/unit/test_vi_ood.py text eol=lf
+data/benchmark/issue244/review-draft.jsonl text eol=lf
+data/benchmark/issue244/seed-validation.jsonl text eol=lf
+docs/configs/issue244-ood-validation-v1.json text eol=lf
+docs/evaluation/issue244-ood-validation.md text eol=lf
+docs/evidence/issue244-input-inventory.json text eol=lf
+docs/guides/issue244-vi-ood-policy.md text eol=lf
+scripts/issue244_inputs.py text eol=lf
+scripts/validate_issue244.py text eol=lf
