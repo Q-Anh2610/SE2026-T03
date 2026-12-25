@@ -1,13 +1,13 @@
 """Bootstrap #65: manifest + encoder pin revision + service #60, không build index."""
 
-import logging
+from contextlib import contextmanager
 import json
-
-from app.search.retrieval_timing import timed_adapter_lock
+import logging
 from threading import RLock
 
 from app.core.config import Settings
-from app.services.text_search import SearchUnavailable
+from app.search.retrieval_timing import retrieval_phase
+from app.services.text_search import SearchAdapterClosed, SearchLockTimeout, SearchUnavailable
 
 logger = logging.getLogger(__name__)
 
@@ -15,11 +15,25 @@ logger = logging.getLogger(__name__)
 class LockedSearchAdapter:
     """Serialize CPU/local-Qdrant và đóng client một lần khi shutdown."""
 
-    def __init__(self, service, client):
+    def __init__(self, service, client, *, lock_timeout_seconds: float | None = None):
         self.service = service
         self.client = client
         self.lock = RLock()
         self.closed = False
+        self.lock_timeout_seconds = lock_timeout_seconds
+
+    @contextmanager
+    def acquire_lock(self):
+        with retrieval_phase("adapter_lock_wait"):
+            if self.lock_timeout_seconds is None:
+                self.lock.acquire()
+            elif not self.lock.acquire(timeout=self.lock_timeout_seconds):
+                raise SearchLockTimeout("lock_timeout")
+        try:
+            with retrieval_phase("adapter_locked"):
+                yield
+        finally:
+            self.lock.release()
 
     def close(self):
         with self.lock:
@@ -32,9 +46,9 @@ class CLIPTextSearchAdapter(LockedSearchAdapter):
     def search_text(self, query, filters, *, candidate_limit=200):
         from app.search.text_search import SearchUnavailableError
 
-        with timed_adapter_lock(self.lock):
+        with self.acquire_lock():
             if self.closed:
-                raise SearchUnavailable("closed")
+                raise SearchAdapterClosed("closed")
             try:
                 return self.service.search_text(query, filters, candidate_limit=candidate_limit)
             except SearchUnavailableError:
@@ -62,7 +76,7 @@ def open_client(settings: Settings):
         raise ValueError("Qdrant URL must be an HTTP(S) origin without credentials.")
     if url.path not in {"", "/"} or url.query or url.fragment:
         raise ValueError("Qdrant URL must be an origin.")
-    return QdrantClient(url=settings.text_qdrant_url, timeout=5,
+    return QdrantClient(url=settings.text_qdrant_url, timeout=settings.qdrant_http_timeout_seconds,
         api_key=settings.text_qdrant_api_key.get_secret_value() if settings.text_qdrant_api_key else None)
 
 
@@ -107,7 +121,10 @@ def build_text_search_service(settings: Settings):
         # Finish that work before lifespan exposes the service to HTTP requests.
         # This only encodes a fixed input; it writes no search event or index.
         encoder.encode_text("warmup")
-        return CLIPTextSearchAdapter(TextSearchService(encoder, store), client)
+        return CLIPTextSearchAdapter(
+            TextSearchService(encoder, store), client,
+            lock_timeout_seconds=settings.search_lock_timeout_seconds,
+        )
     except Exception as exc:
         if client is not None:
             client.close()

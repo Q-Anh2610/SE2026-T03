@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.api.examples import ASSET_EXAMPLE, PAGINATION_EXAMPLE, response_example
 from app.core.errors import api_error
+from app.core.rate_limit import RATE_LIMIT_ERROR_CODE, RATE_LIMIT_ERROR_MESSAGE, enforce_text_rate_limit
 from app.core.request_logging import log_request_error
 from app.core.search_timing import search_phase
 from app.core.search_diagnostics import record_search_failure
@@ -18,7 +19,7 @@ from app.schemas.api import ErrorResponse
 from app.schemas.text_search import LiveTextSearchRequest, LiveTextSearchResponse, TEXT_CANDIDATE_LIMIT, TextSearchCandidates
 from app.schemas.clip_threshold import CLIPTextSearchRequest, CLIPTextSearchResponse, VerifiedCLIPCandidates
 from app.services.clip_threshold import decide_threshold
-from app.services.text_search import SearchUnavailable, execute_text_search, unavailable
+from app.services.text_search import SearchInputError, SearchUnavailable, execute_text_search, unavailable
 from app.services.search_explanation import clip_explanation
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,7 @@ ERRORS = {
     status: {"model": ErrorResponse, **response_example({"error": {"code": code, "message": message, "details": []}})}
     for status, code, message in [
         (400, "INVALID_REQUEST", "Yêu cầu không hợp lệ."),
+        (429, RATE_LIMIT_ERROR_CODE, RATE_LIMIT_ERROR_MESSAGE),
         (500, "INTERNAL_ERROR", "Lỗi máy chủ. Vui lòng thử lại sau."),
         (503, "SEARCH_UNAVAILABLE", "Dịch vụ tìm kiếm chưa sẵn sàng. Vui lòng thử lại sau."),
     ]
@@ -93,6 +95,8 @@ def retrieve_candidates(request: Request, value: Annotated[CLIPTextSearchRequest
         ):
             raise RuntimeError("missing_vi_query_provenance")
         return verified
+    except SearchInputError as exc:
+        raise api_error(400, exc.code, exc.message) from None
     except SearchUnavailable as exc:
         record_search_failure(exc)
         raise unavailable() from None
@@ -108,6 +112,7 @@ def text_session(request: Request, candidates: Annotated[TextSearchCandidates, D
 
 
 @router.post("/search/text", response_model=CLIPTextSearchResponse, tags=["search"],
+             dependencies=[Depends(enforce_text_rate_limit)],
              summary="Tìm kiếm văn bản qua search service",
              description="CLIP text-to-preview; cosine không phải phần trăm chính xác. Threshold C4 mặc định tắt. Chỉ xét top1 full precision trước phân trang khi query_language=en, filters rỗng và identity C4 khớp. Trên C5, dịch truy vấn Việt→Anh (#240) là opt-in; khi bật chỉ dịch query_language=vi, giữ query gốc, ghi query_processing và cập nhật config_version. Response luôn có threshold_decision và query_processing; lỗi dependency/dịch giữ 503, không fallback.",
              responses={200: response_example(CLIP_EXAMPLE)})

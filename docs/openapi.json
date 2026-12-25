@@ -1008,6 +1008,23 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Quá nhiều yêu cầu tìm kiếm. Vui lòng thử lại sau.",
+                    "details": []
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1141,6 +1158,23 @@
                   "error": {
                     "code": "INTERNAL_ERROR",
                     "message": "Lỗi máy chủ. Vui lòng thử lại sau.",
+                    "details": []
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Quá nhiều yêu cầu tìm kiếm. Vui lòng thử lại sau.",
                     "details": []
                   }
                 }

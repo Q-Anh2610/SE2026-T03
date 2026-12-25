@@ -92,7 +92,7 @@ def test_live_openapi_image_contract():
     schema = app.openapi()
     route = schema["paths"]["/api/v1/search/image"]["post"]
     assert "multipart/form-data" in route["requestBody"]["content"]
-    assert set(route["responses"]) == {"200", "400", "500", "503"}
+    assert set(route["responses"]) == {"200", "400", "429", "500", "503"}
     LiveImageSearchResponse.model_validate(route["responses"]["200"]["content"]["application/json"]["example"])
     exported = Path(__file__).resolve().parents[3] / "docs/openapi-image-search.json"
     assert json.loads(exported.read_text(encoding="utf-8")) == schema

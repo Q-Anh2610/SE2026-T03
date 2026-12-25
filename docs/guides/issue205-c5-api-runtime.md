@@ -172,16 +172,22 @@ Thêm các biến sau vào phiên PowerShell C5 ở trên (giữ `HF_HUB_OFFLINE
 
 ```powershell
 $env:APP_C5_VI_QUERY_ENABLED = 'true'
-# Tùy chọn: trỏ rõ thư mục snapshot đã pin nếu không dùng HF cache mặc định
+# Tùy chọn: không set hoặc comment dòng dưới để đọc cache Hugging Face mặc định (giá trị rỗng cũng được coi là None)
 # $env:APP_C5_VI_TRANSLATOR_PATH = 'C:\path\to\models--Helsinki-NLP--opus-mt-vi-en\snapshots\c8d2853e77f5fae31124d993e0b35176b1c8914e'
 $env:APP_C5_VI_QUERY_CACHE_SIZE = '128'
 $env:APP_C5_VI_QUERY_TIMEOUT_SECONDS = '10.0'
 ```
 
+Startup nạp Marian một lần và chạy một lượt warmup cố định (`"ghế"`, không lưu
+vào cache LRU) để tránh cold-start cho câu tiếng Việt đầu tiên. Trong lúc phục
+vụ, bước dịch chạy dưới `RLock` + deadline riêng của `QueryProcessor` (không
+khóa chung CLIP/Qdrant nên không chặn `/search/image` hay truy vấn `en`).
+
 Rollback về baseline C5: đặt `APP_C5_VI_QUERY_ENABLED=false` và khởi động lại
-process; không cần migration hay rebuild index. Lỗi thiếu cache/dependency/pin
-lúc startup hoặc lỗi/timeout dịch lúc chạy trả `503 SEARCH_UNAVAILABLE`, không
-fallback về baseline và không ghi `search_events`.
+process; không cần migration hay rebuild index. Truy vấn `query_language="vi"`
+vượt 128 token trả `400 INVALID_REQUEST` để UI báo rút ngắn câu; lỗi thiếu
+cache/dependency/pin lúc startup hoặc lỗi/timeout dịch lúc chạy trả
+`503 SEARCH_UNAVAILABLE`, không fallback về baseline và không ghi `search_events`.
 
 ### Mẫu request/response và `versions` dự kiến khi bật dịch
 

@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -61,6 +61,20 @@ class Settings(BaseSettings):
     cors_origins: list[str] = Field(default_factory=lambda: [
         "http://localhost:5173", "http://127.0.0.1:5173",
     ])
+    rate_limit_enabled: bool = True
+    rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
+    rate_limit_text_requests: int = Field(default=60, ge=1, le=10000)
+    rate_limit_image_requests: int = Field(default=20, ge=1, le=10000)
+    rate_limit_trust_proxy_headers: bool = False
+    qdrant_http_timeout_seconds: float = Field(default=10.0, ge=1.0, le=60.0)
+    search_lock_timeout_seconds: float | None = Field(default=None, gt=0.0, le=300.0)
+
+    @field_validator("c5_vi_translator_path", mode="before")
+    @classmethod
+    def empty_translator_path_is_none(cls, value):
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @model_validator(mode="after")
     def c5_runtime_is_explicit(self):

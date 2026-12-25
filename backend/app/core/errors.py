@@ -9,8 +9,8 @@ from app.schemas.api import ErrorResponse
 from app.core.request_logging import mark_request_error
 
 
-def api_error(status: int, code: str, message: str) -> HTTPException:
-    return HTTPException(status_code=status, detail={"code": code, "message": message})
+def api_error(status: int, code: str, message: str, *, headers: dict[str, str] | None = None) -> HTTPException:
+    return HTTPException(status_code=status, detail={"code": code, "message": message}, headers=headers)
 
 
 def install_error_handlers(application: FastAPI) -> None:
@@ -43,6 +43,7 @@ def install_error_handlers(application: FastAPI) -> None:
         body = ErrorResponse(error=detail)
         code = body.error.code
         stage = ("validation" if exc.status_code == 400 else
+                 "rate_limit" if code == "RATE_LIMITED" else
                  "authorization" if code in {"ADMIN_ACCESS_DENIED", "ADMIN_API_UNAVAILABLE"} else
                  "retrieval" if code == "SEARCH_UNAVAILABLE" else "http")
         mark_request_error(code, stage, overwrite=False)
