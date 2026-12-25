@@ -7,6 +7,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import api_error
+from app.core.request_logging import mark_request_error
+from app.core.search_diagnostics import record_search_failure
 from app.core.search_timing import search_phase
 from app.models import Asset
 from app.schemas.api import Pagination
@@ -22,6 +24,18 @@ from app.services.search_explanation import clip_explanation
 
 class SearchUnavailable(RuntimeError):
     """Adapter #60 raise khi dependency/index thiếu hoặc không tương thích."""
+
+
+class SearchAdapterClosed(SearchUnavailable):
+    """Adapter đã đóng trong quá trình shutdown."""
+
+
+class SearchLockTimeout(SearchUnavailable):
+    """Chờ shared lock vượt ngưỡng APP_SEARCH_LOCK_TIMEOUT_SECONDS."""
+
+
+class SearchMetadataDrift(SearchUnavailable):
+    """Ứng viên Qdrant lệch metadata/filters PostgreSQL."""
 
 
 class TextSearchService(Protocol):
@@ -68,6 +82,8 @@ def execute_search(
             asset.asset_id: asset for asset in session.scalars(select(Asset).where(Asset.asset_id.in_(ids)))
         }
         if len(assets) != len(ids) or any(not matches_database_filters(asset, request.filters) for asset in assets.values()):
+            mark_request_error("SEARCH_UNAVAILABLE", "metadata")
+            record_search_failure(SearchMetadataDrift("metadata_drift"), phase="metadata")
             raise unavailable()
 
     visible_hits = [] if threshold_decision is not None and threshold_decision.state == 'rejected_by_threshold' else candidates.hits

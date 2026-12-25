@@ -5,10 +5,9 @@ import logging
 from app.search import snapshot_index as index
 from app.search.image_search import ImageSearchService
 from app.search.qdrant_store import QdrantStore
-from app.search.retrieval_timing import timed_adapter_lock
 from app.search.text_search import TextSearchService
 from app.search.vector_search import SearchUnavailableError
-from app.services.text_search import SearchUnavailable
+from app.services.text_search import SearchAdapterClosed, SearchUnavailable
 from app.services.text_search_runtime import CLIPTextSearchAdapter, load_encoder
 
 
@@ -19,14 +18,14 @@ C5_CLIP_MANIFEST_SHA256 = "8f14d72383ca0d390664be93d5d2ef19c31cb74749ec9b6b63636
 class C5SearchAdapter(CLIPTextSearchAdapter):
     """Existing retrieval implementations share the same lock and client closure."""
 
-    def __init__(self, encoder, store, client):
-        super().__init__(TextSearchService(encoder, store), client)
+    def __init__(self, encoder, store, client, *, lock_timeout_seconds: float | None = None):
+        super().__init__(TextSearchService(encoder, store), client, lock_timeout_seconds=lock_timeout_seconds)
         self.image_service = ImageSearchService(encoder, store)
 
     def search_image(self, image_bytes, filters, *, candidate_limit=200):
-        with timed_adapter_lock(self.lock):
+        with self.acquire_lock():
             if self.closed:
-                raise SearchUnavailable("closed")
+                raise SearchAdapterClosed("closed")
             try:
                 return self.image_service.search_image(image_bytes, filters, candidate_limit=candidate_limit)
             except SearchUnavailableError:
@@ -83,7 +82,9 @@ def build_c5_search_service(settings):
             encoder.encode_images([image], batch_size=1)
         store = QdrantStore(client, collection_name=manifest["collection"],
                             config=index.index_config(prepared, "clip"))
-        return C5SearchAdapter(encoder, store, client)
+        return C5SearchAdapter(
+            encoder, store, client, lock_timeout_seconds=settings.search_lock_timeout_seconds,
+        )
     except Exception as exc:
         if client is not None:
             try:
