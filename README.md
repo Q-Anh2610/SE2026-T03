@@ -102,6 +102,24 @@ Cổng của giao diện, API, PostgreSQL và Qdrant đặt trong `.env` (`FRONT
 > Xem [hướng dẫn dựng từ máy sạch](docs/guides/docker-clean-setup-w7.md) và
 > [demo offline trên laptop](docs/guides/offline-demo-v1.md).
 
+### Demo thật snapshot 1.000 asset (#251)
+
+Trên Windows, sau khi có Python 3.13/dependencies, Node >= 22.12,
+frontend/node_modules, Chrome, Docker Desktop Linux/Compose,
+image postgres:17 và artifacts/model cache đúng pins:
+
+~~~powershell
+& .\backend\.venv\Scripts\python.exe scripts/setup_real_demo.py --config '<config-local.json>'
+~~~
+
+Tạo config theo [guide demo thật](docs/guides/real-demo-setup-251.md).
+Lệnh dùng PostgreSQL/index copy riêng, API/UI thật và smoke desktop/mobile.
+Giữ terminal mở; Ctrl+C dừng services và giữ volume.
+Đường chạy tùy chọn này giữ cấu hình dev/test hiện có.
+
+[Contract](docs/contracts/real-demo-setup-251.md) ·
+[Báo cáo local](docs/reports/issue251/real-demo-setup.md).
+
 ### Chạy để phát triển
 
 Backend cần Python 3.13, frontend cần Node ≥ 22.12.
