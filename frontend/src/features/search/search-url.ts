@@ -1,5 +1,5 @@
 import type { FilterFormValues } from './contract'
-import type { AssetFilters } from './types'
+import type { AssetFilters, QueryLanguage } from './types'
 
 type SearchUrlMode = 'search' | 'browse' | null
 export type SearchUrlHistory = 'push' | 'replace'
@@ -7,6 +7,7 @@ export type SearchUrlHistory = 'push' | 'replace'
 interface SearchUrlState {
   mode: SearchUrlMode
   query: string
+  queryLanguage?: QueryLanguage
   limit: number
   page: number
   facet: string
@@ -21,6 +22,15 @@ const FILTER_QUERY_PARAMS = [
   ['face_count_min', 'filter_face_count_min'],
   ['face_count_max', 'filter_face_count_max'],
 ] as const
+
+/** API mock và RRF từ chối field lạ, nên chỉ bật cờ này khi API nhận `query_language`. */
+export function isQueryLanguageEnabled() {
+  return import.meta.env.VITE_QUERY_LANGUAGE === 'true'
+}
+
+export function parseQueryLanguage(value: string | null): QueryLanguage | undefined {
+  return isQueryLanguageEnabled() && (value === 'vi' || value === 'en') ? value : undefined
+}
 
 function positiveIntegerParam(value: string | null, fallback: number) {
   const parsed = value === null ? Number.NaN : Number(value)
@@ -46,6 +56,7 @@ export function readSearchUrlState(): SearchUrlState {
   return {
     mode,
     query: mode === 'browse' ? '' : rawQuery,
+    queryLanguage: parseQueryLanguage(params.get('lang')),
     limit: [2, 6, 12, 24].includes(limit) ? limit : 12,
     page: positiveIntegerParam(params.get('page'), 1),
     facet: params.get('facet') ?? '',
@@ -58,6 +69,7 @@ export function readSearchUrlState(): SearchUrlState {
 export function updateSearchLocation(input: {
   mode: SearchUrlMode
   query?: string
+  query_language?: QueryLanguage
   filters: AssetFilters
   limit: number
   page: number
@@ -67,12 +79,13 @@ export function updateSearchLocation(input: {
 }) {
   const url = new URL(window.location.href)
   const params = url.searchParams
-  for (const key of ['q', 'mode', 'limit', 'page', 'facet', 'filters_open', ...FILTER_QUERY_PARAMS.map(([, param]) => param)]) {
+  for (const key of ['q', 'lang', 'mode', 'limit', 'page', 'facet', 'filters_open', ...FILTER_QUERY_PARAMS.map(([, param]) => param)]) {
     params.delete(key)
   }
 
   if (input.mode) params.set('mode', input.mode)
   if (input.mode === 'search' && input.query) params.set('q', input.query)
+  if (input.mode === 'search' && input.query_language) params.set('lang', input.query_language)
   if (input.limit !== 12) params.set('limit', String(input.limit))
   if (input.page > 1) params.set('page', String(input.page))
   if (input.facet) params.set('facet', input.facet)

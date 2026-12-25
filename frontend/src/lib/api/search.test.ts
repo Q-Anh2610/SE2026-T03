@@ -37,6 +37,12 @@ describe('HTTP search client', () => {
     expect(fetchMock).toHaveBeenCalledOnce()
   })
 
+  it('suggests shortening a rejected Vietnamese description without exposing server text', async () => {
+    fetchMock.mockResolvedValue(new Response('private server detail', { status: 400 }))
+    await expect(createHttpSearchClient().search({ ...makeRequest(), query_language: 'vi' }, new AbortController().signal))
+      .rejects.toThrow('hãy rút ngắn câu')
+  })
+
   it('maps network failures and retains the original cause without exposing its message', async () => {
     const failure = new TypeError('private connection detail')
     fetchMock.mockRejectedValue(failure)
