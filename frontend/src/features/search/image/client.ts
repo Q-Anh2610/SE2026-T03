@@ -1,6 +1,6 @@
 import { parseResponse, validateListQuery } from '../contract'
 import type { AssetFilters, SearchResponse } from '../types'
-import { apiUrl, REQUEST_TIMEOUT_MS } from '../../../lib/api/http'
+import { apiUrl, rateLimitMessage, REQUEST_TIMEOUT_MS } from '../../../lib/api/http'
 
 export async function validateImage(file: File): Promise<void> {
   if (!file.size || file.size > 5 * 1024 * 1024) throw new Error('Ảnh phải có dung lượng từ 1 byte đến 5 MiB.')
@@ -40,6 +40,7 @@ export async function searchImage(file: File, page: number, signal: AbortSignal,
     if (signal.aborted) throw error
     throw new Error('Không kết nối được dịch vụ tìm ảnh. Hãy thử lại.')
   }
+  if (response.status === 429) throw new Error(rateLimitMessage(response))
   if (!response.ok) {
     if (response.status !== 400) throw new Error('Dịch vụ tìm ảnh chưa sẵn sàng. Hãy thử lại sau.')
     const messages: Record<string, string> = {

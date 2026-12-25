@@ -25,6 +25,11 @@ it.each([400, 503, 500])('rejects HTTP %s without mock fallback', async (status)
   await expect(searchImage(file, 1, new AbortController().signal)).rejects.toThrow(status === 400 ? 'không hợp lệ' : 'chưa sẵn sàng')
   expect(fetchMock).toHaveBeenCalledOnce()
 })
+it('explains HTTP 429 with the wait time', async () => {
+  fetchMock.mockResolvedValue(new Response('private', { status: 429, headers: { 'Retry-After': '12' } }))
+  await expect(searchImage(file, 1, new AbortController().signal)).rejects.toThrow('quá nhanh. Hãy thử lại sau 12 giây.')
+  expect(fetchMock).toHaveBeenCalledOnce()
+})
 it.each([
   ['INVALID_REQUEST', 'phân trang không hợp lệ'],
   ['INVALID_FILTERS', 'Bộ lọc không hợp lệ'],

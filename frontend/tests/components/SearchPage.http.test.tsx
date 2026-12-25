@@ -193,6 +193,17 @@ describe('text search UI through HTTP clients (simulated transport, no retrieval
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('shows the rate-limit wait time and lets the user retry', async () => {
+    fetchMock.mockResolvedValueOnce(new Response('private server detail', { status: 429, headers: { 'Retry-After': '37' } }))
+      .mockResolvedValueOnce(json(makeResponse('ghế')))
+    render(<SearchPage />)
+    submit('ghế')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Hãy thử lại sau 37 giây.')
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Thử lại' }))
+    await screen.findByRole('list', { name: 'Kết quả asset' })
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('keeps API errors visible and retries the submitted query, then renders empty results', async () => {
     const empty = makeResponse('ghế')
     empty.results = []

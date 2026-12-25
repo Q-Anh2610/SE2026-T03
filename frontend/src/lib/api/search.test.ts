@@ -37,6 +37,20 @@ describe('HTTP search client', () => {
     expect(fetchMock).toHaveBeenCalledOnce()
   })
 
+  it.each([
+    ['37', 'Hãy thử lại sau 37 giây.'],
+    [null, 'Hãy thử lại sau ít phút.'],
+    ['0', 'Hãy thử lại sau ít phút.'],
+    ['Fri, 25 Dec 2026 14:00:00 GMT', 'Hãy thử lại sau ít phút.'],
+  ])('explains HTTP 429 with Retry-After %s', async (retryAfter, expected) => {
+    fetchMock.mockResolvedValue(new Response('private server detail', {
+      status: 429, headers: retryAfter === null ? {} : { 'Retry-After': retryAfter },
+    }))
+    await expect(createHttpSearchClient().search(makeRequest(), new AbortController().signal))
+      .rejects.toThrow(`Bạn đang tìm kiếm quá nhanh. ${expected}`)
+    expect(fetchMock).toHaveBeenCalledOnce()
+  })
+
   it('maps network failures and retains the original cause without exposing its message', async () => {
     const failure = new TypeError('private connection detail')
     fetchMock.mockRejectedValue(failure)
