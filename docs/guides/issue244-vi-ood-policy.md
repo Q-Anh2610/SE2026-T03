@@ -1,5 +1,29 @@
 # Policy OOD text C5 tiếng Việt — #244
 
+## Protocol v2 trước model run — bộ nhãn đã review
+
+Protocol đang dùng: [issue244-ood-validation-v2.json](../configs/issue244-ood-validation-v2.json).
+Khuê/Huyền chốt15 ID,16 OOD,5 snapshot_missing,4 ambiguous; tổng40.
+`issue244-id-01-vi` (bồn tắm đặt độc lập) là snapshot_missing theo review,
+không ép nhãn để khớp định mức v1. Sáu seed giữ nguyên,34 dòng còn lại là
+9 ID,16 OOD,5 snapshot_missing,4 ambiguous. JSONL/receipt schema giữ nguyên.
+
+Protocol v1 và inventory/tests69 trước đây là lịch sử, không sửa đè.
+Các số16 ID/4 missing trong phần chuẩn bị v1 bên dưới không còn là yêu cầu
+đầu vào hiện tại. Validator và runner mặc định v2; v1 không chạy bằng runner v2.
+Mẫu số policy FR là15 ID, FA là16 OOD; diagnostics missing5/ambiguous4 báo riêng.
+Grid, rate targets, tie-break, identity và ngân sách40 calls giữ nguyên.
+
+Khuê đã thông báo gói final tại
+[comment bàn giao](https://github.com/Q-Anh2610/SE2026-T03/issues/244#issuecomment-8072550706),
+ZIP SHA-256 `c28464e64e3caffa5cbf3559f93d8013aef4017693ecb49c18278079664308e9`.
+Chỉ khóa input sau khi nhận đúng bytes, kiểm SHA/schema/seed/groups. Chưa ghi
+inputs READY hoặc model validation đạt từ thông báo bàn giao. Operator chạy tests v2: **73 passed in3.26s**; chưa có model validation.
+
+Lệnh lock hiện có vẫn dùng được với final inputs; protocol tạo ra là v2.
+Model command chỉ chốt sau khi operator preflight READY trên hash v2 đã khóa.
+
+
 Trạng thái local, operator đã chạy fixture tests: **69 passed / 3,25 giây**. Chưa chạy model hoặc có PR. Packaged policy tiếp tục
 **tắt**, threshold/report validation đều null. [Kiểm kê đầu vào và giới hạn](../evaluation/issue244-ood-validation.md).
 Đây là phần embedding/retrieval của Chi; API/UI và test độc lập thuộc owner nhận bàn giao.
@@ -205,3 +229,19 @@ ghi final report và candidate policy/hash nếu đủ bằng chứng. Private R
 - Duy: hiển thị theo DTO API đã chốt, giữ query/ngôn ngữ gốc, không tự suy OOD từ rỗng/score.
 
 Không tự nhận HTTP/UI/CI/approval/merge hoặc test độc lập đã hoàn tất.
+
+
+### Gói final v2 đã nhận — kiểm tĩnh trước input lock
+
+Đã nhận ZIP ở comment8072550706, SHA-256 khớp
+`c28464e64e3caffa5cbf3559f93d8013aef4017693ecb49c18278079664308e9`.
+Hai file nguyên byte tại `data/processed/issue244/inputs-01/` (ignored).
+Kiểm tĩnh đạt40 query/40 groups theo15/16/5/4,6 seed giữ nguyên, positive IDs
+thuộc C5; bồn tắm là snapshot_missing và positive dining table đã bỏ.
+[Receipt kiểm tĩnh](../evidence/issue244-input-receipt-v2.json) lưu hashes nguồn.
+Tests v2 operator đạt73 passed in3.26s. Operator đã khóa inputs theo v2;
+chưa có preflight READY/model run. Không dùng bộ test #245 hoặc tự sửa nhãn/bytes đã bàn giao.
+
+Input lock v2 nguyên byte (ignored): `data/processed/issue244/inputs-01/protocol.locked.json`.
+SHA-256: `74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`.
+Lệnh lock operator trả `inputs_locked_no_model_run`; chưa có metrics mới.

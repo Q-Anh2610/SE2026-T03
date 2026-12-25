@@ -33,7 +33,8 @@ SOURCE_FILES = ["scripts/validate_issue244.py", "scripts/issue244_inputs.py",
     "backend/app/search/text_search.py", "backend/app/search/vector_search.py",
     "backend/app/search/retrieval_config.py", "backend/app/search/qdrant_store.py",
     "backend/app/search/snapshot_index.py", "backend/requirements.txt", "backend/requirements-vi.txt",
-    "docs/configs/issue244-ood-validation-v1.json", "evaluation/metrics/recall.py", "evaluation/metrics/ranking.py"]
+    "docs/configs/issue244-ood-validation-v1.json", "docs/configs/issue244-ood-validation-v2.json",
+    "evaluation/metrics/recall.py", "evaluation/metrics/ranking.py"]
 
 
 class ProcessMemory(ctypes.Structure):

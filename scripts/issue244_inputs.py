@@ -15,8 +15,8 @@ from app.search.vi_ood_policy import (
     is_sha256, require, strict_json,
 )
 
-TEMPLATE = REPO / "docs/configs/issue244-ood-validation-v1.json"
-COUNTS = {"id": 16, "ood": 16, "snapshot_missing": 4, "ambiguous": 4}
+TEMPLATE = REPO / "docs/configs/issue244-ood-validation-v2.json"
+COUNTS = {"id": 15, "ood": 16, "snapshot_missing": 5, "ambiguous": 4}
 
 
 def file_hash(path):
@@ -41,7 +41,8 @@ def read_protocol(path=TEMPLATE, expected_sha256=None):
     mutable = {"status", "queries_path", "queries_sha256", "receipt_path", "receipt_sha256"}
     require(set(protocol) == set(template) and all(canonical(protocol[k]) == canonical(template[k])
             for k in set(template) - mutable), "protocol_changed_requires_new_version")
-    require(protocol["identity"] == expected_identity() and protocol["signal_version"] == SIGNAL_VERSION
+    require(protocol["schema"] == "issue244-ood-validation-v2"
+            and protocol["identity"] == expected_identity() and protocol["signal_version"] == SIGNAL_VERSION
             and protocol["required_counts"] == COUNTS, "unsupported_calibration_scope")
     require(protocol["status"] in {"blocked_missing_reviewed_inputs", "locked_before_model_run"},
             "invalid_protocol_status")
@@ -136,6 +137,8 @@ def operating_points(rows, samples, protocol):
     from evaluation.metrics.recall import recall_at_k
     from evaluation.metrics.ranking import ndcg_at_k
 
+    require(len(rows) == 40 and dict(Counter(r["label"] for r in rows)) == COUNTS,
+            "observation_label_counts_mismatch")
     by_id = {s["query_id"]: s for s in samples}
     require(len(by_id) == len(samples) == len(rows) and set(by_id) == {r["query_id"] for r in rows},
             "missing_or_duplicate_observation")

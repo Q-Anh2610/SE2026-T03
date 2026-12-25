@@ -152,3 +152,7 @@ docs/evidence/issue244-input-inventory.json text eol=lf
 docs/guides/issue244-vi-ood-policy.md text eol=lf
 scripts/issue244_inputs.py text eol=lf
 scripts/validate_issue244.py text eol=lf
+
+# #244 v2: preserve pre-run protocol bytes; v1 stays frozen.
+docs/configs/issue244-ood-validation-v2.json text eol=lf
+docs/evidence/issue244-input-receipt-v2.json text eol=lf

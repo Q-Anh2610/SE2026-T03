@@ -1,5 +1,18 @@
 # #244 — kiểm kê và quyết định giữ policy tắt
 
+## Tiếp nối v2 — trước calibration
+
+Nhánh `feat/244-ood-calibration-v2`, nền `f35a50de52be0854f5e6b1b7833782966d3c07cc`.
+Thống nhất nhãn15/16/5/4 tại comment8072422167 và xác nhận của Chi8072473007.
+Thêm protocol v2, sửa validator/mẫu số/tests; operator chạy **73 passed in3.26s**. Chưa chạy model.
+Không dùng kết quả69 tests của v1 để nhận v2 đã đạt. Gói final mới được thông báo
+kèm SHA-256; chưa có input lock hoặc metrics mới. Policy vẫn tắt.
+
+Các số mẫu và trạng thái kiểm kê v1 bên dưới được giữ làm lịch sử chuẩn bị.
+Tiêu chí report hiện tại: FR trên15 ID, FA trên16 OOD, missing5/ambiguous4 riêng;
+coverage/quality criteria, model/index/config/grid và ngân sách giữ nguyên.
+
+
 Ngày25/12/2026; source nền do operator đồng bộ: develop
 `41b8e635f9ad4de88941e067868bb2c65c0fd792`, nhánh `feat/244-vi-ood-policy`.
 Thay đổi #244 còn local, chưa có source commit/PR hoặc model output.
@@ -71,3 +84,19 @@ PID/peak crosscheck riêng, chưa xác minh bằng model run; không nhận enfo
 
 Chưa đủ điều kiện đóng Issue hoặc ghi validation đạt. Không kéo việc API/UI/
 test độc lập vào phạm vi Chi; chúng tiếp tục theo owner sau bàn giao retrieval.
+
+
+### Gói final v2 đã nhận — kiểm tĩnh trước input lock
+
+Đã nhận ZIP ở comment8072550706, SHA-256 khớp
+`c28464e64e3caffa5cbf3559f93d8013aef4017693ecb49c18278079664308e9`.
+Hai file nguyên byte tại `data/processed/issue244/inputs-01/` (ignored).
+Kiểm tĩnh đạt40 query/40 groups theo15/16/5/4,6 seed giữ nguyên, positive IDs
+thuộc C5; bồn tắm là snapshot_missing và positive dining table đã bỏ.
+[Receipt kiểm tĩnh](../evidence/issue244-input-receipt-v2.json) lưu hashes nguồn.
+Tests v2 operator đạt73 passed in3.26s. Operator đã khóa inputs theo v2;
+chưa có preflight READY/model run. Không dùng bộ test #245 hoặc tự sửa nhãn/bytes đã bàn giao.
+
+Input lock v2 nguyên byte (ignored): `data/processed/issue244/inputs-01/protocol.locked.json`.
+SHA-256: `74aac20bc0a27dd60e5263e5ef2a5f7f29731c120d6659f9bb0d7f1b6681c6aa`.
+Lệnh lock operator trả `inputs_locked_no_model_run`; chưa có metrics mới.
