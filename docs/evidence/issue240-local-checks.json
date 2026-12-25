@@ -1,0 +1,86 @@
+{
+  "schema": "issue240-local-checks-v1",
+  "issue": 240,
+  "status": "implementation_tested_model_validation_blocked_by_ram",
+  "source_base_sha": "e4274cb9575bec029501ee183c483c264eb00f22",
+  "source_sha": null,
+  "source_state": "local_uncommitted",
+  "source_files_sha256": {
+    "backend/app/embedding/vi_translator.py": "a891b9f9a6e52d1759849d19ac0b2cb683db7ef2098db78d4c5c0905f03e30c3",
+    "backend/app/search/vi_query.py": "284b50e7f3cef4b0e80b6fa7598ad0edf82c73027bb52f0f83e27fd3cc0c5d82",
+    "backend/tests/unit/test_vi_query.py": "550360298ce372d9e8112a40e355d9369cb2209bfbc6b266e84cf255aca8dca8",
+    "backend/tests/unit/test_issue240_validation.py": "a6fcd3747c30b81447fa179d0383e8ecdaec9799acba8fe49bebcbc6fc219b5c",
+    "scripts/validate_issue240.py": "6770c1a2ab500ce7d847d93478e3067e37bee1543c03b325c7a91e038aa69c8c",
+    "backend/requirements-vi.txt": "9b1b1967428de4acd71f33effe50f9402e22c6cd482c7d8907657448157e90a4"
+  },
+  "static_checks": {
+    "python_ast": "passed",
+    "json_parse": "passed",
+    "new_file_line_endings_and_trailing_whitespace": "passed",
+    "executed_by": "assistant",
+    "model_loaded": false,
+    "tests_executed_by_assistant": false
+  },
+  "pytest": {
+    "command": "backend/.venv/Scripts/python.exe -B -m pytest -c backend/pytest.ini backend/tests/unit/test_vi_query.py backend/tests/unit/test_issue240_validation.py backend/tests/unit/test_text_search_service.py backend/tests/unit/test_c5_search_runtime.py -q",
+    "passed": 122,
+    "duration_seconds": 53.23,
+    "evidence_source": "operator_terminal_output_in_session",
+    "scope": "fixtures_no_real_models_network_or_postgresql"
+  },
+  "optional_dependencies": {
+    "sentencepiece": "0.2.1",
+    "sacremoses": "0.1.1",
+    "joblib": "1.5.2",
+    "installed_by": "operator",
+    "base_constraints": "backend/requirements.txt"
+  },
+  "translator_cache": {
+    "model_id": "Helsinki-NLP/opus-mt-vi-en",
+    "revision": "c8d2853e77f5fae31124d993e0b35176b1c8914e",
+    "verified_files": 8,
+    "cache_verified": true,
+    "model_loaded": false,
+    "evidence_source": "operator_download_receipt_in_session"
+  },
+  "validation_inputs": {
+    "handoff_comment": "https://github.com/Q-Anh2610/SE2026-T03/issues/240#issuecomment-8054946315",
+    "zip_sha256": "5cf86b6d5ffbe64316563db98700bd279a17713cbee819135d66f10e1189db24",
+    "queries_sha256": "31b34cba2f81f0e4154259e9b396e2fc2eb215935925e8aef3d37385ed92fc0d",
+    "qrels_sha256": "f5813a7b313e4111189cf2708c1dd63de3e50e341e226d61951a7e7f0a3c3124",
+    "receipt_sha256": "3c10b738bb559e8b7515bcd89ad125087d733d0173758009beaf69879b86ef88",
+    "queries": 12,
+    "qrels_rows": 12000,
+    "test_included": false,
+    "authority": "Khue_export_receipt_linked_to_final_adjudicated_K3_qrels"
+  },
+  "preflight": {
+    "protocol_sha256": "a2562c6f1d72e5f62e181363f5caa3f7cec3ff11db9ea7fb0318dce720c9e3ad",
+    "ready": false,
+    "blockers": ["available_ram_below_budget"],
+    "total_ram_bytes": 8316030976,
+    "available_ram_bytes": 1164754944,
+    "minimum_available_ram_bytes": 2147483648,
+    "free_disk_bytes": 22101721088,
+    "validation_queries": 12,
+    "model_loaded": false,
+    "network_used": false,
+    "evidence_source": "operator_preflight_output_in_session"
+  },
+  "model_validation": {
+    "executed": false,
+    "retrieval_calls": 0,
+    "translator_generations": 0,
+    "asset_encodes": 0,
+    "index_rebuilds": 0,
+    "quality_improvement_claimed": false,
+    "default_changed": false,
+    "http_ui_independent_evaluation_performed": false
+  },
+  "remaining": [
+    "available_RAM_at_least_2_GiB_then_READY_preflight",
+    "one_validation_run_on_locked_protocol_and_new_private_copy",
+    "decision_and_handoff_with_actual_metrics_or_explicit_limitations",
+    "operator_Git_review_commit_PR_and_owner_reviews"
+  ]
+}

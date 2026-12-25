@@ -397,3 +397,14 @@ Kết quả test là lượt local ghi trong từng PR, không chạy lại khi 
 | README, giấy phép, bảo mật | [#225](https://github.com/Q-Anh2610/SE2026-T03/issues/225), [PR #227](https://github.com/Q-Anh2610/SE2026-T03/pull/227) merge `fcb3d4b` | README mới kèm 3 ảnh, `LICENSE` (MIT), `SECURITY.md`, `CODE_OF_CONDUCT.md`; kiểm liên kết nội bộ | Không; cả nhóm đồng ý MIT trên group chat (Duy xác nhận 21/12) |
 | Favicon | [#228](https://github.com/Q-Anh2610/SE2026-T03/issues/228), [PR #229](https://github.com/Q-Anh2610/SE2026-T03/pull/229) merge `0879455` | SVG, ICO, biểu tượng iOS; build và eslint đạt, `/favicon.svg` trả 200 | Không; Duy xem icon trên tab Firefox ngày 21/12 |
 | D3 trạng thái ngưỡng CLIP | [#232](https://github.com/Q-Anh2610/SE2026-T03/issues/232), [PR #233](https://github.com/Q-Anh2610/SE2026-T03/pull/233) merge `16dd56b` | Thông báo riêng khi bị ngưỡng loại, kiểm contract với 2 response thật của #221; typecheck/eslint/build đạt, vitest 648/648 | Chưa kiểm trực quan; UI chưa gửi `query_language` nên người dùng chưa thấy thông báo này |
+
+### Cải thiện query tiếng Việt — #240 (local, chưa merge)
+
+Lê Thị Linh Chi (@LLC536): module dịch Việt–Anh opt-in dùng lại CLIP/index C5,
+cache/provenance/version guards, fixture tests, protocol và runner validation
+retrieval riêng. Khuê bàn giao 12 query/12.000 qrels validation tại #240; bản
+nhận đã đối chiếu ZIP và hashes CSV/receipt. Operator chạy **122 tests đạt / 53,23 giây**;
+8 file translator cache khớp hashes, dependencies đã pin. Preflight còn thiếu RAM
+(1,08 GiB trống / tối thiểu 2 GiB), chưa chạy model/validation, chưa có PR hoặc
+kết luận cải thiện. [Bằng chứng local](evidence/issue240-local-checks.json). [Runbook và giới hạn](guides/issue240-vi-query-retrieval.md).
+API/UI và test độc lập tiếp tục theo owner sau bàn giao; OOD ngoài phạm vi.
