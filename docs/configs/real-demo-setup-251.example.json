@@ -1,0 +1,16 @@
+{
+  "schema_version": "real-demo-setup-v1",
+  "snapshot": "home-interior-1000-v1",
+  "profile": "clip",
+  "inputs": {
+    "snapshot_zip": "",
+    "index_package_root": "",
+    "model_cache_root": ""
+  },
+  "output_root": "",
+  "ports": {
+    "postgres": 18851,
+    "backend": 18852,
+    "frontend": 18853
+  }
+}
