@@ -63,8 +63,24 @@ Trên 6 query Việt của validation, mức tăng lần lượt là 21,53, 25,3
 - Dùng relevance ≥1, tính Recall@5, Recall@10 và nDCG@10 nhị phân rồi lấy trung bình theo query, riêng cho 9 câu mỗi ngôn ngữ. Báo cả điểm từng cấu hình, chênh lệch theo điểm phần trăm, số query, số query lỗi và checksum tệp gốc. Báo thêm chênh lệch theo nhóm để thấy trường hợp cải thiện hoặc giảm.
 - Hai chỉ số chính của tiếng Việt là Recall@10 và nDCG@10. Ghi nhận tín hiệu cải thiện trên bộ này khi cả hai tăng, hai lượt đầy đủ và thứ tự asset trả về cho từng query Anh giống nhau. Recall@5 là chỉ số bổ sung. Kết luận giới hạn trong bộ test này. Giữ kết quả dù đạt hay không đạt tiêu chí, và không dùng điểm test để chỉnh dịch, ngưỡng hay đổi cấu hình mặc định.
 
+## Kết quả held-out và kiểm chứng tích hợp
+
+Held-out đã khóa 18.000 dòng qrels, 9 query mỗi ngôn ngữ. SHA-256 của qrels là `e5f1aa4ed3579e60031f7e655c5e5a84ff81086424ba507f282c6a1196f58194`. Hai lượt chạy cùng SHA API `8dd62ab`, 18/18 HTTP 200 mỗi lượt.
+
+| Ngôn ngữ | Recall@5 | Recall@10 | nDCG@10 |
+| --- | ---: | ---: | ---: |
+| Việt, baseline → bật dịch | 0,00% → 28,89% | 7,78% → 34,68% | 3,46% → 35,22% |
+| Anh, cả hai cấu hình | 37,53% | 51,65% | 48,76% |
+
+Cả 9 ranking tiếng Anh giữ nguyên. Kiểm chứng tích hợp local tại `f35a50d` qua Chrome desktop và mobile giả lập đều xác nhận query gốc, `query_language=vi`, HTTP 200 và kết quả thật. Tải hỗn hợp có 12 HTTP 200, 8 HTTP 429 cùng `Retry-After` và đúng 12 search event, với ngưỡng 8 text và 4 ảnh trong 60 giây. Khi pin index sai, cả text và ảnh trả `503 SEARCH_UNAVAILABLE`, log `service_not_ready` và không ghi event.
+
+## E2E thật trong CI
+
+Workflow **Frontend and API contract** có job `c5-live` chạy theo `workflow_dispatch` trên runner riêng gắn nhãn `c5-candidate1000`. Workflow tự khởi động frontend từ checkout của job, bật `VITE_QUERY_LANGUAGE` và chuyển `/api` tới backend loopback. Job kiểm hai cấu hình desktop/mobile và tải lên báo cáo Playwright.
+
+Trước khi chạy workflow, chuẩn bị backend trên cùng runner theo [runbook C5](../guides/issue205-c5-api-runtime.md), tại đúng SHA của ref được chọn. Dùng PostgreSQL test, bản sao Qdrant candidate1000, cache CLIP/Marian đã pin, bật dịch và tắt threshold. Khai báo repo variables `C5_E2E_API_URL` (loopback với cổng riêng) và `C5_E2E_BACKEND_SHA` (SHA đầy đủ của backend đang chạy). Job từ chối stack sai SHA hoặc response sai snapshot/index. Chỉ dispatch từ ref tin cậy. Runner, phiên bản stack và gói dữ liệu riêng cần được cấp sẵn trước khi dispatch.
+
 ## Kiểm chứng còn lại
 
-- Khóa gói test mới theo protocol trên rồi mới thực hiện lượt đo.
-- Chạy E2E qua UI/proxy với payload `query_language` và phản hồi thật sau khi UI tích hợp contract.
-- Chạy tải đồng thời để kiểm 429/503 trên bản API có rate limit và tiêu chí phản hồi tương ứng.
+- Xác nhận lượt `c5-live` thành công trên GitHub Actions và lưu report desktop/mobile.
+- Review PR #249, kiểm required checks trên head mới nhất và tích hợp theo quy trình nhóm.
