@@ -44,3 +44,15 @@ Quét toàn bộ `backend/tests/` (`pytest.skip`, `mark.skip`, `mark.xfail`, `un
   - **1 file trong `backend/tests/unit/test_rrf_api.py`** (3 test đã gắn `@pytest.mark.integration`).
 - Trong GitHub Actions CI (`ci.yml` và `frontend-contract.yml`), service `postgres:17` luôn cung cấp `TEST_DATABASE_URL`, nên toàn bộ nhóm integration trên **chạy thật và không skip trên CI**.
 - Trên máy local chưa bật PostgreSQL: chạy `pytest -c backend/pytest.ini -m "not integration"` để chạy thuần unit tests (0 skip); khi bật PostgreSQL cô lập và đặt `TEST_DATABASE_URL=postgresql+psycopg://...test_...`, chạy `pytest -c backend/pytest.ini backend/tests/integration backend/tests/unit/test_rrf_api.py -m integration` để xác minh toàn bộ nhóm PostgreSQL.
+
+## 4. Bằng chứng kiểm chứng local trên Docker (`postgres:17` + `qdrant/qdrant:v1.15.1`)
+
+- **Bộ PostgreSQL integration tests đầy đủ** (`backend/tests/integration` + `backend/tests/unit/test_rrf_api.py -m integration`, chạy trên container `postgres:17` cô lập `test_issue252`):
+  - **138 passed, 0 failed, 0 skipped** (6 deselected là 6 unit tests không gắn `@pytest.mark.integration` trong `test_rrf_api.py`), thời gian 226,57s.
+  - Bao gồm toàn bộ 18 file có guard `TEST_DATABASE_URL` (kể cả `test_search_503_concurrency_stack.py` mới và 3 ca PostgreSQL của `test_rrf_api.py`).
+- **Bộ unit tests không cần DB** (`-m "not integration"`, 12 file gồm `test_search_503_concurrency.py`, `test_search_failure_diagnostics.py`, `test_rate_limit.py`, OpenAPI, C5, RRF, config):
+  - **126 passed, 0 failed, 0 skipped** (3 deselected), thời gian 24,96s.
+- **Thử tải đồng thời thật (1.000 points 512D trên Qdrant HTTP `v1.15.1` + 1.000 `Asset` trên PostgreSQL 17, encoder giả lập cố định vector chuẩn hóa L2)**:
+  - **Phase 1** (30 request đồng thời: 20 text + 10 image, tắt rate limit): **30/30 HTTP 200**, 0 lỗi `503`/`500`, 30 `search_events` commit đủ, `pool_checkedout=0`, thời gian 5,22s.
+  - **Phase 2** (35 request đồng thời: 25 text + 10 image, bật rate limit `text=10/60s`, `image=4/60s`): đúng **10 text 200 + 15 text 429 + 4 image 200 + 6 image 429**, 0 lỗi `503`/`500`, đúng 14 `search_events` mới (0 event cho 21 ca `429`), `pool_checkedout=0`, thời gian 2,64s.
+  - Tổng 65 completion logs có cấu trúc: `5xx=0`, `qdrant_count_retries=0`. Lưu ý: lượt probe này dùng vector fixture nhanh (không nạp weights CLIP thật), không thay cho benchmark model thật của Khuê ở `#245`.
