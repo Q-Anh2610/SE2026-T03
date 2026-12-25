@@ -42,8 +42,29 @@ Trên 6 query Việt của validation, mức tăng lần lượt là 21,53, 25,3
 | `quality-baseline.json` | `818ce52c235de634e69dad9089de5d8fcd1a1df0e19a69495d82fd0a631ce1a3` |
 | `quality-translated.json` | `1c259551bcf8fcb4e38035fc7a4895737a57384a00f03d7a92fc91c24c6e4829` |
 
+## Protocol test giữ riêng v1
+
+Đo mức thay đổi chất lượng tìm kiếm text khi bật adapter Việt→Anh. Dùng một bộ query và qrels mới trên cùng snapshot 1.000 asset. Bộ test K3 đã công bố, validation #240 và các ví dụ đã dùng để xây dựng hoặc rà adapter nằm ngoài lượt đo này.
+
+### Khóa đầu vào trước khi chạy
+
+1. Chuẩn bị 9 nhóm ý định mới, mỗi nhóm gồm một câu Việt và một câu Anh cùng ý, tổng 18 query. Đối chiếu nhóm ý định với các bộ đã công bố và ví dụ smoke để loại trùng nghĩa hoặc diễn đạt lại. Xác nhận hai câu cùng ý trước khi chấm.
+2. Hai người chấm độc lập theo [quy trình #205](issue205-candidate1000-protocol.md), chấm đủ 1.000 asset cho mỗi nhóm rồi xử lý bất đồng. Mỗi cặp câu dùng chung điểm relevance 0–3 cho cùng asset. Khóa 9.000 phán đoán theo ý định, xuất thành 18.000 dòng qrels theo query. Rà đủ 1.000 ID đúng snapshot cho từng query, không trùng dòng, không thiếu điểm và có ít nhất một asset relevance ≥1 cho từng nhóm. Xử lý lỗi đầu vào trước khi xem ranking.
+3. Lập manifest test riêng ghi checksum SHA-256 của query, qrels, danh sách candidate IDs, snapshot, index, tệp cấu hình và runner, cùng SHA API kiểm chứng. Giữ query và qrels test trong gói riêng tới khi khóa xong. Bộ dữ liệu test và manifest thực thi chưa được bàn giao trong lượt chốt protocol này.
+
+### Chạy hai cấu hình đã định trước
+
+- Dùng SHA API `8dd62ab9f26e624025b4442b97ca20e101f6db75` của PR #246, snapshot, PostgreSQL và bản sao Qdrant theo [lock C5 #205](../../evaluation/configs/issue205-c5-clip-measurement.locked.json). So sánh `APP_C5_VI_QUERY_ENABLED=false` và `true` trên cùng SHA. Phiên bật dùng Marian `Helsinki-NLP/opus-mt-vi-en@c8d2853e77f5fae31124d993e0b35176b1c8914e`, cache 128, timeout dịch 10 giây. Giữ threshold tắt theo cấu hình validation #245.
+- Khởi động API riêng cho mỗi chế độ. Kiểm checksum và chạy smoke bằng query ngoài bộ test trước mỗi lượt. Gửi `POST /api/v1/search/text` với câu gốc và `query_language` đặt rõ `en` hoặc `vi`. Dùng filter rỗng, trang 1, limit 12, timeout HTTP 30 giây, một worker và không retry từng query. Chạy baseline trước, bật dịch sau. Mỗi lượt chạy đúng 18 request đo, xếp tiếng Anh trước tiếng Việt, rồi theo ID tăng dần trong từng ngôn ngữ.
+- Đối chiếu HTTP 200, phiên bản, query gốc, ID nằm trong snapshot và không trùng, provenance đúng chế độ. Phiên bật phải dịch query Việt và giữ nguyên query Anh. Lưu HTTP status, request ID, search event ID, asset IDs theo thứ tự, provenance và lỗi theo từng query. Kết quả rỗng hợp lệ tính điểm 0. Lỗi HTTP/timeout, fallback ngoài protocol hoặc lệch phiên bản làm phép so sánh chưa đủ điều kiện kết luận. Giữ kết quả và lỗi của cả hai lượt, không bỏ mẫu để tính điểm. Nếu hạ tầng lỗi, chỉ chạy lại cả cặp sau khi sửa hạ tầng, ghi lý do và giữ bằng chứng lần lỗi.
+
+### Tính điểm và đọc kết quả
+
+- Dùng relevance ≥1, tính Recall@5, Recall@10 và nDCG@10 nhị phân rồi lấy trung bình theo query, riêng cho 9 câu mỗi ngôn ngữ. Báo cả điểm từng cấu hình, chênh lệch theo điểm phần trăm, số query, số query lỗi và checksum tệp gốc. Báo thêm chênh lệch theo nhóm để thấy trường hợp cải thiện hoặc giảm.
+- Hai chỉ số chính của tiếng Việt là Recall@10 và nDCG@10. Ghi nhận tín hiệu cải thiện trên bộ này khi cả hai tăng, hai lượt đầy đủ và thứ tự asset trả về cho từng query Anh giống nhau. Recall@5 là chỉ số bổ sung. Kết luận giới hạn trong bộ test này. Giữ kết quả dù đạt hay không đạt tiêu chí, và không dùng điểm test để chỉnh dịch, ngưỡng hay đổi cấu hình mặc định.
+
 ## Kiểm chứng còn lại
 
-- Đo held-out trên bộ test tách riêng sau khi chốt cấu hình.
+- Khóa gói test mới theo protocol trên rồi mới thực hiện lượt đo.
 - Chạy E2E qua UI/proxy với payload `query_language` và phản hồi thật sau khi UI tích hợp contract.
 - Chạy tải đồng thời để kiểm 429/503 trên bản API có rate limit và tiêu chí phản hồi tương ứng.
