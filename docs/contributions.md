@@ -471,3 +471,32 @@ không rerun model. Chi sửa handoff/ancestry/process handle và bổ sung test
 không nạp model. Operator chạy **82 passed in2.62s**, gồm Windows tiny-worker
 PID/memory; không cộng với73 tests cũ và không nhận model v2-01 đã nghiệm thu.
 Xem [evidence và giới hạn](evidence/issue244-validation-v2-incomplete.json).
+
+### #244 — chuẩn bị lượt nghiệm thu bổ sung được cho phép (local)
+
+Chi chọn phương án 1 theo comment8074276358: thêm đúng một slot40 query,
+giữ nguyên input lock, grid, budget tài nguyên, pipeline và supervisor của
+947d318. Bổ sung biên bản ngân sách riêng và admission/claim độc quyền; không
+xóa/reset claim cũ hoặc tự retry. Source mới chỉ đổi runner admission/metadata,
+không đổi model/index/nhãn/selector. Operator chạy **95 passed in5.06s**,
+ba file tests #244; không cộng với82 tests có phần trùng. Chưa chạy model bổ sung;
+policy tiếp tục tắt và chưa tích hợp HTTP theo quyết định API owner. Lượt v2-01 vẫn
+giữ nguyên là chẩn đoán không nghiệm thu RSS.
+
+### #244 — validation v2-02 hoàn tất, giữ policy tắt (report local)
+
+Operator chạy đúng một lượt bổ sung trên source `5a913e1cc09b2d62e4a690a9cb084a19406769dd` theo ngân sách
+comment8074276358, cùng input lock v2/40 query. Runner validation_complete;
+worker20524 được đo đúng handle/ancestry,265 phép đo, peak1.028.755.456 bytes
+khớp self-report, wall27,16s; gates source/reference/RSS đạt.40 calls/encodes/
+generations,0 lỗi/asset encode/rebuild. Coverage100%,0/201 điểm grid đạt FR=0,
+FA<=10%; kết luận giữ policy tắt, threshold null. ID known-positive Recall10
+29,68%, binary nDCG10 23,71% khi policy giữ tắt; không là test độc lập.
+
+Codex kiểm artifacts offline:21 source hashes,10 raw files,40 samples và201
+điểm grid/quality; không chạy model/tests hộ operator. Tests trước đo do operator:
+95 passed in5.06s. Gói `issue244-validation-v2-02-complete-evidence.zip` có48 checksum
+nội bộ, giữ exact source đo và history; không Qdrant/weights. Hồ sơ cuối đã soạn,
+chờ operator commit/đăng PR và reviewer; chưa ghi CI/approval/merge mới. API/UI
+giữ nguyên theo quyết định owner. [Report](evaluation/issue244-ood-validation.md)
+và [evidence](evidence/issue244-validation-v2-complete.json).
